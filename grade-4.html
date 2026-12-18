@@ -1,0 +1,1627 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f766e">
+<title>ICT - Grade 4 - Term 1 | Eng. Marwa Ali</title>
+<style>:root{
+  --bg:#0f172a; --card:#ffffff; --ink:#111827; --muted:#5b6472; --line:#e5e7eb;
+  --brand:#0d9488; --brand2:#0f766e; --accent:#4f46e5; --ok:#15803d; --bad:#b91c1c;
+  --sand:#f4f6f8; --radius:16px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  background:var(--sand); color:var(--ink); font-size:16px; line-height:1.55;
+  padding:0 0 40px;
+}
+.wrap{max-width:720px;margin:0 auto;padding:0 14px}
+.top{
+  background:linear-gradient(135deg,#0f766e,#0d9488 55%,#0e7490);
+  color:#fff;padding:18px 0 16px;margin-bottom:14px;
+}
+.top h1{margin:0;font-size:20px;line-height:1.25;font-weight:800;letter-spacing:-.2px}
+.top p{margin:6px 0 0;font-size:13px;opacity:.9}
+.top .back{
+  display:inline-block;margin-bottom:10px;background:rgba(255,255,255,.16);color:#fff;
+  border:0;border-radius:999px;padding:7px 13px;font-size:13px;font-weight:600;
+}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin:0 0 12px;box-shadow:0 1px 2px rgba(16,24,40,.04)}
+h2{font-size:17px;margin:0 0 10px;font-weight:800;letter-spacing:-.1px}
+h3{font-size:15px;margin:16px 0 8px;font-weight:700}
+.muted{color:var(--muted);font-size:13px}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  background:var(--brand);color:#fff;border:0;border-radius:12px;
+  padding:13px 16px;font-size:15px;font-weight:700;width:100%;cursor:pointer;
+}
+.btn:active{transform:scale(.995)}
+.btn.alt{background:#fff;color:var(--brand2);border:1.5px solid var(--brand)}
+.btn.grey{background:#eef1f4;color:#26313d}
+.btn.small{width:auto;padding:9px 13px;font-size:13px;border-radius:10px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.row>*{flex:1 1 140px}
+.stat{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
+.stat div{background:#f8fafb;border:1px solid var(--line);border-radius:12px;padding:10px 6px}
+.stat b{display:block;font-size:19px;line-height:1.2}
+.stat span{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.bar{height:9px;background:#e9edf1;border-radius:999px;overflow:hidden;margin-top:8px}
+.bar>i{display:block;height:100%;background:linear-gradient(90deg,#0d9488,#22c55e);border-radius:999px;transition:width .35s}
+.bar.warn>i{background:linear-gradient(90deg,#f59e0b,#f97316)}
+.bar.low>i{background:linear-gradient(90deg,#ef4444,#f97316)}
+.pill{display:inline-block;font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;background:#e6f4f1;color:#0f766e;letter-spacing:.02em}
+.pill.off{background:#fdecec;color:#b91c1c}
+.pill.grey{background:#eef1f4;color:#4b5563}
+.pill.blue{background:#e8eafd;color:#3730a3}
+.lesson{
+  display:flex;gap:12px;align-items:flex-start;padding:13px 0;border-bottom:1px solid var(--line);cursor:pointer;
+}
+.lesson:last-child{border-bottom:0}
+.lesson .num{
+  flex:0 0 38px;height:38px;border-radius:11px;background:#e6f4f1;color:#0f766e;
+  display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;
+}
+.lesson .body{flex:1;min-width:0}
+.lesson .t{font-weight:700;font-size:15px;line-height:1.35}
+.lesson .ar{font-size:13px;color:var(--muted);margin-top:2px}
+.lesson .meta{font-size:11.5px;color:var(--muted);margin-top:6px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.unit-head{display:flex;align-items:center;gap:8px;margin:20px 0 4px;font-weight:800;font-size:14px;color:#0f766e;text-transform:uppercase;letter-spacing:.06em}
+.q{border:1px solid var(--line);border-radius:14px;padding:14px;margin:0 0 12px;background:#fff}
+.q .stem{font-weight:600;margin:0 0 10px;font-size:15px}
+.q .stem .tag{font-weight:700;font-size:11px;color:#0f766e;background:#e6f4f1;border-radius:6px;padding:2px 6px;margin-right:6px;vertical-align:1px}
+.opt{
+  display:flex;gap:10px;align-items:flex-start;border:1.5px solid var(--line);border-radius:11px;
+  padding:11px 12px;margin:0 0 8px;font-size:14.5px;cursor:pointer;background:#fff;
+}
+.opt .k{font-weight:800;color:#6b7280;flex:0 0 16px}
+.opt.sel{border-color:var(--brand);background:#f0fbf9}
+.opt.right{border-color:#86efac;background:#f0fdf4}
+.opt.wrong{border-color:#fecaca;background:#fef2f2}
+.opt.dim{opacity:.55}
+.tfrow{display:flex;gap:8px}
+.tfrow .opt{flex:1;justify-content:center;text-align:center;display:block}
+.fb{margin-top:10px;font-size:14px;border-radius:11px;padding:10px 12px}
+.fb.ok{background:#f0fdf4;color:#14532d;border:1px solid #bbf7d0}
+.fb.no{background:#fef2f2;color:#7f1d1d;border:1px solid #fecaca}
+.fb.info{background:#f5f7fb;color:#243b53;border:1px solid #e3e8f0}
+.ar-box{
+  direction:rtl;text-align:right;font-size:15px;line-height:1.85;background:#f7fbfa;
+  border-right:4px solid var(--brand);border-radius:12px;padding:12px 14px;margin:10px 0;
+  font-family:"Segoe UI","Tahoma",system-ui,sans-serif;
+}
+ul.sum{margin:0;padding-left:20px}
+ul.sum li{margin:0 0 7px;font-size:14.5px}
+.kw{display:flex;flex-wrap:wrap;gap:7px;margin-top:6px}
+.kw span{background:#f1f5f9;border:1px solid var(--line);border-radius:999px;padding:5px 11px;font-size:12.5px}
+.kw span b{font-weight:700}
+pre{
+  background:#0f172a;color:#e2e8f0;border-radius:12px;padding:13px;overflow-x:auto;
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.8px;line-height:1.6;
+  direction:ltr;text-align:left;
+}
+.timer{font-variant-numeric:tabular-nums;font-weight:800}
+.qcount{font-size:12px;color:var(--muted)}
+.progressline{height:6px;background:#e9edf1;border-radius:999px;overflow:hidden;margin:8px 0 14px}
+.progressline>i{display:block;height:100%;background:var(--accent)}
+.small-note{font-size:12px;color:var(--muted);margin-top:10px}
+.notice{background:#fffbeb;border:1px solid #fde68a;color:#78350f;border-radius:12px;padding:11px 13px;font-size:13.5px}
+.big{font-size:34px;font-weight:800;line-height:1.1;letter-spacing:-1px}
+.center{text-align:center}
+input[type=text]{
+  width:100%;padding:12px 13px;border:1.5px solid var(--line);border-radius:12px;font-size:15px;font-family:inherit;
+}
+.answer-box{width:100%;min-height:90px;border:1.5px solid var(--line);border-radius:12px;padding:11px;font:inherit;font-size:14.5px}
+.model{background:#f8fafc;border:1px dashed #cbd5e1;border-radius:12px;padding:12px;margin-top:10px;font-size:14px}
+.model b{color:#0f766e}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-top:6px}
+footer{text-align:center;font-size:11.5px;color:#94a3b8;padding:18px 0 0}
+.top .brand{display:inline-flex;align-items:center;gap:7px;font-size:11.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;background:rgba(255,255,255,.2);border-radius:999px;padding:5px 12px;margin-bottom:9px}
+.top .brand i{width:6px;height:6px;border-radius:50%;background:#a7f3d0;display:inline-block}
+.q[dir=rtl] .stem{text-align:right;font-size:15.5px;line-height:1.9}
+.q .en{direction:ltr;text-align:left;font-size:12.5px;color:var(--muted);margin:2px 0 10px;font-style:italic}
+@media(min-width:720px){
+  .top h1{font-size:24px}
+  .card{padding:20px}
+}
+</style>
+<style id="bi-style">
+.bi{display:inline-block;line-height:1.18;vertical-align:middle;max-width:100%;direction:rtl}
+.bi>span{display:block}
+.bi>.en{font-size:1em;font-weight:inherit;color:inherit;font-style:normal;margin:0;text-transform:none;letter-spacing:.01em;direction:ltr;text-align:right}
+.bi>.ar{font-size:.76em;font-weight:600;opacity:.7;margin-top:2px}
+.bi.bi-in{display:inline;vertical-align:baseline;unicode-bidi:isolate;margin-left:2px}
+.bi.bi-in>span{display:inline}
+.bi.bi-in>.ar{font-size:.84em;opacity:.7;margin-right:3px}
+.bi.bi-in>.ar::before{content:" · ";opacity:.65}
+h1 .bi>.ar,h2 .bi>.ar{font-size:.68em;opacity:.72}
+.bi-para{display:block;line-height:1.5;direction:rtl}
+.bi-para>.en{display:block;font-size:1em;font-style:normal;color:inherit;margin:0;direction:ltr;text-align:right}
+.bi-para>.ar{display:block;font-size:.88em;opacity:.72;margin-top:3px}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>/* Grade 4 (Primary 4) ICT - Term 1 content. Source: Ministry of Education
+   student book 2026/2027 (ICT_ARABIC_Prim4_TR1.pdf) and the ministry weekly
+   assessment sheets, weeks 1 to 14 (ICT_ARABIC_Prim4_TR1_W1..W14.pdf). */
+var UNITS = [
+  {id:1, title:"Unit 1: The role of information technology in our life", ar:"الوحدة الأولى: دور تكنولوجيا المعلومات في حياتنا"},
+  {id:2, title:"Unit 2: Digital security and safety precautions", ar:"الوحدة الثانية: احتياطات الأمن والسلامة الرقمية"}
+];
+
+var LESSONS = [
+{
+  id:"l1", unit:1, no:"1-1", title:"Tools of Scientific Exploration",
+  titleAr:"أدوات الاستكشافات العلمية",
+  objectives:[
+    "Know some technology tools used in scientific discoveries.",
+    "Explain the ideas behind these tools.",
+    "Describe how technology is used in exploration."
+  ],
+  summary:[
+    "Explorers use technology to survey the ground and to search for things buried under it: metals, antiquities and treasures.",
+    "Photographs taken from drones and from satellites are a first source of information about a place.",
+    "GPS, the Global Positioning System, connects to satellites to find where a place is and to guide you to it.",
+    "Ground-penetrating radar sends signals into the ground to find objects buried under the surface.",
+    "A magnetometer measures the magnetic field, and it can be used to find metals deep in the ground.",
+    "The Rover C4 detects buried objects and metals and makes three-dimensional images of the area it scans, so the user can see where a target probably is and how deep it lies."
+  ],
+  arabic:"المستكشف بيستخدم أدوات تكنولوجية كتير وهو بيدور على حاجة مدفونة تحت الأرض زي المعادن والآثار والكنوز. الأول بيشوف صور من الطائرات اللي من غير طيار والأقمار الصناعية، وبعدين بيحدد المكان بـ GPS اللي بيشتغل بالأقمار الصناعية. وبعد كده يبدأ البحث تحت الأرض بالرادار المخترق للأرض أو بمقياس المغناطيسية. وفيه جهاز اسمه Rover C4 بيعمل صور ثلاثية الأبعاد للمنطقة اللي بيصورها، فبيوضح مكان الهدف تقريباً وقد إيه هو مدفون.",
+  keywords:[["GPS","نظام تحديد المواقع العالمي"],["Ground-penetrating radar","الرادار المخترق للأرض"],["Magnetometer","مقياس المغناطيسية"],["Rover C4","جهاز Rover C4"],["Drone","طائرة بدون طيار"],["Magnetic field","المجال المغناطيسي"]],
+  activity:"From the book: choose one technology tool used in scientific discoveries, and design one presentation slide with a picture of it.",
+  questions:[
+    {t:"mcq", src:"book", lvl:"remember", q:"A device is used to detect metal coins under the ground. Which one?", o:["Drones","GPS","Satellites","Rover C4"], a:3, why:"The Rover C4 detects buried objects and metals, and it draws 3D images of the scanned area."},
+    {t:"mcq", src:"book", lvl:"remember", q:"Which of these depends on satellites to find the place of things?", o:["Magnetometer","Ground-penetrating radar","GPS","Drones"], a:2, why:"GPS connects to satellites to locate a place and to guide you to it."},
+    {t:"mcq", src:"book", lvl:"remember", q:"GPS depends on ......... to find places and positions.", o:["Measuring the magnetic field","Satellites","Ground-penetrating radar","Drones"], a:1, why:"The GPS receiver talks to satellites and works out the position from them."},
+    {t:"mcq", src:"book", lvl:"understand", q:"Archaeologists rely on ......... to search for metals under the ground.", o:["Photographs","Aircraft","GPS","The magnetometer"], a:3, why:"The magnetometer measures the magnetic field and finds metals in the ground."},
+    {t:"tf", src:"app", lvl:"remember", q:"Ground-penetrating radar is used to find objects buried under the surface of the ground.", a:true, why:"That is exactly its job in the lesson."},
+    {t:"tf", src:"app", lvl:"understand", q:"The Rover C4 can make three-dimensional images of the area it scans.", a:true, why:"The lesson says it creates 3D images so users can see where targets are and how deep."},
+    {t:"tf", src:"app", lvl:"understand", q:"A drone is a plane that always carries a pilot inside it.", a:false, why:"A drone flies without a pilot on board; that is why it is called a plane without a pilot."},
+    {t:"short", src:"app", lvl:"understand", q:"Name the four tools from the lesson that help an explorer, and say in one line what each one does.", model:"1) Drones and satellites: give photographs of the place. 2) GPS: finds the position of the place through satellites. 3) Ground-penetrating radar: finds objects buried under the surface. 4) Magnetometer: measures the magnetic field and finds metals deep in the ground. The Rover C4 can also draw 3D images of the scanned area."}
+  ]
+},
+{
+  id:"l2", unit:1, no:"1-2", title:"Computers and Their Components",
+  titleAr:"أجهزة الحاسب ومكوناتها",
+  objectives:[
+    "Tell input units apart from output units.",
+    "Tell data apart from information.",
+    "Classify the different types of computers."
+  ],
+  summary:[
+    "A computer is an electronic device that stores, processes and retrieves data. You use it to write, to browse the internet, to play games and to make presentations and videos.",
+    "Computers come in many shapes and sizes: desktop, laptop, tablet and touch devices.",
+    "To use a computer you need a keyboard to type, a mouse or a touch screen to move things, and a screen to see what you are doing. You can also connect speakers, a camera and a microphone.",
+    "The computer is made of hardware, the parts you can touch, and software, the programs. Hardware is divided into input units and output units.",
+    "Input units: camera, keyboard, touch screen, microphone. Output units: printer, speakers, screen, a Braille device for blind users, and a speech synthesizer.",
+    "The computer receives data, processes it, and shows the result as information through the output units. The most important part of the system is you, the user: the quality of the output depends on the data you enter."
+  ],
+  arabic:"الحاسب الآلي جهاز إلكتروني بيخزن البيانات ويعالجها ويرجعها لك تاني. وبيجي بأشكال وأحجام مختلفة: مكتبي ولابتوب وتابلت وشاشات لمس. عشان تستخدمه محتاج كيبورد تكتب بيه، وماوس أو شاشة لمس تحرك بيه، وشاشة تشوف عليها. ومكونات الحاسب نوعين: الهاردوير (الأجزاء اللي بنلمسها) والسوفتوير (البرامج). والهاردوير بينقسم لوحدات إدخال زي الكاميرا والكيبورد والميكروفون، ووحدات إخراج زي الشاشة والطابعة والسماعات وجهاز برايل للمكفوفين ومركب الكلام لغير الناطقين.",
+  keywords:[["Hardware","المكونات الملموسة"],["Software","البرامج"],["Input unit","وحدة إدخال"],["Output unit","وحدة إخراج"],["Data","البيانات"],["Information","المعلومات"],["Braille device","جهاز برايل"],["Speech synthesizer","مركب الكلام"]],
+  activity:"From the book: design one presentation slide that shows some devices used by people with special needs.",
+  questions:[
+    {t:"mcq", src:"book", lvl:"remember", q:"......... are used to send sounds out of the computer.", o:["Microphone","Printer","Speakers","Keyboard"], a:2, why:"Speakers are an output unit for sound."},
+    {t:"mcq", src:"book", lvl:"remember", q:"......... are used to display data, pictures and video clips.", o:["Speakers","Screen","Keyboard","Printer"], a:1, why:"The screen is the main output unit for pictures and video."},
+    {t:"mcq", src:"book", lvl:"understand", q:"Which of these is an input unit?", o:["Microphone","Speaker","Printer","Screen"], a:0, why:"A microphone sends sound into the computer, so it is an input unit."},
+    {t:"mcq", src:"book", lvl:"understand", q:"Which device helps people who cannot speak to use the computer?", o:["Speaker","Microphone","Speech synthesizer","Printer"], a:2, why:"The speech synthesizer turns the typed words into sound."},
+    {t:"tf", src:"app", lvl:"remember", q:"A computer is an electronic device that stores, processes and retrieves data.", a:true, why:"That is the definition given in the lesson."},
+    {t:"tf", src:"app", lvl:"understand", q:"A touch screen is an input unit.", a:true, why:"You use it to enter orders to the computer, so it is listed with the input units."},
+    {t:"tf", src:"app", lvl:"understand", q:"Data is the result that comes out of the computer after processing, and information is what goes in.", a:false, why:"It is the other way round: data goes in, and information is the result after processing."},
+    {t:"short", src:"app", lvl:"apply", q:"Write two input units and two output units, and say what each one does.", model:"Input: the keyboard enters letters and numbers, and the microphone enters sound. Output: the screen shows the picture, and the printer prints the page on paper."}
+  ]
+},
+{
+  id:"l3", unit:1, no:"1-3", title:"Operating Systems",
+  titleAr:"أنظمة التشغيل",
+  objectives:[
+    "Explain the main work of operating systems and software.",
+    "Tell hardware apart from software.",
+    "Work out what each type of program is for."
+  ],
+  summary:[
+    "We use our devices for many things: we play, we write notes, we browse the internet. Programs make all of this happen.",
+    "Software is the programs on the computer: a word processor such as Microsoft Word, a spreadsheet such as Excel, and a presentation program such as PowerPoint.",
+    "The program asks the operating system, another type of software such as Windows, to open it and run it.",
+    "The operating system is essential software: the computer cannot work without it. It runs the programs and passes data between the parts of the computer.",
+    "The order of work: the keyboard enters data, the operating system passes it to the CPU, the CPU processes it, and the operating system takes the result, the information, and shows it on the screen."
+  ],
+  arabic:"إحنا بنستخدم أجهزتنا في حاجات كتير: نلعب، نكتب ملاحظات، نتصفح الإنترنت. اللي بيخلي ده يحصل هو البرامج (السوفتوير) زي Word وExcel وPowerPoint. والبرنامج بيكلم نظام التشغيل زي Windows عشان يفتحه ويشغله. ونظام التشغيل برنامج أساسي مفيش كمبيوتر بيشتغل من غيره. وترتيب الشغل كده: الكيبورد بيدخل البيانات، نظام التشغيل بيوصلها لوحدة المعالجة المركزية CPU، والـ CPU بيعالجها، وبعدين نظام التشغيل بياخد النتيجة (المعلومات) ويعرضها على الشاشة.",
+  keywords:[["Software","البرامج"],["Operating system","نظام التشغيل"],["Windows","ويندوز"],["CPU","وحدة المعالجة المركزية"],["Word processor","معالج النصوص"],["Spreadsheet","الجداول الحسابية"],["Presentation","العروض التقديمية"]],
+  activity:"From the book: make one presentation slide with the name of the operating system used on the computer in your school.",
+  questions:[
+    {t:"mcq", src:"book", lvl:"understand", q:"......... receives the data from the operating system.", o:["The keyboard","The screen","The CPU","Word"], a:2, why:"The operating system passes the data to the CPU, which processes it."},
+    {t:"mcq", src:"book", lvl:"remember", q:"Which program is an operating system?", o:["Windows","PowerPoint","Word","Google"], a:0, why:"Windows is an operating system; the others are application programs."},
+    {t:"mcq", src:"book", lvl:"understand", q:"The CPU processes .........", o:["The screen","The keyboard","The mouse","Data"], a:3, why:"The CPU is the part that processes the data."},
+    {t:"mcq", src:"book", lvl:"remember", q:"......... is used to write text, format it and insert pictures.", o:["Google","PowerPoint","Windows","Word"], a:3, why:"Word is the word processor."},
+    {t:"mcq", src:"book", lvl:"understand", q:"......... is essential software for running the computer.", o:["Google Chrome","The operating system","Microsoft Word","Presentation programs"], a:1, why:"Without an operating system the computer does not work."},
+    {t:"tf", src:"app", lvl:"remember", q:"Excel is a spreadsheet program and PowerPoint is a presentation program.", a:true, why:"Both are named in the lesson as examples of software."},
+    {t:"tf", src:"app", lvl:"understand", q:"A program can open and run itself without the operating system.", a:false, why:"The program asks the operating system to open it and run it."},
+    {t:"short", src:"app", lvl:"understand", q:"Define the operating system and give one example.", model:"The operating system is the essential software that runs the programs and passes data between the parts of the computer; the computer cannot work without it. Example: Windows."},
+    {t:"short", src:"app", lvl:"apply", q:"Put these in the order in which they work when you type a sentence in Word: the screen, the CPU, the keyboard, the operating system.", model:"1) The keyboard enters the data. 2) The operating system passes the data to the CPU. 3) The CPU processes it. 4) The operating system sends the information to the screen, which shows the sentence."},
+    {t:"mcq", src:"book", lvl:"understand", q:"The operating system receives ......... from the CPU and then shows it on the screen.", o:["The keyboard","The printer","The information","The screen"], a:2, why:"The CPU processes the data and gives back information, and the operating system shows that information on the screen."},
+  ]
+},
+{
+  id:"l4", unit:1, no:"1-4", title:"Assistive Technology",
+  titleAr:"التكنولوجيا المساعدة",
+  objectives:[
+    "Explain what assistive technology means.",
+    "Discuss why it matters in the life of people with special needs.",
+    "Suggest a technology that can improve the life of others."
+  ],
+  summary:[
+    "We all use technology to help us in daily life. Assistive technology is a special kind that helps people with disabilities do the tasks they find difficult.",
+    "Screen magnifier software enlarges everything on the computer screen, words and pictures, so people with weak sight can interact with the computer.",
+    "Alternative communication software helps people with speech and language difficulties communicate; some programs turn text into speech, and others turn speech into text.",
+    "Earphones and headphones help people who have difficulty hearing, and in new models they can be connected to a smartphone.",
+    "Sports tools such as prosthetic limbs let people who have lost a limb practise sport, for example climbing.",
+    "Assistive technology gives people help in their everyday activities."
+  ],
+  arabic:"كلنا بنستخدم التكنولوجيا عشان تساعدنا في حياتنا اليومية، وفيه نوع خاص اسمه التكنولوجيا المساعدة، ودي بتساعد أصحاب الهمم يعملوا المهام اللي بيلاقوا فيها صعوبة. منها برمجيات تكبير الشاشة لضعاف البصر، وبرمجيات التواصل البديلة لذوي صعوبات النطق واللغة (نص يتحول كلام أو كلام يتحول نص)، وسماعات الأذن لضعاف السمع، وأدوات رياضية زي الأطراف الصناعية اللي بتساعد اللي فقد طرف إنه يمارس رياضة زي التسلق.",
+  keywords:[["Assistive technology","التكنولوجيا المساعدة"],["Screen magnifier","برمجيات تكبير الشاشة"],["Alternative communication","برمجيات التواصل البديلة"],["Text to speech","تحويل النص إلى كلام"],["Headphones","سماعات الأذن"],["Prosthetic limb","طرف صناعي"]],
+  activity:"From the book: make a digital or paper photo album of the most important assistive technology tools for people with special needs.",
+  questions:[
+    {t:"tf", src:"book", lvl:"understand", q:"Earphones are one of the aids for people with weak sight.", a:false, why:"Earphones are for people with weak hearing, not weak sight."},
+    {t:"tf", src:"book", lvl:"understand", q:"Alternative communication software helps people with speech and language difficulties to communicate.", a:true, why:"That is its purpose in the lesson."},
+    {t:"tf", src:"book", lvl:"understand", q:"Screen magnifier software enables people with weak hearing to interact with the computer.", a:false, why:"Screen magnifiers are for people with weak sight. People with weak hearing use earphones."},
+    {t:"tf", src:"book", lvl:"remember", q:"People with special needs use assistive technology in their daily life.", a:true, why:"That is the idea of the whole lesson."},
+    {t:"mcq", src:"book", lvl:"understand", q:"......... help people with weak sight to interact with the computer screen and enlarge it.", o:["Communication tools","Earphones","Sports tools","Screen magnifier software"], a:3, why:"Screen magnifiers enlarge what is on the screen."},
+    {t:"mcq", src:"book", lvl:"understand", q:"......... help people with weak hearing.", o:["Earphones","Screen magnifier software","Communication tools","The keyboard"], a:0, why:"Earphones and headphones are the hearing aid named in the lesson."},
+    {t:"mcq", src:"app", lvl:"understand", q:"A program turns the words a student types into spoken sound. Which group does it belong to?", o:["Screen magnifiers","Alternative communication software","Sports tools","Spreadsheets"], a:1, why:"Text to speech is one of the alternative communication programs."},
+    {t:"short", src:"app", lvl:"apply", q:"Suggest one technology tool that could improve the life of a person you know, and explain how it helps.", model:"Example: screen magnifier software for a student with weak sight. It enlarges the words and pictures on the screen, so the student can read the lesson and answer the questions like the rest of the class without asking for help all the time."},
+    {t:"tf", src:"book", lvl:"remember", q:"Assistive technology enables people with special needs to explore places around the world.", a:true, why:"The book's exercise says assistive technology enables them to explore places around the world."},
+  ]
+},
+{
+  id:"l5", unit:1, no:"1-5", title:"Common Technology Problems and Their Solutions",
+  titleAr:"المشكلات التكنولوجية الشائعة وحلولها",
+  objectives:[
+    "Identify some technology problems you may meet when using devices.",
+    "Discuss the problems other people may meet while using technology.",
+    "Suggest solutions for problems with information technology devices."
+  ],
+  summary:[
+    "Electronic devices sometimes stop working for a while, or something goes wrong that stops you using them.",
+    "The application does not open: restart the computer and try again; check that the program is updated; if the problem continues, uninstall the application and install it again.",
+    "The mouse pointer does not work: check that the mouse cable is in the right port on the motherboard, restart the computer, and if it still does not work the mouse may be faulty and needs replacing.",
+    "You cannot find a file: look in the Downloads folder, look for a Word file in Documents, look for a picture in Pictures, or use the search box next to the Start button.",
+    "The keyboard does not type: check that the keyboard cable is in the right port, restart the computer, and if the problem continues the keyboard may need replacing.",
+    "The screen freezes: press Ctrl + Alt + Del together; if that does not work, shut the computer down and start it again.",
+    "If none of this solves the problem, ask your teacher or a member of your family for help."
+  ],
+  arabic:"الأجهزة الإلكترونية ساعات بتعمل أعطال مؤقتة تمنعك من استخدامها. لو التطبيق مش بيفتح: جرب تعيد تشغيل الجهاز، وتأكد إن البرنامج محدث، ولو المشكلة كملت الغيه ونزله تاني. ولو مؤشر الماوس مش شغال: اتأكد إن كابل الماوس في المكان الصح في اللوحة الأم وإعيد التشغيل، ولو لسه فيه مشكلة ممكن تحتاج تغيره. ولو مش لاقي ملف: دوّر في مجلد التنزيلات أو المستندات أو الصور أو استخدم مربع البحث جنب زر البدء. ولو الكيبورد مش بيكتب: اتأكد من الكابل وإعيد التشغيل. ولو الشاشة جمّدت: اضغط Ctrl + Alt + Del مع بعض، ولو منفعش اطفي الجهاز وشغله تاني. وفي الآخر لو المشكلة كملت اطلب مساعدة معلمك أو حد من أسرتك.",
+  keywords:[["Restart","إعادة التشغيل"],["Update","تحديث"],["Uninstall","إلغاء التثبيت"],["Downloads folder","مجلد التنزيلات"],["Ctrl + Alt + Del","Ctrl + Alt + Del"],["Motherboard","اللوحة الأم"]],
+  activity:"From the book: with your teacher's help, design a board of the most common faults you met while using programs and devices, and how you repaired them.",
+  questions:[
+    {t:"mcq", src:"book", lvl:"apply", q:"You can solve the problem of a frozen screen by pressing ......... together.", o:["Alt+Ctrl+Del","Alt+F8","Alt+Shift","F10+Del"], a:0, why:"Ctrl + Alt + Del is the key combination for a frozen screen."},
+    {t:"mcq", src:"book", lvl:"understand", q:"Which is a suggested solution when you cannot type with the keyboard?", o:["Changing the mouse","Connecting earphones","Checking that the keyboard cable is connected","Checking that the printer is connected"], a:2, why:"The first check is the keyboard cable in its port."},
+    {t:"mcq", src:"book", lvl:"understand", q:"If the fault in a program continues, you can .........", o:["Leave the device open all day","Ask a member of your family for help","Replace the mouse","Replace the keyboard"], a:1, why:"The lesson says to ask your teacher or a family member."},
+    {t:"tf", src:"book", lvl:"apply", q:"To solve a frozen screen, you press Alt+Ctrl+Del together for a short time.", a:true, why:"That is the first solution given in the lesson."},
+    {t:"tf", src:"book", lvl:"understand", q:"To solve a faulty mouse you buy a new keyboard.", a:false, why:"A faulty mouse is replaced with a mouse, or its cable is checked; the keyboard has nothing to do with it."},
+    {t:"tf", src:"app", lvl:"understand", q:"If an application does not open, one solution is to check that the program is updated to the latest version.", a:true, why:"The update is the second step in the lesson's table."},
+    {t:"tf", src:"app", lvl:"apply", q:"A Word file you cannot find is most likely in the Pictures folder.", a:false, why:"The lesson says to look for a Word file in the Documents folder; Pictures is for pictures."},
+    {t:"short", src:"app", lvl:"apply", q:"Your computer's screen freezes while you are working. Write the three steps you try, in order.", model:"1) Press Ctrl + Alt + Del together and wait a short time. 2) If nothing happens, shut the computer down and start it again. 3) If the problem continues, I ask my teacher or a member of my family for help, so nothing is lost or damaged."}
+  ]
+},
+{
+  id:"l6", unit:1, no:"1-6", title:"Sources of Data Collection and Analysis",
+  titleAr:"مصادر جمع البيانات وتحليلها",
+  objectives:[
+    "Identify the digital means that can be used to organise information.",
+    "Collect data from safe digital sources.",
+    "Suggest some safe digital sources you can use."
+  ],
+  summary:[
+    "Scientists in every field collect data. It can come from books, records, questionnaires or experiments, but whatever its source it must be trustworthy.",
+    "Analysis of data means reviewing the results and explaining what they mean.",
+    "Spreadsheet software such as Excel helps you understand the data you collected and present it clearly and briefly.",
+    "A chart, such as a bar chart, shows the difference between two sets of numbers at a glance; for example the population of two cities.",
+    "Questionnaires, interviews and experiments are trusted sources; entertainment videos and press talk are not.",
+    "You must check that the information you collect about any phenomenon or problem is correct before you rely on it."
+  ],
+  arabic:"العلماء في كل المجالات بيجمعوا بيانات، ومصدرها ممكن يكون كتب أو سجلات أو استبيانات أو تجارب، لكن لازم يكون مصدر موثوق. وتحليل البيانات معناه إننا نراجع النتائج ونفسر معناها. وبرنامج الجداول الحسابية زي Excel بيساعدك تفهم البيانات اللي جمعتها وتعرضها بشكل واضح ومختصر، زي رسم بياني بالأعمدة يوضح الفرق بين عدد سكان مدينتين. وفيه مصادر موثوقة زي الاستبيانات والمقابلات والتجارب، ومصادر مش موثوقة زي الفيديوهات الترفيهية والأحاديث الصحفية.",
+  keywords:[["Data","البيانات"],["Data analysis","تحليل البيانات"],["Trustworthy source","مصدر موثوق"],["Questionnaire","استبيان"],["Bar chart","رسم بياني بالأعمدة"],["Excel","برنامج الجداول الحسابية"]],
+  activity:"From the book: with your teacher's help, collect data from trusted websites about how many people visited the Library of Alexandria in a full year, then show it in a chart.",
+  questions:[
+    {t:"tf", src:"book", lvl:"remember", q:"Opinion polls are among the most common sources of data collection.", a:true, why:"The lesson lists questionnaires and polls among the trusted sources."},
+    {t:"tf", src:"book", lvl:"understand", q:"Entertainment videos and press talk are trusted sources for collecting data.", a:false, why:"The lesson puts them among the sources that are not trusted."},
+    {t:"tf", src:"book", lvl:"understand", q:"You must check that the information collected about any phenomenon or problem is correct.", a:true, why:"That is one of the lesson's rules."},
+    {t:"tf", src:"book", lvl:"understand", q:"The Paint program is one of the useful digital tools for analysing data and expressing it.", a:false, why:"Paint is for drawing. Excel, the spreadsheet, is the tool for analysis and charts."},
+    {t:"tf", src:"book", lvl:"remember", q:"Magazines, books and articles are trusted sources for collecting data.", a:true, why:"They are listed with the trusted sources."},
+    {t:"tf", src:"book", lvl:"understand", q:"It is better to express the collected data in a chart before the analysis.", a:true, why:"The chart makes the difference between the numbers easy to see, which is the step before explaining them."},
+    {t:"mcq", src:"ministry", lvl:"understand", q:"Which program is best for representing data in a chart?", o:["PowerPoint","Paint","Excel","Word"], a:2, why:"Excel is the spreadsheet program used for charts."},
+    {t:"mcq", src:"ministry", lvl:"understand", q:"Which of these is a trusted source for collecting information?", o:["Social media sites","Questionnaires, interviews and experiments","Entertainment videos","Press talk"], a:1, why:"Those three are the trusted sources named in the lesson."},
+    {t:"short", src:"app", lvl:"apply", q:"Ahmed asked 10 classmates about their favourite device: 3 said smartphone, 5 said laptop, 2 said tablet. What chart do you draw, and what does it tell you?", model:"I enter the three numbers in Excel and draw a bar chart with three bars: smartphone 3, laptop 5, tablet 2. The chart shows at a glance that the laptop is the most popular device in the class and the tablet is the least popular."}
+  ]
+},
+{
+  id:"l7", unit:2, no:"2-1", title:"Protection from Internet Risks",
+  titleAr:"الحماية من مخاطر شبكة الإنترنت",
+  objectives:[
+    "Describe the risks and harms connected with the internet.",
+    "Explain why personal information must stay private.",
+    "Discuss how to keep safe while using the internet."
+  ],
+  summary:[
+    "There are many ways to communicate over the internet: computers, phones and tablets, through instant messages, email or forums.",
+    "Be careful: some people use the internet to steal your personal data, such as your name, your address and the name of your school.",
+    "Protect your data by blocking the person, and ignore spam: email that arrives from an unknown address and contains an advertisement.",
+    "Do not share any personal data before asking your teacher or a member of your family. Do not click links you are not sure about.",
+    "If you enter an unsafe or unsuitable site by mistake, do not worry: leave the site and tell your teacher or your family so they can help you.",
+    "Check the privacy settings on social media so that only your friends and family can see your information. Think before you publish anything, especially pictures and videos. Download files only from trusted sites, because a file can carry a virus that damages your device or tracks your information."
+  ],
+  arabic:"فيه طرق كتير للتواصل عبر الإنترنت: بالكمبيوتر أو الموبايل أو التابلت، وبالرسائل الفورية أو البريد الإلكتروني أو المنتديات. بس خلي بالك، فيه ناس بتستخدم الإنترنت عشان تسرق بياناتك الشخصية زي اسمك وعنوانك واسم مدرستك. فاحمي بياناتك بعمل block للشخص، وتجاهل الرسائل المزعجة (spam) اللي بتيجي من عنوان بريد مش معروف وبتحتوي على إعلان. ومتشاركش أي بيانات شخصية قبل ما تسأل معلمك أو حد من أسرتك، ومتضغطش على روابط مش متأكد منها. ولو دخلت موقع مش آمن بالغلط متقلقش، اخرج منه وقول لمعلمك. وكمان ظبط إعدادات الخصوصية عشان أصدقائك وعيلتك بس اللي يشوفوا معلوماتك، وفكر كويس قبل ما تنشر أي حاجة.",
+  keywords:[["Personal data","البيانات الشخصية"],["Block","حجب"],["Spam","الرسائل المزعجة"],["Privacy settings","إعدادات الخصوصية"],["Virus","فيروس"],["Download","تنزيل"]],
+  activity:"From the book: prepare a presentation with texts about the risks of the internet, and write one sentence about a risk you may meet.",
+  questions:[
+    {t:"tf", src:"book", lvl:"remember", q:"Computers and smartphones are used to communicate over the internet.", a:true, why:"They are the devices named in the lesson."},
+    {t:"tf", src:"book", lvl:"understand", q:"You must make your personal data available for all users to see and keep.", a:false, why:"The opposite is required: keep your data private and share it with no one you do not know."},
+    {t:"tf", src:"book", lvl:"understand", q:"It is necessary to know the identity of the person you are talking to over the internet.", a:true, why:"You should not deal with unknown people online."},
+    {t:"tf", src:"book", lvl:"remember", q:"Text messages and email through forums are used to communicate with friends.", a:true, why:"They are listed as ways of communicating."},
+    {t:"tf", src:"book", lvl:"understand", q:"It is better to share your personal data with people who are unknown to you.", a:false, why:"That is exactly what the lesson warns against."},
+    {t:"mcq", src:"book", lvl:"apply", q:"A video file is sent to your account by someone you do not know. What do you do?", o:["Tell all your classmates","Tell your guardian and do not open the file","Download the file to watch it","Open the file and then tell your guardian"], a:1, why:"You do not open it, and you tell the adult responsible for you."},
+    {t:"mcq", src:"book", lvl:"apply", q:"A friend sends you a strange or frightening picture. What do you do?", o:["Copy the picture to your device","Send thanks to the sender","Send the picture to all your friends","Tell your guardian so they can help you"], a:3, why:"The safe answer is to tell an adult you trust."},
+    {t:"mcq", src:"app", lvl:"remember", q:"What is spam?", o:["Email that arrives from an unknown address and contains an advertisement","A program for drawing","A type of computer screen","A game on the phone"], a:0, why:"That is the definition given in the lesson."},
+    {t:"short", src:"app", lvl:"apply", q:"Write three rules you follow to keep your personal data safe on the internet.", model:"1) I never share my full name, address or school name with anyone I do not know. 2) I block the person and ignore spam messages, and I do not click links I am not sure of. 3) I set my privacy so only my friends and family can see my information, and I ask my teacher or my family before downloading any file or joining a new site."}
+  ]
+},
+{
+  id:"l8", unit:2, no:"2-2", title:"Correct and Ethical Use of Information Technology",
+  titleAr:"الاستخدام الصحيح والأخلاقي لتكنولوجيا المعلومات",
+  objectives:[
+    "Explain what correct and ethical use of information technology means.",
+    "Use information technology tools in a responsible way.",
+    "Explain the role of the law and ethical rules in organising digital content."
+  ],
+  summary:[
+    "Information technology tools are wonderful, but they must be used in a correct and ethical way.",
+    "When you publish something on the internet, think whether you respect the people you tag: anyone who can reach your account can see the tag, so ask your friends before you tag them.",
+    "Always attribute information to its source. Whether you are researching or making a PowerPoint, others should know where the information came from.",
+    "The law fights irresponsible acts on the internet: the Anti-Cybercrime Law No. 175 of 2018 punishes hacking accounts and sites, attacking data, and spreading rumours and false news. The Personal Data Protection Law No. 151 of 2020 protects people's privacy and forbids organisations from collecting or using personal data without consent.",
+    "Too much use of devices can cause eye strain and headaches, and a Google search does not always give the right answer.",
+    "Use technology wisely and ethically: know when to take a break, stay active and social, and be responsible."
+  ],
+  arabic:"أدوات تكنولوجيا المعلومات حاجة جميلة، بس لازم نستخدمها بطريقة صحيحة وأخلاقية. لما تنشر حاجة على الإنترنت فكر هل بتحترم الناس اللي بتشير ليهم (Tag)، لأن أي حد يوصل لحسابك بيشوف الإشارة، فاسأل أصحابك الأول. وتأكد دايماً إنك تنسب المعلومة لمصدرها، سواء في بحث أو عرض تقديمي. وفيه قوانين بتجرم الأفعال غير المسؤولة على الإنترنت زي قانون مكافحة جرائم تقنية المعلومات رقم 175 لسنة 2018 اللي بيجرم اختراق الحسابات ونشر الشائعات، وقانون حماية البيانات الشخصية رقم 151 لسنة 2020 اللي بيحمي خصوصية الأفراد. وكمان الاستخدام الزيادة بيسبب إجهاد العين والصداع، فخد راحة واستخدم التكنولوجيا بحكمة.",
+  keywords:[["Ethics","الأخلاقيات"],["Tag","الإشارة إلى شخص"],["Source","المصدر"],["Anti-Cybercrime Law No. 175 of 2018","قانون مكافحة جرائم تقنية المعلومات"],["Personal Data Protection Law No. 151 of 2020","قانون حماية البيانات الشخصية"],["Eye strain","إجهاد العين"]],
+  activity:"From the book: prepare a presentation on the good and bad sides of using information technology in daily life, covering access to information, people with special needs, health and sport, and privacy.",
+  questions:[
+    {t:"tf", src:"book", lvl:"understand", q:"You can tag your friend on social media using the Tag feature.", a:true, why:"Tagging is how you point to a person in a post, a picture or a video."},
+    {t:"tf", src:"book", lvl:"understand", q:"It is not necessary to mention the source of information when you publish it on social media.", a:false, why:"Attributing information to its source is one of the two main rules of the lesson."},
+    {t:"tf", src:"book", lvl:"understand", q:"Using electronic devices too much may cause eye strain and a headache.", a:true, why:"The lesson names both."},
+    {t:"tf", src:"book", lvl:"understand", q:"You can publish information about your friends on social media without asking them.", a:false, why:"You must respect people and ask before tagging or publishing about them."},
+    {t:"tf", src:"book", lvl:"remember", q:"Information technology tools must be used in an ethical way.", a:true, why:"That is the title and the message of the lesson."},
+    {t:"tf", src:"book", lvl:"remember", q:"When you publish information on the internet you must mention the source of the information.", a:true, why:"The lesson repeats this rule."},
+    {t:"mcq", src:"app", lvl:"remember", q:"Which law punishes hacking accounts and sites and spreading false news?", o:["The traffic law","The Anti-Cybercrime Law No. 175 of 2018","The personal data law of 2020","The education law"], a:1, why:"Law 175 of 2018 covers cybercrime."},
+    {t:"mcq", src:"app", lvl:"understand", q:"What does the Personal Data Protection Law No. 151 of 2020 forbid?", o:["Using a computer at school","Collecting or using personal data without consent","Buying a new phone","Sending email to a friend"], a:1, why:"It protects privacy and requires consent before data is collected or used."},
+    {t:"short", src:"app", lvl:"apply", q:"You are making a PowerPoint about water. Write two things you must do to use information ethically.", model:"1) I write the source of every piece of information and every picture I use, so the reader knows where it came from. 2) I do not copy another person's work as if it were mine, and if I use an image with people in it I ask before publishing it. I also take a break from the screen and do not publish anything about a friend without asking them."}
+  ]
+},
+{
+  id:"l9", unit:2, no:"2-3", title:"Searching on the Internet",
+  titleAr:"عمليات البحث على شبكة الإنترنت",
+  objectives:[
+    "Explain how to use internet browsers safely and correctly.",
+    "Discuss how to choose the keywords you use in a search.",
+    "Make a daily plan for the times you use programs and technology tools."
+  ],
+  summary:[
+    "Search safely: use the safety features of your browser, which warns you when a site is unsafe or when a download is harmful. If a warning appears, talk to your teacher or your family.",
+    "Some browsers have search engines made for children, which show results suitable for their age, plus parental control and safety advice.",
+    "Watching videos online is fun, but choose suitable sites and use the filters to avoid unsuitable videos.",
+    "Search smartly: you can search with a picture instead of words by using the camera button to upload the image.",
+    "Search engines ignore some words such as the, and, how, where and or. Put a plus sign (+) before a word to make sure it is included, and a minus sign (-) before a word you want to leave out. Put a phrase between quotation marks to search for exactly that phrase.",
+    "Choose short periods for searching and using devices: a fixed time prevents overuse, reduces eye strain and poor concentration, and leaves time for sport and reading."
+  ],
+  arabic:"ابحث بأمان: استفد من خصائص الأمان في المتصفح اللي بيحذرك لو الموقع مش آمن أو لو التحميل فيه ضرر، ولو ظهرت رسالة تحذير كلم معلمك أو حد من أسرتك. وفيه متصفحات فيها محركات بحث مخصصة للأطفال بتعرض نتائج مناسبة للسن وفيها رقابة أبوية. وابحث بذكاء: ممكن تبحث بصورة بدل الكلمات بزر الكاميرا. ومحركات البحث بتتجاهل كلمات زي the وand وhow، فلو عايز الكلمة تتحسب حط + قبلها، ولو عايز تستبعد كلمة حط - قبلها، ولو عايز عبارة بالظبط حطها بين علامتي اقتباس. وكمان حدد وقت قصير للبحث عشان متتعبش عينك وتلاقي وقت للرياضة والقراءة.",
+  keywords:[["Browser","المتصفح"],["Safe browser","المتصفح الآمن"],["Keywords","الكلمات المفتاحية"],["Parental control","الرقابة الأبوية"],["Filter","المرشح"],["Quotation marks","علامات الاقتباس"]],
+  activity:"From the book: add a slide to your presentation with a plan for organising your day between using technology and playing sport.",
+  questions:[
+    {t:"tf", src:"book", lvl:"understand", q:"Safe browsers are the ones that send alerts to users when they try to enter an unsafe website.", a:true, why:"That is the definition of a safe browser in the lesson."},
+    {t:"tf", src:"book", lvl:"understand", q:"It is better to write precise keywords to get better search results.", a:true, why:"Precise keywords narrow the results to what you need."},
+    {t:"tf", src:"book", lvl:"understand", q:"Browsers made for children show content suitable for their age group.", a:true, why:"That is their purpose."},
+    {t:"tf", src:"book", lvl:"understand", q:"Using a certain picture, you can search for information about it instead of using words.", a:true, why:"The camera button uploads the picture and searches with it."},
+    {t:"tf", src:"book", lvl:"understand", q:"Browsers made for children allow parents to watch and follow their children.", a:true, why:"Parental control is one of their features."},
+    {t:"tf", src:"book", lvl:"apply", q:"During a search you can use the sign (-) before the words you do not want the results to include.", a:true, why:"The minus sign excludes a word."},
+    {t:"mcq", src:"book", lvl:"apply", q:"Someone you do not know sends you a warning message over the internet. What do you do?", o:["Ask your father for help","Open the message","Publish the message on the internet","Send a friend request to the sender"], a:0, why:"You ask an adult you trust and you do not open or share it."},
+    {t:"mcq", src:"book", lvl:"remember", q:"Which sign is used in a search before the words you do not want in the results?", o:["-","+","#","/"], a:0, why:"The minus sign excludes a word from the results."},
+    {t:"mcq", src:"app", lvl:"apply", q:"You want results for the exact phrase \"water saving in Egypt\". What do you do?", o:["Type it without anything","Put it between quotation marks","Put a minus sign before each word","Search with a picture"], a:1, why:"Quotation marks search for exactly that phrase."},
+    {t:"short", src:"app", lvl:"apply", q:"Write two things you do to search safely and two to search smartly.", model:"Safely: I use a browser that warns me about unsafe sites, and I leave a site that looks wrong and tell my teacher or my family; I also keep my search time short. Smartly: I choose precise keywords, and I use the plus sign to keep a word, the minus sign to remove a word, and quotation marks for an exact phrase."}
+  ]
+},
+{
+  id:"l10", unit:2, no:"2-4", title:"Who Is Responsible for Solving Internet Problems",
+  titleAr:"الجهات المسئولة عن حل مشكلات الإنترنت",
+  objectives:[
+    "Explain some common problems met when using the internet.",
+    "Identify the people or bodies that can help solve internet problems.",
+    "Describe the role of the cybercrime department."
+  ],
+  summary:[
+    "Sometimes we are annoyed or bullied over the internet. Cyberbullying means a person publishes or sends you messages with hurtful words, again and again.",
+    "If this happens, do not worry: block the person who bullies you, or go to your teacher or a member of your family for help. You can also go to the cybercrime department to complain and let it take the legal steps.",
+    "Phishing: fake messages that look as if they come from trusted bodies, sent to trick you and steal your data, such as passwords or card details.",
+    "Identity theft: someone uses your personal information, your social media account, your address, your email or your phone number to do bad things.",
+    "Internet problems are common, so always protect your personal data, do not deal with people you do not know, and close your computer or your account after every use. Tell your family at once if you meet any problem."
+  ],
+  arabic:"ساعات بنتعرض لمضايقات أو تنمر إلكتروني على الإنترنت، والتنمر معناه إن حد ينشر أو يبعت لك رسائل فيها كلام يسيء لك وبشكل متكرر. ولو حصل ده متقلقش: اعمل block للشخص، أو كلم معلمك أو حد من أسرتك، وتقدر كذلك تروح لإدارة مكافحة جرائم الإنترنت وتقدم شكوى. وفيه أساليب احتيال إلكتروني زي التصيد الإلكتروني (رسائل مزيفة من جهات موثوقة لسرقة بياناتك زي كلمات المرور)، وانتحال الهوية، وسرقة الهوية (لما حد يستخدم معلوماتك الشخصية أو حسابك في حاجة سيئة). فاحرص دايماً على حماية بياناتك ومتتعاملش مع أشخاص مجهولين، واقفل جهازك بعد كل استخدام.",
+  keywords:[["Cyberbullying","التنمر الإلكتروني"],["Block","حجب"],["Phishing","التصيد الإلكتروني"],["Identity theft","سرقة الهوية"],["Impersonation","انتحال الهوية"],["Cybercrime department","إدارة مكافحة جرائم الإنترنت"]],
+  activity:"From the book: search the internet and write a few sentences in a digital or printed file about cyberbullying and how to avoid it, or about identity theft, or about the ways of electronic fraud.",
+  questions:[
+    {t:"tf", src:"book", lvl:"remember", q:"Bullying is a person behaving badly towards another person repeatedly.", a:true, why:"That is the definition given in the lesson."},
+    {t:"tf", src:"book", lvl:"remember", q:"Identity theft is other people using your personal information and social media accounts without permission.", a:true, why:"That is the definition."},
+    {t:"tf", src:"book", lvl:"remember", q:"Phishing is used to steal data such as passwords.", a:true, why:"Phishing messages pretend to be trusted and ask for your data."},
+    {t:"tf", src:"book", lvl:"understand", q:"You can ask the cybercrime department for help if your information and personal accounts are stolen.", a:true, why:"It is the body that takes the legal steps."},
+    {t:"tf", src:"book", lvl:"understand", q:"You can ask your teacher for help in dealing with problems you meet on the internet.", a:true, why:"The lesson names the teacher and the family as the first people to ask."},
+    {t:"mcq", src:"app", lvl:"understand", q:"What should you do first when someone bullies you over the internet?", o:["Reply with worse words","Block the person and tell an adult","Publish the messages for everyone","Delete your account"], a:1, why:"Blocking stops the messages, and telling an adult brings help."},
+    {t:"mcq", src:"app", lvl:"understand", q:"A message says it comes from your bank and asks for your password. What is this called?", o:["Phishing","Bullying","Identity theft","Spam advertising"], a:0, why:"A fake message pretending to be from a trusted body is phishing."},
+    {t:"short", src:"app", lvl:"apply", q:"Name two kinds of electronic fraud and write one sentence about how to protect yourself from each.", model:"Phishing: fake messages that pretend to come from a trusted body, so I never give my password or card details through a link in a message, and I check the sender. Identity theft: someone uses my personal data, so I keep my information private, use strong passwords, close my account after use, and tell my family and the cybercrime department at once if it happens."}
+  ]
+},
+{
+  id:"l11", unit:2, no:"2-5", title:"Digital Safety",
+  titleAr:"الأمان الرقمي",
+  objectives:[
+    "Describe why digital safety matters.",
+    "Explain why antivirus programs matter.",
+    "Explain ways to protect devices from the risks of the internet."
+  ],
+  summary:[
+    "When you create a password for your accounts on the internet, or for your devices, make a strong password that is hard to guess, to protect them from piracy and hacking.",
+    "A strong password is usually at least 8 characters and contains letters, numbers and special symbols. Examples from the book: Mo5&re2i, Abg65@iu, 9045#@Ta.",
+    "Never use your personal information, such as your name, your date of birth or your address, when you create a password.",
+    "Do not use the same password for all your accounts, and you can use a password manager program to create and keep your passwords safely.",
+    "Choose an antivirus program: it finds viruses and harmful programs, and it can repair the files a virus has damaged.",
+    "Use strong and different passwords for every account and device, install an antivirus on all your devices, and use the programs that advise you on making safe passwords."
+  ],
+  arabic:"لما تعمل كلمة مرور لحساباتك أو لأجهزتك، لازم تكون قوية وصعب تخمينها عشان تحميك من القرصنة والاختراق. وكلمة المرور القوية بتكون 8 حروف على الأقل وفيها حروف وأرقام ورموز خاصة. ومتستخدمش معلوماتك الشخصية زي اسمك أو تاريخ ميلادك أو عنوانك. ومتستخدمش نفس كلمة المرور لكل حساباتك، وتقدر تستعين ببرنامج لإدارة كلمات المرور. وكمان اختار برنامج مضاد للفيروسات، لأنه بيكشف الفيروسات والبرامج الضارة وممكن يصلح الملفات اللي الفيروس أتلفها. استخدم كلمات مرور قوية ومختلفة لكل حساب وجهاز، ونزل برنامج حماية على كل أجهزتك.",
+  keywords:[["Password","كلمة المرور"],["Strong password","كلمة مرور قوية"],["Hacking","القرصنة"],["Antivirus","مضاد الفيروسات"],["Virus","فيروس"],["Password manager","برنامج إدارة كلمات المرور"]],
+  activity:"From the book: suggest strong passwords for your account or your devices.",
+  questions:[
+    {t:"tf", src:"book", lvl:"remember", q:"It is important to have a strong password to protect your electronic accounts.", a:true, why:"That is the first rule of the lesson."},
+    {t:"tf", src:"book", lvl:"understand", q:"The password abc123 is a strong password you can use for your electronic accounts.", a:false, why:"It has no capital letters and no special symbols, so it is easy to guess."},
+    {t:"tf", src:"book", lvl:"understand", q:"Viruses are useful software for the computer.", a:false, why:"Viruses are harmful programs."},
+    {t:"tf", src:"book", lvl:"remember", q:"An antivirus program is used to protect your files on the computer from damage.", a:true, why:"It finds viruses and can repair the files they damage."},
+    {t:"tf", src:"book", lvl:"apply", q:"The password 7VLI@VM is a strong password you can use for your accounts.", a:true, why:"It mixes capital letters, numbers and a special symbol."},
+    {t:"tf", src:"book", lvl:"understand", q:"Email messages are one of the forms of viruses that can be sent to your device.", a:true, why:"A virus can arrive inside a message or an attachment, which is why you check before you open."},
+    {t:"mcq", src:"book", lvl:"understand", q:"You protect your personal accounts on the internet by creating .........", o:["Your personal data","Your address","Your date of birth","A strong password"], a:3, why:"A strong password is the protection."},
+    {t:"mcq", src:"book", lvl:"remember", q:"......... lets a person enter your computer through the internet.", o:["Curiosity","Sharing","Bullying","Hacking"], a:3, why:"That is the definition of hacking."},
+    {t:"mcq", src:"app", lvl:"apply", q:"Which of these is the strongest password?", o:["marwa2015","12345678","Kt7#pL2s","ahmedali"], a:2, why:"It has 8 characters mixing capital and small letters, a number and a special symbol."},
+    {t:"short", src:"app", lvl:"apply", q:"Write three rules for a strong password, and give one example of your own.", model:"1) At least 8 characters. 2) It mixes capital and small letters, numbers and special symbols. 3) It contains no personal information such as my name or my date of birth, and it is not the same as my other passwords. Example: Nm4$taQ8."}
+  ]
+},
+{
+  id:"l12", unit:2, no:"2-6", title:"Applied Project",
+  titleAr:"مشروع تطبيقي",
+  objectives:[
+    "Discuss with your classmates the subjects you want to research.",
+    "Choose one important subject to raise awareness about.",
+    "Choose a suitable tool to present the information."
+  ],
+  summary:[
+    "In the earlier lessons we learned how to search the internet and how to write the important rules for dealing with internet sites responsibly. In this lesson we make a digital report with one of the office programs.",
+    "Presentation software such as PowerPoint: you add beautiful effects to the text and pictures, and even sound effects, so your report is shown in an interesting way.",
+    "Video conversation: used for an instant conversation between people through devices attached to the computer, such as the camera; phones, tablets and laptops have their own cameras.",
+    "A poster: a printed or digital notice that carries your report. Use suitable colours, drawings and pictures, keep the font sizes of the main and sub titles consistent, and make it easy to read.",
+    "Always document the sources of the information you use.",
+    "The book's project choices: water saving in Egypt, or the national projects the Egyptian state is carrying out, presented with PowerPoint, a video, or a poster."
+  ],
+  arabic:"في الدروس اللي فاتت اتعلمنا نبحث على الإنترنت وإزاي نتعامل مع المواقع بشكل مسؤول، وفي الدرس ده بنعمل تقرير رقمي باستخدام أحد البرامج المكتبية. ممكن نستخدم برنامج العروض التقديمية زي PowerPoint ونضيف تأثيرات على النصوص والصور وحتى مؤثرات صوتية عشان العرض يبقى شيق. وفيه أدوات تانية زي محادثة الفيديو، والملصق الإعلاني (بوستر) اللي لازم يكون بألوان مناسبة ورسومات وصور وخطوط متناسقة وسهل القراءة. ومتنساش توثيق مصادر معلوماتك. والموضوعات المقترحة: ترشيد المياه في مصر، أو المشروعات القومية التي تقوم بها الدولة المصرية.",
+  keywords:[["PowerPoint","برنامج العروض التقديمية"],["Video call","محادثة الفيديو"],["Poster","ملصق إعلاني"],["Sources","المصادر"],["Digital report","تقرير رقمي"],["Water saving","ترشيد المياه"]],
+  activity:"From the book: prepare a research project on water saving in Egypt or on the national projects of the Egyptian state, using PowerPoint, a video or a poster.",
+  questions:[
+    {t:"tf", src:"book", lvl:"remember", q:"Presentation software is used to prepare digital reports on different subjects.", a:true, why:"That is what the lesson says PowerPoint is for."},
+    {t:"tf", src:"book", lvl:"understand", q:"Presentation software does not allow you to add pictures and effects to the slides.", a:false, why:"The opposite: you add pictures, effects and even sound."},
+    {t:"tf", src:"book", lvl:"understand", q:"Presentation software is an enjoyable way to present other people's ideas.", a:true, why:"That is how the lesson describes it."},
+    {t:"tf", src:"book", lvl:"understand", q:"Presentation software does not let you add a video to the slides.", a:false, why:"You can add video, pictures and sound."},
+    {t:"tf", src:"book", lvl:"understand", q:"Presentation software can be used to make a presentation in the shape of a book.", a:true, why:"The lesson lists that as one of the ways to use it."},
+    {t:"tf", src:"book", lvl:"understand", q:"It is better to use presentation software to create arithmetic equations.", a:false, why:"That is not its job; the lesson does not say so."},
+    {t:"mcq", src:"book", lvl:"remember", q:"Presentation software allows you to make .........", o:["A video conference","A voice call","Advertising posters","Email"], a:2, why:"One of its uses in the lesson is making posters."},
+    {t:"mcq", src:"book", lvl:"understand", q:"......... is used to prepare an enjoyable and attractive presentation.", o:["PowerPoint","Word","Excel","Paint"], a:0, why:"PowerPoint is the presentation program."},
+    {t:"short", src:"app", lvl:"apply", q:"You chose water saving in Egypt for your project. Write the four slides you would make and the tool you would use.", model:"1) A title slide with the subject and my name. 2) Why water matters and how much we waste. 3) Five ways to save water at home and at school. 4) A closing slide with my sources. I would use PowerPoint, with pictures and one chart, and I would write the sources on the last slide."}
+  ]
+}
+];
+
+/* Exam practice paper for this app: 20 items, 20 marks, 45 minutes.
+   Every item is objective, as the ministry's primary-4 paper is: choice or
+   true/false, one mark each, no written items. Items come from the same
+   question bank as the lessons and cover all 12 lessons. */
+var EXAM = [
+  {ref:"l1.0", marks:1}, {ref:"l1.4", marks:1}, {ref:"l2.0", marks:1}, {ref:"l2.5", marks:1},
+  {ref:"l3.0", marks:1}, {ref:"l3.5", marks:1}, {ref:"l3.9", marks:1}, {ref:"l4.4", marks:1},
+  {ref:"l4.8", marks:1}, {ref:"l5.0", marks:1}, {ref:"l5.6", marks:1}, {ref:"l6.6", marks:1},
+  {ref:"l6.2", marks:1}, {ref:"l7.5", marks:1}, {ref:"l8.6", marks:1}, {ref:"l9.7", marks:1},
+  {ref:"l9.8", marks:1}, {ref:"l10.0", marks:1}, {ref:"l11.8", marks:1}, {ref:"l12.6", marks:1}
+];
+
+/* The ministry's weekly assessment sheets for grade 4, term 1, 2026/2027, weeks 1 to 14.
+   Each week has three tests, the classroom assessment and the homework, exactly as
+   published. Questions are the ministry's Arabic, transcribed, with an English
+   translation for this app; the ministry publishes no answer key, so every answer
+   here is written for this app and labelled as the app's. */
+var WEEKS = [
+{ n:1, label:"Lesson 1-1", title:"Week 1 - Tools of scientific exploration", items:[
+  {part:"First test", t:"mcq", q:"يستخدم جهاز ................. في الكشف عن العملات المعدنية في باطن الأرض.", en:"A device is used to detect metal coins under the ground.", o:["الأقمار الصناعية","نظام تحديد المواقع العالمي (GPS)","طائرات بدون طيار","الرادار المخترق للأرض"], a:3, why:"The ground-penetrating radar finds objects buried under the surface."},
+  {part:"First test", t:"mcq", q:"يعتمد ................. على الأقمار الصناعية في تحديد أماكن الأشياء.", en:"......... depends on satellites to find the places of things.", o:["مقياس المغناطيسية","الرادار المخترق للأرض","طائرات بدون طيار","نظام تحديد المواقع العالمي (GPS)"], a:3, why:"GPS works through satellites."},
+  {part:"Second test", t:"mcq", q:"يمكن التقاط الصور الفوتوغرافية باستخدام ...................", en:"Photographs can be taken using .........", o:["مقياس المغناطيسية","نظام تحديد المواقع (GPS)","الرادار المخترق للأرض","طائرات بدون طيار"], a:3, why:"Drones carry cameras and give photographs of the place from above."},
+  {part:"Second test", t:"mcq", q:"يعتمد جهاز مقياس المغناطيسية على ................... للكشف عن الأجسام المدفونة تحت الأرض.", en:"The magnetometer depends on ......... to detect objects buried under the ground.", o:["الرادار","الأقمار الصناعية","طائرات بدون طيار","قياس المجال المغناطيسي"], a:3, why:"It measures the magnetic field to find metals."},
+  {part:"Third test", t:"mcq", q:"يعتمد نظام تحديد المواقع العالمي (GPS) على ............ لتحديد الأماكن والمواقع.", en:"GPS depends on ......... to find places and positions.", o:["قياس المجال المغناطيسي","الرادار","طائرات بدون طيار","الأقمار الصناعية"], a:3, why:"The satellites give the position."},
+  {part:"Third test", t:"mcq", q:"يمكنك استخدام .............. لتحديد أماكن الأشياء تحت الأرض.", en:"You can use ......... to find where objects are under the ground.", o:["الطائرات","الصور الفوتوغرافية","نظام تحديد المواقع العالمي","الرادار المخترق للأرض"], a:3, why:"The radar looks into the ground."},
+  {part:"Classroom assessment", t:"short", q:"باستخدام الإنترنت أبحث عن برنامج لتحديد المواقع، ثم استخدم البرنامج لتحديد الموقع الجغرافي لأحد الأماكن السياحية التي تريد زيارتها.", en:"Search the internet for a maps program, then use it to find the location of a tourist place you would like to visit.", model:"A good answer names the program you used (for example Google Maps), names the tourist place, and gives its location as it appears on the map: the city and the country, and the address or the coordinates the program shows. Say what you did step by step: I opened the program, typed the name of the place, and read the location it showed."},
+  {part:"Homework", t:"mcq", q:"نظام تحديد المواقع العالمي (GPS) يعتمد على ............ لتحديد الأماكن والمواقع.", en:"GPS depends on ......... to find places and positions.", o:["قياس المجال المغناطيسي","الرادار","طائرات بدون طيار","الأقمار الصناعية"], a:3, why:"Satellites are what GPS uses."},
+  {part:"Homework", t:"mcq", q:"اعتمد علماء الآثار على ................. للبحث عن المعادن تحت الأرض.", en:"Archaeologists relied on ......... to search for metals under the ground.", o:["الطائرات","الصور الفوتوغرافية","نظام تحديد المواقع العالمي","مقياس المغناطيسية"], a:3, why:"The magnetometer finds metals in the ground."}
+]},
+{ n:2, label:"Lesson 1-2", title:"Week 2 - Computers and their components", items:[
+  {part:"First test", t:"mcq", q:"تستخدم ............... لإخراج الأصوات من جهاز الكمبيوتر.", en:"......... are used to send sounds out of the computer.", o:["مكبرات الصوت","الميكروفون","لوحة المفاتيح","الطابعة"], a:0, why:"Speakers are an output unit for sound."},
+  {part:"First test", t:"mcq", q:"تستخدم ................. لعرض البيانات والصور ومقاطع الفيديو.", en:"......... are used to display data, pictures and video clips.", o:["الشاشة","السماعات","لوحة المفاتيح","الطابعة"], a:0, why:"The screen displays pictures and video."},
+  {part:"Second test", t:"mcq", q:"من وحدات الإدخال ..............", en:"One of the input units is .........", o:["الميكروفون","مكبر الصوت","شاشة العرض","الطابعة"], a:0, why:"The microphone enters sound into the computer."},
+  {part:"Second test", t:"mcq", q:"جهاز ................. يساعد الأشخاص غير الناطقين على استخدام جهاز الكمبيوتر.", en:"The ......... device helps people who cannot speak to use the computer.", o:["مركب الكلام","الميكروفون","مكبر الصوت","الطابعة"], a:0, why:"The speech synthesizer turns typed words into sound."},
+  {part:"Third test", t:"mcq", q:"يسمح ................. للمكفوفين باستخدام الكمبيوتر.", en:"......... allows blind people to use the computer.", o:["نظام برايل الطرفي","الفأرة","لوحة المفاتيح","الطابعة"], a:0, why:"The Braille device is the output unit for blind users."},
+  {part:"Third test", t:"mcq", q:"يستخدم ................. لإدخال النصوص والصور من الورق إلى جهاز الكمبيوتر.", en:"......... is used to enter texts and pictures from paper into the computer.", o:["الماسح الضوئي","الميكروفون","الفأرة","الطابعة"], a:0, why:"A scanner reads the paper and sends it in as data."},
+  {part:"Classroom assessment", t:"short", q:"باستخدام الإنترنت أبحث عن صورة لأحد مكونات جهاز الكمبيوتر، ثم أحفظ الصورة على جهاز الكمبيوتر.", en:"Search the internet for a picture of one of the computer's components, then save the picture on the computer.", model:"A good answer names the component in the picture (for example the keyboard or the CPU), says where you found it, and describes how you saved it: right-click on the picture, choose Save image as, choose the folder (Pictures), and give it a clear name."},
+  {part:"Homework", t:"mcq", q:"تستخدم لوحة المفاتيح لإدخال ............ إلى جهاز الكمبيوتر.", en:"The keyboard is used to enter ......... into the computer.", o:["الحروف والأرقام","الصور","الأصوات","فيديوهات"], a:0, why:"The keyboard enters letters and numbers."},
+  {part:"Homework", t:"mcq", q:"يسمح ................. للمكفوفين باستخدام الكمبيوتر.", en:"......... allows blind people to use the computer.", o:["نظام برايل الطرفي","الفأرة","لوحة المفاتيح","الطابعة"], a:0, why:"The Braille device is made for blind users."}
+]},
+{ n:3, label:"Lesson 1-3", title:"Week 3 - Operating systems", items:[
+  {part:"First test", t:"mcq", q:"تستقبل ...................... البيانات من نظام التشغيل.", en:"......... receives the data from the operating system.", o:["لوحة المفاتيح","وحدة المعالجة المركزية CPU","الشاشة","برنامج Word"], a:1, why:"The operating system passes the data to the CPU."},
+  {part:"First test", t:"mcq", q:"يعتبر برنامج ................ أحد برامج أنظمة التشغيل.", en:"......... is one of the operating systems.", o:["Google","Windows","PowerPoint","Word"], a:1, why:"Windows is an operating system."},
+  {part:"First test", t:"short", q:"كيف يتفاعل نظام التشغيل مع وحدة المعالجة المركزية (CPU) عند استقبال البيانات؟", en:"How does the operating system work with the CPU when it receives data?", model:"The operating system receives the data that comes from the input units and passes it to the CPU. The CPU processes it and returns the result, and the operating system takes that result, the information, and shows it on the screen."},
+  {part:"First test", t:"short", q:"عَرِّف نظام التشغيل، واذكر مثالاً.", en:"Define the operating system and give an example.", model:"The operating system is the essential software that runs the programs and manages the work between the parts of the computer; the computer cannot work without it. Example: Windows."},
+  {part:"Second test", t:"mcq", q:"يستخدم برنامج ............ لكتابة النصوص وتنسيقها وإدراج الصور.", en:"......... is used to write texts, format them and insert pictures.", o:["Google Chrome","Word","Windows","PowerPoint"], a:1, why:"Word is the word processor."},
+  {part:"Second test", t:"mcq", q:"يعتبر ............. من البرمجيات الضرورية لتشغيل جهاز الكمبيوتر.", en:"......... is essential software for running the computer.", o:["جوجل كروم","نظام التشغيل","مايكروسوفت وورد","العروض التقديمية"], a:1, why:"The operating system is the essential software."},
+  {part:"Second test", t:"short", q:"ما هو البرنامج المستخدم لكتابة النصوص وتنسيقها وإدراج الصور؟", en:"Which program is used to write texts, format them and insert pictures?", model:"Microsoft Word, the word processor. It writes the text, formats it and inserts pictures in the document."},
+  {part:"Second test", t:"short", q:"ما أهمية نظام التشغيل (مثل Windows) لجهاز الكمبيوتر؟", en:"Why does the computer need an operating system such as Windows?", model:"It runs the programs and passes the data between the keyboard, the CPU and the screen, so without it the computer does not work at all."},
+  {part:"Third test", t:"mcq", q:"تقوم وحدة المعالجة المركزية CPU بمعالجة ..................", en:"The CPU processes .........", o:["لوحة المفاتيح","البيانات","الشاشة","فأرة التحكم"], a:1, why:"The CPU processes the data."},
+  {part:"Third test", t:"mcq", q:"يستقبل نظام التشغيل .................. من وحدة المعالجة المركزية CPU ثم يعرضها على الشاشة.", en:"The operating system receives ......... from the CPU and shows it on the screen.", o:["لوحة المفاتيح","المعلومات","فأرة التحكم","الطابعة"], a:1, why:"The processed result is information."},
+  {part:"Third test", t:"short", q:"ما البرنامج المستخدم لتصفح الإنترنت؟", en:"Which program is used to browse the internet?", model:"A browser such as Google Chrome. You type the address of the site, and the browser opens it and shows its pages."},
+  {part:"Third test", t:"short", q:"ما المكون المسؤول عن معالجة البيانات والتحكم بها داخل جهاز الكمبيوتر؟", en:"Which part is responsible for processing and controlling the data inside the computer?", model:"The central processing unit, the CPU. It carries out the operations on the data and controls the work of the other parts."},
+  {part:"Classroom assessment", t:"short", q:"باستخدام الإنترنت أبحث عن صورة \"شعار\" لأحد أنظمة التشغيل، وأحفظ الصورة على جهاز الكمبيوتر.", en:"Search the internet for the logo of one operating system and save the picture on the computer.", model:"A good answer names the system (for example Windows or Android), says where you found the logo, and describes saving it: right-click, Save image as, choose the folder, and give the file a clear name."},
+  {part:"Homework", t:"mcq", q:"التطبيق .................. هو أحد البرامج التي تتيح لك تصفح الإنترنت.", en:"......... is one of the programs that let you browse the internet.", o:["Windows","Google Chrome","PowerPoint","Word"], a:1, why:"Google Chrome is the browser; the others are not."},
+  {part:"Homework", t:"mcq", q:"تعتبر .............. من مكونات جهاز الكمبيوتر المسئولة عن التحكم بالبيانات ومعالجتها.", en:"......... is the part of the computer responsible for controlling and processing the data.", o:["لوحة المفاتيح","وحدة المعالجة المركزية CPU","أنظمة التشغيل","برنامج Word"], a:1, why:"The CPU processes and controls the data."},
+  {part:"Homework", t:"short", q:"اذكر البرنامج المستخدم لتصفح الإنترنت ووضح وظيفته الأساسية.", en:"Name the program used to browse the internet and explain its main job.", model:"Google Chrome. Its main job is to open internet sites and show their pages, so you can read, search and watch what is on them."},
+  {part:"Homework", t:"short", q:"ما الجزء المسؤول عن معالجة البيانات والتحكم بها في جهاز الكمبيوتر؟ وما أهميته؟", en:"Which part processes and controls the data in the computer, and why does it matter?", model:"The CPU. It is the part that does the calculations and controls the work of the other parts, so the computer cannot give any result without it."}
+]},
+{ n:4, label:"Lesson 1-4", title:"Week 4 - Assistive technology", items:[
+  {part:"First test", t:"tf", q:"تُمكن التكنولوجيا المساعدة الأشخاص ذوي الهمم في القيام بأعمالهم.", en:"Assistive technology enables people with disabilities to do their work.", a:true, why:"That is what assistive technology is for."},
+  {part:"First test", t:"tf", q:"سماعات الأذن من الوسائل المساعدة للأشخاص ضعاف البصر.", en:"Earphones are one of the aids for people with weak sight.", a:false, why:"Earphones help people with weak hearing."},
+  {part:"Second test", t:"tf", q:"تُمكن التكنولوجيا المساعدة الأشخاص ذوي الهمم من استكشاف الأماكن حول العالم.", en:"Assistive technology enables people with disabilities to explore places around the world.", a:true, why:"It helps them take part in activities and reach places."},
+  {part:"Second test", t:"tf", q:"برمجيات تكبير الشاشة تمكن الأشخاص ضعاف السمع من التفاعل مع جهاز الكمبيوتر.", en:"Screen magnifier software enables people with weak hearing to interact with the computer.", a:false, why:"Screen magnifiers are for people with weak sight."},
+  {part:"Third test", t:"tf", q:"يستخدم الأشخاص ذوي الهمم التكنولوجيا المساعدة في حياتهم اليومية.", en:"People with disabilities use assistive technology in their daily life.", a:true, why:"That is the idea of the lesson."},
+  {part:"Third test", t:"tf", q:"تساعد برمجيات التواصل البديلة الأشخاص ذوي الهمم من التواصل الشفهي واللغوي.", en:"Alternative communication software helps people with disabilities with spoken and language communication.", a:true, why:"That is its purpose."},
+  {part:"Classroom assessment", t:"short", q:"استخدم شبكة الإنترنت في البحث عن أهم الوسائل التكنولوجية التي ساهمت في مساعدة الأشخاص ذوي الهمم، وأحفظ ما توصلت له من نتائج البحث داخل ملف Word على جهازك.", en:"Search the internet for the most important technology tools that help people with disabilities, and save what you find in a Word file on your computer.", model:"A good answer lists at least three tools with what each one does (for example screen magnifier software for weak sight, earphones for weak hearing, a Braille device for blind users, a speech synthesizer for people who cannot speak, prosthetic limbs for sport), and says how the file was saved: opened Word, wrote the list, then Save as with a clear name."},
+  {part:"Homework", t:"mcq", q:"تساعد ....................... ضعاف البصر من التفاعل مع شاشة الكمبيوتر وتكبيرها.", en:"......... help people with weak sight to interact with the computer screen and enlarge it.", o:["سماعات الأذن","برمجيات تكبير الشاشة","الأدوات الرياضية","أدوات التواصل"], a:1, why:"Screen magnifiers enlarge the screen."},
+  {part:"Homework", t:"mcq", q:"تساعد ................................ الأشخاص ضعاف السمع.", en:"......... help people with weak hearing.", o:["سماعات الأذن","لوحة المفاتيح","الطابعة","برمجيات تكبير الشاشة"], a:0, why:"Earphones are the hearing aid."}
+]},
+{ n:5, label:"Lesson 1-5", title:"Week 5 - Common technology problems and their solutions", items:[
+  {part:"First test", t:"tf", q:"تُساعدك أدوات تكنولوجيا المعلومات والاتصالات على البحث عن المعلومات على شبكة الإنترنت.", en:"Information technology tools help you search for information on the internet.", a:true, why:"That is one of their main uses."},
+  {part:"First test", t:"tf", q:"يعتبر تحديث البرمجيات من الحلول المقترحة لحل مشكلة عدم التمكن من فتح التطبيقات.", en:"Updating the software is one of the suggested solutions when an application does not open.", a:true, why:"The lesson's table gives the update as the second step."},
+  {part:"Second test", t:"tf", q:"تُمكن التكنولوجيا المساعدة الأشخاص ذوي الهمم من استكشاف أماكن متعددة حول العالم.", en:"Assistive technology enables people with disabilities to explore many places around the world.", a:true, why:"That is what the lesson says it does."},
+  {part:"Second test", t:"tf", q:"لحل مشكلة عطل فأرة التحكم Mouse، يتم شراء لوحة مفاتيح جديدة.", en:"To solve a faulty mouse you buy a new keyboard.", a:false, why:"The mouse is checked or replaced; the keyboard is not the cure."},
+  {part:"Third test", t:"tf", q:"يعتبر جهاز الكمبيوتر الشخصي والمحمول من أدوات تكنولوجيا المعلومات والاتصالات.", en:"The desktop and the laptop are both information technology tools.", a:true, why:"They are the devices the lesson names."},
+  {part:"Third test", t:"tf", q:"لحل مشكلة توقف الشاشة عن عرض المعلومات، يتم الضغط على المفاتيح Alt+Ctrl+Del معاً لمدة قصيرة.", en:"To solve a frozen screen you press Alt+Ctrl+Del together for a short time.", a:true, why:"That is the first solution in the lesson."},
+  {part:"Classroom assessment", t:"short", q:"اذكر مشكلة واجهتك أثناء استخدام جهازك الشخصي، والحلول المقترحة لحل هذه المشكلة.", en:"Name a problem you met while using your own device, and the solutions you suggest for it.", model:"A good answer names a real problem from the lesson (the application does not open, the mouse pointer does not work, you cannot find a file, the keyboard does not type, the screen freezes) and gives the steps in order, ending with asking the teacher or a family member when the problem continues."},
+  {part:"Homework", t:"mcq", q:"يمكنك حل مشكلة توقف الشاشة عن عرض المعلومات بالضغط على مفاتيح ................... معاً.", en:"You can solve a frozen screen by pressing ......... together.", o:["Alt+Ctrl+Del","Alt+Shift","Alt+F8","F10+Del"], a:0, why:"Alt+Ctrl+Del is the combination for a frozen screen."},
+  {part:"Homework", t:"mcq", q:"من الحلول المقترحة لحل مشكلة عدم التمكن من الكتابة باستخدام لوحة المفاتيح .............", en:"One of the suggested solutions when you cannot type with the keyboard is .........", o:["التأكد من توصيل الطابعة","توصيل سماعات الأذن","تغيير فأرة التحكم Mouse","التأكد من توصيل كابل لوحة المفاتيح"], a:3, why:"The first check is the keyboard cable."}
+]},
+{ n:6, label:"Lesson 1-6", title:"Week 6 - Sources of data collection and analysis", items:[
+  {part:"First test", t:"tf", q:"تُعتبر استطلاعات الرأي من المصادر الأكثر شيوعاً لجمع البيانات.", en:"Opinion polls are among the most common sources of data collection.", a:true, why:"The lesson lists polls with the trusted sources."},
+  {part:"First test", t:"tf", q:"الفيديوهات الترفيهية والأحاديث الصحفية من المصادر الموثوقة لجمع البيانات.", en:"Entertainment videos and press talk are trusted sources for collecting data.", a:false, why:"The lesson says they are not trusted."},
+  {part:"Second test", t:"tf", q:"يجب التأكد من صحة المعلومات التي يتم جمعها عن أي ظاهرة أو مشكلة.", en:"You must check that the information collected about any phenomenon or problem is correct.", a:true, why:"That is one of the lesson's rules."},
+  {part:"Second test", t:"tf", q:"برنامج الرسام Paint من الأدوات الرقمية المفيدة في تحليل البيانات والتعبير عنها.", en:"Paint is one of the useful digital tools for analysing data and expressing it.", a:false, why:"Excel is the tool for that; Paint is for drawing."},
+  {part:"Third test", t:"tf", q:"يفضل التعبير عن البيانات التي تم جمعها عن المشكلة بالرسم البياني قبل عملية تحليل البيانات.", en:"It is better to express the collected data in a chart before analysing it.", a:true, why:"The chart makes the numbers easy to compare before you explain them."},
+  {part:"Third test", t:"tf", q:"المجلات والكتب والمقالات من المصادر الموثوقة في جمع البيانات.", en:"Magazines, books and articles are trusted sources for collecting data.", a:true, why:"They are listed with the trusted sources."},
+  {part:"Classroom assessment", t:"short", q:"باستخدام برنامج الجداول الحسابية Microsoft Excel، عبّر عن البيانات التالية في صورة رسم بياني: سأل أحمد عدد (10) من أصدقائه في الفصل عن أجهزتهم المفضلة: أجاب 3 أن الهاتف الذكي، وأجاب 5 أن الكمبيوتر المحمول، وأجاب 2 أن الجهاز اللوحي.", en:"Using Excel, show this data in a chart: Ahmed asked 10 classmates about their favourite device. 3 said the smartphone, 5 the laptop, and 2 the tablet.", model:"Enter the data in two columns (device and number) or two rows, select it, then Insert > Chart > Column chart. The chart has three bars: smartphone 3, laptop 5, tablet 2. It shows at a glance that the laptop is the favourite and the tablet the least favourite, and the three numbers add up to 10."},
+  {part:"Homework", t:"mcq", q:"أي من البرامج التالية تُعد الأفضل في عملية تمثيل البيانات بيانياً ..........................", en:"Which of these programs is best for representing data in a chart?", o:["برنامج العروض التقديمية PowerPoint","برنامج الرسام Paint","برنامج معالجة النصوص Word","برنامج الجداول الحسابية Excel"], a:3, why:"Excel is the spreadsheet program."},
+  {part:"Homework", t:"mcq", q:".................................. من المصادر الموثوقة التي يمكن الرجوع إليها لجمع المعلومات.", en:"......... is one of the trusted sources you can use to collect information.", o:["استطلاع الرأي والمقابلات والتجارب","مواقع التواصل الاجتماعي","الفيديوهات الترفيهية","الأحاديث الصحفية"], a:0, why:"Polls, interviews and experiments are the trusted sources."}
+]},
+{ n:7, label:"Mixed review of unit 1", title:"Week 7 - Mixed review: components, systems and assistive tools", items:[
+  {part:"First test", t:"tf", q:"تستخدم لوحة المفاتيح لإدخال الحروف والأرقام إلى جهاز الكمبيوتر.", en:"The keyboard is used to enter letters and numbers into the computer.", a:true, why:"The keyboard is an input unit for letters and numbers."},
+  {part:"First test", t:"tf", q:"يسمح نظام برايل الطرفي للمكفوفين باستخدام جهاز الكمبيوتر.", en:"The Braille device allows blind people to use the computer.", a:true, why:"It is the output unit made for blind users."},
+  {part:"Second test", t:"tf", q:"تستقبل وحدة المعالجة المركزية CPU البيانات من نظام التشغيل.", en:"The CPU receives the data from the operating system.", a:true, why:"The operating system passes the data to the CPU."},
+  {part:"Second test", t:"tf", q:"يعتبر برنامج Power Point أحد برامج أنظمة التشغيل.", en:"PowerPoint is one of the operating systems.", a:false, why:"PowerPoint is a presentation program, not an operating system."},
+  {part:"Third test", t:"tf", q:"برمجيات تكبير الشاشة تُمكن الأشخاص ضعاف السمع من التفاعل مع جهاز الكمبيوتر.", en:"Screen magnifier software enables people with weak hearing to interact with the computer.", a:false, why:"Screen magnifiers are for people with weak sight."},
+  {part:"Third test", t:"tf", q:"لحل مشكلة عُطل فأرة التحكم Mouse، يتم شراء لوحة مفاتيح جديدة.", en:"To solve a faulty mouse you buy a new keyboard.", a:false, why:"The mouse is what gets checked or replaced."},
+  {part:"Classroom assessment", t:"short", q:"باستخدام الإنترنت أبحث عن صورة لأحد مكونات جهاز الكمبيوتر وأحفظ الصورة على جهاز الكمبيوتر.", en:"Search the internet for a picture of one of the computer's components and save it on the computer.", model:"A good answer names the component, says where the picture came from, and describes saving it: right-click on the picture, Save image as, choose the folder, and give it a clear name."},
+  {part:"Homework", t:"mcq", q:"يعتمد جهاز مقياس المغناطيسية على ................... للكشف عن الأجسام المدفونة تحت الأرض.", en:"The magnetometer depends on ......... to detect objects buried under the ground.", o:["الرادار","الأقمار الصناعية","طائرات بدون طيار","قياس المجال المغناطيسي"], a:3, why:"It measures the magnetic field."},
+  {part:"Homework", t:"mcq", q:"أي من البرامج التالية تُعد الأفضل في عملية تمثيل البيانات بيانياً ..........................", en:"Which of these programs is best for representing data in a chart?", o:["برنامج العروض التقديمية PowerPoint","برنامج الرسام Paint","برنامج معالجة النصوص Word","برنامج الجداول الحسابية Excel"], a:3, why:"Excel is the spreadsheet program used for charts."}
+]},
+{ n:8, label:"Lesson 2-1", title:"Week 8 - Protection from internet risks", items:[
+  {part:"First test", t:"tf", q:"تُستخدم أجهزة الكمبيوتر والهواتف الذكية للتواصل عبر شبكة الإنترنت.", en:"Computers and smartphones are used to communicate over the internet.", a:true, why:"They are the devices named in the lesson."},
+  {part:"First test", t:"tf", q:"يجب إتاحة بياناتك الشخصية لجميع المستخدمين لرؤيتها والاحتفاظ بها.", en:"You must make your personal data available for all users to see and keep.", a:false, why:"Personal data stays private."},
+  {part:"Second test", t:"tf", q:"تُستخدم الرسائل النصية والرسائل الإلكترونية عبر المنتديات للتواصل مع الأصدقاء.", en:"Text messages and email through forums are used to communicate with friends.", a:true, why:"They are listed as ways of communicating."},
+  {part:"Second test", t:"tf", q:"الرسائل المزعجة Spam هي رسائل إلكترونية تصلك من عنوان بريد إلكتروني غير معروف وتحتوي على إعلان.", en:"Spam is email that arrives from an unknown address and contains an advertisement.", a:true, why:"That is the definition in the lesson."},
+  {part:"Third test", t:"tf", q:"من الضروري معرفة هوية الشخص الذي تجري معه المحادثة عبر شبكة الإنترنت.", en:"It is necessary to know the identity of the person you are talking to over the internet.", a:true, why:"You should not deal with unknown people online."},
+  {part:"Third test", t:"tf", q:"خاصية download تُمكنك من حجب الأشخاص غير المرغوب فيهم عبر مواقع التواصل الاجتماعي.", en:"The download feature lets you block unwanted people on social media.", a:false, why:"Blocking is done with the block feature; download saves a file."},
+  {part:"Classroom assessment", t:"short", q:"باستخدام أحد برامج منسقات النصوص، قم بإعداد قائمة تحتوي على 3 عبارات عن إرشادات الأمان المرتبطة باستخدام شبكة الإنترنت، واحفظ الملف على جهاز الكمبيوتر.", en:"Using a word processor, make a list of 3 safety instructions for using the internet, and save the file on the computer.", model:"A good answer gives three clear instructions, for example: do not share your personal data with anyone you do not know; ignore spam and block the sender; set your privacy so only friends and family see your information. Then it says how the file was saved: opened Word, wrote the list, and used Save as with a clear name."},
+  {part:"Homework", t:"mcq", q:"تم إرسال ملف فيديو من شخص لا تعرفه على حسابك على أحد مواقع التواصل الاجتماعي، فيجب عليك ............", en:"A video file was sent to your account by someone you do not know. What do you do?", o:["إنزال الملف لمشاهدته","تخبر ولي أمرك ولا تفتح الملف","تُخبر جميع زملائك","تفتح الملف ثم تخبر ولي أمرك"], a:1, why:"You do not open it and you tell the adult responsible for you."},
+  {part:"Homework", t:"mcq", q:"أرسل لك أحد أصدقائك صورة غريبة ومخيفة، فيجب عليك ...............", en:"A friend sends you a strange, frightening picture. What do you do?", o:["إرسال الصورة إلى جميع أصدقائك","تخبر ولي أمرك لمساعدتك","نسخ الصورة على جهازك","إرسال شكر للمرسل"], a:1, why:"The safe answer is to tell your guardian."}
+]},
+{ n:9, label:"Lesson 2-2", title:"Week 9 - Correct and ethical use of information technology", items:[
+  {part:"First test", t:"tf", q:"يمكنك الإشارة لصديقك على مواقع التواصل الاجتماعي عن طريق استخدام خاصية Tag.", en:"You can point to your friend on social media using the Tag feature.", a:true, why:"Tagging is how you refer to a person in a post."},
+  {part:"First test", t:"tf", q:"ليس من الضروري ذكر مصدر المعلومات عند نشرها على مواقع التواصل الاجتماعي.", en:"It is not necessary to mention the source of information when publishing it on social media.", a:false, why:"Attributing information to its source is a rule of the lesson."},
+  {part:"Second test", t:"tf", q:"الإفراط في استخدام الأجهزة الإلكترونية قد تُسبب إجهاد العينين وصداع في الرأس.", en:"Too much use of electronic devices may cause eye strain and a headache.", a:true, why:"The lesson names both effects."},
+  {part:"Second test", t:"tf", q:"يمكنك نشر معلومات عن أصدقائك على مواقع التواصل الاجتماعي دون الاستئذان منهم.", en:"You can publish information about your friends on social media without asking them.", a:false, why:"You must respect people and ask first."},
+  {part:"Third test", t:"tf", q:"يجب استخدام أدوات تكنولوجيا المعلومات والاتصالات بطريقة أخلاقية.", en:"Information technology tools must be used in an ethical way.", a:true, why:"That is the message of the lesson."},
+  {part:"Third test", t:"tf", q:"عند نشر معلومات على شبكة الإنترنت يجب ذكر مصدر المعلومات.", en:"When you publish information on the internet you must mention its source.", a:true, why:"The lesson repeats this rule."},
+  {part:"Classroom assessment", t:"short", q:"باستخدام برنامج Word أدرج جدولاً يتكون من عمودين: اكتب في العمود الأول أحد إيجابيات استخدام تكنولوجيا المعلومات والاتصالات في حياتنا اليومية، وفي العمود الثاني أحد سلبيات استخدامها.", en:"In Word, insert a two-column table: in the first column write one advantage of using information technology in daily life, and in the second one disadvantage.", model:"A good answer gives a real advantage, for example getting information easily and communicating with friends anywhere, and a real disadvantage, for example eye strain and headaches from too much use, or wasting time and losing privacy. The table has two columns with a heading on each, and the file is saved with a clear name."},
+  {part:"Homework", t:"mcq", q:"..................... من الآثار السلبية لاستخدام أدوات تكنولوجيا المعلومات والاتصالات.", en:"......... is one of the negative effects of using information technology tools.", o:["الحصول على المعلومات بسهولة","التواصل مع الأصدقاء في أي مكان ووقت","إجهاد العينين وصداع في الرأس","الاطلاع على آخر الأخبار والمستجدات"], a:2, why:"The other three are advantages; eye strain is the harm."},
+  {part:"Homework", t:"mcq", q:"............... خاصية تستخدم لعمل إشارة لأحد أصدقائك على مواقع التواصل الاجتماعي.", en:"......... is the feature used to point to a friend on social media.", o:["Tag","Send","Share","Like"], a:0, why:"Tag is the feature that points to a person."}
+]},
+{ n:10, label:"Lesson 2-3", title:"Week 10 - Searching on the internet", items:[
+  {part:"First test", t:"tf", q:"المتصفحات الآمنة هي التي ترسل تنبيهات إلى المستخدمين عند محاولة الدخول إلى موقع إلكتروني غير آمن.", en:"Safe browsers are the ones that send alerts when the user tries to enter an unsafe website.", a:true, why:"That is the definition of a safe browser in the lesson."},
+  {part:"First test", t:"tf", q:"من الأفضل كتابة كلمات مفتاحية دقيقة للحصول على نتائج بحث أفضل.", en:"It is better to write precise keywords to get better search results.", a:true, why:"Precise keywords narrow the results to what you need."},
+  {part:"Second test", t:"tf", q:"تعرض المتصفحات المخصصة للأطفال محتوى مناسباً لفئاتهم العمرية.", en:"Browsers made for children show content suitable for their age group.", a:true, why:"That is their purpose."},
+  {part:"Second test", t:"tf", q:"باستخدام صورة معينة يمكنك البحث عن معلومات حولها بدلاً من الكلمات.", en:"Using a picture you can search for information about it instead of using words.", a:true, why:"The camera button searches with the picture."},
+  {part:"Third test", t:"tf", q:"تسمح المتصفحات المتخصصة للأطفال للوالدين بمراقبة ومتابعة أطفالهم.", en:"Browsers made for children let parents watch and follow their children.", a:true, why:"Parental control is one of their features."},
+  {part:"Third test", t:"tf", q:"أثناء عملية البحث على شبكة الإنترنت يمكنك استخدام الرمز (-) قبل الكلمات التي لا تريد أن تشملها نتائج البحث.", en:"During a search you can use the sign (-) before words you do not want in the results.", a:true, why:"The minus sign excludes a word."},
+  {part:"Classroom assessment", t:"short", q:"باستخدام منسق النصوص اكتب جملة واحدة فقط لأحد الطرق الفعالة التي يجب اتباعها عند إجراء بحث على شبكة الإنترنت.", en:"Using a word processor, write one sentence only about one effective way to search the internet.", model:"One sentence is enough, for example: I choose precise keywords and put an exact phrase between quotation marks, so the search gives me the pages I actually need."},
+  {part:"Homework", t:"mcq", q:"يستخدم الرمز ....................... أثناء عملية البحث على شبكة الإنترنت قبل الكلمات التي لا تريد أن تشملها نتائج البحث.", en:"Which sign is used in a search before words you do not want in the results?", o:["(-)","(+)","(#)","(/)"], a:0, why:"The minus sign excludes a word."},
+  {part:"Homework", t:"mcq", q:"عندما يرسل إليك شخص لا تعرفه رسالة تحذيرية عبر شبكة الإنترنت، فيجب عليك ......", en:"When someone you do not know sends you a warning message over the internet, what do you do?", o:["طلب المساعدة من والدك","فتح الرسالة","إرسال طلب صداقة للمرسل","نشر الرسالة على الإنترنت"], a:0, why:"You ask an adult you trust and you do not open or share it."}
+]},
+{ n:11, label:"Mixed review of unit 2", title:"Week 11 - Mixed review: safety, ethics and searching", items:[
+  {part:"First test", t:"tf", q:"تُستخدم أجهزة الكمبيوتر والهواتف الذكية للتواصل عبر شبكة الإنترنت.", en:"Computers and smartphones are used to communicate over the internet.", a:true, why:"They are the devices named in the lesson."},
+  {part:"First test", t:"tf", q:"يجب إتاحة بياناتك الشخصية لجميع المستخدمين لرؤيتها والاحتفاظ بها.", en:"You must make your personal data available for all users to see and keep.", a:false, why:"Personal data stays private."},
+  {part:"Second test", t:"tf", q:"يمكنك الإشارة لصديقك على مواقع التواصل الاجتماعي عن طريق استخدام خاصية Tag.", en:"You can point to your friend on social media using the Tag feature.", a:true, why:"Tagging is how you refer to a person in a post."},
+  {part:"Second test", t:"tf", q:"الإفراط في استخدام الأجهزة الإلكترونية قد تُسبب إجهاد العينين وصداع في الرأس.", en:"Too much use of electronic devices may cause eye strain and a headache.", a:true, why:"The lesson names both effects."},
+  {part:"Third test", t:"tf", q:"أثناء عملية البحث على شبكة الإنترنت يمكنك استخدام الرمز (-) قبل الكلمات التي لا تريد أن تشملها نتائج البحث.", en:"During a search you can use the sign (-) before words you do not want in the results.", a:true, why:"The minus sign excludes a word."},
+  {part:"Third test", t:"tf", q:"المتصفحات الآمنة هي التي تُرسل تنبيهات إلى المستخدمين عند محاولة الدخول إلى موقع إلكتروني غير آمن.", en:"Safe browsers are the ones that send alerts when the user tries to enter an unsafe website.", a:true, why:"That is the definition of a safe browser."},
+  {part:"Classroom assessment", t:"short", q:"باستخدام برنامج Word أدرج جدولاً يتكون من عمودين: اكتب في العمود الأول أحد إيجابيات استخدام تكنولوجيا المعلومات والاتصالات في حياتنا اليومية، وفي العمود الثاني أحد سلبيات استخدامها.", en:"In Word, insert a two-column table: in the first column one advantage of information technology in daily life, and in the second one disadvantage.", model:"A good answer gives a real advantage, such as getting information easily or communicating with friends anywhere, and a real disadvantage, such as eye strain and headaches, wasting time or losing privacy. The table has two columns with headings, and the file is saved with a clear name."},
+  {part:"Homework", t:"mcq", q:"............... خاصية تستخدم لعمل إشارة لأحد أصدقائك على مواقع التواصل الاجتماعي.", en:"......... is the feature used to point to a friend on social media.", o:["Tag","Send","Share","Like"], a:0, why:"Tag points to a person."},
+  {part:"Homework", t:"mcq", q:"يستخدم الرمز ....................... أثناء عملية البحث على شبكة الإنترنت قبل الكلمات التي لا تريد أن تشملها نتائج البحث.", en:"Which sign is used in a search before words you do not want in the results?", o:["(-)","(+)","(#)","(/)"], a:0, why:"The minus sign excludes a word."}
+]},
+{ n:12, label:"Lesson 2-4", title:"Week 12 - Internet problems and who solves them", items:[
+  {part:"First test", t:"tf", q:"التنمر هو تصرف أحد الأشخاص بطريقة سيئة تجاه شخص آخر بشكل متكرر.", en:"Bullying is a person behaving badly towards another person repeatedly.", a:true, why:"That is the definition in the lesson."},
+  {part:"First test", t:"tf", q:"سرقة الهوية هي استخدام الآخرين معلوماتك الشخصية وحساباتك على مواقع التواصل الاجتماعي بدون إذن.", en:"Identity theft is other people using your personal information and social media accounts without permission.", a:true, why:"That is the definition in the lesson."},
+  {part:"Second test", t:"tf", q:"المنشورات البذيئة تُعتبر من أشكال التنمر عبر شبكة الإنترنت.", en:"Foul posts are one of the forms of cyberbullying.", a:true, why:"Hurtful repeated posts are bullying."},
+  {part:"Second test", t:"tf", q:"يمكنك الاستعانة بمعلمك لمساعدتك في معالجة المشكلات التي تواجهها عبر شبكة الإنترنت.", en:"You can ask your teacher to help you deal with problems you meet on the internet.", a:true, why:"The teacher is the first person the lesson names."},
+  {part:"Third test", t:"tf", q:"التعاون هو تكرار تصرف أحد الأشخاص بطريقة سيئة تجاه شخص آخر.", en:"Cooperation is repeating a person's bad behaviour towards someone else.", a:false, why:"That describes bullying, not cooperation."},
+  {part:"Third test", t:"tf", q:"يمكنك طلب المساعدة من إدارة مكافحة جرائم الإنترنت إذا تم سرقة معلوماتك وحساباتك الشخصية.", en:"You can ask the cybercrime department for help if your information and accounts are stolen.", a:true, why:"It takes the legal steps."},
+  {part:"Classroom assessment", t:"short", q:"قم بعمل بحث من خلال شبكة الإنترنت واكتب بعض الجمل في ملف (Word رقمي / مطبوع) عن أحد الموضوعات التالية: التنمر عبر الإنترنت، أو سرقة الهوية عبر شبكة الإنترنت.", en:"Search the internet and write a few sentences in a Word file (digital or printed) about cyberbullying or about identity theft.", model:"A good answer defines the problem in one sentence, gives two or three facts you found with the source you used, and ends with what a student should do about it: block the person and tell an adult, keep your data private, and go to the cybercrime department if it goes further."},
+  {part:"Homework", t:"mcq", q:"......................... هو تصرف أحد الأشخاص بطريقة سيئة تجاه شخص آخر بشكل متكرر.", en:"......... is a person behaving badly towards another person repeatedly.", o:["العصف الذهني","التنمر","التعاون","تبادل خبرات"], a:1, why:"That is the definition of bullying."},
+  {part:"Homework", t:"mcq", q:"عندما تتعرض للمضايقة يمكنك عمل ........................ للشخص الذي يتنمر عليك.", en:"When you are being harassed you can ......... the person who bullies you.", o:["block","share","send","like"], a:0, why:"Blocking stops their messages."}
+]},
+{ n:13, label:"Lesson 2-5", title:"Week 13 - Digital safety", items:[
+  {part:"First test", t:"tf", q:"من المهم أن تمتلك كلمة مرور قوية لحماية حساباتك الإلكترونية.", en:"It is important to have a strong password to protect your electronic accounts.", a:true, why:"That is the first rule of the lesson."},
+  {part:"First test", t:"tf", q:"تعتبر الفيروسات من البرمجيات المفيدة لجهاز الكمبيوتر.", en:"Viruses are useful software for the computer.", a:false, why:"Viruses are harmful programs."},
+  {part:"Second test", t:"tf", q:"تعتبر كلمة المرور (abc123) من كلمات المرور القوية التي يمكن استخدامها لحساباتك الإلكترونية.", en:"The password abc123 is a strong password you can use for your accounts.", a:false, why:"It has no capital letters and no special symbols."},
+  {part:"Second test", t:"tf", q:"يستخدم برنامج مكافحة الفيروسات في حماية ملفاتك على جهاز الكمبيوتر من التلف.", en:"An antivirus program protects your files on the computer from damage.", a:true, why:"It finds viruses and repairs the files they damage."},
+  {part:"Third test", t:"tf", q:"تعتبر كلمة المرور (756QdvL!@VtM) من كلمات المرور القوية.", en:"The password 756QdvL!@VtM is a strong password.", a:true, why:"It mixes capital and small letters, numbers and special symbols, and it is long."},
+  {part:"Third test", t:"tf", q:"تعتبر الرسائل الإلكترونية من أشكال الفيروسات التي يمكن إرسالها إلى جهازك.", en:"Email messages are one of the forms of viruses that can be sent to your device.", a:true, why:"A virus can arrive inside a message or an attachment."},
+  {part:"Classroom assessment", t:"short", q:"اكتب طريقة واحدة تساعدك على حماية جهازك وبياناتك وحساباتك الشخصية.", en:"Write one way that helps you protect your device, your data and your personal accounts.", model:"One clear way is enough, for example: I use a strong, different password for every account and device, made of at least 8 characters mixing letters, numbers and symbols, with none of my personal information in it. Another is installing an antivirus program on every device and keeping it updated."},
+  {part:"Homework", t:"mcq", q:"............... هي تمكن أحد الأشخاص من الدخول على جهاز الكمبيوتر من خلال شبكة الإنترنت.", en:"......... lets a person enter your computer through the internet.", o:["الفضول","القرصنة","المشاركة","التنمر"], a:1, why:"That is the definition of hacking."},
+  {part:"Homework", t:"mcq", q:"يمكنك حماية حساباتك الشخصية على شبكة الإنترنت عن طريق إنشاء ....................", en:"You protect your personal accounts on the internet by creating .........", o:["كلمة مرور قوية","بياناتك الشخصية","منزلك","تاريخ ميلادك"], a:0, why:"A strong password is the protection."}
+]},
+{ n:14, label:"Lesson 2-6", title:"Week 14 - The applied project", items:[
+  {part:"First test", t:"tf", q:"يستخدم برنامج العروض التقديمية في إعداد التقارير الرقمية حول الموضوعات المختلفة.", en:"Presentation software is used to prepare digital reports on different subjects.", a:true, why:"That is what the lesson says it is for."},
+  {part:"First test", t:"tf", q:"لا يسمح برنامج العروض التقديمية من إضافة صور وتأثيرات على الشرائح.", en:"Presentation software does not allow you to add pictures and effects to the slides.", a:false, why:"You add pictures, effects and even sound."},
+  {part:"Second test", t:"tf", q:"يعتبر برنامج العروض التقديمية طريقة ممتعة لعرض أفكار الآخرين.", en:"Presentation software is an enjoyable way to present other people's ideas.", a:true, why:"That is how the lesson describes it."},
+  {part:"Second test", t:"tf", q:"لا يُمكنك برنامج العروض التقديمية من إضافة فيديو على الشرائح.", en:"Presentation software does not let you add a video to the slides.", a:false, why:"You can add video, pictures and sound."},
+  {part:"Third test", t:"tf", q:"يمكن استخدام برنامج العروض التقديمية لعمل عرض تقديمي على شكل كتاب.", en:"Presentation software can make a presentation in the shape of a book.", a:true, why:"The lesson lists that as one of its uses."},
+  {part:"Third test", t:"tf", q:"لا يسمح برنامج العروض التقديمية من عمل ملصقات إعلانية بألوان زاهية.", en:"Presentation software does not allow you to make advertising posters in bright colours.", a:false, why:"Making posters is one of its uses."},
+  {part:"Classroom assessment", t:"short", q:"أنشئ عرضاً تقديمياً مكوناً من عدة شرائح عن أحد الموضوعات التالية: ترشيد المياه في مصر، أو المشروعات القومية التي تقوم بها الدولة.", en:"Make a presentation of several slides about water saving in Egypt, or about the national projects the state is carrying out.", model:"A good presentation has a title slide, a slide that explains why the subject matters, two or three slides of facts with pictures or a chart, and a last slide listing the sources. Say which program you used (PowerPoint), and make the text short and the pictures clear."},
+  {part:"Homework", t:"mcq", q:"يستخدم برنامج ......................... في إعداد عرض تقديمي ممتع وجذاب.", en:"......... is used to prepare an enjoyable and attractive presentation.", o:["Word","PowerPoint","Excel","Paint"], a:1, why:"PowerPoint is the presentation program."},
+  {part:"Homework", t:"mcq", q:"يمكنك برنامج العروض التقديمية من عمل ....................................", en:"Presentation software allows you to make .........", o:["ملصقات إعلانية","مؤتمر فيديو","محادثة صوتية","بريد إلكتروني"], a:0, why:"Posters are one of its uses in the lesson."}
+]}
+];
+
+</script>
+<script>/* Grade 9 ICT - Term 1 app. Single file, offline, progress kept in this browser. */
+(function () {
+  "use strict";
+
+  var WA_NUMBER = "201006740560";
+  var ET = (function () { var o = 0, w = 0; EXAM.forEach(function (e) { if (e.written) w += e.marks; else o += e.marks; }); return { obj: o, wr: w, total: o + w, n: EXAM.length }; })();
+  var EXAM_MIN = 45;
+  var STORE_KEY = "marwa_ict_prep4_t1_v1";
+
+  /* ---------- storage ---------- */
+  var storageOK = true;
+  function loadState() {
+    var base = { name: "", obj: {}, essay: {}, exam: null };
+    try {
+      var raw = window.localStorage.getItem(STORE_KEY);
+      if (raw) {
+        var s = JSON.parse(raw);
+        return { name: s.name || "", obj: s.obj || {}, essay: s.essay || {}, exam: s.exam || null };
+      }
+    } catch (e) { storageOK = false; }
+    return base;
+  }
+  var st = loadState();
+  function save() {
+    try { window.localStorage.setItem(STORE_KEY, JSON.stringify(st)); }
+    catch (e) { storageOK = false; }
+  }
+
+  /* ---------- helpers ---------- */
+  function esc(s) {
+    return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+  function lessonById(id) {
+    for (var i = 0; i < LESSONS.length; i++) if (LESSONS[i].id === id) return LESSONS[i];
+    return null;
+  }
+  function qKey(lid, idx) { return lid + "." + idx; }
+  function weekByN(n) {
+    for (var i = 0; i < WEEKS.length; i++) if (WEEKS[i].n === n) return WEEKS[i];
+    return null;
+  }
+  function weekItems(w) {
+    return w.items.map(function (q, i) {
+      var c = {};
+      for (var k in q) c[k] = q[k];
+      c.src = "ministry";
+      return { q: c, key: "w" + w.n + "." + i };
+    });
+  }
+  function weekSeen(w) {
+    var n = 0;
+    weekItems(w).forEach(function (it) {
+      if (isObjective(it.q)) { if (st.obj[it.key] !== undefined) n++; }
+      else if (st.essay[it.key]) n++;
+    });
+    return n;
+  }
+  function isObjective(q) { return q.t === "mcq" || q.t === "tf"; }
+
+  function masteryOf(lessons) {
+    var ok = 0, seen = 0;
+    lessons.forEach(function (l) {
+      l.questions.forEach(function (q, i) {
+        if (!isObjective(q)) return;
+        var r = st.obj[qKey(l.id, i)];
+        if (r === undefined) return;
+        seen++; if (r) ok++;
+      });
+    });
+    return { ok: ok, seen: seen, pct: seen ? Math.round(ok * 100 / seen) : 0 };
+  }
+  function lessonMastery(l) { return masteryOf([l]); }
+  function barClass(pct) { return pct >= 70 ? "" : (pct >= 40 ? " warn" : " low"); }
+
+  function typeMastery() {
+    var t = { mcq: { ok: 0, seen: 0 }, tf: { ok: 0, seen: 0 }, short: { ok: 0, seen: 0 } };
+    LESSONS.forEach(function (l) {
+      l.questions.forEach(function (q, i) {
+        var k = qKey(l.id, i);
+        if (isObjective(q)) {
+          var r = st.obj[k];
+          if (r === undefined) return;
+          t[q.t].seen++; if (r) t[q.t].ok++;
+        } else {
+          var e = st.essay[k];
+          if (!e) return;
+          t.short.seen++; if (e === "got") t.short.ok++;
+        }
+      });
+    });
+    return t;
+  }
+  function pctOf(o) { return o.seen ? Math.round(o.ok * 100 / o.seen) : 0; }
+  function totalQuestions() {
+    var n = 0; LESSONS.forEach(function (l) { n += l.questions.length; }); return n;
+  }
+
+  /* ---------- views ---------- */
+  var app = document.getElementById("app");
+  var view = { name: "home" };
+
+  function render() {
+    if (view.name === "lesson") return renderLesson(view.id);
+    if (view.name === "week") return renderWeek(view.n);
+    if (view.name === "exam") return renderExam();
+    if (view.name === "result") return renderResult();
+    renderHome();
+  }
+
+  function topBar(title, sub, backLabel) {
+    var back = backLabel ? '<button class="back" data-act="home">&larr; ' + esc(backLabel) + "</button>" : "";
+    return '<div class="top"><div class="wrap">' + back +
+      '<div class="brand"><i></i>Eng Marwa Ali</div>' +
+      "<h1>" + esc(title) + "</h1>" + (sub ? "<p>" + esc(sub) + "</p>" : "") +
+      "</div></div>";
+  }
+
+  function renderHome() {
+    var all = masteryOf(LESSONS);
+    var tm = typeMastery();
+    var h = topBar("ICT - Grade 4 (Primary 4)", "Term 1 - Information technology in our life, and digital safety");
+    h += '<div class="wrap">';
+
+    h += '<div class="card">' +
+      "<h2>Student</h2>" +
+      '<input type="text" id="nameInput" placeholder="Write your name" value="' + esc(st.name) + '">' +
+      '<div class="stat" style="margin-top:12px">' +
+      "<div><b>" + LESSONS.length + "</b><span>lessons</span></div>" +
+      "<div><b>" + totalQuestions() + "</b><span>questions</span></div>" +
+      "<div><b>" + all.pct + "%</b><span>mastery</span></div>" +
+      "</div>" +
+      '<div class="bar' + barClass(all.pct) + '"><i style="width:' + all.pct + '%"></i></div>' +
+      '<p class="muted" style="margin:8px 0 0">' + all.ok + " right out of " + all.seen + " answered" +
+      (all.seen ? "" : " - start with lesson 1") + "</p>" +
+      "</div>";
+
+    h += '<div class="card"><h2>By question type</h2><div class="stat">' +
+      "<div><b>" + pctOf(tm.mcq) + "%</b><span>choice</span></div>" +
+      "<div><b>" + pctOf(tm.tf) + "%</b><span>true / false</span></div>" +
+      "<div><b>" + pctOf(tm.short) + "%</b><span>written</span></div>" +
+      "</div><p class='small-note'>Written answers are never scored by the app. You compare them with the model answer and mark yourself honestly.</p></div>";
+
+    h += '<div class="card"><div class="row"><button class="btn" data-act="exam">Exam practice - ' + ET.n + " items, " + ET.total + " marks, " + EXAM_MIN + ' minutes</button></div>' +
+      (st.exam ? '<p class="small-note">Last attempt: ' + esc(st.exam.date) + " - " + st.exam.mcqOk + " / " + st.exam.mcqTotal + " correct.</p>" : "") +
+      "</div>";
+
+    UNITS.forEach(function (u) {
+      h += '<div class="unit-head">' + esc(u.title) + '</div><div class="card" style="padding:6px 16px">';
+      LESSONS.filter(function (l) { return l.unit === u.id; }).forEach(function (l) {
+        var m = lessonMastery(l);
+        var objN = l.questions.filter(isObjective).length;
+        var wN = l.questions.length - objN;
+        h += '<div class="lesson" data-act="lesson" data-id="' + l.id + '">' +
+          '<div class="num">' + esc(l.no) + "</div>" +
+          '<div class="body"><div class="t">' + esc(l.title) + "</div>" +
+          '<div class="ar">' + esc(l.titleAr) + "</div>" +
+          '<div class="meta"><span class="pill' + (m.seen === 0 ? " grey" : (m.pct >= 70 ? "" : " off")) + '">' +
+          (m.seen === 0 ? "not started" : m.pct + "% mastery") + "</span>" +
+          "<span>" + objN + " objective</span><span>" + wN + " written</span></div>" +
+          '<div class="bar' + barClass(m.pct) + '"><i style="width:' + m.pct + '%"></i></div>' +
+          "</div></div>";
+      });
+      h += "</div>";
+    });
+
+    h += '<div class="card"><h2>Ministry weekly assessments</h2><p class="muted" style="margin-top:-4px">The ministry\'s own weekly assessment sheets, weeks 1 to 14: three tests, the classroom assessment and the homework for each week. Questions are the ministry\'s, with an English translation, and the ministry publishes no answer key, so every answer is written for this app.</p><div style="padding:0">';
+    WEEKS.forEach(function (w) {
+      var seen = weekSeen(w), total = w.items.length;
+      h += '<div class="lesson" data-act="week" data-n="' + w.n + '">' +
+        '<div class="num">W' + w.n + "</div>" +
+        '<div class="body"><div class="t">' + esc(w.title) + "</div>" +
+        '<div class="ar">' + w.label + "</div>" +
+        '<div class="meta"><span class="pill' + (seen === 0 ? " grey" : (seen === total ? "" : " blue")) + '">' + seen + " of " + total + " answered</span></div>" +
+        "</div></div>";
+    });
+    h += "</div></div>";
+
+    h += '<div class="card"><button class="btn alt" data-act="send">Send my progress to Eng. Marwa</button>' +
+      '<p class="small-note">Opens WhatsApp with your name and your level ready to send.</p></div>';
+
+    if (!storageOK) {
+      h += '<div class="notice">This browser is not saving your progress (private window, or the page is inside a preview frame). Everything works now, but it will be lost when you close the page. Open the file in a normal browser tab to keep your record.</div>';
+    }
+    h += "<footer>Ministry of Education student book, term 1, 2026/2027 - built for Eng. Marwa's students</footer></div>";
+    app.innerHTML = h;
+
+    var ni = document.getElementById("nameInput");
+    if (ni) ni.addEventListener("input", function () { st.name = this.value; save(); });
+  }
+
+  function renderWeek(n) {
+    var w = weekByN(n);
+    if (!w) { view = { name: "home" }; return renderHome(); }
+    var items = weekItems(w);
+    var h = topBar("Week " + w.n + " assessment", w.label + " - " + w.title, "All lessons");
+    h += '<div class="wrap"><div class="card"><h2>' + esc(w.title) + "</h2>" +
+      '<p class="muted" style="margin-top:-4px">' + weekSeen(w) + " of " + items.length +
+      " answered. These are the ministry's weekly questions; the answers are the app's, not the ministry's.</p></div>";
+    var lastPart = "";
+    items.forEach(function (it) {
+      if (it.q.part !== lastPart) {
+        lastPart = it.q.part;
+        h += '<div class="unit-head">' + esc(lastPart) + "</div>";
+      }
+      h += '<div class="card">' + qHtml(it.q, it.key) + "</div>";
+    });
+    h += '<div class="card"><div class="row"><button class="btn grey" data-act="home">Back to all lessons</button></div></div></div>';
+    app.innerHTML = h;
+    bindQuestions();
+  }
+
+  function renderLesson(id) {
+    var l = lessonById(id);
+    if (!l) { view = { name: "home" }; return renderHome(); }
+    var m = lessonMastery(l);
+    var h = topBar(l.title, l.titleAr, "All lessons");
+    h += '<div class="wrap">';
+
+    h += '<div class="card"><div class="meta" style="margin-bottom:8px"><span class="pill">Lesson ' + esc(l.no) + "</span>" +
+      '<span class="pill blue">' + m.pct + "% mastery</span></div>" +
+      "<h2>What you will be able to do</h2><ul class=\"sum\">" +
+      l.objectives.map(function (o) { return "<li>" + esc(o) + "</li>"; }).join("") +
+      "</ul></div>";
+
+    h += '<div class="card"><h2>Lesson in short</h2><ul class="sum">' +
+      l.summary.map(function (s) { return "<li>" + esc(s) + "</li>"; }).join("") + "</ul>" +
+      '<div class="ar-box">' + esc(l.arabic) + "</div>" +
+      '<h3>Key words</h3><div class="kw">' +
+      l.keywords.map(function (k) { return "<span><b>" + esc(k[0]) + "</b> - " + esc(k[1]) + "</span>"; }).join("") +
+      "</div></div>";
+
+    if (l.activity) {
+      h += '<div class="card"><h2>Try it yourself</h2><p style="margin:0">' + esc(l.activity) + "</p></div>";
+    }
+
+    if (l.code) {
+      h += '<div class="card"><h2>Code</h2><pre>' + esc(l.code) + "</pre>" +
+        (l.codeNote ? '<p class="small-note">' + esc(l.codeNote) + "</p>" : "") + "</div>";
+    }
+
+    h += '<div class="card"><h2>Questions</h2><p class="muted" style="margin-top:-4px">' +
+      "Items marked <b>Official</b> are the ministry book's own exercises, and <b>Ministry</b> is a question from the ministry's weekly assessment sheets. Items marked <b>App</b> were written for this app.</p>" +
+      l.questions.map(function (q, i) { return qHtml(q, qKey(l.id, i)); }).join("") +
+      "</div>";
+
+    h += '<div class="card"><div class="row"><button class="btn grey" data-act="home">Back to all lessons</button></div></div>';
+    h += "</div>";
+    app.innerHTML = h;
+    bindQuestions();
+  }
+
+  function qHtml(q, key) {
+    var tag = '<span class="tag">' + (q.src === "book" ? "Official" : (q.src === "ministry" ? "Ministry" : "App")) + "</span>";
+    var lvl = q.lvl ? '<span class="muted" style="font-size:11px"> ' + esc(q.lvl) + "</span>" : "";
+    var rtl = /[\u0600-\u06FF]/.test(q.q) ? ' dir="rtl"' : "";
+    var enLine = q.en ? '<p class="en">' + esc(q.en) + "</p>" : "";
+    if (q.t === "mcq") {
+      return '<div class="q"' + rtl + ' data-key="' + key + '" data-type="mcq">' +
+        '<p class="stem">' + tag + q.q + lvl + "</p>" + enLine +
+        q.o.map(function (o, i) {
+          return '<div class="opt" data-i="' + i + '"><span class="k">' + "ABCD"[i] + "</span><span>" + esc(o) + "</span></div>";
+        }).join("") + '<div class="fb" hidden></div></div>';
+    }
+    if (q.t === "tf") {
+      return '<div class="q"' + rtl + ' data-key="' + key + '" data-type="tf">' +
+        '<p class="stem">' + tag + esc(q.q) + lvl + "</p>" + enLine +
+        '<div class="tfrow"><div class="opt" data-i="1"><span>True</span></div><div class="opt" data-i="0"><span>False</span></div></div>' +
+        '<div class="fb" hidden></div></div>';
+    }
+    var done = st.essay[key];
+    return '<div class="q"' + rtl + ' data-key="' + key + '" data-type="short">' +
+      '<p class="stem">' + tag + esc(q.q) + lvl + "</p>" + enLine +
+      '<textarea class="answer-box" placeholder="Write your answer here, then compare it with the model answer."></textarea>' +
+      '<div class="row" style="margin-top:8px">' +
+      '<button class="btn small alt" data-act="reveal">Show the model answer</button></div>' +
+      '<div class="model" hidden><b>Model answer</b> (written for this app, not the ministry):<br>' + esc(q.model) + "</div>" +
+      '<div class="row" style="margin-top:8px" data-self hidden>' +
+      '<button class="btn small" data-act="self" data-v="got">I matched it</button>' +
+      '<button class="btn small grey" data-act="self" data-v="missed">Not yet</button></div>' +
+      (done ? '<div class="fb ' + (done === "got" ? "ok" : "info") + '">You marked this: ' + (done === "got" ? "I matched it" : "not yet") + "</div>" : "") +
+      "</div>";
+  }
+
+  function bindQuestions() {
+    Array.prototype.forEach.call(document.querySelectorAll(".q"), function (box) {
+      var key = box.getAttribute("data-key");
+      var type = box.getAttribute("data-type");
+      var q = findQ(key);
+      if (!q) return;
+      if (type === "short") {
+        var rev = box.querySelector('[data-act="reveal"]');
+        var model = box.querySelector(".model");
+        var selfRow = box.querySelector("[data-self]");
+        rev.addEventListener("click", function () {
+          model.hidden = false; selfRow.hidden = false;
+          rev.textContent = "Hide the model answer";
+          rev.onclick = function () { model.hidden = true; selfRow.hidden = true; rev.textContent = "Show the model answer"; };
+        });
+        Array.prototype.forEach.call(selfRow.querySelectorAll('[data-act="self"]'), function (b) {
+          b.addEventListener("click", function () {
+            st.essay[key] = b.getAttribute("data-v"); save();
+            var fb = box.querySelector(".fb");
+            if (fb) { fb.hidden = false; fb.className = "fb " + (b.getAttribute("data-v") === "got" ? "ok" : "info"); fb.textContent = "Saved."; }
+            else {
+              var d = document.createElement("div");
+              d.className = "fb " + (b.getAttribute("data-v") === "got" ? "ok" : "info");
+              d.textContent = "Saved."; box.appendChild(d);
+            }
+          });
+        });
+        return;
+      }
+      var opts = box.querySelectorAll(".opt");
+      var answered = st.obj[key];
+      if (answered !== undefined) paint(box, q, answered);
+      Array.prototype.forEach.call(opts, function (o) {
+        o.addEventListener("click", function () {
+          var i = parseInt(o.getAttribute("data-i"), 10);
+          var correct = (q.t === "mcq") ? (i === q.a) : ((i === 1) === q.a);
+          st.obj[key] = correct; save();
+          paint(box, q, correct, i);
+        });
+      });
+    });
+  }
+
+  function paint(box, q, correct, picked) {
+    var opts = box.querySelectorAll(".opt");
+    var rightIdx = (q.t === "mcq") ? q.a : (q.a ? 1 : 0);
+    Array.prototype.forEach.call(opts, function (o) {
+      var i = parseInt(o.getAttribute("data-i"), 10);
+      o.classList.remove("right", "wrong", "dim", "sel");
+      if (i === rightIdx) o.classList.add("right");
+      else if (picked !== undefined && i === picked) o.classList.add("wrong");
+      else o.classList.add("dim");
+    });
+    var fb = box.querySelector(".fb");
+    fb.hidden = false;
+    fb.className = "fb " + (correct ? "ok" : "no");
+    fb.innerHTML = (correct ? "<b>Right.</b> " : "<b>Not right.</b> ") + esc(q.why || "");
+  }
+
+  function findQ(key) {
+    var p = key.split(".");
+    if (key.charAt(0) === "w") {
+      var w = weekByN(parseInt(p[0].slice(1), 10));
+      return w ? weekItems(w)[parseInt(p[1], 10)].q : null;
+    }
+    var l = lessonById(p[0]);
+    if (!l) return null;
+    return l.questions[parseInt(p[1], 10)];
+  }
+
+  /* ---------- exam ---------- */
+  var examRun = null, timerId = null;
+
+  function examItems() {
+    return EXAM.map(function (e, i) {
+      var p = e.ref.split(".");
+      var l = lessonById(p[0]);
+      var q = l.questions[parseInt(p[1], 10)];
+      return { i: i, lesson: l, q: q, marks: e.marks, written: !!e.written || q.t === "short" };
+    });
+  }
+
+  function startExam() {
+    examRun = { at: 0, answers: {}, started: Date.now(), left: EXAM_MIN * 60 };
+    view = { name: "exam" };
+    render();
+  }
+
+  function renderExam() {
+    var items = examItems();
+    var it = items[examRun.at];
+    var h = topBar("Exam practice", ET.n + " items - " + ET.total + " marks - " + EXAM_MIN + " minutes", "Leave the exam");
+    h += '<div class="wrap"><div class="card">' +
+      '<div class="row" style="align-items:center"><span class="qcount">Question ' + (examRun.at + 1) + " of " + items.length + "</span>" +
+      '<span class="timer" id="clock" style="text-align:right">' + EXAM_MIN + ':00</span></div>' +
+      '<div class="progressline"><i style="width:' + Math.round((examRun.at) * 100 / items.length) + '%"></i></div>' +
+      '<p class="muted" style="margin:0 0 10px">' + esc(it.lesson.no) + " - " + esc(it.lesson.title) + "</p>";
+
+    var q = it.q;
+    if (it.written) {
+      h += '<p class="stem">' + q.q + "</p>" +
+        '<textarea class="answer-box" id="written" placeholder="Write your answer">' + esc(examRun.answers[it.i] || "") + "</textarea>" +
+        '<p class="small-note">The model answer appears when you finish the paper. This item is marked by you, not by the app.</p>';
+    } else if (q.t === "mcq") {
+      h += '<p class="stem">' + q.q + "</p>" + q.o.map(function (o, i) {
+        var sel = examRun.answers[it.i] === i ? " sel" : "";
+        return '<div class="opt' + sel + '" data-pick="' + i + '"><span class="k">' + "ABCD"[i] + "</span><span>" + esc(o) + "</span></div>";
+      }).join("");
+    } else {
+      h += '<p class="stem">' + esc(q.q) + "</p>" +
+        '<div class="tfrow"><div class="opt' + (examRun.answers[it.i] === 1 ? " sel" : "") + '" data-pick="1"><span>True</span></div>' +
+        '<div class="opt' + (examRun.answers[it.i] === 0 ? " sel" : "") + '" data-pick="0"><span>False</span></div></div>';
+    }
+    h += '<div class="row" style="margin-top:12px">' +
+      (examRun.at > 0 ? '<button class="btn grey" data-act="prev">Back</button>' : "") +
+      (examRun.at < items.length - 1
+        ? '<button class="btn" data-act="next">Next</button>'
+        : '<button class="btn" data-act="submit">Finish and see the result</button>') +
+      "</div></div>";
+
+    var answered = Object.keys(examRun.answers).length;
+    h += '<div class="card"><div class="row"><button class="btn grey" data-act="submit">Finish now</button></div>' +
+      '<p class="small-note">' + answered + " of " + items.length + " answered.</p></div></div>";
+    app.innerHTML = h;
+    bindExam(items);
+    startClock();
+  }
+
+  function bindExam(items) {
+    var it = items[examRun.at];
+    Array.prototype.forEach.call(document.querySelectorAll("[data-pick]"), function (o) {
+      o.addEventListener("click", function () {
+        examRun.answers[it.i] = parseInt(o.getAttribute("data-pick"), 10);
+        Array.prototype.forEach.call(document.querySelectorAll("[data-pick]"), function (x) { x.classList.remove("sel"); });
+        o.classList.add("sel");
+      });
+    });
+    var w = document.getElementById("written");
+    if (w) w.addEventListener("input", function () { examRun.answers[it.i] = this.value; });
+    Array.prototype.forEach.call(document.querySelectorAll("[data-act]"), function (b) {
+      var a = b.getAttribute("data-act");
+      if (a === "next" || a === "prev" || a === "submit") {
+        b.addEventListener("click", function () {
+          var w2 = document.getElementById("written");
+          if (w2) examRun.answers[it.i] = w2.value;
+          if (a === "next") { examRun.at++; render(); }
+          else if (a === "prev") { examRun.at--; render(); }
+          else finishExam();
+        });
+      }
+    });
+  }
+
+  function startClock() {
+    if (timerId) clearInterval(timerId);
+    var el = document.getElementById("clock");
+    function tick() {
+      var left = examRun.left - Math.floor((Date.now() - examRun.started) / 1000);
+      if (left <= 0) { clearInterval(timerId); finishExam(); return; }
+      if (el) {
+        var m = Math.floor(left / 60), s = left % 60;
+        el.textContent = m + ":" + (s < 10 ? "0" : "") + s;
+      }
+    }
+    tick();
+    timerId = setInterval(tick, 1000);
+  }
+
+  function finishExam() {
+    if (timerId) { clearInterval(timerId); timerId = null; }
+    var items = examItems();
+    var mcqOk = 0, mcqTotal = 0, marks = 0;
+    items.forEach(function (it) {
+      if (it.written) return;
+      mcqTotal++;
+      var a = examRun.answers[it.i];
+      var correct = false;
+      if (a !== undefined) {
+        if (it.q.t === "mcq") correct = (a === it.q.a);
+        else correct = ((a === 1) === it.q.a);
+      }
+      if (correct) { mcqOk++; marks += it.marks; }
+      st.obj[qKey(it.lesson.id, it.lesson.questions.indexOf(it.q))] = !!correct;
+    });
+    var d = new Date();
+    st.exam = {
+      date: d.toLocaleDateString("en-GB") + " " + d.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" }),
+      mcqOk: mcqOk, mcqTotal: mcqTotal, marks: Math.round(marks * 100) / 100
+    };
+    save();
+    examRun.result = { mcqOk: mcqOk, mcqTotal: mcqTotal, marks: marks };
+    view = { name: "result" };
+    render();
+  }
+
+  function renderResult() {
+    var r = examRun.result;
+    var items = examItems();
+    var h = topBar("Exam result", st.exam ? st.exam.date : "", "All lessons");
+    h += '<div class="wrap"><div class="card center">' +
+      '<p class="big">' + r.mcqOk + " / " + r.mcqTotal + "</p>" +
+      '<p class="muted">your score = ' + (Math.round(r.marks * 100) / 100) + " out of " + ET.total + " marks</p>" +
+      '<div class="bar' + barClass(Math.round(r.mcqOk * 100 / r.mcqTotal)) + '"><i style="width:' + Math.round(r.mcqOk * 100 / r.mcqTotal) + '%"></i></div>' +
+      (ET.wr ? '<p class="small-note">The written items carry the other ' + ET.wr + ' marks. Read each model answer below and mark yourself honestly.</p>'
+        : '<p class="small-note">Every item on this paper is objective, so the app marks the whole paper. Correct answers and why they are right are below.</p>') +
+      "</div>";
+
+    h += '<div class="card"><h2>Review</h2>';
+    items.forEach(function (it) {
+      var a = examRun.answers[it.i];
+      if (it.written) {
+        h += '<div class="q"><p class="stem">' + it.i + 1 + ". " + esc(it.q.q) + "</p>" +
+          '<div class="model"><b>Your answer</b><br>' + (a ? esc(a) : "<i>left empty</i>") +
+          "<br><br><b>Model answer</b> (written for this app)<br>" + esc(it.q.model) + "</div></div>";
+        return;
+      }
+      var rightIdx = it.q.t === "mcq" ? it.q.a : (it.q.a ? 1 : 0);
+      var ok = a !== undefined && (it.q.t === "mcq" ? (a === it.q.a) : ((a === 1) === it.q.a));
+      h += '<div class="q"><p class="stem">' + (it.i + 1) + ". " + esc(it.q.q) + "</p>" +
+        '<div class="fb ' + (ok ? "ok" : "no") + '">' +
+        (ok ? "<b>Right.</b> " : "<b>Wrong.</b> ") +
+        "Correct answer: " + esc(it.q.t === "mcq" ? it.q.o[rightIdx] : (it.q.a ? "True" : "False")) +
+        (it.q.why ? " - " + esc(it.q.why) : "") + "</div></div>";
+    });
+    h += "</div>";
+
+    h += '<div class="card"><div class="row"><button class="btn" data-act="send">Send my progress to Eng. Marwa</button>' +
+      '<button class="btn alt" data-act="home">All lessons</button></div></div></div>';
+    app.innerHTML = h;
+  }
+
+  /* ---------- events ---------- */
+  document.addEventListener("click", function (ev) {
+    var t = ev.target.closest ? ev.target.closest("[data-act]") : null;
+    if (!t) return;
+    var a = t.getAttribute("data-act");
+    if (a === "home") { if (timerId) { clearInterval(timerId); timerId = null; } view = { name: "home" }; render(); }
+    else if (a === "lesson") { view = { name: "lesson", id: t.getAttribute("data-id") }; render(); }
+    else if (a === "week") { view = { name: "week", n: parseInt(t.getAttribute("data-n"), 10) }; render(); }
+    else if (a === "exam") { startExam(); }
+    else if (a === "send") { sendProgress(); }
+  });
+
+  function sendProgress() {
+    var all = masteryOf(LESSONS);
+    var tm = typeMastery();
+    var lines = [];
+    lines.push("ICT - Grade 4 (Primary 4) - Term 1");
+    lines.push("Student: " + (st.name || "(no name written)"));
+    lines.push("Overall mastery: " + all.pct + "% (" + all.ok + "/" + all.seen + " right)");
+    lines.push("Choice " + pctOf(tm.mcq) + "% | True-false " + pctOf(tm.tf) + "% | Written self-marked " + pctOf(tm.short) + "%");
+    LESSONS.forEach(function (l) {
+      var m = lessonMastery(l);
+      lines.push(l.no + " " + l.title + ": " + (m.seen ? m.pct + "%" : "not started"));
+    });
+    if (st.exam) lines.push("Last exam practice: " + st.exam.mcqOk + "/" + st.exam.mcqTotal + " in the objective part");
+    var wDone = 0, wTotal = 0;
+    WEEKS.forEach(function (w) { wDone += weekSeen(w); wTotal += w.items.length; });
+    lines.push("Weekly assessments answered: " + wDone + " of " + wTotal);
+    var url = "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(lines.join("\n"));
+    window.open(url, "_blank");
+  }
+
+  var hh = (location.hash || "").replace("#", "");
+  if (hh && lessonById(hh)) { view = { name: "lesson", id: hh }; render(); }
+  else if (hh && hh.charAt(0) === "w" && weekByN(parseInt(hh.slice(1), 10))) { view = { name: "week", n: parseInt(hh.slice(1), 10) }; render(); }
+  else if (hh.indexOf("exam") === 0) {
+    examRun = { at: 0, answers: {}, started: Date.now(), left: EXAM_MIN * 60 };
+    var parts = hh.split("-");
+    if (parts[1]) examRun.at = Math.min(parseInt(parts[1], 10) || 0, examItems().length - 1);
+    view = { name: "exam" }; render();
+  }
+  else render();
+})();
+</script>
+<script id="bi-script">
+(function(){
+  var MAP = {
+    "Student":"الطالب",
+    "Write your name":"اكتب اسمك",
+    "lessons":"دروس",
+    "questions":"أسئلة",
+    "mastery":"الإتقان",
+    "ICT, term 1": "تكنولوجيا المعلومات، الترم الأول",
+    "ICT - Grade 4 (Primary 4)": "تكنولوجيا المعلومات - الصف الرابع الابتدائي",
+    "ICT - Grade 5 (Primary 5)": "تكنولوجيا المعلومات - الصف الخامس الابتدائي",
+    "ICT - Grade 6 (Primary 6)": "تكنولوجيا المعلومات - الصف السادس الابتدائي",
+    "ICT - Grade 7 (1st Prep)": "تكنولوجيا المعلومات - الصف الأول الإعدادي",
+    "ICT - Grade 8 (2nd Prep)": "تكنولوجيا المعلومات - الصف الثاني الإعدادي",
+    "ICT - Grade 9 (3rd Prep)": "تكنولوجيا المعلومات - الصف الثالث الإعدادي",
+    "Ministry of Education student book, term 1, 2026/2027 - built for Eng. Marwa's students": "كتاب الطالب من وزارة التربية والتعليم، الترم الأول ٢٠٢٦/٢٠٢٧ - معمول لطلاب م. مروة",
+    "Ministry of Education student book, term 1, 2026/2027 - built for Eng Marwa Ali's students": "كتاب الطالب من وزارة التربية والتعليم، الترم الأول ٢٠٢٦/٢٠٢٧ - معمول لطلاب م. مروة",
+    "Ministry of Education student book and weekly assessments, term 1, 2026/2027 - built for Eng. Marwa Ali's students": "كتاب الطالب وتقييمات الوزارة الأسبوعية، الترم الأول ٢٠٢٦/٢٠٢٧ - معمول لطلاب م. مروة",
+    "Opens WhatsApp with your name and your level ready to send.": "بيفتح واتساب واسمك ومستواك جاهزين للإرسال.",
+    "Essay questions with model answers": "أسئلة مقالية بنماذج إجابة",
+    "Official objective questions": "أسئلة موضوعية رسمية",
+    "Programming & AI, term 1": "البرمجة والذكاء الاصطناعي، الترم الأول",
+    "By question type":"حسب نوع السؤال",
+    "choice":"اختيار من متعدد",
+    "true / false":"صح / خطأ",
+    "written":"مقالي",
+    "fill in":"أكمل",
+    "match":"توصيل",
+    "order":"ترتيب",
+    "not started":"لم يبدأ",
+    "Exam practice":"امتحان تدريبي",
+    "Exam result":"نتيجة الامتحان",
+    "Your result":"نتيجتك",
+    "Practice quiz":"اختبار تدريبي",
+    "All lessons":"كل الدروس",
+    "Back":"رجوع",
+    "Back to all lessons":"رجوع لكل الدروس",
+    "Back to the lessons":"رجوع للدروس",
+    "Back to the home screen":"رجوع للرئيسية",
+    "Next":"التالي",
+    "Finish now":"إنهاء الآن",
+    "Finish and see the result":"إنهاء ومشاهدة النتيجة",
+    "Start":"ابدأ",
+    "Check answer":"تحقق من الإجابة",
+    "Check my answer":"تحقق من إجابتي",
+    "Show the model answer":"اعرض نموذج الإجابة",
+    "Show the answer":"اعرض الإجابة",
+    "Model answer":"نموذج الإجابة",
+    "I matched it":"إجابتي مطابقة",
+    "Not yet":"لسه",
+    "Your answer":"إجابتك",
+    "Written answer":"إجابة مقالية",
+    "Essay":"مقالي",
+    "Questions":"أسئلة",
+    "What you will be able to do":"هتتعلم إيه",
+    "Lesson in short":"الدرس في سطر",
+    "The lesson in short":"الدرس في سطر",
+    "Try it yourself":"جرّب بنفسك",
+    "Key words":"كلمات مهمة",
+    "Code":"الكود",
+    "Steps to remember":"خطوات مهمة",
+    "Review":"مراجعة",
+    "Ministry weekly assessments":"تقييمات الوزارة الأسبوعية",
+    "Ministry assessments on this lesson":"تقييمات الوزارة على الدرس",
+    "Assessment items on this lesson":"أسئلة التقييم على الدرس",
+    "Assessment questions for this lesson":"أسئلة التقييم على الدرس",
+    "Assessment questions":"أسئلة التقييم",
+    "Mini exam on this lesson":"امتحان مصغر على الدرس",
+    "Exam question from this lesson":"سؤال امتحان من الدرس",
+    "Weekly assessment":"التقييم الأسبوعي",
+    "Weekly assessments":"التقييمات الأسبوعية",
+    "The ministry's weekly sheets":"أوراق الوزارة الأسبوعية",
+    "The ministry’s weekly sheets":"أوراق الوزارة الأسبوعية",
+    "Book exercise":"تمرين الكتاب",
+    "Book exercises":"تمارين الكتاب",
+    "Book question":"سؤال الكتاب",
+    "Practice essay":"مقال تدريبي",
+    "Official assessment question":"سؤال تقييم رسمي",
+    "First test":"الاختبار الأول",
+    "Second test":"الاختبار الثاني",
+    "Third test":"الاختبار الثالث",
+    "Classroom assessment":"التقييم الصفي",
+    "Class assessment":"التقييم الصفي",
+    "Homework":"الواجب",
+    "General revision":"مراجعة عامة",
+    "General revision - all lessons":"مراجعة عامة - كل الدروس",
+    "Send my progress to Eng. Marwa":"ابعت تقدمي لم. مروة",
+    "Send my progress on WhatsApp":"ابعت تقدمي على واتساب",
+    "Send my result on WhatsApp":"ابعت نتيجتي على واتساب",
+    "Send my answers to Eng. Marwa":"ابعت إجاباتي لم. مروة",
+    "Leave the exam":"خروج من الامتحان",
+    "Leave the quiz":"خروج من الاختبار",
+    "Where you are":"مستواك",
+    "Weakest lessons":"أضعف الدروس",
+    "Weakest question types":"أضعف أنواع الأسئلة",
+    "Start with my weak spots":"ابدأ من نقاط ضعفي",
+    "Practise my weak spots":"تدرّب على نقاط ضعفي",
+    "Practise this lesson":"تدرّب على الدرس",
+    "Lessons":"الدروس",
+    "Your name":"اسمك",
+    "How many questions":"عدد الأسئلة",
+    "Every answer":"كل إجابة",
+    "Your answers and the model answers":"إجاباتك ونماذج الإجابة",
+    "The essay part is not marked here":"الجزء المقالي مش بيتصحح هنا",
+    "Written questions from the same sheets":"أسئلة مقالية من نفس الأوراق",
+    "That week is not here yet.":"الأسبوع ده لسه مش منشور",
+    "Official":"كتاب الوزارة",
+    "Ministry":"تقييم وزاري",
+    "App":"من التطبيق",
+    "remember":"تذكّر",
+    "understand":"فهم",
+    "apply":"تطبيق",
+    "higher":"مستوى أعلى",
+    "left empty":"فاضية",
+    "Right.":"صح",
+    "Wrong.":"خطأ",
+    "Not right.":"مش صح",
+    "Not quite.":"قريب",
+    "(written for this app, not the ministry):":"(مكتوبة للتطبيق، مش من الوزارة):",
+    "Multiple choice":"اختيار من متعدد",
+    "True or false":"صح أو خطأ",
+    "Assessment questions from the ministry’s weekly sheets":"أسئلة تقييم من أوراق الوزارة الأسبوعية",
+    "Assessment questions from the ministry's weekly sheets":"أسئلة تقييم من أوراق الوزارة الأسبوعية",
+    "Your mastery":"إتقانك",
+    "Status":"الحالة",
+    "Not started":"لم يبدأ",
+    "In Arabic":"بالعربي",
+    "Overall mastery":"الإتقان الكلي",
+    "Questions answered":"الأسئلة المجابة",
+    "Questions from the book":"أسئلة من الكتاب",
+    "Questions from the weekly sheets":"أسئلة من الأوراق الأسبوعية",
+    "Practice questions written for the app":"أسئلة تدريب من التطبيق",
+    "No answers yet":"لسه مفيش إجابات",
+    "Score":"الدرجة",
+    "Your score":"درجتك",
+    "Marks":"الدرجات",
+    "Correct":"صح",
+    "Practise":"تدرّب",
+    "Task":"نشاط الكتاب",
+    "Practical":"عملي"
+  };
+
+  var CHIPS = {"Official":1,"Ministry":1,"App":1,"Task":1,"Practical":1,"remember":1,"understand":1,"apply":1,"higher":1,"Book question":1,"Book exercise":1,"Practice essay":1,"Official assessment question":1,"Exam question from this lesson":1,"Mini exam on this lesson":1,"Written answer":1,"Essay":1,"Multiple choice":1,"True or false":1};
+
+  var SENT = {
+    "This is the ministry's paper shape for first prep: 70% written and 30% objective, 24 written marks in one hour, plus a separate practical exam of 6 marks in a second hour.": "دي مواصفة ورقة الوزارة لأولى إعدادي: ٧٠٪ مقالي و٣٠٪ موضوعي، ٢٤ درجة مقالية في ساعة، وامتحان عملي منفصل بـ٦ درجات في ساعة تانية.",
+    "Answer a few questions and your weakest lessons appear here, so you know where to start.": "جاوب كام سؤال وأضعف الدروس هتظهر هنا، تعرف تبدأ منين.",
+    "Your question types appear here after your first quiz: multiple choice, true or false, fill in the blank, match, and order.": "أنواع الأسئلة هتظهر هنا بعد أول اختبار: اختيار من متعدد، صح وخطأ، أكمل، توصيل، وترتيب.",
+    "The message carries your saved mastery per lesson and per question type.": "الرسالة بتشمل إتقانك المحفوظ لكل درس ولكل نوع سؤال.",
+    "Written answers are never scored by the app. You compare them with the model answer and mark yourself honestly.": "الإجابات المقالية مش بتتصحح أوتوماتيك. قارن إجابتك بنموذج الإجابة وقيّم نفسك بصراحة.",
+    "Mastery is the share of questions you answered correctly last time, per lesson and per question type. Strong is 80 percent and above, improving is 50 to 79, needs focus is below 50.": "الإتقان هو نسبة الأسئلة اللي جاوبتها صح آخر مرة، لكل درس ولكل نوع سؤال. ٨٠٪ وأكثر قوي، ومن ٥٠ لـ ٧٩ بيتحسن، وأقل من ٥٠ محتاج تركيز.",
+    "The ministry's own weekly assessment sheets, weeks 1 to 14: three tests, the classroom assessment and the homework for each week. Questions are the ministry's, with an English translation, and the ministry publishes no answer key, so every answer is written for this app.": "أوراق التقييم الأسبوعية من الوزارة، من الأسبوع ١ لـ ١٤: تلات امتحانات، والتقييم الصفي، والواجب لكل أسبوع. الأسئلة من الوزارة ومترجمة للإنجليزي، والوزارة مش بتنشر نموذج إجابة، فكل الإجابات مكتوبة للتطبيق.",
+    "The ministry publishes these for weeks 1 to 8 and 10 to 14 (there is no week 9 file for this grade). Questions are the ministry's, translated from its Arabic sheets; every answer is written for this app.": "الوزارة بتنشرهم من الأسبوع ١ لـ ٨ ومن ١٠ لـ ١٤ (مفيش ملف للأسبوع ٩ في الصف ده). الأسئلة من الوزارة ومترجمة من أوراقها العربية، وكل الإجابات مكتوبة للتطبيق.",
+    "The ministry publishes these for weeks 1 to 14. Questions are the ministry's, translated; every answer is written for this app.": "الوزارة بتنشرهم من الأسبوع ١ لـ ١٤. الأسئلة من الوزارة ومترجمة، وكل الإجابات مكتوبة للتطبيق.",
+    "This is the ministry's paper shape for first prep: 70% written and 30% objective, 24 written marks in one hour, plus a separate practical exam of 6 marks in a second hour.": "ده شكل ورقة الوزارة للصف الأول الإعدادي: ٧٠٪ مقالي و٣٠٪ موضوعي، ٢٤ درجة مقالي في ساعة، وكمان امتحان عملي منفصل بـ ٦ درجات في ساعة تانية.",
+    "Weeks 1 to 14. Every item of each ministry sheet: the first, second and third test, the class assessment and the homework. The questions are the ministry's; every answer is written for this app.": "من الأسبوع ١ لـ ١٤. كل بند في ورقة الوزارة: الامتحان الأول والتاني والتالت، والتقييم الصفي، والواجب. الأسئلة من الوزارة، وكل الإجابات مكتوبة للتطبيق.",
+    "The ministry publishes these for weeks 1 to 14. Questions are the ministry's; each question is given in English with the ministry wording underneath, and every answer is written for this app.": "الوزارة بتنشرهم من الأسبوع ١ لـ ١٤. الأسئلة من الوزارة، وكل سؤال مكتوب بالإنجليزي وتحته نص الوزارة، وكل الإجابات مكتوبة للتطبيق.",
+    "The ministry publishes these for weeks 3 to 13 only. Questions are the ministry's; every answer is written for this app.": "الوزارة بتنشرهم من الأسبوع ٣ لـ ١٣ بس. الأسئلة من الوزارة، وكل الإجابات مكتوبة للتطبيق.",
+    "Practise every lesson of the ministry book for this term, see which lessons and question types need focus, and check yourself against the questions marked Official.": "اتدرب على كل درس في كتاب الوزارة للترم ده، شوف الدروس وأنواع الأسئلة اللي محتاجة تركيز، وامتحن نفسك في الأسئلة المكتوب عليها رسمي.",
+    "The ministry publishes a short assessment every week of the term, with no answer key. Every question here also sits on the lesson page it belongs to. Answer them here and send your work to Eng. Marwa.": "الوزارة بتنشر تقييم قصير كل أسبوع في الترم، من غير نموذج إجابة. كل سؤال هنا موجود كمان في صفحة الدرس بتاعه. جاوب هنا وابعت شغلك لم. مروة.",
+    "Made for Eng. Marwa Ali · 1st Baccalaureate, term 1, from the Ministry of Education ICT book, first year, term one. Questions marked Official are the book's own exercise questions and the ministry's weekly sheet questions. Your answers are saved in this browser only.": "معمول لم. مروة علي · الصف الأول الثانوي، الترم الأول، من كتاب الوزارة تكنولوجيا المعلومات والاتصالات، الصف الأول، الترم الأول. الأسئلة المكتوب عليها رسمي هي أسئلة الكتاب نفسه وأسئلة أوراق الوزارة الأسبوعية. إجاباتك محفوظة في المتصفح ده بس.",
+    "Practise every lesson of the ministry book, see which lessons and question types need focus, and check yourself against the official assessment questions. Every book exercise, every assessment question and every weekly assessment is here.": "اتدرب على كل درس في كتاب الوزارة، شوف الدروس وأنواع الأسئلة اللي محتاجة تركيز، وامتحن نفسك في أسئلة التقييم الرسمية. كل تمارين الكتاب، وكل أسئلة التقييم، وكل تقييم أسبوعي موجودين هنا.",
+    "The ministry has published no grade 11 paper for this subject. Exam practice follows the grade 10 paper for Programming and Artificial Intelligence: 30 items, 30 marks, one hour, 50 percent essay and 50 percent objective.": "الوزارة مش ناشرة ورقة للصف التاني الثانوي في المادة دي. تدريب الامتحان ماشي على ورقة الصف الأول الثانوي في البرمجة والذكاء الاصطناعي: ٣٠ سؤال، ٣٠ درجة، ساعة واحدة، ٥٠٪ مقالي و٥٠٪ موضوعي.",
+    "The ministry's weekly assessment for every lesson, each with three models (A, B and C). Every question is also on its lesson page.": "تقييم الوزارة الأسبوعي لكل درس، وكل واحد بتلات نماذج (أ، ب، ج). كل سؤال موجود كمان في صفحة الدرس بتاعه.",
+    "Made for Eng. Marwa Ali · 2nd Baccalaureate, term 1, from the Ministry of Education book Programming and Artificial Intelligence, part one, and its Performance Tasks and Assessments booklet. Book exercises are the book's own numbered questions; questions marked Official come from the assessments booklet. Your answers are saved in this browser only.": "معمول لم. مروة علي · الصف التاني الثانوي، الترم الأول، من كتاب الوزارة البرمجة والذكاء الاصطناعي، الجزء الأول، وكتيب المهام والتقييمات. تمارين الكتاب هي أسئلة الكتاب المرقمة، والأسئلة المكتوب عليها رسمي من كتيب التقييمات. إجاباتك محفوظة في المتصفح ده بس.",
+    "ICT - Grade 4 (Primary 4)": "تكنولوجيا المعلومات - الصف الرابع الابتدائي",
+    "ICT - Grade 5 (Primary 5)": "تكنولوجيا المعلومات - الصف الخامس الابتدائي",
+    "ICT - Grade 6 (Primary 6)": "تكنولوجيا المعلومات - الصف السادس الابتدائي",
+    "ICT - Grade 7 (1st Prep)": "تكنولوجيا المعلومات - الصف الأول الإعدادي",
+    "ICT - Grade 8 (2nd Prep)": "تكنولوجيا المعلومات - الصف الثاني الإعدادي",
+    "ICT - Grade 9 (3rd Prep)": "تكنولوجيا المعلومات - الصف الثالث الإعدادي",
+    "Ministry of Education student book, term 1, 2026/2027 - built for Eng. Marwa's students": "كتاب الطالب من وزارة التربية والتعليم، الترم الأول ٢٠٢٦/٢٠٢٧ - معمول لطلاب م. مروة",
+    "Ministry of Education student book, term 1, 2026/2027 - built for Eng Marwa Ali's students": "كتاب الطالب من وزارة التربية والتعليم، الترم الأول ٢٠٢٦/٢٠٢٧ - معمول لطلاب م. مروة",
+    "Ministry of Education student book and weekly assessments, term 1, 2026/2027 - built for Eng. Marwa Ali's students": "كتاب الطالب وتقييمات الوزارة الأسبوعية، الترم الأول ٢٠٢٦/٢٠٢٧ - معمول لطلاب م. مروة",
+    "Opens WhatsApp with your name and your level ready to send.": "بيفتح واتساب واسمك ومستواك جاهزين للإرسال."
+  };
+
+  var RULES = [
+    [/^Term exam practice - (.+)$/, function(m){ return "امتحان الترم - " + tail(m[1]); }],
+    [/^Exam practice - (.+)$/, function(m){ return "امتحان تدريبي - " + tail(m[1]); }],
+    [/^(\d+) of (\d+)$/, function(m){ return m[1] + " من " + m[2]; }],
+    [/^←\s+(.+)$/, function(m){ var a = tr(m[1]); return a ? "← " + a : null; }],
+    [/^(\d+) lessons?$/, function(m){ return m[1] + " درس"; }],
+    [/^(\d+) key words · (\d+) objective questions · (\d+) essay questions$/, function(m){ return m[1] + " كلمة · " + m[2] + " سؤال موضوعي · " + m[3] + " سؤال مقالي"; }],
+    [/^Unit (\d+)$/, function(m){ return "الوحدة " + m[1]; }],
+    [/^(\d+) objective items? and (\d+) open items? from the book exercises?$/, function(m){ return m[1] + " موضوعي و" + m[2] + " مفتوح من تمارين الكتاب"; }],
+    [/^(\d+) short items?, plus (\d+) written$/, function(m){ return m[1] + " سؤال قصير و" + m[2] + " مقالي"; }],
+    [/^(\d+) extra objective items? and (\d+) essay questions? with model answers?$/, function(m){ return m[1] + " موضوعي إضافي و" + m[2] + " سؤال مقالي بنماذج إجابة"; }],
+    [/^(\d+) items?$/, function(m){ return m[1] + " سؤال"; }],
+    [/^Week (\d+) sheet$/, function(m){ return "ورقة الأسبوع " + m[1]; }],
+    [/^Show the (\d+) written questions?$/, function(m){ return "اعرض الـ " + m[1] + " سؤال مقالي"; }],
+    [/^(\d+) questions?$/,  function(m){ return m[1] + " سؤال"; }],
+    [/^(\d+)% mastery$/, function(m){ return m[1] + "% إتقان"; }],
+    [/^(\d+) objective$/, function(m){ return m[1] + " موضوعي"; }],
+    [/^(\d+) written$/, function(m){ return m[1] + " مقالي"; }],
+    [/^(\d+) of (\d+) answered\.?$/, function(m){ return "تمت الإجابة " + m[1] + " من " + m[2]; }],
+    [/^Question (\d+) of (\d+)$/, function(m){ return "سؤال " + m[1] + " من " + m[2]; }],
+    [/^Week (\d+) assessment$/, function(m){ return "تقييم الأسبوع " + m[1]; }],
+    [/^Week (\d+)$/, function(m){ return "أسبوع " + m[1]; }],
+    [/^Lesson (\S+)$/, function(m){ return "درس " + m[1]; }],
+    [/^(\d+) items? - (\d+) marks? - (\d+) minutes?$/, function(m){ return m[1] + " سؤال - " + m[2] + " درجة - " + m[3] + " دقيقة"; }],
+    [/^Exam practice - (\d+) items, (\d+) marks, (\d+) minutes$/, function(m){ return "امتحان تدريبي - " + m[1] + " سؤال، " + m[2] + " درجة، " + m[3] + " دقيقة"; }],
+    [/^(\d+) right out of (\d+) answered - start with lesson 1$/, function(m){ return "أجبت " + m[1] + " من " + m[2] + " - ابدأ بالدرس الأول"; }],
+    [/^Chapter (\d+) · Lesson (\S+)$/, function(m){ return "الفصل " + m[1] + " · درس " + m[2]; }],
+    [/^Chapter (\d+)$/, function(m){ return "الفصل " + m[1]; }],
+    [/^(\d+) lessons? · (\d+) units?$/, function(m){ return m[1] + " درس · " + m[2] + " وحدة"; }],
+    [/^(\d+) lessons? · (\d+) chapters?$/, function(m){ return m[1] + " درس · " + m[2] + " فصل"; }],
+    [/^(\d+) key words · (\d+) questions · (\d+) essay questions$/, function(m){ return m[1] + " كلمة · " + m[2] + " سؤال · " + m[3] + " مقالي"; }],
+    [/^(\d+) short questions · (\d+) written questions$/, function(m){ return m[1] + " سؤال قصير · " + m[2] + " مقالي"; }],
+    [/^(\d+) models? · (\d+) questions$/, function(m){ return m[1] + " نماذج · " + m[2] + " سؤال"; }],
+    [/^(\d+) in the app$/, function(m){ return m[1] + " في التطبيق"; }]
+  ];
+
+  function tail(s){
+    return s
+      .replace(/the ministry paper:?\s*/gi, "ورقة الوزارة، ")
+      .replace(/\bitems\b/gi, "سؤال")
+      .replace(/\bquestions\b/gi, "سؤال")
+      .replace(/\bmarks?\b/gi, "درجة")
+      .replace(/\bhours?\b/gi, "ساعة")
+      .replace(/\bobjective\b/gi, "موضوعي")
+      .replace(/\bwritten\b/gi, "مقالي")
+      .replace(/\bessay\b/gi, "مقالي")
+      .replace(/\bpractical\b/gi, "عملي")
+      .replace(/\s*\+\s*/g, " و")
+      .replace(/:\s*/g, "، ")
+      .replace(/\s*,\s*/g, "، ");
+  }
+
+  function tr(t){
+    if (Object.prototype.hasOwnProperty.call(MAP, t)) return MAP[t];
+    var lc = t.toLowerCase();
+    if (Object.prototype.hasOwnProperty.call(MAP, lc)) return MAP[lc];
+    for (var i=0;i<RULES.length;i++){
+      var m = t.match(RULES[i][0]);
+      if (m) return RULES[i][1](m);
+    }
+    return null;
+  }
+
+  function insideBi(node){
+    for (var p = node.parentNode; p; p = p.parentNode){
+      if (p.nodeType === 1 && p.classList && p.classList.contains("bi")) return true;
+    }
+    return false;
+  }
+
+  function pair(en, ar, inline){
+    var s = document.createElement("span");
+    s.className = inline ? "bi bi-in" : "bi";
+    var a = document.createElement("span"); a.className = "ar"; a.textContent = ar;
+    var e = document.createElement("span"); e.className = "en"; e.textContent = en;
+    s.appendChild(e); s.appendChild(a);
+    return s;
+  }
+
+  var TAG_FROM = "Items marked";
+  var TAG_TO = "were written for this app";
+
+  function fixParagraphs(root){
+    var els = root.querySelectorAll ? root.querySelectorAll("p,div,li,section,blockquote,td,th") : [];
+    for (var i=0;i<els.length;i++){
+      var el = els[i];
+      if (el.getAttribute("data-bi-para")) continue;
+      var t = (el.textContent || "").replace(/\s+/g," ").trim();
+      if (Object.prototype.hasOwnProperty.call(SENT, t)){
+        el.setAttribute("data-bi-para","1");
+        el.innerHTML = '<span class="bi-para"><span class="en">' + t.replace(/&/g,"&amp;").replace(/</g,"&lt;") + '</span><span class="ar">' + SENT[t] + '</span></span>';
+        continue;
+      }
+      if (t.indexOf(TAG_FROM) === 0 && t.indexOf(TAG_TO) > -1){
+        el.setAttribute("data-bi-para","1");
+        el.innerHTML = '<span class="bi-para"><span class="en">Questions come from the ministry book, the ministry weekly assessments, or were written for this app.</span><span class="ar">الأسئلة من كتاب الوزارة أو من التقييمات الأسبوعية أو مكتوبة للتطبيق.</span></span>';
+      }
+    }
+  }
+
+
+  function fixHeaders(root){
+    if (!root.querySelectorAll) return;
+    var h1s = root.querySelectorAll("h1");
+    for (var i=0;i<h1s.length;i++){
+      var h = h1s[i];
+      var en = h.querySelector(".bi > .en");
+      if (en){
+        var t = en.textContent;
+        var m = t.match(/^ICT - Grade (\d+)\s*\((.*)\)$/);
+        if (m){
+          var label = /Primary/i.test(m[2]) ? "Grade " + m[1] : m[2];
+          en.textContent = "ICT \u00b7 " + label + " \u00b7 Term 1";
+        }
+      }
+      var sib = h.nextElementSibling;
+      if (sib && sib.tagName === "P" && /^Term 1\s*-/.test((sib.textContent||"").trim())){
+        sib.style.display = "none";
+        sib.setAttribute("data-bi-hidden","1");
+      }
+    }
+  }
+
+  function walk(root){
+    var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
+    var n, list = [];
+    while ((n = w.nextNode())){
+      var raw = n.nodeValue;
+      if (!raw) continue;
+      var t = raw.replace(/\s+/g," ").trim();
+      if (!t || t.length > 140) continue;
+      if (insideBi(n)) continue;
+      var a = tr(t);
+      if (a !== null) list.push([n, t, a]);
+    }
+    for (var i=0;i<list.length;i++){
+      var node = list[i][0];
+      if (!node.parentNode) continue;
+      var isChip = Object.prototype.hasOwnProperty.call(CHIPS, list[i][1]);
+      var raw = node.nodeValue;
+      var frag = document.createDocumentFragment();
+      if (/^\s/.test(raw)) frag.appendChild(document.createTextNode(" "));
+      frag.appendChild(pair(list[i][1], list[i][2], isChip));
+      if (/\s$/.test(raw)) frag.appendChild(document.createTextNode(" "));
+      node.parentNode.replaceChild(frag, node);
+    }
+    var inputs = root.querySelectorAll ? root.querySelectorAll("input[placeholder]") : [];
+    for (var j=0;j<inputs.length;j++){
+      if (inputs[j].getAttribute("data-bi-ph")) continue;
+      var ph = inputs[j].getAttribute("placeholder");
+      var ar = ph ? tr(ph.replace(/\s+/g," ").trim()) : null;
+      if (ar){
+        inputs[j].setAttribute("data-bi-ph","1");
+        inputs[j].setAttribute("placeholder", ph + " (" + ar + ")");
+      }
+    }
+    fixParagraphs(root);
+    fixHeaders(root);
+  }
+
+  function boot(){
+    var host = document.getElementById("app") || document.body;
+    if (!host) return;
+    var queued = false;
+    function schedule(){
+      if (queued) return;
+      queued = true;
+      setTimeout(function(){ queued = false; walk(host); }, 0);
+    }
+    walk(host);
+    new MutationObserver(schedule).observe(host, {childList:true, subtree:true, characterData:true});
+  }
+
+  if (document.readyState === "loading"){
+    document.addEventListener("DOMContentLoaded", boot);
+  } else {
+    boot();
+  }
+})();
+
+</script>
+</body>
+</html>

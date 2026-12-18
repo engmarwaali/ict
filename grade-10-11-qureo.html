@@ -1,0 +1,1188 @@
+<!DOCTYPE html>
+<html lang="en" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#123a8f">
+<title>QUREO &amp; TOFAS · Programming &amp; AI | Eng Marwa Ali</title>
+<style>
+  :root{
+    --ink:#12233d; --muted:#5d6d88; --line:#e3e8f2; --bg:#f3f6fc; --card:#ffffff;
+    --brand:#123a8f; --brand2:#1f6feb; --teal:#0f9d8f; --warm:#f59e0b;
+    --ok:#15803d; --okbg:#e8f7ee; --no:#b91c1c; --nobg:#fdecec;
+    --r:16px; --shadow:0 6px 18px rgba(18,35,61,.07);
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+  html,body{margin:0; padding:0}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:"Segoe UI","Noto Naskh Arabic","Tahoma",system-ui,-apple-system,sans-serif;
+    font-size:16px; line-height:1.65; padding-bottom:96px;
+  }
+  /* English leads, Arabic sits under it smaller and lighter */
+  .en{display:block; direction:ltr; text-align:right; font-size:.97rem; font-weight:700; color:var(--ink); line-height:1.5}
+  .ar{display:block; direction:rtl; text-align:right; font-size:.79rem; font-weight:500; color:var(--muted); line-height:1.6; margin-top:3px}
+  .lead2{display:block; direction:ltr; text-align:right; font-size:.88rem; font-weight:500; color:#2b3a55; line-height:1.65; margin-top:3px}
+  .lead{display:block; direction:ltr; text-align:right; font-size:.88rem; font-weight:500; color:#2b3a55; line-height:1.65}
+  .wrap{max-width:760px; margin:0 auto; padding:0 14px}
+
+  /* ---------- header ---------- */
+  header.top{
+    background:linear-gradient(135deg,#123a8f 0%,#1f6feb 55%,#0f9d8f 100%);
+    color:#fff; padding:18px 0 22px; border-radius:0 0 26px 26px; box-shadow:0 8px 22px rgba(18,58,143,.22);
+  }
+  .brand{display:flex; align-items:center; gap:10px; font-size:.92rem; font-weight:700; letter-spacing:.2px}
+  .brand .dot{width:26px;height:26px;border-radius:9px;background:rgba(255,255,255,.22);display:grid;place-items:center;font-size:14px}
+  h1.title{margin:12px 0 0; font-size:1.34rem; line-height:1.3; font-weight:800; direction:ltr; text-align:right}
+  .title-en2{display:block; direction:ltr; text-align:right; font-size:1.06rem; font-weight:700; color:rgba(255,255,255,.94); margin-top:2px}
+  .title-ar{display:block; direction:rtl; text-align:right; font-size:.92rem; font-weight:600; color:rgba(255,255,255,.86); margin-top:5px; line-height:1.5}
+  .honest{
+    margin-top:12px; background:rgba(255,255,255,.14); border:1px solid rgba(255,255,255,.25);
+    border-radius:12px; padding:9px 11px; font-size:.79rem; line-height:1.55; color:#fff; direction:ltr; text-align:right;
+  }
+  .honest b{font-weight:800}
+  .honest .ar{color:rgba(255,255,255,.8); font-size:.75rem; margin-top:4px}
+
+  /* ---------- cards ---------- */
+  .card{background:var(--card); border:1px solid var(--line); border-radius:var(--r); box-shadow:var(--shadow); padding:14px; margin-top:14px}
+  .card h2{margin:0; font-size:1rem}
+  .muted{color:var(--muted); font-size:.82rem; direction:ltr; text-align:right}
+
+  /* ---------- student ---------- */
+  .student label{display:block; margin-bottom:6px}
+  .student input{
+    width:100%; padding:12px 14px; border:1.5px solid var(--line); border-radius:12px;
+    font-size:1rem; font-family:inherit; background:#fbfcff; color:var(--ink);
+  }
+  .student input:focus{outline:none; border-color:var(--brand2); background:#fff}
+  .counters{display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-top:12px}
+  .counter{background:#f6f8fe; border:1px solid var(--line); border-radius:12px; padding:8px 6px; text-align:center}
+  .counter b{display:block; font-size:1.12rem; color:var(--brand); direction:ltr}
+  .counter .cl{display:block; font-size:.6rem; font-weight:800; color:#43537a; letter-spacing:.4px; direction:ltr}
+  .counter .ca{display:block; font-size:.62rem; color:var(--muted); direction:rtl}
+
+  /* ---------- segmented ---------- */
+  .seg{display:flex; gap:6px; background:#e9eef8; padding:5px; border-radius:14px; margin-top:14px}
+  .seg button{
+    flex:1; border:0; background:transparent; color:#3c4a63; font-family:inherit; font-weight:800;
+    font-size:.86rem; padding:9px 6px; border-radius:10px; cursor:pointer; line-height:1.35; direction:ltr;
+  }
+  .seg button small{display:block; font-size:.68rem; font-weight:600; color:var(--muted); direction:rtl; margin-top:1px}
+  .seg button.on{background:#fff; color:var(--brand); box-shadow:0 2px 8px rgba(18,35,61,.1)}
+  .seg button.on small{color:var(--brand2)}
+
+  /* ---------- level list ---------- */
+  .lv{
+    display:flex; gap:11px; align-items:flex-start; width:100%; text-align:start;
+    background:var(--card); border:1px solid var(--line); border-radius:var(--r); padding:12px;
+    margin-top:10px; cursor:pointer; font-family:inherit; box-shadow:var(--shadow);
+  }
+  .lv:active{transform:scale(.995)}
+  .lv .num{
+    flex:0 0 34px; height:34px; border-radius:11px; background:#eef3ff; color:var(--brand);
+    display:grid; place-items:center; font-weight:800; font-size:.9rem;
+  }
+  .lv .txt{flex:1; min-width:0}
+  .lv .txt .en{font-size:.94rem; font-weight:800; color:var(--ink)}
+  .lv .txt .ar{font-size:.78rem; font-weight:500; color:var(--muted); margin-top:2px}
+  .lv .meta{display:flex; flex-wrap:wrap; gap:5px; margin-top:7px}
+  .chip{font-size:.63rem; font-weight:700; padding:3px 8px; border-radius:999px; background:#eef3ff; color:var(--brand); direction:ltr}
+  .chip.teal{background:#e6f7f5; color:#0b7a6f}
+  .chip.grey{background:#eef1f6; color:#54617a}
+
+  /* ---------- level detail ---------- */
+  .back{display:inline-flex; align-items:center; gap:6px; border:0; background:transparent; color:var(--brand); font-family:inherit; font-weight:800; font-size:.88rem; padding:10px 0; cursor:pointer; direction:ltr}
+  .learn b{display:block; font-size:.9rem; direction:ltr; text-align:right}
+  .learn ul{margin:8px 0 0; padding-inline-start:20px}
+  .learn li{margin:7px 0; font-size:.88rem}
+  .short{margin-top:12px; background:#f0f7ff; border:1px solid #d6e6ff; border-radius:12px; padding:10px 12px}
+  .short b{display:block; font-size:.88rem; direction:ltr; text-align:right}
+  .exam-note{margin-top:10px; background:#fff8ec; border:1px solid #f6e2bd; border-radius:12px; padding:10px 12px}
+  .exam-note b{display:block; font-size:.86rem; direction:ltr; text-align:right}
+
+  /* ---------- questions ---------- */
+  .qhead{display:flex; align-items:center; justify-content:space-between; gap:8px; margin:16px 0 0}
+  .qhead .pos{font-size:.8rem; font-weight:800; color:var(--brand); direction:ltr; text-align:right}
+  .tag{font-size:.6rem; font-weight:800; padding:3px 8px; border-radius:999px; letter-spacing:.4px}
+  .tag.choice{background:#e8f0ff; color:#1f4fc9}
+  .tag.tf{background:#e9f8ef; color:#127a43}
+  .tag.written{background:#fdf0e6; color:#a1550c}
+  .stem{margin:8px 0 0; font-size:.97rem; font-weight:700; line-height:1.55; direction:ltr; text-align:right}
+  .stem-ar{display:block; direction:rtl; text-align:right; font-size:.82rem; color:var(--muted); font-weight:500; margin-top:4px; line-height:1.6}
+  pre.code{
+    direction:ltr; text-align:left; background:#0f172a; color:#e6edf7; border-radius:12px;
+    padding:11px 12px; overflow-x:auto; font-size:.8rem; line-height:1.6; margin:10px 0 0;
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; white-space:pre;
+  }
+  .opts{display:grid; gap:8px; margin-top:11px}
+  .opt{
+    display:flex; gap:9px; align-items:flex-start; width:100%; text-align:start; font-family:inherit;
+    background:#fbfcff; border:1.5px solid var(--line); border-radius:12px; padding:11px 12px;
+    font-size:.88rem; color:var(--ink); cursor:pointer; line-height:1.5;
+  }
+  .opt .k{flex:0 0 22px; height:22px; border-radius:7px; background:#eef1f8; color:#43537a; display:grid; place-items:center; font-weight:800; font-size:.72rem}
+  .opt.sel{border-color:var(--brand2); background:#eef4ff}
+  .opt.sel .k{background:var(--brand2); color:#fff}
+  .opt.right{border-color:#9fd8b4; background:var(--okbg)}
+  .opt.right .k{background:var(--ok); color:#fff}
+  .opt.wrong{border-color:#f3b4b4; background:var(--nobg)}
+  .opt.wrong .k{background:var(--no); color:#fff}
+  .opt code{direction:ltr; unicode-bidi:isolate; font-family:ui-monospace,Menlo,Consolas,monospace; font-size:.85rem}
+  code.ic{direction:ltr; unicode-bidi:isolate; display:inline-block; font-family:ui-monospace,Menlo,Consolas,monospace; font-size:.86em; background:#eef3ff; color:#123a8f; border-radius:5px; padding:0 4px; margin:0 1px}
+  .verdict{margin-top:11px; border-radius:12px; padding:11px 12px; font-size:.85rem; line-height:1.6}
+  .verdict.good{background:var(--okbg); border:1px solid #bfe6cd}
+  .verdict.bad{background:var(--nobg); border:1px solid #f5c9c9}
+  .verdict .lbl{font-weight:800; display:block; margin-bottom:3px; direction:ltr; text-align:right}
+  .model{margin-top:10px; background:#f7f9ff; border:1px dashed #c9d6f2; border-radius:12px; padding:11px 12px}
+  .model .lbl{font-weight:800; display:block; margin-bottom:4px; color:var(--brand); direction:ltr; text-align:right}
+  .selfcheck{display:flex; gap:8px; margin-top:10px}
+  .selfcheck button{flex:1; border-radius:12px; padding:11px; font-family:inherit; font-weight:800; font-size:.86rem; cursor:pointer; border:1.5px solid var(--line); background:#fff; direction:ltr}
+  .selfcheck button.yes{border-color:#9fd8b4; color:var(--ok); background:var(--okbg)}
+  .selfcheck button.not{border-color:#f3b4b4; color:var(--no); background:var(--nobg)}
+
+  /* ---------- action bar ---------- */
+  .bar{
+    position:fixed; inset-inline:0; bottom:0; background:rgba(255,255,255,.96); backdrop-filter:blur(8px);
+    border-top:1px solid var(--line); padding:10px 14px calc(10px + env(safe-area-inset-bottom)); z-index:20;
+  }
+  .bar .inner{max-width:760px; margin:0 auto; display:flex; gap:8px}
+  .btn{
+    flex:1; border:0; border-radius:13px; padding:13px 10px; font-family:inherit; font-weight:800;
+    font-size:.9rem; cursor:pointer; background:var(--brand); color:#fff; line-height:1.3; direction:ltr;
+  }
+  .btn.ghost{background:#eef1f8; color:#3c4a63}
+  .btn.teal{background:var(--teal)}
+  .btn.wa{background:#1fa855}
+  .btn:disabled{opacity:.45}
+  .btn small{display:block; font-size:.65rem; font-weight:600; opacity:.85; direction:rtl; margin-top:1px}
+
+  /* ---------- exam ---------- */
+  .timer{display:flex; align-items:center; justify-content:space-between; gap:10px; background:#0f172a; color:#fff; border-radius:14px; padding:11px 13px; margin-top:12px}
+  .timer .t{font-size:1.15rem; font-weight:800; font-variant-numeric:tabular-nums; direction:ltr}
+  .timer .lab{font-size:.74rem; color:#a9b6cd; direction:ltr; text-align:left}
+  .timer.low{background:#7f1d1d}
+  .dots{display:flex; flex-wrap:wrap; gap:5px; margin-top:10px}
+  .dot{width:26px; height:26px; border-radius:8px; border:1.5px solid var(--line); background:#fff; font-size:.68rem; font-weight:800; color:#43537a; display:grid; place-items:center; cursor:pointer; font-family:inherit}
+  .dot.done{background:#e8f0ff; border-color:#c3d6ff; color:var(--brand)}
+  .dot.now{outline:2px solid var(--brand2); outline-offset:1px}
+  .result{text-align:center; padding:6px 0}
+  .score{font-size:2.3rem; font-weight:900; color:var(--brand); line-height:1.1; direction:ltr}
+  .score small{font-size:.95rem; color:var(--muted); font-weight:700}
+  .breakdown{margin-top:12px; display:grid; gap:7px}
+  .bd{display:flex; align-items:center; gap:9px; font-size:.82rem}
+  .bd .n{flex:1; min-width:0; text-align:right; direction:ltr; font-weight:700}
+  .bd .n .ar{font-size:.68rem; margin-top:1px}
+  .bd .bar2{flex:0 0 78px; height:8px; border-radius:999px; background:#e9eef8; overflow:hidden}
+  .bd .bar2 i{display:block; height:100%; background:var(--teal)}
+  .bd .p{flex:0 0 42px; text-align:left; font-weight:800; color:var(--brand); direction:ltr}
+
+  /* ---------- sources ---------- */
+  details.src{margin-top:14px; background:var(--card); border:1px solid var(--line); border-radius:var(--r); padding:12px 14px}
+  details.src summary{font-weight:800; font-size:.9rem; cursor:pointer; direction:ltr; text-align:right}
+  details.src summary .ar{font-size:.74rem; font-weight:500}
+  details.src ol{margin:9px 0 0; padding-inline-start:18px; font-size:.78rem; line-height:1.6; color:#3f4d66; direction:ltr; text-align:right; word-break:break-word}
+  details.src a{color:var(--brand2); text-decoration:none}
+  .foot{text-align:center; color:var(--muted); font-size:.74rem; margin:18px 0 6px; direction:ltr}
+  .toast{
+    position:fixed; inset-inline:0; bottom:96px; margin:0 auto; width:max-content; max-width:88%;
+    background:#12233d; color:#fff; padding:10px 14px; border-radius:12px; font-size:.82rem;
+    opacity:0; pointer-events:none; transition:opacity .25s; z-index:40; text-align:center;
+  }
+  .toast.on{opacity:1}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="brand"><span class="dot">M</span><span>Eng Marwa Ali</span></div>
+    <h1 class="title">QUREO &amp; TOFAS
+      <span class="title-en2">Programming &amp; AI</span>
+      <span class="title-ar">كيريو وتوفاس: البرمجة والذكاء الاصطناعي</span>
+    </h1>
+    <div class="honest">
+      <b>No official question bank is published.</b> The levels and questions follow the Qureo chapters and the ministry book; each level says what is confirmed and what is our own practice.
+      <span class="ar">مفيش بنك أسئلة رسمي منشور. الشرح والأسئلة هنا مبنية على فصول كيريو ومنهج الوزارة، ومكتوب جوه كل مرحلة اللي متأكدين منه واللي اجتهاد.</span>
+    </div>
+  </div>
+</header>
+<main class="wrap" id="app"></main>
+<div class="bar"><div class="inner" id="bar"></div></div>
+<div class="toast" id="toast"></div>
+<script>
+/* ===== Grade 10 data: Qureo JavaScript track ===== */
+const G10 = {
+  id:'g10',
+  ar:'أولى ثانوي / أولى بكالوريا',
+  en:'Grade 10 · JavaScript on QUREO',
+  introAr:'المؤكد: امتحان البرمجة والذكاء الاصطناعي (توفاس المستوى الأول) لطلاب أولى ثانوي وأولى بكالوريا، 20 سؤال اختيار من متعدد في 40 دقيقة على منصة كيريو داخل المدرسة. والمنهج اللي بيقيسه: أساسيات الحاسب والشبكات والثقافة المعلوماتية، وجافاسكريبت، وHTML وCSS. وأرقام فصول كيريو هنا جاية من مراجعات منشورة على النت مش من صفحة رسمية، فلو الترتيب عندك مختلف، المهم الموضوع مش الرقم.',
+  introEn:'Confirmed: the Grade 10 programming & AI exam (TOFAS Level 1) is 20 multiple-choice questions in 40 minutes, sat on the Qureo platform in school. The curriculum behind it: computer basics, networks, information literacy, JavaScript, and HTML/CSS. Chapter numbers come from published revision pages, not an official Qureo page, so your order may differ.',
+  levels:[
+  {
+    id:'g10l1', ar:'الكونسول والتعليقات والحسابات', en:'Console, comments, calculations & strings',
+    chapters:'Qureo ch 1-2',
+    learnAr:['console.log هو أمر الطباعة: بيطلّع الناتج في الكونسول.','أي كلام بين علامتي تنصيص بيتطبع زي ما هو، حتى لو جواه أرقام أو رموز.','الأرقام من غير تنصيص بتتحسب، فـ 8 / 2 بيطلع 4.','أي سطر بيبدأ بـ // الكمبيوتر بيتجاهله، وده اسمه تعليق.'],
+    learnEn:['console.log prints a value to the console.','Text inside quotes prints exactly as written, even numbers and symbols.','Numbers without quotes are calculated: 8 / 2 prints 4.','A line starting with // is a comment, and the computer skips it.'],
+    shortAr:'الكود بيتنفذ سطر سطر من فوق لتحت، وكل console.log بيطبع سطر جديد.',
+    shortEn:'Code runs line by line from top to bottom, and every console.log prints a new line.',
+    examAr:'أسئلة الامتحان هنا من نوع «الكود ده هيطبع إيه؟» و«فين الغلطة؟» · يعني تتبّع السطر بالترتيب، مش تحفظ.',
+    examEn:'Expect "what does this print?" and "where is the bug?" items: trace the lines in order.',
+    qs:[
+      {id:'g10l1q1', type:'choice', stem:'الكود ده هيطبع إيه؟', stemEn:'What does this code print?',
+       code:'console.log(8 / 2);\nconsole.log("8 / 2");',
+       opts:['4 then 8 / 2','8 / 2 then 4','4 then 4','The code has an error'], a:0,
+       whyAr:'السطر الأول أرقام فاتحسبت وطلعت 4، والسطر التاني نص بين تنصيص فطبع زي ما هو.',
+       whyEn:'The first line is numbers, so it calculated 4. The second is a quoted string, so it printed as written.'},
+      {id:'g10l1q2', type:'choice', stem:'أي سطر الكمبيوتر بيتجاهله؟', stemEn:'Which line does the computer skip?',
+       code:'// console.log("Hi");\nconsole.log("Bye");',
+       opts:['The line that starts with //','The second line','Both lines run','Both lines are skipped'], a:0,
+       whyAr:'الـ // في أول السطر بتخلي الكمبيوتر يتجاهل السطر كله، والتاني بيتنفذ فبيطبع Bye.',
+       whyEn:'A leading // makes the computer skip that whole line, so only the second line runs.'},
+      {id:'g10l1q3', type:'choice', stem:'الناتج إيه؟', stemEn:'What is the output?',
+       code:'console.log("Code" + "ing");',
+       opts:['Code ing','Codeing','Code + ing','Error, because + does not work with text'], a:1,
+       whyAr:'علامة + بين نصين بتلزقهم في بعض من غير مسافة.',
+       whyEn:'+ between two strings joins them with no space.'},
+      {id:'g10l1q4', type:'choice', stem:'فين الغلطة في السطر ده؟', stemEn:'Where is the bug in this line?',
+       code:'console.log("Hello);',
+       opts:['The closing quote is missing','The ; is missing at the end','No error','console.log is not a valid command'], a:0,
+       whyAr:'علامة التنصيص اتفتحت وماتقفلتش، فالكمبيوتر مش عارف النص بينتهي فين.',
+       whyEn:'The opening quote is never closed, so the computer cannot tell where the text ends.'},
+      {id:'g10l1q5', type:'choice', stem:'الناتج إيه؟', stemEn:'What is the output?',
+       code:'console.log(9 / 3 + 1);',
+       opts:['4','3','9','9 / 3 + 1'], a:0,
+       whyAr:'القسمة بتتحسب الأول (9 / 3 = 3) وبعدها الجمع (3 + 1 = 4).',
+       whyEn:'Division runs first (9 / 3 = 3), then the addition gives 4.'}
+    ]
+  },
+  {
+    id:'g10l2', ar:'المتغيرات', en:'Variables',
+    chapters:'Qureo ch 3-4',
+    learnAr:['المتغير صندوق ليه اسم، بيخزن قيمة، وبنعمله بـ let.','بنستخدم اسم المتغير من غير تنصيص عشان نطلع قيمته.','لو غيّرنا القيمة بعدين، اللي بيتطبع هو آخر قيمة.','الاسم بينطبع بالظبط زي ما هو مكتوب، وده فرق كبير عن قيمته.'],
+    learnEn:['A variable is a named box that keeps a value, created with let.','Use the name without quotes to print its value.','If the value changes later, the newest value is the one printed.','The name in quotes prints the name itself, not the value.'],
+    shortAr:'اسم المتغير من غير تنصيص = القيمة، واسمه بين تنصيص = الاسم.',
+    shortEn:'A name without quotes gives the value; a name in quotes prints the name.',
+    examAr:'الامتحان بيحب يغيّر قيمة المتغير مرتين ويسألك عن الأخيرة، فتابع كل سطر بقيمته.',
+    examEn:'The exam often reassigns a variable and asks for the last value, so track each line.',
+    qs:[
+      {id:'g10l2q1', type:'choice', stem:'الناتج إيه؟', stemEn:'What is the output?',
+       code:'let x = 4;\nx = 9;\nconsole.log(x);',
+       opts:['9','4','13','x'], a:0,
+       whyAr:'القيمة اتغيّرت لـ 9، والطباعة بعد التغيير فبتطلع 9.',
+       whyEn:'The value was replaced with 9 before printing, so 9 prints.'},
+      {id:'g10l2q2', type:'choice', stem:'الكود ده هيطبع إيه بالترتيب؟', stemEn:'What does it print, in order?',
+       code:'let name = "Ali";\nconsole.log("name");\nconsole.log(name);',
+       opts:['name then Ali','Ali then name','Ali then Ali','name then name'], a:0,
+       whyAr:'الأول فيه تنصيص فبيطبع الكلمة نفسها، والتاني من غير تنصيص فبيطبع القيمة.',
+       whyEn:'The quoted one prints the word; the bare one prints the value stored in the variable.'},
+      {id:'g10l2q3', type:'choice', stem:'الناتج إيه؟', stemEn:'What is the output?',
+       code:'let a = 2;\nlet b = a + 3;\nconsole.log(b);',
+       opts:['5','2','3','a + 3'], a:0,
+       whyAr:'b بياخد قيمة a (2) زائد 3، يعني 5.',
+       whyEn:'b takes the value of a (2) plus 3, which is 5.'},
+      {id:'g10l2q4', type:'choice', stem:'إيه اللي يتكتب مكان الفراغ؟', stemEn:'What fills the blank?',
+       code:'___ score = 0;',
+       opts:['let','console.log','if','return'], a:0,
+       whyAr:'let هي الكلمة اللي بتعمل متغير جديد في جافاسكريبت.',
+       whyEn:'let is the keyword that creates a new variable in JavaScript.'},
+      {id:'g10l2q5', type:'choice', stem:'الكود ده فيه مشكلة. إيه هي؟', stemEn:'This code has a problem. What is it?',
+       code:'let age = 15;\nage = 16;\nconsole.log(Age);',
+       opts:['The name is different: Age is not age','A variable cannot change its value','let is missing on the second line','No problem'], a:0,
+       whyAr:'جافاسكريبت حساسة لحالة الحرف، فـ Age حاجة وage حاجة تانية خالص.',
+       whyEn:'JavaScript is case-sensitive: Age and age are two different names.'}
+    ]
+  },
+  {
+    id:'g10l3', ar:'الشروط والقرارات', en:'Conditions: if, if-else, else-if',
+    chapters:'Qureo ch 5-8',
+    learnAr:['if بتخلي الكود ياخد قرار: البلوك اللي بين { } بيتنفذ بس لو الشرط صح.','if-else معناها طريقين: واحد لو الشرط صح، والتاني لو غلط، ومش بيتنفذوا الاتنين.','else-if بتفحص شرط تاني بعد ما الأول يطلع غلط، وأول شرط صح هو اللي بيتنفذ بس.','علامات المقارنة: [[>]] و [[<]] و [[>=]] و [[<=]] و [[===]].'],
+    learnEn:['if makes a decision: the block inside { } runs only when the condition is true.','if-else gives two paths; exactly one of them runs.','else-if checks another condition after the first is false, and only the first true branch runs.','Comparison operators: >, <, >=, <= and ===.'],
+    shortAr:'الشرط بيتقاس مرة واحدة بالترتيب، وأول بلوك صح هو اللي بيتنفذ.',
+    shortEn:'Conditions are checked in order, and the first true block runs.',
+    examAr:'خد بالك من الرقم اللي على الحد بالظبط: [[>=]] 18 معناها 18 جوه، و[[>]] 18 معناها 18 بره.',
+    examEn:'Watch the boundary number: >= 18 includes 18, > 18 does not.',
+    qs:[
+      {id:'g10l3q1', type:'choice', stem:'الكود ده هيطبع إيه؟', stemEn:'What does this code print?',
+       code:'let age = 15;\nif (age >= 18) {\n  console.log("Adult");\n}\nconsole.log("Done");',
+       opts:['Only Done','Only Adult','Adult then Done','Nothing prints'], a:0,
+       whyAr:'15 مش أكبر من أو يساوي 18 فالبلوك ماتنفذش، والسطر اللي بعد الشرط بيتنفذ عادي.',
+       whyEn:'15 is not >= 18, so the block is skipped; the line after it still runs.'},
+      {id:'g10l3q2', type:'choice', stem:'الناتج إيه؟', stemEn:'What is the output?',
+       code:'let age = 15;\nif (age >= 18) {\n  console.log("Adult");\n} else {\n  console.log("Student");\n}',
+       opts:['Student','Adult','Adult then Student','Nothing'], a:0,
+       whyAr:'الشرط غلط فاتنفذ فرع else بس.',
+       whyEn:'The condition is false, so only the else branch runs.'},
+      {id:'g10l3q3', type:'choice', stem:'الناتج إيه؟', stemEn:'What is the output?',
+       code:'let score = 75;\nif (score > 80) {\n  console.log("Excellent");\n} else if (score > 60) {\n  console.log("Good");\n} else {\n  console.log("Weak");\n}',
+       opts:['Good','Excellent','Weak','Excellent then Good'], a:0,
+       whyAr:'75 مش أكبر من 80، لكن أكبر من 60، فأول شرط صح هو التاني وبيتوقف عنده.',
+       whyEn:'75 is not above 80 but is above 60, so the second branch runs and the chain stops.'},
+      {id:'g10l3q4', type:'choice', stem:'إيه اللي يخلي الطالب اللي جايب 50 بالظبط يعدّي؟', stemEn:'What lets a score of exactly 50 pass?',
+       code:'if (score ___ 50) {\n  console.log("Pass");\n}',
+       opts:['>=','>','<','==='], a:0,
+       whyAr:'>= معناها أكبر من أو يساوي، فالـ 50 بتتحسب جوه.',
+       whyEn:'>= means greater than or equal, so 50 counts.'},
+      {id:'g10l3q5', type:'choice', stem:'إيه الغلطة في الشرط ده؟', stemEn:'What is wrong with this condition?',
+       code:'if (x = 5) {\n  console.log("Yes");\n}',
+       opts:['It uses = instead of ===','A variable cannot be compared','else is missing','No error'], a:0,
+       whyAr:'= بتخزن قيمة، والمقارنة بتبقى === (أو ==) وده الفرق اللي بيضيّع درجات كتير.',
+       whyEn:'= assigns a value; comparison needs === (or ==).'},
+    ]
+  },
+  {
+    id:'g10l4', ar:'العوامل المنطقية', en:'Logical operators',
+    chapters:'Qureo ch 9',
+    learnAr:['[[&&]] (و) بترجع true بس لو الشرطين صح.','[[||]] (أو) بترجع true لو واحد على الأقل صح.','[[!]] بتقلب النتيجة: true تبقى false والعكس.','بنستخدمهم عشان نختبر مدى: أكبر من رقم وأصغر من رقم في نفس الشرط.'],
+    learnEn:['&& (AND) is true only when both sides are true.','|| (OR) is true when at least one side is true.','! flips the result.','Use them for ranges: greater than one number and less than another.'],
+    shortAr:'&& محتاجة الاتنين، || بتكفيها واحدة، و! بتقلب.',
+    shortEn:'&& needs both, || needs one, and ! flips.',
+    examAr:'الامتحان بيحط شرط مركّب ويسألك true ولا false، فاحسب كل جزء لوحده الأول.',
+    examEn:'Expect compound conditions asking true or false: evaluate each side first.',
+    qs:[
+      {id:'g10l4q1', type:'choice', stem:'الناتج إيه؟', stemEn:'What is the output?',
+       code:'let age = 16;\nconsole.log(age > 12 && age < 18);',
+       opts:['true','false','16','undefined'], a:0,
+       whyAr:'16 أكبر من 12 (صح) وأصغر من 18 (صح)، فالاتنين صح و&& بتطلع true.',
+       whyEn:'16 is above 12 and below 18, so both sides are true and && gives true.'},
+      {id:'g10l4q2', type:'choice', stem:'الناتج إيه؟', stemEn:'What is the output?',
+       code:'console.log(10 < 5 || 3 > 1);',
+       opts:['true','false','3','10'], a:0,
+       whyAr:'الجزء الأول غلط، لكن التاني صح، و|| بتكفيها واحدة صح.',
+       whyEn:'The first part is false but the second is true, and || needs only one.'},
+      {id:'g10l4q3', type:'choice', stem:'الناتج إيه؟', stemEn:'What is the output?',
+       code:'console.log(!(4 > 2));',
+       opts:['false','true','4','2'], a:0,
+       whyAr:'4 > 2 صح، و! بتقلبها لـ false.',
+       whyEn:'4 > 2 is true, and ! flips it to false.'},
+      {id:'g10l4q4', type:'choice', stem:'أي كود بيطبع OK لو الدرجة بين 50 و100؟', stemEn:'Which code prints OK when the score is between 50 and 100?',
+       code:'',
+       opts:['if (score >= 50 && score <= 100)','if (score >= 50 || score <= 100)','if (score > 50 && score < 100)','if (score >= 50 && score >= 100)'], a:0,
+       whyAr:'المدى محتاج شرطين مع بعض بـ &&، والحدود نفسها (50 و100) جوّه المدى.',
+       whyEn:'A range needs both conditions joined with &&, and the boundary values are included.'},
+      {id:'g10l4q5', type:'choice', stem:'الناتج إيه؟', stemEn:'What is the output?',
+       code:'let a = 5;\nlet b = 9;\nconsole.log(a > 3 && b < 5);',
+       opts:['false','true','5','9'], a:0,
+       whyAr:'a > 3 صح، لكن b < 5 غلط، و&& محتاجة الاتنين صح فالناتج false.',
+       whyEn:'a > 3 is true but b < 5 is false, and && needs both, so false.'}
+    ]
+  },
+  {
+    id:'g10l5', ar:'التكرار والحلقات', en:'The for loop and repetition',
+    chapters:'Qureo ch 10-11',
+    learnAr:['for بتكرر نفس الكود عدد مرات، والعداد بيبدأ من رقم وبيقف عند شرط.','[[i++]] معناها زوّد واحد بعد كل لفة، و[[i += 2]] معناها زوّد اتنين.','الشرط بيتقاس قبل كل لفة، وأول ما يبقى false الحلقة بتقف.','الحلقة اللي مالهاش نهاية بتحصل لما نزوّد بدل ما نقلل (أو العكس).'],
+    learnEn:['for repeats code; the counter starts at a value and stops when the condition turns false.','i++ adds one after each round, i += 2 adds two.','The condition is checked before every round; the first false stops the loop.','An endless loop happens when the counter moves the wrong way.'],
+    shortAr:'عدّ اللفات بنفسك: الشرط بيتقاس مرة زيادة في الآخر وهي اللي بتوقف الحلقة.',
+    shortEn:'Count the rounds yourself: the condition is checked one extra time at the end, and that check stops the loop.',
+    examAr:'أشهر سؤال في الامتحان: «الحلقة هتلف كام مرة؟» أو «إيه آخر قيمة للعداد؟».',
+    examEn:'The classic item: how many rounds, and what is the final value of the counter?',
+    qs:[
+      {id:'g10l5q1', type:'choice', stem:'الناتج إيه؟', stemEn:'What is the output?',
+       code:'for (let i = 1; i <= 3; i++) {\n  console.log(i);\n}',
+       opts:['1 then 2 then 3','1 then 2','0 then 1 then 2','3'], a:0,
+       whyAr:'العداد بيبدأ من 1 وبيقف عند 3 لأن الشرط <=، فبيطبع 1 و2 و3.',
+       whyEn:'It starts at 1 and stops after 3 because the condition is <=, so 1, 2, 3 print.'},
+      {id:'g10l5q2', type:'choice', stem:'الحلقة هتلف كام مرة؟', stemEn:'How many times does the loop run?',
+       code:'for (let i = 0; i < 5; i++) {\n  console.log("Hi");\n}',
+       opts:['5','4','6','0'], a:0,
+       whyAr:'i بياخد 0 و1 و2 و3 و4، ولما يبقى 5 الشرط يبقى غلط، يعني 5 لفات.',
+       whyEn:'i takes 0,1,2,3,4; at 5 the condition fails, so five rounds.'},
+      {id:'g10l5q3', type:'choice', stem:'الناتج إيه؟', stemEn:'What is the output?',
+       code:'let total = 0;\nfor (let i = 1; i <= 4; i++) {\n  total = total + i;\n}\nconsole.log(total);',
+       opts:['10','4','9','15'], a:0,
+       whyAr:'المجموع 1+2+3+4 = 10، والطباعة بعد الحلقة فبتطلع الناتج النهائي.',
+       whyEn:'1+2+3+4 = 10, and the print comes after the loop so it shows the final total.'},
+      {id:'g10l5q4', type:'choice', stem:'الناتج إيه؟', stemEn:'What is the output?',
+       code:'for (let i = 1; i <= 5; i += 2) {\n  console.log(i);\n}',
+       opts:['1 then 3 then 5','1 then 2 then 3 then 4 then 5','2 then 4','1 then 5'], a:0,
+       whyAr:'العداد بيزيد 2 كل لفة، فالقيم 1 و3 و5 بس.',
+       whyEn:'The counter jumps by 2, so only 1, 3 and 5 print.'},
+      {id:'g10l5q5', type:'choice', stem:'إيه المشكلة في الحلقة دي؟', stemEn:'What is wrong with this loop?',
+       code:'for (let i = 1; i <= 3; i--) {\n  console.log(i);\n}',
+       opts:['The counter goes down, so the loop never stops','The condition is the wrong way round','The braces { } are missing','No problem'], a:0,
+       whyAr:'i-- بتنقّص، فـ i بيفضل أصغر من 3 للأبد والشرط مايفشلش: حلقة لا نهائية.',
+       whyEn:'i-- decreases, so i stays <= 3 forever and the loop never stops.'}
+    ]
+  },
+  {
+    id:'g10l6', ar:'الدوال وقيمة الإرجاع', en:'Functions and return',
+    chapters:'Qureo ch 12-14',
+    learnAr:['الدالة بلوك كود ليه اسم، بتكتبه مرة وبتستدعيه كتير.','الباراميترز هي المدخلات اللي الدالة بتاخدها بين الأقواس.','return بترجّع قيمة للي استدعى الدالة، وممكن نطبعها أو نخزنها.','الدالة اللي بترجع قيمة مش بتطبع حاجة لوحدها؛ لازم console.log حوالين الاستدعاء.'],
+    learnEn:['A function is a named block you write once and call many times.','Parameters are the inputs listed in the brackets.','return sends a value back to the caller, to print or store.','A function that returns a value prints nothing on its own; wrap the call in console.log.'],
+    shortAr:'return بترجّع القيمة، والطباعة حاجة تانية خالص.',
+    shortEn:'return hands the value back; printing is a separate step.',
+    examAr:'سؤال متكرر: «الكود ده هيطبع إيه؟» وجوابه أحيانًا «ولا حاجة» لأن القيمة اترجعت ومحدش طبعها.',
+    examEn:'A frequent trap: the answer is sometimes "nothing", because the value was returned but never printed.',
+    qs:[
+      {id:'g10l6q1', type:'choice', stem:'الناتج إيه؟', stemEn:'What is the output?',
+       code:'function sayHi() {\n  console.log("Hi");\n}\nsayHi();\nsayHi();',
+       opts:['Hi then Hi','Hi once','Nothing at all','undefined'], a:0,
+       whyAr:'كل استدعاء بينفذ جسم الدالة، فالاتنين بيطبعوا Hi.',
+       whyEn:'Each call runs the body, so Hi prints twice.'},
+      {id:'g10l6q2', type:'choice', stem:'الناتج إيه؟', stemEn:'What is the output?',
+       code:'function add(a, b) {\n  return a + b;\n}\nconsole.log(add(3, 5));',
+       opts:['8','3 5','35','undefined'], a:0,
+       whyAr:'a = 3 وb = 5، والجمع بيرجع 8 والـ console.log بيطبعها.',
+       whyEn:'a is 3 and b is 5; the sum 8 is returned and printed by console.log.'},
+      {id:'g10l6q3', type:'choice', stem:'الكود ده هيطبع إيه؟', stemEn:'What does this code print?',
+       code:'function double(x) {\n  return x * 2;\n}\ndouble(4);',
+       opts:['Nothing at all','8','4','4 then 8'], a:0,
+       whyAr:'القيمة 8 اترجعت لكن محدش طبعها، فالشاشة فاضية.',
+       whyEn:'8 is returned but nothing prints it, so the screen stays empty.'},
+      {id:'g10l6q4', type:'choice', stem:'إيه اللي يتكتب مكان الفراغ؟', stemEn:'What fills the blank?',
+       code:'function add(a, b) {\n  ___ a + b;\n}',
+       opts:['return','console.log','let','print'], a:0,
+       whyAr:'return هي اللي بترجّع القيمة للي استدعى الدالة.',
+       whyEn:'return is what hands the value back to the caller.'},
+      {id:'g10l6q5', type:'choice', stem:'الناتج إيه؟', stemEn:'What is the output?',
+       code:'console.log(Math.floor(7 / 2));\nconsole.log(Math.round(7 / 2));',
+       opts:['3 then 4','4 then 3','3.5 then 3.5','3 then 3'], a:0,
+       whyAr:'Math.floor بتقطع الكسر (3)، وMath.round بتقرّب لأقرب صحيح (4).',
+       whyEn:'Math.floor cuts the fraction to 3; Math.round rounds to the nearest whole number, 4.'}
+    ]
+  },
+  {
+    id:'g10l7', ar:'أنواع البيانات والتحويل', en:'Data types and conversion',
+    chapters:'Qureo ch 15',
+    learnAr:['الأنواع الأساسية: Number و String و Boolean.','+ مع نص بتلزق، ومع رقمين بتجمع.','typeof بترجع نوع القيمة، وNumber() بتحوّل النص لرقم.','[[===]] بتقارن القيمة والنوع، و[[==]] بتقارن القيمة بعد تحويل النوع.'],
+    learnEn:['The basic types are Number, String and Boolean.','+ joins when a string is involved, and adds when both are numbers.','typeof returns the type; Number() converts text to a number.','=== compares value and type; == compares after converting the type.'],
+    shortAr:'«5» نص و5 رقم، واللي بيفرق بينهم هو التنصيص.',
+    shortEn:'"5" is a string and 5 is a number; the quotes are what separate them.',
+    examAr:'أكتر فخ في الامتحان: «10» + 5 بتبقى 105، لكن «10» - 5 بتبقى 5.',
+    examEn:'The classic trap: "10" + 5 gives 105, while "10" - 5 gives 5.',
+    qs:[
+      {id:'g10l7q1', type:'choice', stem:'الناتج إيه؟', stemEn:'What is the output?',
+       code:'console.log(5 + 5);\nconsole.log("5" + 5);',
+       opts:['10 then 55','55 then 10','10 then 10','55 then 55'], a:0,
+       whyAr:'أول سطر رقمين فجمع، وتاني سطر فيه نص فـ + لزقت.',
+       whyEn:'The first line adds two numbers; the second has a string, so + joins.'},
+      {id:'g10l7q2', type:'choice', stem:'الناتج إيه؟', stemEn:'What is the output?',
+       code:'console.log(typeof "5");',
+       opts:['string','number','boolean','undefined'], a:0,
+       whyAr:'أي حاجة بين تنصيص نوعها string حتى لو شكلها رقم.',
+       whyEn:'Anything in quotes is a string, even when it looks like a number.'},
+      {id:'g10l7q3', type:'choice', stem:'الناتج إيه؟', stemEn:'What is the output?',
+       code:'console.log(Number("7") + 1);',
+       opts:['8','71','"7" + 1','NaN'], a:0,
+       whyAr:'Number بتحوّل النص لرقم 7، وبعدها الجمع بيبقى 8.',
+       whyEn:'Number turns the text into 7, so the addition gives 8.'},
+      {id:'g10l7q4', type:'choice', stem:'الناتج إيه؟', stemEn:'What is the output?',
+       code:'console.log(10 === "10");\nconsole.log(10 == "10");',
+       opts:['false then true','true then true','false then false','true then false'], a:0,
+       whyAr:'=== بتشترط نفس النوع (رقم مقابل نص = false)، و== بتحوّل النوع فتبقى true.',
+       whyEn:'=== requires the same type, so number vs string is false; == converts first, so true.'},
+      {id:'g10l7q5', type:'choice', stem:'الناتج إيه؟', stemEn:'What is the output?',
+       code:'console.log("10" - 5);',
+       opts:['5','105','"10" - 5','NaN'], a:0,
+       whyAr:'الطرح بيحوّل النص لرقم، فـ 10 - 5 = 5، وده عكس + بالظبط.',
+       whyEn:'Subtraction converts the string to a number, so 10 - 5 = 5, the opposite of +.'}
+    ]
+  },
+  {
+    id:'g10l8', ar:'المصفوفات', en:'Arrays',
+    chapters:'Qureo ch 16-17',
+    learnAr:['المصفوفة بتحفظ قايمة قيم بين [ ]، وكل عنصر ليه رقم مكان اسمه الفهرس.','الفهرس بيبدأ من 0، فأول عنصر هو [[arr[0]]].','[[length]] هو عدد العناصر، وآخر عنصر فهرسه [[length - 1]].','لو طلبت عنصر مش موجود بتطلع undefined من غير رسالة خطأ.'],
+    learnEn:['An array keeps a list of values in [ ], and each item has an index.','Indexing starts at 0, so the first item is arr[0].','length is the number of items, and the last index is length - 1.','Asking for a missing index gives undefined, not an error.'],
+    shortAr:'الفهرس من صفر، وآخر عنصر length - 1، والخارج عن المصفوفة undefined.',
+    shortEn:'Index from 0, the last item is length - 1, and anything past it is undefined.',
+    examAr:'الامتحان بيسأل عن العنصر الأخير أو عن فهرس مش موجود، والاتنين بيعتمدوا على length.',
+    examEn:'Expect questions on the last item and on a missing index; both depend on length.',
+    qs:[
+      {id:'g10l8q1', type:'choice', stem:'الناتج إيه؟', stemEn:'What is the output?',
+       code:'let items = ["Pen", "Book", "Bag"];\nconsole.log(items[0]);\nconsole.log(items.length);',
+       opts:['Pen then 3','Book then 3','Pen then 2','Bag then 3'], a:0,
+       whyAr:'items[0] أول عنصر (Pen)، وlength عدد العناصر (3).',
+       whyEn:'items[0] is the first item, and length counts the three items.'},
+      {id:'g10l8q2', type:'choice', stem:'الناتج إيه؟', stemEn:'What is the output?',
+       code:'let words = ["sun", "moon", "star"];\nconsole.log(words[3]);',
+       opts:['undefined','star','sun','Error'], a:0,
+       whyAr:'آخر فهرس موجود 2، فـ 3 مش موجود وبيطلع undefined.',
+       whyEn:'The last valid index is 2, so 3 is missing and gives undefined.'},
+      {id:'g10l8q3', type:'choice', stem:'أي كود بيطبع آخر عنصر في المصفوفة؟', stemEn:'Which code prints the last item of the array?',
+       code:'',
+       opts:['console.log(arr[arr.length - 1]);','console.log(arr[arr.length]);','console.log(arr[1]);','console.log(arr.length);'], a:0,
+       whyAr:'آخر فهرس هو length - 1، وده اللي بيشتغل مع أي عدد عناصر.',
+       whyEn:'The last index is length - 1, which works for any array size.'},
+      {id:'g10l8q4', type:'choice', stem:'الناتج إيه؟', stemEn:'What is the output?',
+       code:'let nums = [2, 4, 6];\nlet total = 0;\nfor (let i = 0; i < nums.length; i++) {\n  total = total + nums[i];\n}\nconsole.log(total);',
+       opts:['12','6','3','24'], a:0,
+       whyAr:'الحلقة بتجمع 2+4+6 = 12، والشرط i < length بيمشي على كل العناصر.',
+       whyEn:'The loop adds 2+4+6 = 12, and i < length visits every item.'},
+      {id:'g10l8q5', type:'choice', stem:'إيه فهرس أول عنصر في المصفوفة؟', stemEn:'What is the index of the first item in an array?',
+       code:'',
+       opts:['0','1','length','-1'], a:0,
+       whyAr:'الفهرسة في جافاسكريبت بتبدأ من 0 مش من 1.',
+       whyEn:'JavaScript arrays are zero-indexed.'}
+    ]
+  },
+  {
+    id:'g10l9', ar:'بناء صفحات الويب', en:'HTML and CSS',
+    chapters:'Qureo ch 18+',
+    learnAr:['HTML هو الهيكل: العناصر والوسوم زي [[<h1>]] و[[<p>]] و[[<img>]].','CSS هو المظهر: الألوان والخطوط والتخطيط.','class في HTML بيتقابل مع . في CSS، وid بيتقابل مع #.','جافاسكريبت هو السلوك: التفاعل والاستجابة للمستخدم.'],
+    learnEn:['HTML is the structure: tags such as <h1>, <p> and <img>.','CSS is the appearance: colours, fonts and layout.','A class in HTML is targeted with . in CSS, and an id with #.','JavaScript is the behaviour: interaction and response to the user.'],
+    shortAr:'HTML هيكل، CSS شكل، جافاسكريبت سلوك.',
+    shortEn:'HTML is structure, CSS is look, JavaScript is behaviour.',
+    examAr:'الامتحان بيسأل «أنهي تقنية مسؤولة عن إيه؟» وبيعرض كود HTML أو CSS صغير تسأل عنه.',
+    examEn:'Expect "which technology does what?" items plus small HTML or CSS snippets.',
+    qs:[
+      {id:'g10l9q1', type:'choice', stem:'أي وسم بيعمل عنوان كبير؟', stemEn:'Which tag makes a main heading?',
+       code:'',
+       opts:['<h1>','<p>','<img>','<br>'], a:0,
+       whyAr:'<h1> هو أكبر عنوان، و<p> فقرة، و<img> صورة، و<br> سطر جديد.',
+       whyEn:'<h1> is the top heading; <p> is a paragraph, <img> an image, <br> a line break.'},
+      {id:'g10l9q2', type:'choice', stem:'مين المسؤول عن شكل الصفحة (الألوان والخطوط)؟', stemEn:'What controls how the page looks (colours and fonts)?',
+       code:'',
+       opts:['CSS','HTML','JavaScript','JSON'], a:0,
+       whyAr:'CSS هي المسؤولة عن المظهر، وHTML عن الهيكل، وجافاسكريبت عن السلوك.',
+       whyEn:'CSS owns appearance, HTML structure and JavaScript behaviour.'},
+      {id:'g10l9q3', type:'choice', stem:'أي كود CSS بيستهدف العناصر اللي عندها class="card"؟', stemEn:'Which CSS targets elements with class="card"?',
+       code:'',
+       opts:['.card { }','#card { }','card { }','<card> { }'], a:0,
+       whyAr:'الكلاس بيتكتب بنقطة قبل الاسم، والـ id بـ #.',
+       whyEn:'A class is written with a dot before the name; an id uses #.'},
+      {id:'g10l9q4', type:'choice', stem:'أي واحدة من دول خاصية CSS؟', stemEn:'Which of these is a CSS property?',
+       code:'',
+       opts:['color','<div>','console.log','let'], a:0,
+       whyAr:'color خاصية لون النص، والباقي وسم HTML وأوامر جافاسكريبت.',
+       whyEn:'color sets text colour; the others are an HTML tag and JavaScript syntax.'},
+      {id:'g10l9q5', type:'choice', stem:'إيه الغلطة في الوسم ده؟', stemEn:'What is wrong with this tag?',
+       code:'<img href="photo.jpg">',
+       opts:['It needs src, not href','No error','It needs <image>','Images cannot be written in HTML'], a:0,
+       whyAr:'الصورة بتاخد مسارها من الخاصية src، والـ href بتاعت الروابط.',
+       whyEn:'An image takes its path from src; href belongs to links.'}
+    ]
+  }
+  ]
+};
+/* ===== Grade 11 data: ministry book, 2nd baccalaureate ===== */
+const G11 = {
+  id:'g11',
+  ar:'تانية بكالوريا',
+  en:'Grade 11 · Programming & AI book',
+  introAr:'المؤكد: منهج الوزارة للصف الثاني بكالوريا في مادة البرمجة والذكاء الاصطناعي 7 فصول و23 درس، والبرمجة والذكاء الاصطناعي مادة تخصص في مسار الهندسة وعلوم الحاسب (بديل الكيمياء). غير مؤكد: مفيش إعلان رسمي إن كيريو هي منصة المادة في تانية بكالوريا، ولا شكل امتحانها منشور · اسألي مدرستك.',
+  introEn:'Confirmed: the ministry book for Grade 11 (2nd baccalaureate) has 7 chapters and 23 lessons, and Programming & AI is a track subject in Engineering & Computer Science (instead of Chemistry). Not confirmed: no official announcement that Qureo is the Grade 11 platform, and no published exam format. Ask the school.',
+  levels:[
+  {
+    id:'g11l1', ar:'تكنولوجيا المعلومات والمجتمع', en:'Information technology and society',
+    chapters:'Book ch 1 · 4 lessons',
+    learnAr:['مراحل تطور تكنولوجيا المعلومات من الحواسيب الأولى للإنترنت والحوسبة السحابية.','إزاي الذكاء الاصطناعي بيشتغل: بيانات ← تدريب ← موديل ← توقع.','الذكاء الاصطناعي في الحياة اليومية والصناعة: التوصيات، المساعدات الصوتية، الصحة، الزراعة.','القضايا الأخلاقية: التحيّز، الخصوصية، المسؤولية، الشفافية.'],
+    learnEn:['The stages of IT: early computers, the internet, cloud and mobile.','How AI works: data, training, model, prediction.','AI in daily life and industry: recommenders, voice assistants, health, agriculture.','Ethical issues: bias, privacy, accountability, transparency.'],
+    shortAr:'الفصل ده بيفهمك من فين جاي الذكاء الاصطناعي، وإيه اللي لازم ناخد بالنا منه.',
+    shortEn:'Where AI comes from and what we must watch out for.',
+    examAr:'الأسئلة هنا بتسأل عن ترتيب مراحل عمل النظام الذكي وعن مشكلة أخلاقية في موقف محدد.',
+    examEn:'Expect questions on the order of how an AI system works, and on the ethical problem in a given situation.',
+    qs:[
+      {id:'g11l1q1', type:'choice', stem:'أي ترتيب بيوصف طريقة عمل نظام ذكاء اصطناعي؟', stemEn:'Which order describes how an AI system works?',
+       code:'',
+       opts:['Collect data, train the model, predict','Predict, collect data, train the model','Train the model, predict, collect data','Collect data, predict, train the model'], a:0,
+       whyAr:'النظام بيبدأ ببيانات، بيتدرب عليها، وبعدها بيستخدم الموديل في التوقع.',
+       whyEn:'It starts with data, trains on it, then uses the model to predict.'},
+      {id:'g11l1q2', type:'tf', stem:'لو بيانات التدريب فيها تحيّز، فقرارات الموديل هتطلع متحيّزة.', stemEn:'If the training data is biased, the model decisions will be biased.',
+       code:'', opts:['True','False'], a:0,
+       whyAr:'الموديل بيتعلم من البيانات اللي شافها، فالتحيّز بينتقل منه للقرار.',
+       whyEn:'A model learns from the data it saw, so bias in the data carries into decisions.'},
+      {id:'g11l1q3', type:'choice', stem:'أي مثال على الذكاء الاصطناعي في الحياة اليومية؟', stemEn:'Which is an example of AI in daily life?',
+       code:'',
+       opts:['Recommending videos on a streaming app','Adding two numbers on a calculator','Opening a file from a folder','Changing the background colour'], a:0,
+       whyAr:'نظام التوصيات بيتعلم من سلوكك ويتوقع اللي يعجبك، وده ذكاء اصطناعي.',
+       whyEn:'A recommender learns from your behaviour and predicts what you will like.'},
+      {id:'g11l1q4', type:'written', stem:'اذكر مشكلتين أخلاقيتين في استخدام الذكاء الاصطناعي، واشرح كل واحدة في سطر.', stemEn:'State two ethical issues in using AI, and explain each in one line.',
+       code:'', opts:[],
+       modelAr:'أي مشكلتين من دول: (1) التحيّز: الموديل بيعطي نتيجة غير عادلة لفئة معينة لأن بياناته كانت متحيّزة. (2) الخصوصية: الأنظمة بتجمع بيانات شخصية كتير، ولازم يكون فيه موافقة وحماية. (3) المسؤولية: مين المسؤول لو النظام غلط؟ (4) الشفافية: صعب على المستخدم يفهم ليه النظام خد القرار.',
+       modelEn:'Any two of: bias, privacy, accountability, transparency, loss of jobs.',
+       whyAr:'المطلوب مشكلة + تفسير قصير، مش تعريف عام.',
+       whyEn:'The mark is for a named issue plus a short explanation.'}
+    ]
+  },
+  {
+    id:'g11l2', ar:'الأمن السيبراني', en:'Cybersecurity',
+    chapters:'Book ch 2 · 3 lessons',
+    learnAr:['التشفير المتماثل بمفتاح واحد مشترك، وغير المتماثل بمفتاحين: عام وخاص.','المصادقة متعددة العوامل: أكتر من عامل من نوع مختلف (كلمة سر + كود على الموبايل).','تصميم أمن الشبكات: الجدار الناري بيفلتر الحركة، والـ DMZ منطقة للسيرفرات المكشوفة.','الاستجابة للحوادث: تحديد ← احتواء ← استئصال ← استعادة ← درس مستفاد.'],
+    learnEn:['Symmetric encryption uses one shared key; asymmetric uses a public and a private key.','Multi-factor authentication combines factors of different types.','Network security design: a firewall filters traffic, and a DMZ holds public-facing servers.','Incident response: identify, contain, eradicate, recover, lessons learned.'],
+    shortAr:'السرية بالتشفير، الهوية بالمصادقة، والشبكة بالتصميم والاستجابة.',
+    shortEn:'Encryption for secrecy, authentication for identity, design and response for the network.',
+    examAr:'الأسئلة بتميّز بين المتماثل وغير المتماثل، وبترتّب خطوات الاستجابة للحادث.',
+    examEn:'Expect questions separating symmetric from asymmetric, and ordering incident response steps.',
+    qs:[
+      {id:'g11l2q1', type:'choice', stem:'التشفير المتماثل معناه إيه؟', stemEn:'What does symmetric encryption mean?',
+       code:'',
+       opts:['The same key encrypts and decrypts','A public key encrypts, a private key decrypts','A new key for every message','No key at all'], a:0,
+       whyAr:'المتماثل = مفتاح واحد مشترك، وغير المتماثل = مفتاحين (عام وخاص).',
+       whyEn:'Symmetric means one shared key; asymmetric uses a public and a private key.'},
+      {id:'g11l2q2', type:'choice', stem:'أي حالة دي مصادقة متعددة العوامل؟', stemEn:'Which case is multi-factor authentication?',
+       code:'',
+       opts:['Password plus a code on the phone','Password plus a security question of the same type','A very long password','Username plus password'], a:0,
+       whyAr:'العوامل لازم تكون من أنواع مختلفة: حاجة تعرفها + حاجة تملكها (الموبايل).',
+       whyEn:'Factors must be different types: something you know plus something you have.'},
+      {id:'g11l2q3', type:'choice', stem:'الجدار الناري (Firewall) بيعمل إيه؟', stemEn:'What does a firewall do?',
+       code:'',
+       opts:['It filters network traffic and allows or blocks connections','It encrypts every file on the device','It takes a daily backup','It speeds up the internet'], a:0,
+       whyAr:'وظيفته الأساسية التحكم في حركة المرور الداخلة والخارجة حسب قواعد.',
+       whyEn:'It controls incoming and outgoing traffic according to rules.'},
+      {id:'g11l2q4', type:'choice', stem:'أول خطوة في الاستجابة لحادث أمني؟', stemEn:'What is the first step in responding to a security incident?',
+       code:'',
+       opts:['Identify the incident and confirm it','Full system recovery','Telling the press','Deleting every file'], a:0,
+       whyAr:'قبل أي إجراء لازم تعرف إن فيه حادث فعلًا وتحدد نطاقه.',
+       whyEn:'Before acting you must confirm an incident happened and scope it.'},
+      {id:'g11l2q5', type:'tf', stem:'الـ DMZ منطقة بتتحط فيها السيرفرات اللي بيوصلها الإنترنت، معزولة عن الشبكة الداخلية.', stemEn:'A DMZ holds internet-facing servers, separated from the internal network.',
+       code:'', opts:['True','False'], a:0,
+       whyAr:'لو السيرفر المكشوف اتاخد، الشبكة الداخلية تفضل محمية.',
+       whyEn:'If an exposed server is compromised, the internal network stays protected.'}
+    ]
+  },
+  {
+    id:'g11l3', ar:'تطبيقات الويب', en:'Web applications',
+    chapters:'Book ch 3 · 3 lessons',
+    learnAr:['البنية العامة: العميل (المتصفح) بيبعت طلب، والسيرفر بيرد، وقاعدة البيانات بتحفظ.','طرق الاتصال: HTTP وطلباته (GET وPOST) وأكواد الحالة زي 200 و404 و500.','JSON صيغة نصية لتبادل البيانات، سهلة للقراءة والتحليل.','الواجهة الأمامية HTML وCSS وJavaScript، والخلفية فيها المنطق وقاعدة البيانات.'],
+    learnEn:['Architecture: the browser client sends a request, the server responds, the database stores.','Communication: HTTP methods such as GET and POST, and status codes like 200, 404 and 500.','JSON is a text format for exchanging data, easy to read and parse.','Front end is HTML, CSS and JavaScript; the back end holds logic and the database.'],
+    shortAr:'طلب من المتصفح، رد من السيرفر، وحفظ في قاعدة البيانات.',
+    shortEn:'A request from the browser, a response from the server, storage in the database.',
+    examAr:'الأسئلة بتسأل عن كود الحالة المناسب، وعن الفرق بين الأمامية والخلفية.',
+    examEn:'Expect the right status code, and front end versus back end.',
+    qs:[
+      {id:'g11l3q1', type:'choice', stem:'كود الحالة 404 معناه إيه؟', stemEn:'What does status code 404 mean?',
+       code:'',
+       opts:['The requested resource is not found','The request succeeded','A server error','Access is forbidden'], a:0,
+       whyAr:'200 نجاح، و404 مش موجود، و500 خطأ في السيرفر، و403 ممنوع.',
+       whyEn:'200 is success, 404 not found, 500 server error, 403 forbidden.'},
+      {id:'g11l3q2', type:'choice', stem:'أي جزء مسؤول عن المنطق وقاعدة البيانات؟', stemEn:'Which part holds the logic and the database?',
+       code:'',
+       opts:['Back end','Front end','The browser','The HTML file'], a:0,
+       whyAr:'الأمامية شكل وتفاعل في المتصفح، والخلفية منطق وحفظ بيانات على السيرفر.',
+       whyEn:'The front end runs in the browser; the back end holds logic and data on the server.'},
+      {id:'g11l3q3', type:'choice', stem:'أي واحد JSON صحيح؟', stemEn:'Which one is valid JSON?',
+       code:'',
+       opts:['{"name": "Ali", "age": 15}','{name: Ali, age: 15}','{"name": Ali; "age": 15}','[name: Ali]'], a:0,
+       whyAr:'JSON بيستخدم علامات تنصيص حوالين المفاتيح والنصوص، وفواصل بين الأزواج.',
+       whyEn:'JSON needs quoted keys and string values, with commas between pairs.'},
+      {id:'g11l3q4', type:'tf', stem:'في تطبيق ويب، المتصفح بيكلم السيرفر مباشرة من غير أي وسيط.', stemEn:'In a web app the browser talks to the server directly.',
+       code:'', opts:['True','False'], a:0,
+       whyAr:'المتصفح بيبعت طلب HTTP للسيرفر، والسيرفر بيرد، وده الاتصال المباشر المقصود.',
+       whyEn:'The browser sends an HTTP request and the server answers.'},
+      {id:'g11l3q5', type:'written', stem:'اشرح الفرق بين الواجهة الأمامية والخلفية بمثال من تطبيق بتستخدمه.', stemEn:'Explain the difference between front end and back end with an example app.',
+       code:'', opts:[],
+       modelAr:'الأمامية هي اللي المستخدم بيشوفه ويتعامل معاه في المتصفح (الشاشة والأزرار والتحقق من الإدخال). الخلفية هي اللي بتشتغل على السيرفر (التحقق النهائي، الصلاحيات، التعامل مع قاعدة البيانات). مثال: في تطبيق توصيل، قايمة المطاعم والشاشة أمامية، وحساب الطلب وتسجيله في قاعدة البيانات خلفية.',
+       modelEn:'Front end is what the user sees and touches; back end runs on the server with logic, permissions and data. Example: a delivery app screen is front end, saving the order is back end.',
+       whyAr:'الدرجة على الفرق + مثال واضح، مش تعريف محفوظ.',
+       whyEn:'Marks are for the distinction plus a clear example.'}
+    ]
+  },
+  {
+    id:'g11l4', ar:'تصميم الويب والوسائط', en:'Web design and media',
+    chapters:'Book ch 4 · 4 lessons',
+    learnAr:['أنواع الوسائط وخصائصها: نص وصورة وصوت وفيديو، وأي صيغة تناسب إيه.','تصميم المعلومات وتجربة المستخدم: التسلسل والتنقل والوضوح قبل الجمال.','تقييم المواقع بمعايير: الدقة، الحداثة، سهولة الاستخدام، إمكانية الوصول.','التحسين التكراري: قياس ← ملاحظات ← تعديل ← قياس تاني.'],
+    learnEn:['Media types and their properties: text, image, audio, video, and which format fits what.','Information design and UX: hierarchy, navigation and clarity before decoration.','Evaluating websites on accuracy, currency, usability and accessibility.','Iterative improvement: measure, collect feedback, change, measure again.'],
+    shortAr:'الموقع بيتقيّم بمعايير مش بالذوق، وبيتحسّن بالتكرار مش مرة واحدة.',
+    shortEn:'A site is judged on criteria, not taste, and improved by iteration.',
+    examAr:'الأسئلة بتختار الصيغة المناسبة للوسيط، وبتحدد معيار التقييم المطلوب في الموقف.',
+    examEn:'Expect the right media format, and the right evaluation criterion for a situation.',
+    qs:[
+      {id:'g11l4q1', type:'choice', stem:'أي صيغة مناسبة لصورة محتاجة خلفية شفافة؟', stemEn:'Which format suits an image that needs a transparent background?',
+       code:'',
+       opts:['PNG','JPG','MP4','TXT'], a:0,
+       whyAr:'PNG بتدعم الشفافية، وJPG بتضغط الصور الفوتوغرافية من غير شفافية.',
+       whyEn:'PNG supports transparency; JPG compresses photos without it.'},
+      {id:'g11l4q2', type:'choice', stem:'صيغة SVG مميزة بإيه؟', stemEn:'What makes SVG special?',
+       code:'',
+       opts:['Vector graphics that scale without losing quality','A compressed video','An audio file','A database'], a:0,
+       whyAr:'SVG وصف رياضي للأشكال، فيكبر على أي شاشة بنفس الحدّة.',
+       whyEn:'SVG describes shapes mathematically, so it scales without losing sharpness.'},
+      {id:'g11l4q3', type:'choice', stem:'الـ Wireframe هو إيه؟', stemEn:'What is a wireframe?',
+       code:'',
+       opts:['A simple layout sketch of the page before designing','The final picture of the site','An intro video file','The users database'], a:0,
+       whyAr:'بنحدد فيه الأماكن والترتيب قبل الألوان والتفاصيل.',
+       whyEn:'It fixes placement and order before colours and detail.'},
+      {id:'g11l4q4', type:'choice', stem:'موقع طبي فيه معلومات قديمة من 2015. أي معيار اتكسر؟', stemEn:'A medical site shows information from 2015. Which criterion fails?',
+       code:'',
+       opts:['Currency, being up to date','Accessibility','Navigation','Loading speed'], a:0,
+       whyAr:'الحداثة (Currency) معناها إن المعلومات محدّثة، وده أهم في المجال الطبي.',
+       whyEn:'Currency means up-to-date information, which matters most in medicine.'},
+      {id:'g11l4q5', type:'tf', stem:'التحسين التكراري معناه تعديل واحد كبير وبعدها الموقع خلص.', stemEn:'Iterative improvement means one big change and the site is finished.',
+       code:'', opts:['True','False'], a:1,
+       whyAr:'التكرار معناه دورات صغيرة: قياس وتعديل وتحسين مستمر بناءً على ملاحظات المستخدمين.',
+       whyEn:'Iteration means repeated small cycles of measuring and improving.'}
+    ]
+  },
+  {
+    id:'g11l5', ar:'جمع البيانات وتنقيتها', en:'Collecting and cleaning data',
+    chapters:'Book ch 5 · 3 lessons',
+    learnAr:['طرق جمع البيانات: استبيان، مستشعرات، سجلات النظام، كشط الويب، واجهات برمجية.','تنقية البيانات: القيم الناقصة، والتكرارات، والقيم الشاذة، وتوحيد الصيغ.','البيانات المفتوحة متاحة للاستخدام، والـ API بترجع بيانات منظمة زي JSON.','البيانات الوحشة بتضلّل الموديل، فالتنقية جزء من الشغل مش زيادة.'],
+    learnEn:['Collection methods: surveys, sensors, system logs, web scraping and APIs.','Cleaning: missing values, duplicates, outliers and consistent formats.','Open data is reusable; an API returns structured data such as JSON.','Bad data misleads a model, so cleaning is part of the work.'],
+    shortAr:'بيانات نضيفة = نتيجة معقولة، وبيانات وحشة = نتيجة مضللة.',
+    shortEn:'Clean data gives sound results; dirty data misleads.',
+    examAr:'الأسئلة بتختار طريقة الجمع المناسبة، وبتحدد خطوة التنقية الصح لقيمة معينة.',
+    examEn:'Expect the right collection method, and the right cleaning step for a value.',
+    qs:[
+      {id:'g11l5q1', type:'choice', stem:'عايزين رأي 500 طالب بسرعة. أنسب طريقة؟', stemEn:'You need 500 students\' opinions quickly. Best method?',
+       code:'',
+       opts:['An online survey','A face-to-face interview with every student','Direct observation','Network logs'], a:0,
+       whyAr:'الاستبيان بيجمع عدد كبير في وقت قصير، والمقابلات بتاخد وقت ومجهود.',
+       whyEn:'A survey collects many responses fast; interviews are slow and costly.'},
+      {id:'g11l5q2', type:'choice', stem:'عمود العمر فيه خلايا فاضية. إيه التصرف الصح في التنقية؟', stemEn:'The age column has empty cells. What is the right cleaning step?',
+       code:'',
+       opts:['Decide: drop the row or fill the value with a justified method','Leave them empty and analyse anyway','Put 0 in every empty cell','Delete the whole column'], a:0,
+       whyAr:'القيم الناقصة بتتعالج بحذف السجل أو تعويضه (متوسط أو وسيط) وده لازم يكون مبرر ومكتوب.',
+       whyEn:'Missing values are handled by dropping the row or a justified imputation.'},
+      {id:'g11l5q3', type:'choice', stem:'نفس الطالب مسجل مرتين في الجدول. ده اسمه إيه؟', stemEn:'The same student appears twice. What is this called?',
+       code:'',
+       opts:['A duplicate that must be removed','An outlier','A missing value','Format standardisation'], a:0,
+       whyAr:'التكرار بيضخّم النتائج، فلازم نشيله قبل أي تحليل.',
+       whyEn:'Duplicates inflate results and must be removed before analysis.'},
+      {id:'g11l5q4', type:'choice', stem:'الـ API بتفيدنا في إيه؟', stemEn:'What does an API give us?',
+       code:'',
+       opts:['Structured data from another service, with no manual copy','It encrypts files','It designs the site interface','It speeds up the internet'], a:0,
+       whyAr:'الـ API بترجع بيانات جاهزة (غالبًا JSON) من خدمة خارجية بطريقة منظمة.',
+       whyEn:'An API returns ready structured data, usually JSON, from another service.'},
+      {id:'g11l5q5', type:'tf', stem:'البيانات المفتوحة متاحة للاستخدام وإعادة النشر، وغالبًا بشرط ذكر المصدر.', stemEn:'Open data is free to use and reshare, usually with attribution.',
+       code:'', opts:['True','False'], a:0,
+       whyAr:'ده معنى «مفتوحة»: متاحة للجميع مع شرط الإسناد أو شروط ترخيص واضحة.',
+       whyEn:'Open means available to all under a licence, often requiring attribution.'}
+    ]
+  },
+  {
+    id:'g11l6', ar:'التحليل والتواصل', en:'Analysis and communication',
+    chapters:'Book ch 6 · 3 lessons',
+    learnAr:['الاستدلال الإحصائي: العينة تمثّل المجتمع، والمتوسط بيتأثر بالقيم الشاذة والوسيط أقل تأثرًا.','تحليل الانحدار وتقييمه: MAE وRMSE أقل = أفضل، وR² أقرب لواحد = تفسير أفضل.','تمثيل البيانات: رسم خطي للزمن، أعمدة للمقارنة، دائري للنسب.','الرسم المضلل بيبالغ في الفرق (محور مش من الصفر، مقياس مقلوب).'],
+    learnEn:['Statistical inference: a sample represents a population; the mean is pulled by outliers, the median less so.','Regression evaluation: lower MAE and RMSE are better, R² nearer 1 is better.','Charts: line for time, bars to compare, pie for parts of a whole.','Misleading charts exaggerate: a cut axis or a flipped scale.'],
+    shortAr:'الرقم لوحده مش نتيجة، ولازم يتقدم برسم صادق.',
+    shortEn:'A number alone is not a finding; present it with an honest chart.',
+    examAr:'الأسئلة بتقارن متوسطين بمقياس خطأ، وبتختار الرسم المناسب للبيانات.',
+    examEn:'Expect comparison of two models by error, and the right chart for the data.',
+    qs:[
+      {id:'g11l6q1', type:'choice', stem:'درجات فيها قيمة شاذة واحدة عالية جدًا. أي مقياس يوصف بيها أحسن؟', stemEn:'Scores include one very high outlier. Which measure describes them better?',
+       code:'',
+       opts:['The median','The mean','The range','The total'], a:0,
+       whyAr:'المتوسط بيتسحب ناحية القيمة الشاذة، والوسيط بيقف في النص.',
+       whyEn:'The mean is pulled by the outlier; the median stays in the middle.'},
+      {id:'g11l6q2', type:'choice', stem:'موديلين: الأول MAE = 2 والثاني MAE = 5. الأفضل؟', stemEn:'Two models: MAE 2 and MAE 5. Which is better?',
+       code:'',
+       opts:['The first, because its error is lower','The second, because the number is bigger','They are the same','MAE is not used for comparison'], a:0,
+       whyAr:'MAE متوسط الخطأ المطلق، فالأقل معناه توقع أقرب للصح.',
+       whyEn:'MAE is mean absolute error, so lower means closer predictions.'},
+      {id:'g11l6q3', type:'choice', stem:'R² قريب من 1 معناه إيه؟', stemEn:'What does R² close to 1 mean?',
+       code:'',
+       opts:['The model explains most of the variation in the data','The model is wrong','The data is incomplete','The error is large'], a:0,
+       whyAr:'R² بيقيس نسبة التغير اللي الموديل قدر يفسره، وكل ما يقرب من 1 يبقى أحسن.',
+       whyEn:'R² is the share of variation the model explains, so nearer 1 is better.'},
+      {id:'g11l6q4', type:'choice', stem:'عايزين نوضّح تطور عدد المستخدمين على مدار سنة. أنسب رسم؟', stemEn:'You want to show users over a year. Best chart?',
+       code:'',
+       opts:['A line chart','A pie chart','A photograph','A table with no numbers'], a:0,
+       whyAr:'الخطي بيوضّح الاتجاه مع الوقت، والدائري للنسب في لحظة واحدة.',
+       whyEn:'A line chart shows a trend over time; a pie shows parts at one moment.'},
+      {id:'g11l6q5', type:'choice', stem:'رسم بياني محور Y فيه بيبدأ من 90 مش من صفر. المشكلة إيه؟', stemEn:'A bar chart starts its Y axis at 90, not 0. What is the problem?',
+       code:'',
+       opts:['It exaggerates the difference and misleads the reader','No problem','It always makes the chart clearer','It reduces the amount of data'], a:0,
+       whyAr:'قطع المحور بيكبّر الفروق الصغيرة ويوهم القارئ بفرق ضخم.',
+       whyEn:'A cut axis magnifies small differences and misleads the reader.'}
+    ]
+  },
+  {
+    id:'g11l7', ar:'التعلم الآلي والذكاء الاصطناعي', en:'Machine learning and AI',
+    chapters:'Book ch 7 · 3 lessons',
+    learnAr:['التعلم تحت الإشراف بيدرب على بيانات فيها الإجابة الصح (labels)، وغير المُشرَف بيكتشف تجمّعات.','بنقسّم البيانات تدريب واختبار، والاختبار مايتدربش عليه عشان النتيجة تبقى صادقة.','الشبكات العصبية طبقات وأوزان، والتعلم العميق شبكة بطبقات كتير.','نماذج اللغة الكبيرة بتتوقع الرمز التالي، وممكن تهرف (Hallucination) بثقة.'],
+    learnEn:['Supervised learning trains on labelled data; unsupervised finds groupings.','Data is split into training and test, and the test set is never trained on.','Neural networks are layers and weights; deep learning uses many layers.','Large language models predict the next token, and can hallucinate confidently.'],
+    shortAr:'الموديل بيتعلم من الأمثلة، ونتيجته على بيانات جديدة هي المقياس الحقيقي.',
+    shortEn:'A model learns from examples, and its score on unseen data is the real measure.',
+    examAr:'الأسئلة بتفرّق بين المُشرَف وغير المُشرَف، وبتفسّر نتيجة عالية على التدريب وضعيفة على الاختبار.',
+    examEn:'Expect supervised versus unsupervised, and a high training score with a poor test score.',
+    qs:[
+      {id:'g11l7q1', type:'choice', stem:'التعلم تحت الإشراف محتاج إيه في البيانات؟', stemEn:'What does supervised learning need in the data?',
+       code:'',
+       opts:['The correct answer (label) for every example','A large number of images only','Data with no labels at all','A chart'], a:0,
+       whyAr:'كلمة «تحت الإشراف» معناها إن فيه إجابة صح بنتعلم عليها.',
+       whyEn:'Supervised means labelled examples with the correct answer.'},
+      {id:'g11l7q2', type:'choice', stem:'موديل دقته 99% على التدريب و60% على الاختبار. إيه اللي حصل؟', stemEn:'A model scores 99% on training and 60% on test. What happened?',
+       code:'',
+       opts:['Overfitting: it memorised the training data','There is too little data','The model was never trained','The test set is wrong'], a:0,
+       whyAr:'حفظ أمثلة التدريب بلا فهم بيخلي الأداء على بيانات جديدة ضعيف.',
+       whyEn:'Memorising the training set without generalising fails on new data.'},
+      {id:'g11l7q3', type:'choice', stem:'التعلم العميق معناه إيه؟', stemEn:'What is deep learning?',
+       code:'',
+       opts:['A neural network with many layers','A program that thinks exactly like a human','A large database','A new programming language'], a:0,
+       whyAr:'«العميق» بيرجع لعدد الطبقات المخفية في الشبكة.',
+       whyEn:'Deep refers to the number of hidden layers.'},
+      {id:'g11l7q4', type:'choice', stem:'نموذج لغة كبير بيعمل إيه في الأساس؟', stemEn:'What does a large language model do at its core?',
+       code:'',
+       opts:['It predicts the next token from patterns it learned','It searches Google and fetches the answer','It stores every book word for word','It translates with no mistakes'], a:0,
+       whyAr:'التوليد كله قايم على توقع التالي، وده سبب إنه ممكن يهرف بثقة.',
+       whyEn:'Generation is next-token prediction, which is why it can hallucinate.'},
+      {id:'g11l7q5', type:'tf', stem:'لازم ندرّب الموديل على بيانات الاختبار عشان نضمن دقة أعلى.', stemEn:'We should train the model on the test data to guarantee higher accuracy.',
+       code:'', opts:['True','False'], a:1,
+       whyAr:'لو دربناه على الاختبار، النتيجة تبقى غير صادقة ومش بتقيس الأداء الحقيقي.',
+       whyEn:'Training on the test set makes the score meaningless.'}
+    ]
+  },
+  {
+    id:'g11l8', ar:'من الكتاب للكود', en:'From the book to the code',
+    chapters:'Practice · HTML/CSS/JS/JSON',
+    learnAr:['HTML للهيكل: العناوين والقوايم والصور.','CSS للمظهر: الكلاس بنقطة والـ [[id]] بـ [[#]].','JavaScript للسلوك: الشروط والتفاعل مع الصفحة.','JSON لتبادل البيانات بين الواجهة والسيرفر.'],
+    learnEn:['HTML for structure: headings, lists, images.','CSS for appearance: . for a class, # for an id.','JavaScript for behaviour: conditions and page interaction.','JSON for exchanging data between the front end and the server.'],
+    shortAr:'كل جزء ليه دور، والامتحان بيسأل مين المسؤول عن إيه.',
+    shortEn:'Each part has a job, and the exam asks which job belongs to which.',
+    examAr:'المرحلة دي تدريب على أسئلة الكود اللي جوه كتاب تانية بكالوريا (فصل تطبيقات الويب وتصميم الويب).',
+    examEn:'Practice for the code items inside the Grade 11 book (web apps and web design chapters).',
+    qs:[
+      {id:'g11l8q1', type:'choice', stem:'أي كود بيعمل قايمة نقط؟', stemEn:'Which code makes a bulleted list?',
+       code:'<ul>\n  <li>HTML</li>\n  <li>CSS</li>\n</ul>',
+       opts:['A bulleted list','A main heading','A table','A link'], a:0,
+       whyAr:'ul قايمة غير مرتبة، وكل li عنصر جواها.',
+       whyEn:'ul is an unordered list and each li is an item.'},
+      {id:'g11l8q2', type:'choice', stem:'أي محدد CSS بيستهدف id="main"؟', stemEn:'Which CSS selector targets id="main"?',
+       code:'',
+       opts:['#main','.main','main()','*main'], a:0,
+       whyAr:'الـ [[id]] بيتستهدف بـ [[#]]، والكلاس بـ [[.]]',
+       whyEn:'An id is targeted with #, a class with .'},
+      {id:'g11l8q3', type:'choice', stem:'الكود ده هيطبع إيه؟', stemEn:'What does this code print?',
+       code:'let x = 3;\nif (x > 2) {\n  console.log("Big");\n} else {\n  console.log("Small");\n}',
+       opts:['Big','Small','3','Nothing at all'], a:0,
+       whyAr:'3 أكبر من 2 فالشرط صح وفرع if بيتنفذ.',
+       whyEn:'3 > 2 is true, so the if branch runs.'},
+      {id:'g11l8q4', type:'choice', stem:'الـ JSON بيستخدم في إيه في تطبيق ويب؟', stemEn:'What is JSON used for in a web app?',
+       code:'{"student": "Marwa", "score": 18}',
+       opts:['Exchanging data between the front end and the server','Styling the page colours','Defining the page structure','Encrypting passwords'], a:0,
+       whyAr:'JSON صيغة نصية منظمة للبيانات، والـ API بترجعها للواجهة.',
+       whyEn:'JSON is structured text for data exchange, often returned by an API.'},
+      {id:'g11l8q5', type:'written', stem:'اكتب في سطرين إزاي HTML وCSS وJavaScript بيتكاملوا في صفحة ويب.', stemEn:'In two lines, explain how HTML, CSS and JavaScript work together on a page.',
+       code:'', opts:[],
+       modelAr:'HTML بيحدد العناصر ومعناها (عنوان، فقرة، زرار)، وCSS بتظبط شكلها (لون، خط، مكان)، وJavaScript بتضيف السلوك (لما المستخدم يدوس الزرار يحصل إيه).',
+       modelEn:'HTML gives the structure and meaning, CSS styles it, and JavaScript adds behaviour such as what happens on a click.',
+       whyAr:'المطلوب دور كل تقنية، مش تعريفات طويلة.',
+       whyEn:'The mark is for each technology\'s role.'}
+    ]
+  }
+  ]
+};
+/* ===== App logic ===== */
+const STAGES = {g10:G10, g11:G11};
+const KEY = 'marwa_qureo_tofas_v1';
+const WA = '201006740560';
+
+let S = load();
+const R = {view:'levels', levelId:null, qi:0};
+let tick = null;
+
+function load(){
+  try{ const raw = localStorage.getItem(KEY); if(raw) return Object.assign({name:'',stage:'g10',ans:{},exam:null}, JSON.parse(raw)); }catch(e){}
+  return {name:'',stage:'g10',ans:{},exam:null};
+}
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
+function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+function ar(s){ return esc(s).replace(/\[\[(.+?)\]\]/g, function(m,inner){ return '<code class="ic">'+inner+'</code>'; }); }
+function isCode(s){ return /[<>=(){}\[\];]/.test(String(s)); }
+function optHtml(s){ const t = esc(s); return isCode(s) ? '<code>'+t+'</code>' : t; }
+function shuffle(a){ for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+function toast(msg){ const t=document.getElementById('toast'); t.textContent=msg; t.classList.add('on'); setTimeout(()=>t.classList.remove('on'),1900); }
+
+function stats(stage){
+  let total=0, done=0, correct=0;
+  stage.levels.forEach(l=>l.qs.forEach(q=>{ total++; const a=S.ans[q.id]; if(a){ done++; if(a.ok) correct++; } }));
+  return {total, done, correct, lessons:stage.levels.length, mastery: total? Math.round(correct/total*100):0};
+}
+function levelStats(l){
+  let done=0, correct=0;
+  l.qs.forEach(q=>{ const a=S.ans[q.id]; if(a){ done++; if(a.ok) correct++; } });
+  return {done, correct, total:l.qs.length};
+}
+function findLevel(st, id){ return st.levels.filter(l=>l.id===id)[0]; }
+function findQ(st, qid){ for(const l of st.levels){ for(const q of l.qs){ if(q.id===qid) return {l,q}; } } return null; }
+
+/* ---------------- views ---------------- */
+function studentCard(){
+  const st = STAGES[S.stage]; const k = stats(st);
+  return '<section class="card student">'
+    + '<label for="nm"><span class="en">Student · write your name</span><span class="ar">الطالب</span></label>'
+    + '<input id="nm" type="text" autocomplete="name" placeholder="اكتب اسمك هنا / Your name" value="'+esc(S.name)+'">'
+    + '<div class="counters">'
+    +   '<div class="counter"><b>'+k.lessons+'</b><span class="cl">LESSONS</span><span class="ca">مراحل</span></div>'
+    +   '<div class="counter"><b>'+k.total+'</b><span class="cl">QUESTIONS</span><span class="ca">أسئلة</span></div>'
+    +   '<div class="counter"><b>'+k.mastery+'%</b><span class="cl">MASTERY</span><span class="ca">إتقان</span></div>'
+    + '</div>'
+    + '<div class="muted" style="margin-top:9px; font-size:.76rem">Progress: <b>'+k.done+'</b> of <b>'+k.total+'</b> questions. Everything saves on the phone.<span class="ar" style="font-size:.73rem">التقدم: '+k.done+' من '+k.total+' سؤال. كل حاجة بتتحفظ على الموبايل لوحدها.</span></div>'
+    + '</section>';
+}
+function seg(){
+  const one = (id, ar, en) => '<button data-act="stage" data-v="'+id+'" class="'+(S.stage===id?'on':'')+'">'+en+'<small>'+ar+'</small></button>';
+  return '<div class="seg">'+one('g10','أولى ثانوي / أولى بكالوريا','Grade 10')+one('g11','تانية بكالوريا','Grade 11')+'</div>';
+}
+function sources(){
+  return '<details class="src"><summary>Sources<span class="ar">مصادر المحتوى</span></summary><ol>'
+    + '<li>TOFAS (SPRIX): <a href="https://tofas.education/en/our-tests" target="_blank" rel="noopener">tofas.education/en/our-tests</a> · an international test of fundamental academic skills; programming is one of its two subjects, offered in several levels.</li>'
+    + '<li>QUREO Japan, its curriculum: <a href="https://qureo.jp/class/course" target="_blank" rel="noopener">qureo.jp/class/course</a> · an intermediate course in JavaScript for junior-high and high-school students.</li>'
+    + '<li>SPRIX: <a href="https://sprix.inc/news/2026/07/21/0721_9_01/" target="_blank" rel="noopener">sprix.inc</a> · partnership with Egypt\'s Ministry of Education, about 1,000,000 Grade 10 students, curriculum includes JavaScript, HTML and CSS, assessed with TOFAS.</li>'
+    + '<li>Qureo Egypt portal: <a href="https://me-portal.qureo.education" target="_blank" rel="noopener">me-portal.qureo.education</a>.</li>'
+    + '<li>Ministry book, Programming and AI, Grade 11 (2nd baccalaureate): <a href="https://egyptianbaccalaureate.blob.core.windows.net/egyptianbaccalaureate/Programming-ArtificialIntelligence-Ar-EB-part1.pdf" target="_blank" rel="noopener">part 1, chapters 1-4</a> and <a href="https://egyptianbaccalaureate.blob.core.windows.net/egyptianbaccalaureate/Programming-ArtificialIntelligence-Ar-EB-part2.pdf" target="_blank" rel="noopener">part 2, chapters 5-7</a>.</li>'
+    + '<li>Published exam instructions, quoting the ministry (20 multiple-choice questions, 40 minutes): <a href="https://www.youm7.com/story/2026/12/14/%D8%AA%D8%B9%D9%84%D9%8A%D9%85%D8%A7%D8%AA-%D8%A3%D8%AF%D8%A7%D8%A1-%D8%B7%D9%84%D8%A7%D8%A8-%D8%A3%D9%88%D9%84%D9%89-%D8%AB%D8%A7%D9%86%D9%88%D9%89-%D8%A7%D9%85%D8%AA%D8%AD%D8%A7%D9%86-%D8%A7%D9%84%D8%A8%D8%B1%D9%85%D8%AC%D8%A9-TOFAS/7654648" target="_blank" rel="noopener">Youm7, 14 Dec 2026</a>.</li>'
+    + '</ol></details>';
+}
+function levelsView(){
+  const st = STAGES[S.stage];
+  let h = studentCard() + seg();
+  h += '<section class="card"><h2><span class="en">Levels: what each one teaches and how it maps to the exam</span><span class="ar">المراحل</span></h2>'
+     + '<div class="lead" style="margin-top:8px">'+esc(st.introEn)+'</div>'
+     + '<div class="ar" style="margin-top:7px">'+ar(st.introAr)+'</div></section>';
+  st.levels.forEach((l,i)=>{
+    const ls = levelStats(l);
+    h += '<button class="lv" data-act="open" data-v="'+l.id+'">'
+      + '<span class="num">'+(i+1)+'</span>'
+      + '<span class="txt"><span class="en">'+esc(l.en)+'</span><span class="ar">'+ar(l.ar)+'</span>'
+      + '<span class="meta"><span class="chip">'+esc(l.chapters)+'</span><span class="chip teal">'+ls.total+' questions</span>'
+      + '<span class="chip grey">answered '+ls.done+'/'+ls.total+'</span></span></span></button>';
+  });
+  h += '<section class="card"><h2><span class="en">Practice exam: 20 questions in 40 minutes</span><span class="ar">امتحان تجريبي</span></h2>'
+     + '<div class="lead" style="margin-top:8px">Same shape as the announced exam, sampled from this app\'s bank for the selected stage.</div>'
+     + '<div class="ar" style="margin-top:6px">نفس شكل الامتحان المعلن: 20 سؤال اختيار من متعدد في 40 دقيقة، والأسئلة مسحوبة من بنك أسئلة التطبيق للمرحلة دي.</div>'
+     + '<button class="btn teal" style="margin-top:11px" data-act="exam-start">Start the practice exam<small>ابدأ الامتحان</small></button>'
+     + (S.exam && S.exam.stage===S.stage && S.exam.end ? '<button class="btn ghost" style="margin-top:8px" data-act="exam-review">Last result<small>آخر نتيجة</small></button>' : '')
+     + '</section>';
+  h += sources();
+  h += '<div class="foot">Eng Marwa Ali · ICT · QUREO / TOFAS<br>Everything saves on the phone, no internet needed<br><span style="direction:rtl; display:block; margin-top:2px">كل حاجة بتتحفظ على الموبايل بدون إنترنت</span></div>';
+  return h;
+}
+
+function levelView(){
+  const st = STAGES[S.stage];
+  const l = findLevel(st, R.levelId);
+  if(!l){ R.view='levels'; return levelsView(); }
+  const q = l.qs[R.qi];
+  const ls = levelStats(l);
+  let h = '<button class="back" data-act="back">← <span>All levels</span><span style="font-size:.72rem; color:var(--muted); margin-inline-start:6px">كل المراحل</span></button>';
+  h += '<section class="card"><h2><span class="en">'+esc(l.en)+'</span><span class="ar">'+ar(l.ar)+'</span></h2>'
+     + '<div class="meta" style="display:flex; gap:5px; margin-top:7px"><span class="chip">'+esc(l.chapters)+'</span><span class="chip teal">answered '+ls.done+'/'+ls.total+'</span></div>'
+     + '<div class="learn" style="margin-top:10px"><b>What you will be able to do</b><span class="ar">هتعلم إيه</span><ul>';
+  l.learnAr.forEach((t,i)=>{ h += '<li>'+(l.learnEn[i]?'<span class="lead2" style="margin-top:0">'+esc(l.learnEn[i])+'</span>':'')+'<span class="ar">'+ar(t)+'</span></li>'; });
+  h += '</ul></div>'
+     + '<div class="short"><b>Lesson in short</b><span class="ar">الدرس في سطر</span><span class="lead2">'+esc(l.shortEn)+'</span><span class="ar">'+ar(l.shortAr)+'</span></div>'
+     + '<div class="exam-note"><b>How it maps to the exam</b><span class="ar">علاقته بالامتحان</span><span class="lead2">'+esc(l.examEn)+'</span><span class="ar">'+ar(l.examAr)+'</span></div>'
+     + '</section>';
+  if(q) h += questionHtml(l, q, R.qi, 'practice');
+  return h;
+}
+
+function tagOf(t){ return t==='choice' ? '<span class="tag choice">CHOICE</span>' : t==='tf' ? '<span class="tag tf">TRUE / FALSE</span>' : '<span class="tag written">WRITTEN</span>'; }
+
+function questionHtml(l, q, i, mode){
+  const rec = mode==='exam' ? (S.exam.ans[q.id]||null) : (S.ans[q.id]||null);
+  const total = mode==='exam' ? S.exam.ids.length : l.qs.length;
+  let h = '<section class="card" style="margin-top:12px">'
+    + '<div class="qhead"><span class="pos">Question '+(i+1)+' of '+total+'<span class="ar" style="font-size:.7rem">سؤال '+(i+1)+' من '+total+'</span></span>'+tagOf(q.type)+'</div>'
+    + '<p class="stem">'+esc(q.stemEn)+'<span class="stem-ar">'+ar(q.stem)+'</span></p>';
+  if(q.code) h += '<pre class="code">'+esc(q.code)+'</pre>';
+  if(q.type==='written'){
+    if(rec){
+      h += '<div class="model"><b class="lbl">Model answer · الإجابة النموذجية</b><span class="lead2" style="margin-top:0">'+esc(q.modelEn)+'</span><span class="ar">'+ar(q.modelAr)+'</span></div>';
+      h += '<div class="selfcheck">'
+        + '<button class="yes" data-act="self" data-q="'+q.id+'" data-v="yes" data-mode="'+mode+'" style="'+(rec.v==='yes'?'outline:2px solid #15803d':'')+'">I matched it<small style="display:block; font-size:.66rem; direction:rtl">جبتها</small></button>'
+        + '<button class="not" data-act="self" data-q="'+q.id+'" data-v="no" data-mode="'+mode+'" style="'+(rec.v==='no'?'outline:2px solid #b91c1c':'')+'">Not yet<small style="display:block; font-size:.66rem; direction:rtl">لسه</small></button>'
+        + '</div>';
+      if(q.whyAr) h += '<div class="muted" style="margin-top:8px; font-size:.78rem">'+esc(q.whyEn||'')+'<span class="ar" style="font-size:.74rem">'+ar(q.whyAr)+'</span></div>';
+    } else {
+      h += '<button class="btn ghost" style="margin-top:11px" data-act="reveal" data-q="'+q.id+'">Show the model answer<small>شوف الإجابة النموذجية</small></button>';
+    }
+    h += '</section>';
+    return h;
+  }
+  h += '<div class="opts">';
+  q.opts.forEach((o,oi)=>{
+    let cls = 'opt';
+    if(rec){ if(oi===q.a) cls += ' right'; else if(oi===rec.v) cls += ' wrong'; }
+    else if(rec===null && false){}
+    h += '<button class="'+cls+'" data-act="pick" data-q="'+q.id+'" data-v="'+oi+'" data-mode="'+mode+'">'
+      + '<span class="k">'+String.fromCharCode(65+oi)+'</span><span>'+optHtml(o)+'</span></button>';
+  });
+  h += '</div>';
+  if(rec){
+    const ok = rec.ok;
+    h += '<div class="verdict '+(ok?'good':'bad')+'"><span class="lbl">'+(ok?'Correct · صح':'Not quite · مش صح')+'</span>'
+      + (ok?'':'Correct answer: <b>'+optHtml(q.opts[q.a])+'</b><br>')
+      + '<span class="lead2" style="margin-top:0">'+esc(q.whyEn)+'</span><span class="ar">'+ar(q.whyAr)+'</span></div>';
+  }
+  h += '</section>';
+  return h;
+}
+
+function barFor(){
+  const bar = document.querySelector('.bar');
+  if(R.view==='levels'){
+    const st = STAGES[S.stage];
+    bar.style.display = 'block';
+    document.getElementById('bar').innerHTML =
+      '<button class="btn" data-act="open" data-v="'+st.levels[0].id+'">Start at level 1<small>ابدأ من أول مرحلة</small></button>';
+    return;
+  }
+  bar.style.display = 'block';
+  if(R.view==='level'){
+    const l = findLevel(STAGES[S.stage], R.levelId);
+    const last = R.qi >= l.qs.length-1;
+    document.getElementById('bar').innerHTML =
+      '<button class="btn ghost" data-act="prev" '+(R.qi===0?'disabled':'')+'>Back<small>السابق</small></button>'
+      + (last
+        ? '<button class="btn teal" data-act="finish-level">Finish now<small>خلصت المرحلة</small></button>'
+        : '<button class="btn" data-act="next">Next<small>التالي</small></button>');
+    return;
+  }
+  if(R.view==='exam'){
+    if(!S.exam){ document.getElementById('bar').innerHTML=''; return; }
+    if(S.exam.end){
+      document.getElementById('bar').innerHTML =
+        '<button class="btn ghost" data-act="back">Levels<small>المراحل</small></button>'
+        + '<button class="btn wa" data-act="wa">Send result<small>ابعت النتيجة</small></button>';
+      return;
+    }
+    document.getElementById('bar').innerHTML =
+      '<button class="btn ghost" data-act="exam-prev" '+(S.exam.i===0?'disabled':'')+'>Back<small>السابق</small></button>'
+      + '<button class="btn" data-act="exam-next">'+(S.exam.i>=S.exam.ids.length-1?'Review<small>راجع</small>':'Next<small>التالي</small>')+'</button>'
+      + '<button class="btn teal" style="flex:.8" data-act="exam-finish">Finish<small>تسليم</small></button>';
+  }
+}
+
+function examView(){
+  if(!S.exam || S.exam.stage!==S.stage){ R.view='levels'; return levelsView(); }
+  const st = STAGES[S.stage];
+  if(S.exam.end) return resultView(st);
+  const qid = S.exam.ids[S.exam.i];
+  const f = findQ(st, qid); if(!f){ R.view='levels'; return levelsView(); }
+  let h = '<button class="back" data-act="back">← <span>Levels</span><span style="font-size:.72rem; color:var(--muted); margin-inline-start:6px">المراحل</span></button>';
+  h += '<div class="timer" id="tm"><span class="lab">Time left<br><span style="direction:rtl; display:block">الوقت الباقي</span></span><span class="t" id="tv">40:00</span></div>';
+  h += '<div class="dots">';
+  S.exam.ids.forEach((id,i)=>{
+    const done = !!S.exam.ans[id];
+    h += '<button class="dot '+(done?'done ':'')+(i===S.exam.i?'now':'')+'" data-act="exam-go" data-v="'+i+'">'+(i+1)+'</button>';
+  });
+  h += '</div>';
+  h += questionHtml(f.l, f.q, S.exam.i, 'exam');
+  return h;
+}
+
+function resultView(st){
+  const e = S.exam;
+  let correct=0; const byL = {};
+  e.ids.forEach((id,idx)=>{
+    const f = findQ(st,id); if(!f) return;
+    const a = e.ans[id]; const ok = a && a.ok;
+    if(ok) correct++;
+    const lid = f.l.id;
+    if(!byL[lid]) byL[lid] = {ar:f.l.ar, en:f.l.en, ok:0, n:0};
+    byL[lid].n++; if(ok) byL[lid].ok++;
+  });
+  const n = e.ids.length; const pct = n? Math.round(correct/n*100):0;
+  let weakest = null;
+  Object.keys(byL).forEach(k=>{ const r = byL[k].ok/byL[k].n; if(!weakest || r<weakest.r) weakest = {r, ar:byL[k].ar, en:byL[k].en}; });
+  let h = '<button class="back" data-act="back">← <span>المراحل</span><span style="font-size:.72rem; color:var(--muted); direction:ltr; margin-inline-start:6px">Levels</span></button>';
+  h += '<section class="card result"><div class="muted" style="font-size:.82rem">Your practice exam result<span class="ar" style="font-size:.74rem">نتيجتك في الامتحان التجريبي</span></div>'
+    + '<div class="score">'+correct+'<small> / '+n+'</small></div>'
+    + '<div class="muted" style="font-size:.86rem">'+pct+'% · '+(pct>=80?'Excellent, ready for the exam':pct>=60?'Good, a little revision left':'Go back to the weak levels')+'<span class="ar" style="font-size:.74rem">'+(pct>=80?'ممتاز، جاهز للامتحان':pct>=60?'كويس، باقي مراجعة بسيطة':'محتاج ترجع للمراحل الضعيفة')+'</span></div>'
+    + '<div class="breakdown">';
+  Object.keys(byL).forEach(k=>{
+    const b = byL[k]; const p = Math.round(b.ok/b.n*100);
+    h += '<div class="bd"><span class="n">'+esc(b.en)+'<span class="ar">'+esc(b.ar)+'</span></span><span class="bar2"><i style="width:'+p+'%"></i></span><span class="p">'+b.ok+'/'+b.n+'</span></div>';
+  });
+  h += '</div>';
+  if(weakest) h += '<div class="exam-note" style="margin-top:12px"><b>Weakest level: '+esc(weakest.en)+'</b><span class="lead2" style="margin-top:4px">Go back to its explanation and questions.</span><span class="ar">أضعف مرحلة عندك: '+ar(weakest.ar)+' · ارجع لشرحها وحل أسئلتها.</span></div>';
+  h += '<div class="muted" style="margin-top:10px; font-size:.76rem">The real exam is 20 questions in 40 minutes on the Qureo platform in school, marked online.<span class="ar" style="font-size:.72rem">الامتحان الحقيقي 20 سؤال في 40 دقيقة على منصة كيريو جوه المدرسة، والتصحيح إلكتروني.</span></div>';
+  h += '</section>';
+  return h;
+}
+
+/* ---------------- render ---------------- */
+function render(){
+  let html = '';
+  if(R.view==='levels') html = levelsView();
+  else if(R.view==='level') html = levelView();
+  else if(R.view==='exam') html = examView();
+  document.getElementById('app').innerHTML = html;
+  barFor();
+  if(R.view==='exam' && S.exam && !S.exam.end) startTick();
+  if(R.view!=='exam') stopTick();
+}
+
+function stopTick(){ if(tick){ clearInterval(tick); tick=null; } }
+function startTick(){
+  stopTick();
+  const update = ()=>{
+    const el = document.getElementById('tv'); if(!el) return stopTick();
+    const left = S.exam.start + 40*60*1000 - Date.now();
+    if(left<=0){ el.textContent='00:00'; finishExam(); return; }
+    const m = Math.floor(left/60000), s = Math.floor(left%60000/1000);
+    el.textContent = String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
+    if(left < 5*60*1000) document.getElementById('tm').classList.add('low');
+  };
+  update();
+  tick = setInterval(update, 1000);
+}
+
+/* ---------------- actions ---------------- */
+function finishExam(){
+  if(!S.exam || S.exam.end) return;
+  S.exam.end = Date.now(); save(); stopTick(); render();
+}
+
+document.addEventListener('input', (ev)=>{
+  if(ev.target && ev.target.id==='nm'){ S.name = ev.target.value; save(); }
+});
+
+document.addEventListener('click', (ev)=>{
+  const el = ev.target.closest('[data-act]'); if(!el) return;
+  const act = el.getAttribute('data-act');
+  const v = el.getAttribute('data-v');
+  const qid = el.getAttribute('data-q');
+  const mode = el.getAttribute('data-mode');
+
+  if(act==='stage'){ S.stage = v; R.view='levels'; save(); render(); window.scrollTo(0,0); return; }
+  if(act==='open'){ R.levelId = v; R.qi = 0; R.view='level'; render(); window.scrollTo(0,0); return; }
+  if(act==='back'){ R.view='levels'; render(); window.scrollTo(0,0); return; }
+  if(act==='prev'){ if(R.qi>0){ R.qi--; render(); window.scrollTo(0,0);} return; }
+  if(act==='next'){
+    const l = findLevel(STAGES[S.stage], R.levelId);
+    if(R.qi < l.qs.length-1){ R.qi++; render(); window.scrollTo(0,0); }
+    return;
+  }
+  if(act==='finish-level'){ R.view='levels'; render(); window.scrollTo(0,0); toast('Level finished · تقدمك اتحفظ'); return; }
+
+  if(act==='pick'){
+    const f = findQ(STAGES[S.stage], qid); if(!f) return;
+    const val = Number(v);
+    const rec = {v:val, ok: val===f.q.a};
+    if(mode==='exam'){ S.exam.ans[qid] = rec; } else { S.ans[qid] = rec; }
+    save(); render(); return;
+  }
+  if(act==='reveal'){
+    const f = findQ(STAGES[S.stage], qid); if(!f) return;
+    S.ans[qid] = {v:'seen', ok:false}; save(); render(); return;
+  }
+  if(act==='self'){
+    const rec = {v:v, ok: v==='yes'};
+    if(mode==='exam'){ S.exam.ans[qid] = rec; } else { S.ans[qid] = rec; }
+    save(); render(); return;
+  }
+
+  if(act==='exam-start'){
+    const st = STAGES[S.stage];
+    const pool = [];
+    st.levels.forEach(l=>l.qs.forEach(q=>pool.push(q.id)));
+    shuffle(pool);
+    const ids = pool.slice(0, Math.min(20, pool.length));
+    S.exam = {stage:S.stage, ids:ids, ans:{}, start:Date.now(), end:0, i:0};
+    save(); R.view='exam'; render(); window.scrollTo(0,0); return;
+  }
+  if(act==='exam-review'){ R.view='exam'; render(); window.scrollTo(0,0); return; }
+  if(act==='exam-go'){ S.exam.i = Number(v); save(); render(); window.scrollTo(0,0); return; }
+  if(act==='exam-prev'){ if(S.exam.i>0){ S.exam.i--; save(); render(); window.scrollTo(0,0);} return; }
+  if(act==='exam-next'){ if(S.exam.i < S.exam.ids.length-1){ S.exam.i++; save(); render(); window.scrollTo(0,0);} else { toast('Check the questions you skipped, then submit'); } return; }
+  if(act==='exam-finish'){ finishExam(); window.scrollTo(0,0); return; }
+
+  if(act==='wa'){
+    const st = STAGES[S.stage];
+    let correct=0; S.exam.ids.forEach(id=>{ const a=S.exam.ans[id]; if(a&&a.ok) correct++; });
+    const nm = (S.name||'').trim() || 'طالب';
+    const txt = 'نتيجة كيريو وتوفاس\n'
+      + 'الاسم: '+nm+'\n'
+      + 'المرحلة: '+st.ar+'\n'
+      + 'الامتحان التجريبي: '+correct+' / '+S.exam.ids.length+'\n'
+      + 'من تطبيق كيريو وتوفاس · Eng Marwa Ali';
+    window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(txt), '_blank');
+    return;
+  }
+});
+
+render();
+</script>
+</body>
+</html>

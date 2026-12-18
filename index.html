@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f172a">
+<title>تطبيقات الترم الأول · Term 1 Apps · Eng Marwa Ali</title>
+<meta name="description" content="تطبيقات تكنولوجيا المعلومات من الصف الرابع الابتدائي إلى الثاني الثانوي: أسئلة كتاب الوزارة والتقييمات وامتحان تدريبي.">
+<style>
+  *,*::before,*::after{box-sizing:border-box}
+  :root{
+    --ink:#0f172a; --muted:#5f6b80; --line:#e4e9f2; --paper:#f2f5fa;
+    --radius:22px;
+  }
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--paper); color:var(--ink);
+    font-family:system-ui,-apple-system,"Segoe UI",Tahoma,"Noto Naskh Arabic",Arial,sans-serif;
+    font-size:16px; line-height:1.5; -webkit-text-size-adjust:100%;
+  }
+  .wrap{max-width:1040px;margin:0 auto;padding:0 14px}
+  a{color:inherit}
+
+  /* bilingual pair - English leads, Arabic sits under it */
+  .bi{display:inline-block;line-height:1.2;vertical-align:middle;max-width:100%}
+  .bi>.en{display:block;font-weight:inherit;direction:ltr;text-align:right}
+  .bi>.ar{display:block;font-size:.74em;font-weight:600;opacity:.68;margin-top:2px}
+  .bi.inl{display:inline}
+  .bi.inl>.ar,.bi.inl>.en{display:inline}
+  .bi.inl>.ar{font-size:.82em;opacity:.7;margin-right:6px}
+
+  /* ================= hero ================= */
+  .hero{
+    position:relative;overflow:hidden;color:#fff;padding:24px 0 22px;
+    background:
+      radial-gradient(760px 340px at 12% -20%, rgba(13,148,136,.60), transparent 62%),
+      radial-gradient(620px 320px at 100% 120%, rgba(59,130,246,.35), transparent 62%),
+      linear-gradient(160deg,#0f172a 0%,#121d33 60%,#0a1120 100%);
+  }
+  .hero::after{
+    content:"";position:absolute;inset:0;pointer-events:none;opacity:.45;
+    background-image:radial-gradient(rgba(255,255,255,.11) 1px, transparent 1px);
+    background-size:20px 20px;
+  }
+  .hero .wrap{position:relative;z-index:1}
+  .brandline{display:inline-flex;align-items:center;gap:8px;font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;color:#99f6e4;font-weight:800}
+  .brandline i{width:8px;height:8px;border-radius:50%;background:#2dd4bf;display:block}
+  .hero h1{margin:8px 0 6px;font-size:clamp(23px,6.4vw,34px);line-height:1.22;font-weight:800;letter-spacing:-.3px}
+  .hero h1 .ar{font-size:.56em;font-weight:700;opacity:.78;margin-top:3px;letter-spacing:0}
+  .hero p{margin:0;color:#c9d5e4;font-size:clamp(13.5px,3.6vw,15px);line-height:1.65;max-width:40em}
+  .hero p .en{display:block;font-size:1em;color:#dfe8f3;margin:0 0 6px;direction:ltr;text-align:right}
+  .hero p .ar{display:block;font-size:.88em;opacity:.72}
+  .jump{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
+  .jump::-webkit-scrollbar{display:none}
+  .jump a{flex:0 0 auto;font-size:12.5px;padding:2px 10px}
+  .jump a{
+    display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:2px 11px;
+    border-radius:999px;text-decoration:none;font-size:13px;font-weight:800;color:#e2e8f0;
+    background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.28);
+  }
+  .jump a .ar{font-size:.8em;opacity:.7;font-weight:600;margin-right:6px}
+  .jump a:active{background:rgba(255,255,255,.20)}
+
+  /* ================= resume ================= */
+  .resume{
+    display:flex;align-items:center;gap:14px;margin:16px 0 0;padding:14px;
+    background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+    box-shadow:0 10px 24px -18px rgba(15,23,42,.55);
+  }
+  .resume[hidden]{display:none}
+  .resume .art{
+    position:relative;flex:0 0 74px;width:74px;height:74px;border-radius:18px;overflow:hidden;
+    display:grid;place-items:center;color:#fff;font-weight:800;font-size:26px;
+    background:linear-gradient(155deg,var(--a,#0d9488),var(--b,#0f766e));
+  }
+  .resume .art::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 30% 20%,rgba(255,255,255,.30),transparent 60%)}
+  .resume .txt{flex:1;min-width:0}
+  .resume .kick{display:block;font-size:12px;font-weight:800;color:#0f766e}
+  .resume .kick .en{display:block;direction:ltr;text-align:right}
+  .resume .kick .ar{display:block;font-size:.88em;font-weight:700;opacity:.65}
+  .resume strong{display:block;font-size:clamp(16px,4.4vw,19px);font-weight:800;line-height:1.3;margin:2px 0 8px}
+  .resume strong .ar{display:block;font-size:.74em;font-weight:700;opacity:.6;margin-top:2px}
+  .resume .acts{display:flex;gap:8px;flex-wrap:wrap}
+
+  /* ================= buttons ================= */
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:6px;
+    min-height:48px;padding:6px 16px;border-radius:14px;text-decoration:none;
+    font-weight:800;font-size:15px;letter-spacing:.01em;border:1.5px solid transparent;
+    transition:transform .14s ease, box-shadow .14s ease, background .14s ease;
+    -webkit-tap-highlight-color:transparent;text-align:center;
+  }
+  .btn:active{transform:scale(.985)}
+  .btn .ar{display:block;font-size:.76em;font-weight:700;opacity:.82;margin-top:2px}
+  .btn.primary{background:var(--a,#0d9488);color:#fff;box-shadow:0 8px 18px -12px rgba(15,23,42,.9)}
+  .btn.primary:hover{background:var(--b,var(--a,#0d9488))}
+  .btn.ghost{background:#fff;color:var(--c,#0f766e);border-color:currentColor}
+  .btn.small{min-height:44px;font-size:13.5px;padding:5px 13px;border-radius:12px}
+  .btn.wide-btn{width:100%}
+
+  /* ================= stage ================= */
+  main{padding:22px 0 6px}
+  .stage{margin:0 0 26px;scroll-margin-top:12px}
+  .stage-head{display:flex;align-items:center;gap:8px;margin:0 0 12px;flex-wrap:wrap}
+  .stage-head h2{margin:0;font-size:clamp(15px,4.1vw,19px);font-weight:800;display:flex;align-items:center;gap:8px;min-width:0;flex:1 1 auto}
+  .stage-head h2::before{content:"";width:6px;height:22px;border-radius:3px;background:var(--c)}
+  .stage-head h2 .ar{font-size:.62em;opacity:.6;font-weight:700;margin-top:2px}
+  .stage-head > span{flex:0 0 auto;white-space:nowrap;font-size:11px;color:var(--muted);font-weight:700;background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px 10px;text-align:center;line-height:1.35}
+  .stage-head > span .bi{background:none;border:0;border-radius:0;padding:0;white-space:normal;font-size:inherit;font-weight:inherit;color:inherit;line-height:1.3;text-align:center}
+  .stage-head span .ar{display:block;font-size:.9em;opacity:.7;margin-top:1px}
+
+  .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  @media(min-width:600px){
+    .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+    .grid > .card.wide{grid-column:1/-1;display:grid;grid-template-columns:230px minmax(0,1fr);align-items:stretch}
+    .grid > .card.wide .cover{aspect-ratio:auto;height:248px;min-height:0}
+    .grid > .card.wide .info{justify-content:center;padding:16px 18px}
+    .grid > .card.wide .acts{max-width:340px}
+  }
+
+  @media(max-width:599px){
+    .grid > .card.orphan{grid-column:1/-1;display:grid;grid-template-columns:126px minmax(0,1fr);align-items:stretch}
+    .grid > .card.orphan .topic{font-size:11px}
+    .grid > .card.orphan .topic .cnt{white-space:normal}
+    .grid > .card.orphan .topic .ar{font-size:.92em;overflow-wrap:anywhere}
+    .grid > .card.orphan .cover{aspect-ratio:auto;height:100%}
+    .grid > .card.orphan .info{justify-content:center}
+  }
+
+  /* ================= card ================= */
+  .card{
+    display:flex;flex-direction:column;background:#fff;border-radius:var(--radius);overflow:hidden;
+    border:1px solid rgba(15,23,42,.07);
+    box-shadow:0 1px 2px rgba(15,23,42,.05),0 10px 22px -18px rgba(15,23,42,.6);
+  }
+  .cover{
+    position:relative;display:block;aspect-ratio:1/1;overflow:hidden;text-decoration:none;
+    background:linear-gradient(155deg,var(--a),var(--b));
+  }
+  .cover svg{display:block;width:100%;height:100%}
+  .card .info{padding:10px 12px 12px;display:flex;flex-direction:column;gap:4px;flex:1}
+  .card h3{margin:0;font-size:clamp(14.5px,3.9vw,16px);font-weight:800;line-height:1.3}
+  .card h3 .ar{font-size:.66em;opacity:.6;font-weight:700;margin-top:2px}
+  .card .topic{margin:0;font-size:11.5px;color:var(--muted);font-weight:600;line-height:1.5}
+  .card .topic .cnt{display:block;white-space:nowrap}
+  .card .topic .en{display:block;direction:ltr;text-align:right}
+  .card .topic .ar{display:block;font-size:.9em;opacity:.75;margin-top:2px}
+  .card .acts{display:flex;flex-direction:column;gap:7px;margin-top:auto;padding-top:8px}
+  .card .acts .btn{width:100%}
+
+  /* ============ grade 4 — special, simplest ============ */
+  .card.g4{grid-column:1/-1}
+  .card.g4 .cover{aspect-ratio:16/10}
+  @media(min-width:600px){ .card.g4 .cover{aspect-ratio:21/8} }
+  .card.g4 .info{padding:16px 16px 18px;gap:10px}
+  .card.g4 h3{font-size:clamp(22px,6.6vw,30px);letter-spacing:-.4px}
+  .card.g4 h3 .ar{font-size:.56em;margin-top:3px}
+  .card.g4 .acts{gap:9px}
+  .card.g4 .acts .btn{min-height:60px;font-size:19px;border-radius:16px}
+  .card.g4 .acts .btn .ar{font-size:.66em}
+  .card.g4 .acts .btn.small{min-height:50px;font-size:15px}
+  @media(min-width:600px){
+    .card.g4{display:grid;grid-template-columns:1.45fr 1fr;align-items:stretch}
+    .card.g4 .cover{aspect-ratio:auto;height:100%;min-height:232px}
+    .card.g4 .info{justify-content:center;padding:18px 20px}
+    .card.g4 .acts{max-width:360px}
+  }
+
+  .stage-primary{--c:#ea580c}
+  .stage-prep{--c:#1d4ed8}
+  .stage-sec{--c:#0f766e}
+
+  .g4{--a:#f59e0b;--b:#ea580c;--c:#c2410c}
+  .g5{--a:#f97316;--b:#dc2626;--c:#c2410c}
+  .g6{--a:#10b981;--b:#047857;--c:#047857}
+  .g7{--a:#06b6d4;--b:#0369a1;--c:#0369a1}
+  .g8{--a:#3b82f6;--b:#1e40af;--c:#1e40af}
+  .g9{--a:#6366f1;--b:#4338ca;--c:#4338ca}
+  .g10{--a:#8b5cf6;--b:#6d28d9;--c:#6d28d9}
+  .g11{--a:#14b8a6;--b:#0f766e;--c:#0f766e}
+  .qre{--a:#123a8f;--b:#0f9d8f;--c:#0f9d8f}
+  .prc{--a:#0f8a7e;--b:#5b4bd6;--c:#0f8a7e}
+
+  footer.site{margin-top:4px;padding:20px 0 32px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px;line-height:1.9;text-align:center}
+  footer.site strong{color:var(--ink);font-weight:800}
+  footer.site .en{display:block;direction:ltr}
+  footer.site .ar{display:block;font-size:.92em;opacity:.7;margin-top:2px}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="brandline"><i></i>Eng Marwa Ali</div>
+    <h1><span class="bi"><span class="en">Term 1 Apps</span><span class="ar">تطبيقات الترم الأول</span></span></h1>
+    <p>
+      <span class="en">Pick your grade and start. Every app has the book questions, the assessments and a practice exam, and it saves your answers on your phone.</span>
+      <span class="ar">اختار صفك وابدأ. كل تطبيق فيه أسئلة كتاب الوزارة والتقييمات وامتحان تدريبي، وإجاباتك بتتحفظ على الموبايل.</span>
+    </p>
+    <nav class="jump" aria-label="Go to a stage">
+      <a href="#primary"><span class="bi inl"><span class="en">Primary</span><span class="ar">ابتدائي</span></span></a>
+      <a href="#prep"><span class="bi inl"><span class="en">Prep</span><span class="ar">إعدادي</span></span></a>
+      <a href="#sec"><span class="bi inl"><span class="en">Secondary</span><span class="ar">ثانوي</span></span></a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <section class="resume" id="resume" hidden>
+    <div class="art" id="resumeArt"><span id="resumeNum"></span></div>
+    <div class="txt">
+      <span class="kick"><span class="en">Pick up where you left off</span><span class="ar">كمّل من حيث ما وقفت</span></span>
+      <strong id="resumeName">—</strong>
+      <div class="acts">
+        <a class="btn primary small" id="resumeBtn" href="#"><span class="bi"><span class="en">Open the app</span><span class="ar">افتح التطبيق</span></span></a>
+        <a class="btn ghost small" id="resumeExam" href="#"><span class="bi"><span class="en">Exam</span><span class="ar">الامتحان</span></span></a>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<main class="wrap">
+
+  <!-- ================= الابتدائي ================= -->
+  <section class="stage stage-primary" id="primary" aria-labelledby="h-primary">
+    <div class="stage-head">
+      <h2 id="h-primary"><span class="bi"><span class="en">Primary</span><span class="ar">المرحلة الابتدائية</span></span></h2>
+      <span><span class="bi"><span class="en">Grades 4 – 6</span><span class="ar">الصفوف ٤ – ٦</span></span></span>
+    </div>
+    <div class="grid">
+
+      <!-- ---- grade 4 : simplest card, biggest words ---- -->
+      <article class="card g4">
+        <a class="cover" href="grade-4.html" data-grade="4" aria-label="الصف الرابع الابتدائي">
+          <svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="252" cy="34" r="52" fill="#fff" fill-opacity=".10" stroke="none"/>
+            <circle cx="52" cy="176" r="44" fill="#fff" fill-opacity=".10" stroke="none"/>
+            <rect x="112" y="62" width="96" height="76" rx="26"/>
+            <circle cx="140" cy="96" r="7" fill="#fff" stroke="none"/>
+            <circle cx="180" cy="96" r="7" fill="#fff" stroke="none"/>
+            <path d="M142 116q18 14 36 0"/>
+            <path d="M160 62V44"/><circle cx="160" cy="38" r="6" fill="#fff" stroke="none"/>
+            <path d="M112 88h-12M208 88h12"/>
+            <path d="M62 58v14M55 65h14"/>
+            <path d="M258 132v12M252 138h12"/>
+            <path d="M84 118v10M79 123h10"/>
+            <circle cx="240" cy="72" r="4" fill="#fff" stroke="none"/>
+            <circle cx="72" cy="96" r="3" fill="#fff" stroke="none"/>
+          </svg>
+        </a>
+        <div class="info">
+          <h3><span class="bi"><span class="en">Grade 4</span><span class="ar">الصف الرابع الابتدائي</span></span></h3>
+          <div class="acts">
+            <a class="btn primary wide-btn" href="grade-4.html" data-grade="4"><span class="bi"><span class="en">Let's start</span><span class="ar">يلا نبدأ</span></span></a>
+            <a class="btn ghost wide-btn small" href="grade-4.html#exam" data-grade="4"><span class="bi"><span class="en">Test yourself</span><span class="ar">امتحن نفسك</span></span></a>
+          </div>
+        </div>
+      </article>
+
+      <!-- ---- grade 5 ---- -->
+      <article class="card g5">
+        <a class="cover" href="grade-5.html" data-grade="5" aria-label="الصف الخامس الابتدائي">
+          <svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="40" cy="30" r="46" fill="#fff" fill-opacity=".10" stroke="none"/>
+            <circle cx="286" cy="182" r="46" fill="#fff" fill-opacity=".10" stroke="none"/>
+            <rect x="86" y="62" width="120" height="76" rx="10"/>
+            <path d="M66 156h160M126 138l4-16h32l4 16"/>
+            <path d="M108 88h34M108 106h22"/>
+            <path d="M228 96a26 26 0 0 1 0 36M248 82a46 46 0 0 1 0 64"/>
+          </svg>
+        </a>
+        <div class="info">
+          <h3><span class="bi"><span class="en">Grade 5</span><span class="ar">الصف الخامس الابتدائي</span></span></h3>
+          <p class="topic"><span class="en">Devices, networks and data safety <span class="cnt">12 lessons</span></span><span class="ar">الأجهزة والشبكات وحماية البيانات <span class="cnt">١٢ درس</span></span></p>
+          <div class="acts">
+            <a class="btn primary" href="grade-5.html" data-grade="5"><span class="bi"><span class="en">Study</span><span class="ar">المذاكرة</span></span></a>
+            <a class="btn ghost small" href="grade-5.html#exam" data-grade="5"><span class="bi"><span class="en">Exam</span><span class="ar">الامتحان</span></span></a>
+          </div>
+        </div>
+      </article>
+
+      <!-- ---- grade 6 ---- -->
+      <article class="card g6">
+        <a class="cover" href="grade-6.html" data-grade="6" aria-label="الصف السادس الابتدائي">
+          <svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="276" cy="36" r="48" fill="#fff" fill-opacity=".10" stroke="none"/>
+            <circle cx="46" cy="176" r="44" fill="#fff" fill-opacity=".10" stroke="none"/>
+            <circle cx="160" cy="64" r="20"/>
+            <circle cx="92" cy="142" r="20"/>
+            <circle cx="228" cy="142" r="20"/>
+            <path d="M148 80l-40 44M172 80l40 44M112 142h96"/>
+            <circle cx="160" cy="64" r="6" fill="#fff" stroke="none"/>
+          </svg>
+        </a>
+        <div class="info">
+          <h3><span class="bi"><span class="en">Grade 6</span><span class="ar">الصف السادس الابتدائي</span></span></h3>
+          <p class="topic"><span class="en">Networks, cloud and digital safety <span class="cnt">12 lessons</span></span><span class="ar">الشبكات والخدمات السحابية والأمان الرقمي <span class="cnt">١٢ درس</span></span></p>
+          <div class="acts">
+            <a class="btn primary" href="grade-6.html" data-grade="6"><span class="bi"><span class="en">Study</span><span class="ar">المذاكرة</span></span></a>
+            <a class="btn ghost small" href="grade-6.html#exam" data-grade="6"><span class="bi"><span class="en">Exam</span><span class="ar">الامتحان</span></span></a>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ================= الإعدادي ================= -->
+  <section class="stage stage-prep" id="prep" aria-labelledby="h-prep">
+    <div class="stage-head">
+      <h2 id="h-prep"><span class="bi"><span class="en">Preparatory</span><span class="ar">المرحلة الإعدادية</span></span></h2>
+      <span><span class="bi"><span class="en">Grades 7 – 9</span><span class="ar">الصفوف ٧ – ٩</span></span></span>
+    </div>
+    <div class="grid">
+
+      <article class="card g7">
+        <a class="cover" href="grade-7.html" data-grade="7" aria-label="الصف الأول الإعدادي">
+          <svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="36" cy="34" r="44" fill="#fff" fill-opacity=".10" stroke="none"/>
+            <circle cx="288" cy="180" r="44" fill="#fff" fill-opacity=".10" stroke="none"/>
+            <path d="M160 166c-34-18-46-58-46-90 26 0 46 12 46 34 0-22 20-34 46-34 0 32-12 72-46 90z"/>
+            <path d="M160 166v-56"/>
+            <path d="M160 132l-18-14M160 116l18-14"/>
+            <circle cx="252" cy="64" r="16"/>
+            <path d="M252 40v-8M252 96v-8M228 64h-8M284 64h-8"/>
+          </svg>
+        </a>
+        <div class="info">
+          <h3><span class="bi"><span class="en">Grade 7</span><span class="ar">الصف الأول الإعدادي</span></span></h3>
+          <p class="topic"><span class="en">Green tech, software and databases <span class="cnt">10 lessons</span></span><span class="ar">التكنولوجيا الخضراء والبرامج وقواعد البيانات <span class="cnt">١٠ دروس</span></span></p>
+          <div class="acts">
+            <a class="btn primary" href="grade-7.html" data-grade="7"><span class="bi"><span class="en">Study</span><span class="ar">المذاكرة</span></span></a>
+            <a class="btn ghost small" href="grade-7.html#exam" data-grade="7"><span class="bi"><span class="en">Exam</span><span class="ar">الامتحان</span></span></a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card g8">
+        <a class="cover" href="grade-8.html" data-grade="8" aria-label="الصف الثاني الإعدادي">
+          <svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="284" cy="38" r="46" fill="#fff" fill-opacity=".10" stroke="none"/>
+            <circle cx="40" cy="174" r="44" fill="#fff" fill-opacity=".10" stroke="none"/>
+            <rect x="76" y="48" width="150" height="108" rx="12"/>
+            <path d="M76 78h150"/>
+            <circle cx="92" cy="63" r="4" fill="#fff" stroke="none"/>
+            <circle cx="106" cy="63" r="4" fill="#fff" stroke="none"/>
+            <rect x="96" y="94" width="44" height="42" rx="6"/>
+            <path d="M156 96h48M156 114h48M156 132h30"/>
+            <path d="M256 62v16M248 70h16"/>
+          </svg>
+        </a>
+        <div class="info">
+          <h3><span class="bi"><span class="en">Grade 8</span><span class="ar">الصف الثاني الإعدادي</span></span></h3>
+          <p class="topic"><span class="en">AI and website design <span class="cnt">8 lessons</span></span><span class="ar">الذكاء الاصطناعي وتصميم المواقع <span class="cnt">٨ دروس</span></span></p>
+          <div class="acts">
+            <a class="btn primary" href="grade-8.html" data-grade="8"><span class="bi"><span class="en">Study</span><span class="ar">المذاكرة</span></span></a>
+            <a class="btn ghost small" href="grade-8.html#exam" data-grade="8"><span class="bi"><span class="en">Exam</span><span class="ar">الامتحان</span></span></a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card g9 orphan">
+        <a class="cover" href="grade-9.html" data-grade="9" aria-label="الصف الثالث الإعدادي">
+          <svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="42" cy="36" r="44" fill="#fff" fill-opacity=".10" stroke="none"/>
+            <circle cx="282" cy="178" r="44" fill="#fff" fill-opacity=".10" stroke="none"/>
+            <path d="M136 56 100 100l36 44"/>
+            <path d="M184 56l36 44-36 44"/>
+            <path d="M172 44l-24 112"/>
+            <circle cx="238" cy="60" r="5" fill="#fff" stroke="none"/>
+            <circle cx="248" cy="84" r="4" fill="#fff" stroke="none"/>
+          </svg>
+        </a>
+        <div class="info">
+          <h3><span class="bi"><span class="en">Grade 9</span><span class="ar">الصف الثالث الإعدادي</span></span></h3>
+          <p class="topic"><span class="en">Computational thinking, Python and AI <span class="cnt">9 lessons</span></span><span class="ar">التفكير الحاسوبي وبايثون والذكاء الاصطناعي <span class="cnt">٩ دروس</span></span></p>
+          <div class="acts">
+            <a class="btn primary" href="grade-9.html" data-grade="9"><span class="bi"><span class="en">Study</span><span class="ar">المذاكرة</span></span></a>
+            <a class="btn ghost small" href="grade-9.html#exam" data-grade="9"><span class="bi"><span class="en">Exam</span><span class="ar">الامتحان</span></span></a>
+            <a class="btn ghost small" href="grade-9.html#models" data-grade="9"><span class="bi"><span class="en">Models</span><span class="ar">النماذج الاسترشادية</span></span></a>
+          </div>
+        </div>
+      </article>
+
+      <!-- ---- practical exam app: prep 1 and prep 2 ---- -->
+      <article class="card orphan wide prc">
+        <a class="cover" href="grade-7-8-practical.html" data-grade="prc" aria-label="امتحان العملي · أولى وتانية إعدادي">
+          <svg viewBox="0 0 200 320" preserveAspectRatio="xMidYMid slice" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="100" cy="92" r="58" fill="#fff" fill-opacity=".12" stroke="none"/>
+            <circle cx="46" cy="262" r="38" fill="#fff" fill-opacity=".08" stroke="none"/>
+            <rect x="48" y="98" width="104" height="76" rx="12"/>
+            <path d="M100 174v22"/>
+            <path d="M80 196h40"/>
+            <path d="M68 136l17 19l33-36" stroke-width="11"/>
+            <path d="M112 232v40l10-9l7 15l9-4l-7-15l13-1z" fill="#fff" fill-opacity=".92" stroke="none"/>
+            <circle cx="56" cy="58" r="6" fill="#fff" stroke="none" opacity=".55"/>
+            <circle cx="146" cy="62" r="5" fill="#fff" stroke="none" opacity=".45"/>
+            <circle cx="60" cy="238" r="5" fill="#fff" stroke="none" opacity=".4"/>
+          </svg>
+        </a>
+        <div class="info">
+          <h3><span class="bi"><span class="en">Practical Exam</span><span class="ar">امتحان العملي · إعدادي</span></span></h3>
+          <p class="topic"><span class="en">Every practical skill of term 1, step by step, then the model paper and a practice exam. <span class="cnt">Grades 7–8</span></span><span class="ar">كل مهارة عملية في ترم أول، خطوة بخطوة، وبعدها النموذج وامتحان تدريبي. <span class="cnt">أولى وتانية إعدادي</span></span></p>
+          <div class="acts">
+            <a class="btn primary" href="grade-7-8-practical.html" data-grade="prc"><span class="bi"><span class="en">Skills</span><span class="ar">المهارات</span></span></a>
+            <a class="btn ghost small" href="grade-7-8-practical.html#exam" data-grade="prc"><span class="bi"><span class="en">Exam</span><span class="ar">الامتحان</span></span></a>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ================= الثانوي ================= -->
+  <section class="stage stage-sec" id="sec" aria-labelledby="h-sec">
+    <div class="stage-head">
+      <h2 id="h-sec"><span class="bi"><span class="en">Secondary</span><span class="ar">المرحلة الثانوية</span></span></h2>
+      <span><span class="bi"><span class="en">Grades 10 – 11</span><span class="ar">الصفوف ١٠ – ١١</span></span></span>
+    </div>
+    <div class="grid">
+
+      <article class="card g10">
+        <a class="cover" href="grade-10.html" data-grade="10" aria-label="الصف الأول الثانوي">
+          <svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="280" cy="40" r="46" fill="#fff" fill-opacity=".10" stroke="none"/>
+            <circle cx="44" cy="172" r="44" fill="#fff" fill-opacity=".10" stroke="none"/>
+            <rect x="80" y="44" width="160" height="96" rx="12"/>
+            <path d="M132 164h56M160 140v24"/>
+            <circle cx="114" cy="76" r="7" fill="#fff" stroke="none"/>
+            <circle cx="160" cy="76" r="7" fill="#fff" stroke="none"/>
+            <circle cx="206" cy="76" r="7" fill="#fff" stroke="none"/>
+            <circle cx="114" cy="110" r="7"/>
+            <circle cx="160" cy="110" r="7"/>
+            <circle cx="206" cy="110" r="7"/>
+          </svg>
+        </a>
+        <div class="info">
+          <h3><span class="bi"><span class="en">Grade 10</span><span class="ar">الصف الأول الثانوي</span></span></h3>
+          <p class="topic"><span class="en">Information, security and number systems <span class="cnt">19 lessons</span></span><span class="ar">المعلومات والأمن الرقمي والأنظمة العددية <span class="cnt">١٩ درس</span></span></p>
+          <div class="acts">
+            <a class="btn primary" href="grade-10.html" data-grade="10"><span class="bi"><span class="en">Study</span><span class="ar">المذاكرة</span></span></a>
+            <a class="btn ghost small" href="grade-10.html#exam" data-grade="10"><span class="bi"><span class="en">Exam</span><span class="ar">الامتحان</span></span></a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card g11">
+        <a class="cover" href="grade-11.html" data-grade="11" aria-label="الصف الثاني الثانوي">
+          <svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="40" cy="34" r="44" fill="#fff" fill-opacity=".10" stroke="none"/>
+            <circle cx="284" cy="180" r="44" fill="#fff" fill-opacity=".10" stroke="none"/>
+            <rect x="126" y="66" width="68" height="68" rx="14"/>
+            <rect x="148" y="88" width="24" height="24" rx="6"/>
+            <path d="M126 88h-18M126 112h-18M194 88h18M194 112h18M148 66V48M172 66V48M148 134v18M172 134v18"/>
+          </svg>
+        </a>
+        <div class="info">
+          <h3><span class="bi"><span class="en">Grade 11</span><span class="ar">الصف الثاني الثانوي</span></span></h3>
+          <p class="topic"><span class="en">AI and web applications <span class="cnt">14 lessons</span></span><span class="ar">الذكاء الاصطناعي وتطبيقات الويب <span class="cnt">١٤ درس</span></span></p>
+          <div class="acts">
+            <a class="btn primary" href="grade-11.html" data-grade="11"><span class="bi"><span class="en">Study</span><span class="ar">المذاكرة</span></span></a>
+            <a class="btn ghost small" href="grade-11.html#exam" data-grade="11"><span class="bi"><span class="en">Exam</span><span class="ar">الامتحان</span></span></a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card orphan wide qre">
+        <a class="cover" href="grade-10-11-qureo.html" data-grade="qreo" aria-label="كيريو وتوفاس · البرمجة">
+          <svg viewBox="0 0 200 320" preserveAspectRatio="xMidYMid slice" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="100" cy="88" r="54" fill="#fff" fill-opacity=".12" stroke="none"/>
+            <circle cx="26" cy="272" r="42" fill="#fff" fill-opacity=".08" stroke="none"/>
+            <path d="M34 104 Q100 88 166 104"/>
+            <path d="M46 132 H154"/>
+            <path d="M64 110 V248"/>
+            <path d="M136 110 V248"/>
+            <path d="M86 168 L68 190 L86 212" stroke-width="7"/>
+            <path d="M114 168 L132 190 L114 212" stroke-width="7"/>
+            <path d="M106 160 L94 220" stroke-width="7"/>
+            <circle cx="40" cy="58" r="6" fill="#fff" stroke="none" opacity=".55"/>
+            <circle cx="162" cy="44" r="5" fill="#fff" stroke="none" opacity=".45"/>
+            <circle cx="152" cy="270" r="6" fill="#fff" stroke="none" opacity=".4"/>
+          </svg>
+        </a>
+        <div class="info">
+          <h3><span class="bi"><span class="en">QUREO / TOFAS</span><span class="ar">كيريو وتوفاس · البرمجة</span></span></h3>
+          <p class="topic"><span class="en">Programming and AI exam for grades 10–11 <span class="cnt">20 questions in 40 minutes</span></span><span class="ar">امتحان البرمجة والذكاء الاصطناعي لأولى وتانية ثانوي <span class="cnt">٢٠ سؤال في ٤٠ دقيقة</span></span></p>
+          <div class="acts">
+            <a class="btn primary" href="grade-10-11-qureo.html" data-grade="qreo"><span class="bi"><span class="en">Study</span><span class="ar">المراحل</span></span></a>
+            <a class="btn ghost small" href="grade-10-11-qureo.html#exam" data-grade="qreo"><span class="bi"><span class="en">Exam</span><span class="ar">الامتحان</span></span></a>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <strong>Eng Marwa Ali</strong><br>
+    <span class="en">ICT · Term 1 · 2026 / 2027</span>
+    <span class="ar">تكنولوجيا المعلومات · الترم الأول 2026 / 2027</span>
+    <span class="en">Every app works on a phone, with no download and no sign-in.</span>
+    <span class="ar">كل تطبيق بيشتغل على الموبايل من غير تحميل أو تسجيل.</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var KEY = 'marwa_hub_last_grade_v1';
+  var G = {
+    4:  {num:'4',  ar:'الصف الرابع الابتدائي',  en:'Grade 4',  a:'#f59e0b', b:'#ea580c'},
+    5:  {num:'5',  ar:'الصف الخامس الابتدائي',  en:'Grade 5',  a:'#f97316', b:'#dc2626'},
+    6:  {num:'6',  ar:'الصف السادس الابتدائي',  en:'Grade 6',  a:'#10b981', b:'#047857'},
+    7:  {num:'7',  ar:'الصف الأول الإعدادي',    en:'Grade 7',  a:'#06b6d4', b:'#0369a1'},
+    8:  {num:'8',  ar:'الصف الثاني الإعدادي',   en:'Grade 8',  a:'#3b82f6', b:'#1e40af'},
+    9:  {num:'9',  ar:'الصف الثالث الإعدادي',   en:'Grade 9',  a:'#6366f1', b:'#4338ca'},
+    10: {num:'10', ar:'الصف الأول الثانوي',     en:'Grade 10', a:'#8b5cf6', b:'#6d28d9'},
+    11: {num:'11', ar:'الصف الثاني الثانوي',    en:'Grade 11', a:'#14b8a6', b:'#0f766e'},
+    qreo:{num:'Q', ar:'كيريو وتوفاس · البرمجة', en:'QUREO / TOFAS', a:'#123a8f', b:'#0f9d8f', href:'grade-10-11-qureo.html', exam:'grade-10-11-qureo.html#exam'},
+    prc:{num:'P', ar:'امتحان العملي · إعدادي', en:'Practical Exam', a:'#0f8a7e', b:'#5b4bd6', href:'grade-7-8-practical.html', exam:'grade-7-8-practical.html#exam'}
+  };
+
+  function save(g){ try{ localStorage.setItem(KEY, String(g)); }catch(e){} }
+  function load(){ try{ var v = localStorage.getItem(KEY); if(!v) return 0; if(G[v]) return v; var n = parseInt(v,10); return G[n] ? n : 0; }catch(e){ return 0; } }
+
+  var links = document.querySelectorAll('[data-grade]');
+  for (var i=0; i<links.length; i++){
+    links[i].addEventListener('click', function(){ save(this.getAttribute('data-grade')); });
+  }
+
+  var last = load();
+  if (!last) return;
+  var card = document.getElementById('resume');
+  if (!card) return;
+  document.getElementById('resumeNum').textContent = G[last].num;
+  document.getElementById('resumeName').innerHTML =
+    '<span class="bi"><span class="en">' + G[last].en + '</span><span class="ar">' + G[last].ar + '</span></span>';
+  var art = document.getElementById('resumeArt');
+  art.style.setProperty('--a', G[last].a);
+  art.style.setProperty('--b', G[last].b);
+  document.getElementById('resumeBtn').href = G[last].href || ('grade-' + last + '.html');
+  document.getElementById('resumeExam').href = G[last].exam || ('grade-' + last + '.html#exam');
+  card.hidden = false;
+})();
+</script>
+
+</body>
+</html>
