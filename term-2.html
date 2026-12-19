@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f172a">
+<title>الترم الثاني · Term 2 · Eng Marwa Ali</title>
+<meta name="description" content="الترم الثاني من تطبيقات تكنولوجيا المعلومات — قريبًا. Term 2 apps are coming soon.">
+<style>
+  *,*::before,*::after{box-sizing:border-box}
+  :root{
+    --ink:#0f172a; --muted:#5f6b80; --line:#e4e9f2; --paper:#f2f5fa;
+    --teal:#0d9488; --teal2:#0f766e; --radius:22px;
+  }
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--paper); color:var(--ink);
+    font-family:system-ui,-apple-system,"Segoe UI",Tahoma,"Noto Naskh Arabic",Arial,sans-serif;
+    font-size:16px; line-height:1.55; -webkit-text-size-adjust:100%;
+  }
+  .wrap{max-width:760px;margin:0 auto;padding:0 14px}
+  a{color:inherit}
+  .en{display:block;direction:ltr;text-align:right}
+  .ar{display:block}
+  .muted{color:var(--muted);font-size:13.5px;line-height:1.7}
+  .muted .en{font-size:.98em}
+
+  /* ============ buttons ============ */
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    min-height:50px;padding:8px 18px;border-radius:14px;text-decoration:none;
+    font-weight:800;font-size:15px;border:1.5px solid transparent;background:var(--teal);color:#fff;
+    text-align:center;-webkit-tap-highlight-color:transparent;font-family:inherit;cursor:pointer;
+    transition:transform .14s ease,background .14s ease;
+  }
+  .btn:active{transform:scale(.985)}
+  .btn .ar{display:block;font-size:.78em;font-weight:700;opacity:.86;margin-top:2px}
+  .btn.ghost{background:#fff;color:var(--teal2);border-color:#bfe3dd}
+  .btn.grey{background:#eef1f4;color:#26313d}
+  .btn.wide{width:100%}
+  .btn.small{min-height:44px;font-size:13.5px;padding:6px 14px;border-radius:12px}
+  .btn.dis{background:#eceff3;color:#8b93a1;border-color:#e2e7ee;cursor:default;box-shadow:none}
+
+  /* ============ term switcher ============ */
+  .terms{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0 0}
+  .terms .t{
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    min-height:58px;padding:8px;border-radius:16px;text-decoration:none;text-align:center;
+    border:1.5px solid rgba(255,255,255,.30);background:rgba(255,255,255,.08);color:#e8eef6;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .terms .t .en{font-size:14.5px;font-weight:800;letter-spacing:.01em;text-align:center}
+  .terms .t .ar{font-size:11.5px;font-weight:700;opacity:.72;margin-top:1px}
+  .terms .t.on{background:linear-gradient(160deg,#2dd4bf,#0d9488);border-color:transparent;color:#06302b;box-shadow:0 12px 26px -18px #2dd4bf}
+  .terms .t.on .ar{opacity:.8}
+  .terms .t.soon{border-style:dashed}
+  .terms .badge{display:inline-block;margin-top:4px;font-size:10.5px;font-weight:800;letter-spacing:.02em;
+    background:#fde68a;color:#7c2d12;border-radius:999px;padding:2px 8px;line-height:1.5}
+  .terms.slim{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:10px 0 0}
+  .terms.slim .t{min-height:0;flex-direction:row;gap:6px;padding:6px 11px;border-radius:999px;
+    border-color:rgba(255,255,255,.34);background:rgba(255,255,255,.14);color:#fff;white-space:nowrap}
+  .terms.slim .t .en{display:inline;font-size:12.5px;font-weight:800;direction:ltr;text-align:center}
+  .terms.slim .t .ar{display:inline;font-size:12px;margin-top:0;opacity:.82}
+  .terms.slim .t.on{background:#fff;color:#0f766e;border-color:#fff;box-shadow:none}
+  .terms.slim .t.on .ar{opacity:.72}
+  .terms.slim .badge{margin-top:0;font-size:9.5px;padding:1px 6px}
+
+  /* ============ hero ============ */
+  .hero{
+    position:relative;overflow:hidden;color:#fff;padding:24px 0 24px;
+    background:
+      radial-gradient(760px 340px at 12% -20%, rgba(13,148,136,.60), transparent 62%),
+      radial-gradient(620px 320px at 100% 120%, rgba(59,130,246,.35), transparent 62%),
+      linear-gradient(160deg,#0f172a 0%,#121d33 60%,#0a1120 100%);
+  }
+  .hero::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.45;
+    background-image:radial-gradient(rgba(255,255,255,.11) 1px, transparent 1px);background-size:20px 20px}
+  .hero .wrap{position:relative;z-index:1}
+  .brandline{display:inline-flex;align-items:center;gap:8px;font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;color:#99f6e4;font-weight:800}
+  .brandline i{width:8px;height:8px;border-radius:50%;background:#2dd4bf;display:block}
+  .hero h1{margin:8px 0 6px;font-size:clamp(23px,6.4vw,34px);line-height:1.22;font-weight:800;letter-spacing:-.3px}
+  .hero h1 .ar{font-size:.56em;font-weight:700;opacity:.78;margin-top:3px;letter-spacing:0}
+  .hero p{margin:0;color:#c9d5e4;font-size:clamp(13.5px,3.6vw,15px);line-height:1.65}
+  .hero p .en{color:#dfe8f3;margin:0 0 6px}
+  .hero p .ar{font-size:.9em;opacity:.74}
+
+  /* ============ top bar (grade shell) ============ */
+  .top{background:linear-gradient(135deg,#0f766e,#0d9488 55%,#0e7490);color:#fff;padding:18px 0 16px;margin-bottom:14px}
+  .top h1{margin:0;font-size:20px;line-height:1.25;font-weight:800;letter-spacing:-.2px}
+  .top p{margin:6px 0 0;font-size:13px;opacity:.9}
+  .top .back{display:inline-block;margin-bottom:10px;background:rgba(255,255,255,.16);color:#fff;
+    border:0;border-radius:999px;padding:7px 13px;font-size:13px;font-weight:700;font-family:inherit;cursor:pointer}
+  .top .brand{font-size:11px;letter-spacing:.16em;text-transform:uppercase;opacity:.75;font-weight:800;margin:0 0 4px}
+
+  /* ============ cards ============ */
+  main{padding:16px 0 30px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin:0 0 12px;
+    box-shadow:0 1px 2px rgba(15,23,42,.05),0 10px 22px -20px rgba(15,23,42,.6)}
+  .card h2{margin:0 0 8px;font-size:18px;font-weight:800;letter-spacing:-.2px;line-height:1.35}
+  .card h2 .ar{font-size:.72em;font-weight:700;opacity:.62;margin-top:2px}
+  .card h3{margin:0 0 6px;font-size:15.5px;font-weight:800}
+  .card p{margin:0 0 10px}
+  .card p:last-child{margin-bottom:0}
+  .pill{display:inline-block;font-size:11px;font-weight:800;padding:3px 9px;border-radius:999px;background:#e6f4f1;color:#0f766e;letter-spacing:.02em}
+  .pill.amber{background:#fef3c7;color:#92400e}
+  .pill.grey{background:#eef1f4;color:#4b5563}
+
+  /* ============ coming soon ============ */
+  .soon-art{display:flex;justify-content:center;margin:2px 0 14px}
+  .soon-art svg{width:100%;max-width:260px;height:auto}
+  .will{margin:0 0 12px;padding:0;list-style:none}
+  .will li{position:relative;padding:0 26px 0 0;margin:0 0 9px;font-size:14.5px;line-height:1.6}
+  .will li::before{content:"";position:absolute;right:0;top:6px;width:16px;height:16px;border-radius:50%;
+    background:#d7f5ee;box-shadow:inset 0 0 0 3px #0d9488}
+  .will li .en{font-size:13px;color:var(--muted);margin-top:1px}
+  .when{margin:14px 0 0;padding:12px 14px;border-radius:14px;background:#f0fdfa;border:1px solid #c6f0e6;
+    font-size:14px;line-height:1.6;color:#134e4a}
+  .when .en{font-size:12.5px;opacity:.8;margin-top:3px}
+
+  /* ============ preview ============ */
+  .pv-banner{background:#0f172a;color:#e2e8f0;border-radius:18px;padding:13px 15px;margin:0 0 14px;font-size:13px;line-height:1.65}
+  .pv-banner b{color:#5eead4;font-weight:800}
+  .pv-banner .ar{font-size:.95em;opacity:.85;margin-top:3px}
+  .stage-head{display:flex;align-items:center;gap:8px;margin:18px 0 10px}
+  .stage-head h2{margin:0;font-size:16px;font-weight:800;display:flex;align-items:center;gap:8px}
+  .stage-head h2::before{content:"";width:5px;height:20px;border-radius:3px;background:var(--c,#0d9488)}
+  .stage-head h2 .ar{font-size:.7em;opacity:.6;font-weight:700;margin-top:2px}
+  .stage-head > span{margin-right:auto;font-size:10.5px;color:var(--muted);font-weight:800;background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px 9px}
+
+  .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  @media(min-width:600px){ .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px} }
+  @media(max-width:480px){ .grid{grid-template-columns:1fr;gap:12px} }
+
+  .gcard{display:flex;flex-direction:column;background:#fff;border:1px solid rgba(15,23,42,.07);border-radius:18px;overflow:hidden;
+    box-shadow:0 1px 2px rgba(15,23,42,.05),0 10px 22px -18px rgba(15,23,42,.6)}
+  .gcard .cv{display:flex;align-items:center;gap:11px;padding:14px;color:#fff;min-height:82px;
+    background:linear-gradient(150deg,var(--a),var(--b));position:relative;overflow:hidden}
+  .gcard .cv::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 26% 16%,rgba(255,255,255,.26),transparent 62%)}
+  .gcard .cv b{position:relative;font-size:27px;font-weight:800;line-height:1;min-width:44px;text-align:center}
+  .gcard .cv .nm{position:relative;font-size:14px;font-weight:800;line-height:1.35}
+  .gcard .cv .nm span{display:block;font-size:11.5px;font-weight:700;opacity:.8;margin-top:2px}
+  .gcard .info{padding:11px 13px 13px;display:flex;flex-direction:column;gap:7px;flex:1}
+  .gcard .topic{margin:0;font-size:12.5px;color:var(--muted);font-weight:600;line-height:1.55}
+  .gcard .topic .ar{font-size:.95em;opacity:.85;margin-top:2px}
+  .gcard .acts{display:flex;gap:7px;margin-top:auto;padding-top:4px}
+  .gcard .acts .btn{flex:1 1 0;min-height:42px;font-size:12.5px;padding:5px 8px;border-radius:11px}
+  @media(max-width:480px){ .gcard .acts .btn{min-height:46px;font-size:13.5px} }
+
+  .stat{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center;margin:2px 0 10px}
+  .stat div{background:#f8fafb;border:1px solid var(--line);border-radius:12px;padding:10px 6px}
+  .stat b{display:block;font-size:19px;line-height:1.2}
+  .stat span{font-size:10.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+  .bar{height:9px;background:#e9edf1;border-radius:999px;overflow:hidden}
+  .bar>i{display:block;height:100%;background:linear-gradient(90deg,#0d9488,#22c55e);border-radius:999px;transition:width .35s}
+
+  .unit-head{margin:16px 0 8px;font-size:13px;font-weight:800;color:#334155;letter-spacing:.01em}
+  .unit-head:first-child{margin-top:0}
+  .empty{border:1.5px dashed #cfd8e3;border-radius:14px;padding:16px 14px;text-align:center;background:#fbfcfe}
+  .empty b{display:block;font-size:14.5px;font-weight:800;margin-bottom:4px}
+  .empty span{display:block;font-size:12.5px;color:var(--muted);line-height:1.6}
+  .empty code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;direction:ltr;
+    display:inline-block;background:#eef2f7;border:1px solid #e2e8f0;border-radius:6px;padding:1px 5px;margin:2px 0}
+  .lessonrow{display:flex;align-items:center;gap:11px;padding:11px 2px;border-bottom:1px solid var(--line);text-decoration:none;color:inherit}
+  .lessonrow:last-child{border-bottom:0}
+  .lessonrow .num{flex:0 0 40px;height:40px;border-radius:12px;background:#e6f4f1;color:#0f766e;display:grid;place-items:center;font-weight:800;font-size:13px}
+  .lessonrow .t{font-size:14.5px;font-weight:700;line-height:1.35}
+  .lessonrow .s{font-size:11.5px;color:var(--muted);margin-top:2px}
+  .lessonrow .go{margin-right:auto;color:#94a3b8;font-size:18px;line-height:1}
+
+  .linkbox{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+  .linkbox input{flex:1 1 220px;min-width:0;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11.5px;
+    padding:10px 11px;border:1px solid var(--line);border-radius:11px;background:#f8fafb;color:#334155;direction:ltr}
+
+  footer.site{margin-top:10px;padding:18px 0 26px;border-top:1px solid var(--line);color:var(--muted);font-size:12px;line-height:1.85;text-align:center}
+  footer.site strong{color:var(--ink);font-weight:800}
+  footer.site .en{direction:ltr}
+
+  .home-fab{position:fixed;left:10px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:90;
+    display:inline-flex;align-items:center;gap:7px;padding:6px 10px 6px 8px;border-radius:999px;
+    background:#fff;color:#0f766e;border:1.5px solid #cfe6e1;box-shadow:0 6px 18px rgba(16,24,40,.18);
+    text-decoration:none;font-family:inherit;line-height:1;-webkit-tap-highlight-color:transparent}
+  .home-fab svg{width:15px;height:15px;flex:0 0 auto;stroke:#0f766e;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+  .home-fab .ar{display:block;font-size:12px;font-weight:800;letter-spacing:0}
+  .home-fab .en{display:block;font-size:8.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:#6b7280;margin-top:3px}
+  @media print{.home-fab{display:none}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+
+<script>
+/* ==========================================================================
+   Eng Marwa Ali - Term 2
+   --------------------------------------------------------------------------
+   الطلبة بيفتحوا الصفحة دي ويلاقوا "قريبًا" بس.
+   النسخة الحقيقية بتفتح بمفتاح في اللينك:  term-2.html?key=...
+   المفتاح مكانه هنا وبس - غيّري السطر اللي تحت وهيتبقى هو المفتاح الجديد.
+   ========================================================================== */
+var PREVIEW_KEY = "t2-855a506ef4f45e8bd9a9dd25";
+
+/* ==========================================================================
+   TERM 2 CONTENT - المحتوى
+   --------------------------------------------------------------------------
+   كل صف ليه نفس الشكل:
+     units: [ { title, titleAr, lessons: [ { id, no, title, titleAr, questions: [] } ] } ]
+     weeks: [ { n, title, items: [] } ]
+     exam:  [ { ... question objects, same shape as term 1 } ]
+   كل اللي محتاج يتضاف بعد كده هو المحتوى هنا. الشاشات بتبني نفسها.
+   ========================================================================== */
+var TERM2 = {
+  "4":  { units: [], weeks: [], exam: [] },
+  "5":  { units: [], weeks: [], exam: [] },
+  "6":  { units: [], weeks: [], exam: [] },
+  "7":  { units: [], weeks: [], exam: [] },
+  "8":  { units: [], weeks: [], exam: [] },
+  "9":  { units: [], weeks: [], exam: [] },
+  "10": { units: [], weeks: [], exam: [] },
+  "11": { units: [], weeks: [], exam: [] },
+  "prc":  { units: [], weeks: [], exam: [] },
+  "qreo": { units: [], weeks: [], exam: [] }
+};
+
+var GRADES = [
+  { id:"4",  stage:"primary", num:"4",  en:"Grade 4",       ar:"الصف الرابع الابتدائي",  a:"#f59e0b", b:"#ea580c" },
+  { id:"5",  stage:"primary", num:"5",  en:"Grade 5",       ar:"الصف الخامس الابتدائي",  a:"#f97316", b:"#dc2626" },
+  { id:"6",  stage:"primary", num:"6",  en:"Grade 6",       ar:"الصف السادس الابتدائي",  a:"#10b981", b:"#047857" },
+  { id:"7",  stage:"prep",    num:"7",  en:"Grade 7",       ar:"الصف الأول الإعدادي",    a:"#06b6d4", b:"#0369a1" },
+  { id:"8",  stage:"prep",    num:"8",  en:"Grade 8",       ar:"الصف الثاني الإعدادي",   a:"#3b82f6", b:"#1e40af" },
+  { id:"9",  stage:"prep",    num:"9",  en:"Grade 9",       ar:"الصف الثالث الإعدادي",   a:"#6366f1", b:"#4338ca" },
+  { id:"10", stage:"sec",     num:"10", en:"Grade 10",      ar:"الصف الأول الثانوي",     a:"#8b5cf6", b:"#6d28d9" },
+  { id:"11", stage:"sec",     num:"11", en:"Grade 11",      ar:"الصف الثاني الثانوي",    a:"#14b8a6", b:"#0f766e" },
+  { id:"qreo", stage:"sec",   num:"Q",  en:"QUREO / TOFAS", ar:"كيريو وتوفاس · البرمجة", a:"#123a8f", b:"#0f9d8f" },
+  { id:"prc",  stage:"prep",  num:"P",  en:"Practical Exam",ar:"امتحان العملي · إعدادي", a:"#0f8a7e", b:"#5b4bd6" }
+];
+
+var STAGES = [
+  { id:"primary", en:"Primary",      ar:"المرحلة الابتدائية", c:"#ea580c", range:{en:"Grades 4 – 6", ar:"الصفوف ٤ – ٦"} },
+  { id:"prep",    en:"Preparatory",  ar:"المرحلة الإعدادية", c:"#1d4ed8", range:{en:"Grades 7 – 9", ar:"الصفوف ٧ – ٩"} },
+  { id:"sec",     en:"Secondary",    ar:"المرحلة الثانوية",  c:"#0f766e", range:{en:"Grades 10 – 11", ar:"الصفوف ١٠ – ١١"} }
+];
+
+(function () {
+  "use strict";
+
+  var app = document.getElementById("app");
+  var params = new URLSearchParams(window.location.search);
+  var unlocked = params.get("key") === PREVIEW_KEY;
+
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+  function gradeById(id) {
+    for (var i = 0; i < GRADES.length; i++) if (GRADES[i].id === id) return GRADES[i];
+    return null;
+  }
+  function dataOf(id) { return TERM2[id] || { units: [], weeks: [], exam: [] }; }
+  function lessonsOf(id) {
+    var out = [];
+    dataOf(id).units.forEach(function (u) {
+      (u.lessons || []).forEach(function (l) { out.push(l); });
+    });
+    return out;
+  }
+  function questionCount(id) {
+    var n = 0;
+    lessonsOf(id).forEach(function (l) { n += (l.questions || []).length; });
+    (dataOf(id).weeks || []).forEach(function (w) { n += (w.items || []).length; });
+    return n;
+  }
+  function previewBase() {
+    var href = window.location.href.split("#")[0].split("?")[0];
+    if (!/^https?:/i.test(href)) href = "https://engmarwaali.github.io/ict/term-2.html";
+    return href;
+  }
+  function previewURL() { return previewBase() + "?key=" + encodeURIComponent(PREVIEW_KEY); }
+
+  /* ---------------- shared pieces ---------------- */
+  function termSwitch(active, slim) {
+    var badge = slim ? "قريبًا" : "قريبًا · Coming soon";
+    var t1 = '<a class="t" href="index.html"><span class="en">Term 1</span><span class="ar">الترم الأول</span></a>';
+    var t2on = '<span class="t on" aria-current="true"><span class="en">Term 2</span><span class="ar">الترم الثاني</span><span class="badge">' + badge + '</span></span>';
+    var t2off = '<a class="t soon" href="term-2.html"><span class="en">Term 2</span><span class="ar">الترم الثاني</span><span class="badge">' + badge + '</span></a>';
+    var t1on = '<span class="t on" aria-current="true"><span class="en">Term 1</span><span class="ar">الترم الأول</span></span>';
+    var inner = active === "2" ? t1 + t2on : t1on + t2off;
+    return '<div class="terms' + (slim ? " slim" : "") + '" role="navigation" aria-label="الترم · Term">' + inner + "</div>";
+  }
+
+  function hero(titleEn, titleAr, leadEn, leadAr, switcher) {
+    return '<header class="hero"><div class="wrap">' +
+      '<div class="brandline"><i></i>Eng Marwa Ali</div>' +
+      '<h1><span class="en">' + esc(titleEn) + '</span><span class="ar">' + esc(titleAr) + "</span></h1>" +
+      '<p><span class="en">' + leadEn + '</span><span class="ar">' + leadAr + "</span></p>" +
+      (switcher || "") +
+      "</div></header>";
+  }
+
+  function footer() {
+    return '<footer class="site"><div class="wrap"><strong>Eng Marwa Ali</strong>' +
+      '<span class="en">ICT · 2026 / 2027</span>' +
+      '<span class="ar">تكنولوجيا المعلومات · ٢٠٢٦ / ٢٠٢٧</span></div></footer>';
+  }
+
+  /* ---------------- 1. coming soon (no key) ---------------- */
+  function renderSoon() {
+    var art =
+      '<div class="soon-art"><svg viewBox="0 0 260 170" fill="none" aria-hidden="true">' +
+      '<defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">' +
+      '<stop offset="0" stop-color="#2dd4bf"/><stop offset="1" stop-color="#0e7490"/></linearGradient></defs>' +
+      '<rect x="26" y="24" width="208" height="122" rx="18" fill="url(#g1)" opacity=".14"/>' +
+      '<rect x="26" y="24" width="208" height="122" rx="18" stroke="#0d9488" stroke-width="3" opacity=".45"/>' +
+      '<path d="M26 62h208" stroke="#0d9488" stroke-width="3" opacity=".45"/>' +
+      '<circle cx="46" cy="43" r="5" fill="#0d9488" opacity=".6"/>' +
+      '<circle cx="64" cy="43" r="5" fill="#0d9488" opacity=".45"/>' +
+      '<circle cx="82" cy="43" r="5" fill="#0d9488" opacity=".3"/>' +
+      '<circle cx="130" cy="104" r="26" stroke="#0f766e" stroke-width="4"/>' +
+      '<path d="M130 88v16l11 7" stroke="#0f766e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>' +
+      '<path d="M176 92h30M176 108h22M176 124h30" stroke="#0d9488" stroke-width="4" stroke-linecap="round" opacity=".5"/>' +
+      '<circle cx="205" cy="30" r="14" fill="#fde68a"/>' +
+      '<path d="M199 30.5l4.5 4.5 8-9" stroke="#92400e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>' +
+      "</svg></div>";
+
+    var body =
+      '<main class="wrap">' +
+      '<section class="card">' +
+      art +
+      '<h2><span class="en">Term 2 is being prepared</span><span class="ar">الترم التاني لسه بيتجهز</span></h2>' +
+      '<p class="muted"><span class="en">The term 1 apps are open and complete. Term 2 gets the same apps for every grade, built with term 2\'s lessons, and it opens for everyone at once.</span>' +
+      '<span class="ar">تطبيقات الترم الأول مفتوحة وجاهزة. الترم التاني هيبقى نفس التطبيقات لكل صف، بس بدروس الترم التاني، وهيتفتح للكل مرة واحدة.</span></p>' +
+      '<h3 style="margin-top:14px"><span class="en">What term 2 will hold</span><span class="ar">هتلاقي فيه إيه</span></h3>' +
+      '<ul class="will">' +
+      '<li><span class="ar">دروس الترم التاني وأسئلة كتاب الوزارة، من رابعة ابتدائي لتانية ثانوي</span><span class="en">Term 2 lessons with the book questions, grades 4 to 11</span></li>' +
+      '<li><span class="ar">التقييمات الأسبوعية اللي بتنزلها الوزارة، زي الترم الأول</span><span class="en">The ministry\'s weekly assessments, like term 1</span></li>' +
+      '<li><span class="ar">امتحان تدريبي لكل صف، والعملي والبرمجة كمان</span><span class="en">A practice exam for every grade, plus the practical and programming exams</span></li>' +
+      '</ul>' +
+      '<p class="when"><span class="ar">هيتفتح مع بداية الترم التاني إن شاء الله. نفس اللينك اللي في إيدك، مش محتاجة تحمّلي حاجة ولا تدوري على لينك جديد.</span>' +
+      '<span class="en">It opens at the start of term 2. Same link you already have — nothing to download, no new link to find.</span></p>' +
+      '<div style="margin-top:14px"><a class="btn wide" href="index.html"><span><span class="en">Back to term 1</span><span class="ar">ارجع للترم الأول</span></span></a></div>' +
+      '<p class="muted" style="margin-top:12px;text-align:center"><span class="ar">لو دوست على الترم التاني بالغلط، مفيش حاجة ضاعت: كل شغلك في الترم الأول زي ما هو.</span></p>' +
+      "</section>" +
+      "</main>";
+
+    app.innerHTML = hero("Term 2", "الترم الثاني", "Term 2 is coming. Term 1 is open and ready right now.",
+      "الترم التاني قريب. الترم الأول مفتوح وجاهز دلوقتي.", termSwitch("2")) + body + footer();
+  }
+
+  /* ---------------- 2. preview home (with key) ---------------- */
+  function cardFor(g) {
+    var lessons = lessonsOf(g.id).length;
+    var qs = questionCount(g.id);
+    return '<article class="gcard">' +
+      '<div class="cv" style="--a:' + g.a + ';--b:' + g.b + '">' +
+      '<b>' + esc(g.num) + "</b>" +
+      '<div class="nm"><span class="en">' + esc(g.en) + '</span><span>' + esc(g.ar) + "</span></div>" +
+      "</div>" +
+      '<div class="info">' +
+      '<p class="topic"><span class="en">' + (lessons ? lessons + " lessons · " + qs + " questions" : "Lessons and questions") + "</span>" +
+      '<span class="ar">' + (lessons ? lessons + " درس · " + qs + " سؤال" : "الدروس والأسئلة") + "</span></p>" +
+      '<span class="pill amber" style="align-self:flex-start">قيد الإعداد · In progress</span>' +
+      '<div class="acts">' +
+      '<a class="btn small" href="#g' + g.id + '"><span class="en">Study</span><span class="ar">المذاكرة</span></a>' +
+      '<a class="btn small ghost" href="#g' + g.id + '/exam"><span class="en">Exam</span><span class="ar">الامتحان</span></a>' +
+      "</div></div></article>";
+  }
+
+  function renderPreviewHome() {
+    var stages = STAGES.map(function (s) {
+      var cards = GRADES.filter(function (g) { return g.stage === s.id; }).map(cardFor).join("");
+      return '<section class="stage-head" style="--c:' + s.c + '">' +
+        '<h2><span class="en">' + s.en + '</span><span class="ar">' + s.ar + "</span></h2>" +
+        '<span>' + s.range.ar + "</span></section>" +
+        '<div class="grid">' + cards + "</div>";
+    }).join("");
+
+    var body =
+      '<main class="wrap">' +
+      '<div class="pv-banner"><b>نسخة تجريبية للتجربة والبناء · Preview build</b>' +
+      '<span class="ar">الصفحة دي مش مفتوحة للطلبة. اللي بيفتحها هو المفتاح اللي في اللينك. الطلبة بيلاقوا صفحة «قريبًا» بس.</span>' +
+      '<span class="en" style="font-size:12px;opacity:.75">Students see the coming-soon page only. This build opens with the key in the URL.</span></div>' +
+      stages +
+      '<section class="card" style="margin-top:16px">' +
+      '<h3>لينك النسخة دي · Preview link</h3>' +
+      '<p class="muted"><span class="ar">ده اللينك اللي بيفتح النسخة الحقيقية. ابعته لنفسك بس، مش للطلبة.</span></p>' +
+      '<div class="linkbox"><input id="pvUrl" readonly value="' + esc(previewURL()) + '">' +
+      '<button class="btn small ghost" data-act="copy" type="button">انسخي اللينك</button></div>' +
+      '<p class="muted" id="copyNote" hidden style="color:#0f766e;font-weight:700">اتنسخ ✓</p>' +
+      "</section>" +
+      '<section class="card">' +
+      '<h3>إزاي نضيف المحتوى · Where the content goes</h3>' +
+      '<p class="muted"><span class="ar">كل حاجة بتتضاف من مكان واحد في الملف: <b>TERM2</b> في أول السكريبت. كل صف فيه <b>units</b> وكل وحدة فيها <b>lessons</b> وكل درس فيه <b>questions</b>، وكمان <b>weeks</b> و<b>exam</b> بنفس شكل الترم الأول. الشاشات بتبني نفسها لوحدها.</span>' +
+      '<span class="en" style="font-size:12px">Same screens as term 1: grade cards, lesson list, exam, progress, back home. Adding content is data only.</span></p>' +
+      "</section>" +
+      "</main>";
+
+    app.innerHTML = hero("Term 2 · Preview", "الترم الثاني · نسخة التجربة",
+      "Everything is in place and empty on purpose. Fill in the content and each screen builds itself.",
+      "الهيكل جاهز وفاضي بالقصد. أول ما المحتوى يتضاف، كل شاشة بتبني نفسها.",
+      termSwitch("2")) + body + footer() + fab();
+  }
+
+  function fab() {
+    return '<a class="home-fab" href="index.html" aria-label="الرئيسية · Home" title="الرئيسية · Home">' +
+      '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 10.6 12 3.6l8.5 7"/><path d="M5.8 9.4V20h12.4V9.4"/><path d="M10 20v-5.2h4V20"/></svg>' +
+      '<span><span class="ar">الرئيسية</span><span class="en">Home</span></span></a>';
+  }
+
+  /* ---------------- 3. preview grade shell (with key) ---------------- */
+  function renderGrade(id, part) {
+    var g = gradeById(id);
+    if (!g) return renderPreviewHome();
+    var data = dataOf(id);
+    var lessons = lessonsOf(id);
+    var qs = questionCount(id);
+
+    var head = '<div class="top"><div class="wrap">' +
+      '<button class="back" data-act="t2home" type="button">&larr; الترم الثاني · Term 2</button>' +
+      '<div class="brand">Eng Marwa Ali</div>' +
+      '<h1><span class="en">' + esc(g.en) + " · Term 2</span><span>" + esc(g.ar) + "</span></h1>" +
+      '<p><span class="en">Term 2 · ' + (lessons.length ? lessons.length + " lessons" : "lessons not added yet") + "</span>" +
+      '<span class="pill amber" style="margin-top:6px">قيد الإعداد · In progress</span></p>' +
+      termSwitch("2", true) +
+      "</div></div>";
+
+    var progress = '<section class="card"><h2><span class="en">Your progress</span><span class="ar">تقدمك</span></h2>' +
+      '<div class="stat"><div><b>' + lessons.length + '</b><span>lessons</span></div>' +
+      "<div><b>" + qs + '</b><span>questions</span></div>' +
+      "<div><b>0%</b><span>mastery</span></div></div>" +
+      '<div class="bar"><i style="width:0%"></i></div>' +
+      '<p class="muted" style="margin-top:8px"><span class="ar">نفس شاشة التقدم في الترم الأول. هتمتلي لوحدها أول ما الدروس والأسئلة تتضاف.</span></p></section>';
+
+    var lessonList;
+    if (!data.units.length) {
+      lessonList = '<section class="card"><h2><span class="en">Lessons</span><span class="ar">الدروس</span></h2>' +
+        '<div class="empty"><b>مفيش دروس مضافة لسه</b>' +
+        '<span>الدروس بتتضاف في <code>TERM2["' + esc(id) + '"].units</code>، وكل وحدة فيها lessons، وكل درس فيه أسئلته. القايمة والعدادات هتظهر هنا لوحدها.</span></div></section>';
+    } else {
+      lessonList = '<section class="card"><h2><span class="en">Lessons</span><span class="ar">الدروس</span></h2>';
+      data.units.forEach(function (u) {
+        lessonList += '<div class="unit-head">' + esc(u.titleAr || u.title) + "</div>";
+        (u.lessons || []).forEach(function (l, i) {
+          lessonList += '<a class="lessonrow" href="#g' + id + "/lesson/" + i + '">' +
+            '<span class="num">' + esc(l.no || (i + 1)) + "</span>" +
+            '<span><span class="t">' + esc(l.titleAr || l.title) + "</span>" +
+            '<span class="s">' + ((l.questions || []).length) + " سؤال · " + ((l.questions || []).length ? "جاهز" : "قيد الإعداد") + "</span></span>" +
+            '<span class="go">&lsaquo;</span></a>';
+        });
+      });
+      lessonList += "</section>";
+    }
+
+    var exam = '<section class="card"><h2><span class="en">Practice exam</span><span class="ar">امتحان تدريبي</span></h2>' +
+      (data.exam.length
+        ? '<p class="muted"><span class="ar">' + data.exam.length + ' سؤال · ٦٠ دقيقة · التصحيح زي الترم الأول</span></p>' +
+          '<a class="btn wide" href="#g' + id + '/exam"><span class="en">Start the exam</span><span class="ar">ابدأ الامتحان</span></a>'
+        : '<div class="empty"><b>الامتحان هيتفتح لما الأسئلة تتضاف</b>' +
+          '<span>الأسئلة بتتضاف في <code>TERM2["' + esc(id) + '"].exam</code>، وهتلاقي هنا زرار البدء والعداد والتصحيح زي الترم الأول بالظبط.</span></div>') +
+      "</section>";
+
+    var weeks = '<section class="card"><h2><span class="en">Ministry weekly assessments</span><span class="ar">التقييمات الأسبوعية</span></h2>' +
+      ((data.weeks || []).length
+        ? '<p class="muted">' + data.weeks.length + " أسبوع</p>"
+        : '<div class="empty"><b>لسه مفيش تقييمات</b><span>بتتضاف في <code>TERM2["' + esc(id) + '"].weeks</code> بنفس شكل الترم الأول.</span></div>') +
+      "</section>";
+
+    var nav = '<section class="card"><div style="display:flex;gap:8px;flex-wrap:wrap">' +
+      '<a class="btn grey small" href="#home">الترم الثاني · Term 2</a>' +
+      '<a class="btn grey small" href="index.html">الترم الأول · Term 1</a>' +
+      "</div></section>";
+
+    var body;
+    if (part && part.indexOf("lesson/") === 0) {
+      var idx = parseInt(part.split("/")[1], 10);
+      var l = lessons[idx];
+      body = '<main class="wrap"><section class="card">' +
+        '<button class="back" data-act="t2grade" type="button" style="background:#eef1f4;color:#26313d;margin-bottom:10px">&larr; الدروس · Lessons</button>' +
+        "<h2>" + esc(l ? (l.titleAr || l.title) : "درس") + "</h2>" +
+        '<div class="empty"><b>الشرح والأسئلة بيتضافوا هنا</b>' +
+        "<span>نفس شكل صفحة الدرس في الترم الأول: شرح، كلمات مفتاحية، أسئلة كتاب الوزارة، وزرار الدرس اللي بعده.</span></div>" +
+        "</section>" + nav + "</main>";
+    } else if (part === "exam") {
+      body = '<main class="wrap">' + progress.replace("<h2><span class=\"en\">Your progress</span>", "<h2><span class=\"en\">Your progress</span>") +
+        exam + nav + "</main>";
+    } else {
+      body = '<main class="wrap">' + progress + lessonList + weeks + exam + nav + "</main>";
+    }
+
+    app.innerHTML = head + body + footer() + fab();
+  }
+
+  /* ---------------- routing ---------------- */
+  function route() {
+    if (!unlocked) { renderSoon(); return; }
+    var hash = (window.location.hash || "").replace(/^#\/?/, "");
+    if (!hash || hash === "home") { renderPreviewHome(); return; }
+    var bits = hash.split("/");
+    var g = gradeById(bits[0].replace(/^g/, ""));
+    if (!g) { renderPreviewHome(); return; }
+    renderGrade(g.id, bits.slice(1).join("/"));
+  }
+
+  document.addEventListener("click", function (event) {
+    var el = event.target.closest("[data-act]");
+    if (!el) return;
+    var act = el.getAttribute("data-act");
+    if (act === "t2home") { window.location.hash = "home"; }
+    else if (act === "t2grade") {
+      var hash = (window.location.hash || "").replace(/^#\/?/, "");
+      window.location.hash = hash.split("/")[0] || "home";
+    }
+    else if (act === "copy") {
+      var input = document.getElementById("pvUrl");
+      var note = document.getElementById("copyNote");
+      if (!input) return;
+      var done = function () { if (note) note.hidden = false; };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(input.value).then(done, function () { input.select(); done(); });
+      } else {
+        input.select();
+        try { document.execCommand("copy"); } catch (e) { }
+        done();
+      }
+    }
+  });
+
+  window.addEventListener("hashchange", route);
+  route();
+})();
+</script>
+</body>
+</html>

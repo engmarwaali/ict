@@ -1,0 +1,1608 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Practical Work · Prep 1 — Eng Marwa Ali</title>
+<style>
+  :root{
+    --accent:#0f8a7e; --accent-2:#12a396; --accent-soft:#e3f5f2; --accent-ink:#0a5f57;
+    --bg:#f4f6fa; --card:#ffffff; --ink:#16202b; --ink-2:#4b5a6b; --ink-3:#7b8798;
+    --line:#e3e8f0; --ok:#118a4b; --ok-soft:#e6f6ed; --warn:#b26a00; --warn-soft:#fff4e0;
+    --radius:16px;
+  }
+  body.stage-prep2{
+    --accent:#5b4bd6; --accent-2:#6d5df0; --accent-soft:#eceafd; --accent-ink:#3b2fa8;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:"Noto Sans Arabic","Segoe UI",system-ui,-apple-system,Tahoma,Arial,sans-serif;
+    font-size:16px; line-height:1.55; -webkit-text-size-adjust:100%;
+  }
+  .en{font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif; direction:ltr; text-align:right}
+  .e{direction:ltr; unicode-bidi:isolate; text-align:right}
+  .tab .e,.stage-btn .e,.cnt .e{text-align:center}
+  .hl-en{font-size:20px; font-weight:800; direction:ltr; text-align:right; line-height:1.25}
+  .hl-ar{font-size:12.5px; opacity:.92; margin-top:3px; font-weight:500}
+  .stage-btn b{display:block; font-size:13.5px; font-weight:700; direction:ltr; text-align:center; line-height:1.2}
+  .stage-btn .ar{display:block; font-size:10.5px; font-weight:500; opacity:.9; margin-top:2px}
+  .tab b{display:block; font-size:13px; font-weight:700; direction:ltr; text-align:center; line-height:1.2}
+  .tab .ar{display:block; font-size:10.5px; font-weight:500; color:var(--ink-3); margin-top:1px}
+  .tab[aria-pressed="true"] .ar{color:var(--accent-ink); opacity:.85}
+  .t-en{font-size:14.5px; font-weight:700; line-height:1.35; direction:ltr; text-align:right}
+  .t-ar{font-size:12px; color:var(--ink-2); margin-top:2px; font-weight:500}
+  .btn b{display:block; font-size:13px; line-height:1.2}
+  .btn .ar{display:block; font-size:10.5px; font-weight:500; opacity:.88; margin-top:1px}
+  .btn.mini b{font-size:12px}
+  .btn.mini .ar{font-size:9.5px}
+  .wrap{max-width:760px; margin:0 auto; padding:0 12px 40px}
+  a{color:var(--accent-ink)}
+
+  /* header */
+  header.top{
+    background:linear-gradient(135deg,var(--accent) 0%,var(--accent-2) 100%);
+    color:#fff; padding:16px 12px 18px; border-radius:0 0 22px 22px;
+    box-shadow:0 6px 18px rgba(12,30,45,.12);
+  }
+  .top-inner{max-width:760px; margin:0 auto}
+  .brand{display:flex; align-items:center; gap:10px}
+  .brand .logo{
+    width:42px;height:42px;border-radius:12px;background:rgba(255,255,255,.18);
+    display:grid;place-items:center;font-weight:700;font-size:15px;flex:0 0 auto;
+    border:1px solid rgba(255,255,255,.35)
+  }
+  .brand h1{margin:0; font-size:17px; line-height:1.2; font-weight:700}
+  .brand .sub{font-size:11.5px; opacity:.9; margin-top:2px; direction:ltr; text-align:right}
+  .headline{margin:14px 0 0}
+  .headline .ar{font-size:20px; font-weight:700; line-height:1.3}
+  .headline .en-line{font-size:12.5px; opacity:.92; margin-top:2px}
+  .result .msg .e{text-align:center}
+
+  /* stage switch */
+  .stages{display:flex; gap:8px; margin:12px 0 0; flex-wrap:wrap}
+  .stage-btn{
+    flex:1 1 130px; min-width:0; border:1px solid rgba(255,255,255,.45);
+    background:rgba(255,255,255,.14); color:#fff; border-radius:13px; padding:9px 10px;
+    font:inherit; font-size:13.5px; font-weight:700; cursor:pointer; text-align:center;
+  }
+  .stage-btn .e{display:block; font-size:10.5px; font-weight:500; opacity:.88; direction:ltr}
+  .stage-btn[aria-pressed="true"]{background:#fff; color:var(--accent-ink); border-color:#fff}
+
+  /* tabs */
+  .tabs{display:flex; gap:6px; margin:14px 0 12px; background:#fff; border:1px solid var(--line);
+    border-radius:14px; padding:5px; box-shadow:0 2px 8px rgba(16,32,48,.04)}
+  .tab{flex:1; border:0; background:transparent; font:inherit; font-size:13px; font-weight:700;
+    color:var(--ink-2); padding:8px 4px; border-radius:10px; cursor:pointer; line-height:1.2}
+  .tab .e{display:block; font-size:10px; font-weight:500; color:var(--ink-3); direction:ltr}
+  .tab[aria-pressed="true"]{background:var(--accent-soft); color:var(--accent-ink)}
+  .tab[aria-pressed="true"] .e{color:var(--accent-ink); opacity:.8}
+
+  /* student card */
+  .card{background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
+    padding:13px; margin:0 0 12px; box-shadow:0 2px 10px rgba(16,32,48,.045)}
+  .rowline{display:flex; gap:10px; align-items:center; flex-wrap:wrap}
+  .field{flex:1 1 150px; min-width:0}
+  .field label{display:block; font-size:11.5px; color:var(--ink-3); margin-bottom:4px; font-weight:600}
+  .field label .e{font-weight:400}
+  input[type=text], textarea{
+    width:100%; border:1px solid var(--line); border-radius:11px; padding:9px 11px;
+    font:inherit; font-size:14px; color:var(--ink); background:#fbfcfe
+  }
+  textarea{min-height:88px; resize:vertical; line-height:1.5; direction:ltr; text-align:left}
+  input[type=text]:focus, textarea:focus{outline:2px solid var(--accent-soft); border-color:var(--accent-2)}
+  .counters{display:flex; gap:8px; margin-top:10px}
+  .cnt{flex:1; background:var(--accent-soft); border-radius:11px; padding:8px 9px; text-align:center}
+  .cnt b{display:block; font-size:16px; color:var(--accent-ink); line-height:1.15}
+  .cnt span{font-size:10.5px; color:var(--ink-2)}
+
+  /* skill cards */
+  .skill{margin:0 0 12px; background:#fff; border:1px solid var(--line); border-radius:var(--radius);
+    overflow:hidden; box-shadow:0 2px 10px rgba(16,32,48,.045)}
+  .skill-h{display:flex; gap:10px; align-items:flex-start; padding:12px 13px; cursor:pointer;
+    background:linear-gradient(180deg,#fff,#fbfcfe)}
+  .skill-h .num{flex:0 0 auto; width:26px; height:26px; border-radius:9px; background:var(--accent-soft);
+    color:var(--accent-ink); font-size:12.5px; font-weight:700; display:grid; place-items:center}
+  .skill-h .tt{flex:1; min-width:0}
+  .skill-h .tt .ar{font-size:12px; color:var(--ink-2); margin-top:2px; font-weight:500}
+  .skill-h .tt .e{font-size:14.5px; font-weight:700; line-height:1.35}
+  .skill-h .pg{flex:0 0 auto; font-size:11px; color:var(--accent-ink); background:var(--accent-soft);
+    border-radius:20px; padding:3px 8px; font-weight:700; white-space:nowrap}
+  .lesson{direction:ltr; display:inline-block; font-size:10px; color:var(--ink-3); background:#f1f4f9;
+    border-radius:20px; padding:2px 7px; margin-top:5px}
+  .skill-b{display:none; padding:0 13px 13px; border-top:1px solid var(--line)}
+  .skill.open .skill-b{display:block}
+  .skill.open .skill-h{background:var(--accent-soft)}
+  ol.steps{list-style:none; margin:10px 0 0; padding:0}
+  ol.steps li{display:flex; gap:9px; padding:8px 0; border-bottom:1px dashed #eef1f6}
+  ol.steps li:last-child{border-bottom:0}
+  .tick{flex:0 0 auto; width:26px; height:26px; border-radius:8px; border:1.5px solid #cfd8e4;
+    background:#fff; color:transparent; font-size:14px; font-weight:700; cursor:pointer;
+    display:grid; place-items:center; padding:0; line-height:1}
+  .tick[aria-pressed="true"]{background:var(--ok); border-color:var(--ok); color:#fff}
+  .stepbody{flex:1; min-width:0}
+  .sen{font-size:14px; font-weight:600; color:var(--ink); direction:ltr; text-align:right}
+  .sar{font-size:11.5px; color:var(--ink-2); margin-top:2px; font-weight:400}
+  .st-n{font-size:11px; color:var(--ink-3); font-weight:700; flex:0 0 auto; padding-top:3px}
+  details.detail{margin-top:10px; background:#fbfcfe; border:1px solid var(--line); border-radius:11px; padding:8px 10px}
+  details.detail summary{font-size:12px; font-weight:700; color:var(--accent-ink); cursor:pointer}
+  details.detail ol{margin:8px 0 0; padding-inline-start:18px; font-size:12px; color:var(--ink-2)}
+  details.detail ol li{margin:3px 0}
+  pre.code{
+    direction:ltr; text-align:left; background:#111a24; color:#e8eef6; border-radius:11px;
+    padding:10px 11px; font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    font-size:12px; line-height:1.5; overflow-x:auto; margin:9px 0 0; white-space:pre;
+  }
+  .tag-note{font-size:11.5px; color:var(--warn); background:var(--warn-soft); border-radius:10px;
+    padding:7px 9px; margin-top:9px; border:1px solid #f6e2bd}
+
+  /* model paper / exam */
+  .q{background:#fff; border:1px solid var(--line); border-radius:var(--radius); padding:12px 13px;
+    margin:0 0 11px; box-shadow:0 2px 10px rgba(16,32,48,.045)}
+  .q-h{display:flex; gap:9px; align-items:flex-start}
+  .q-h .num{flex:0 0 auto; width:25px; height:25px; border-radius:50%; background:var(--accent);
+    color:#fff; font-size:12px; font-weight:700; display:grid; place-items:center}
+  .q-h .qt{flex:1; min-width:0; font-size:14px; font-weight:700; line-height:1.45; direction:ltr; text-align:right}
+  .q-ar{font-size:11.5px; color:var(--ink-3); margin:5px 0 0}
+  .btn{border:0; border-radius:11px; padding:9px 13px; font:inherit; font-size:13px; font-weight:700;
+    cursor:pointer; background:var(--accent); color:#fff; line-height:1.2}
+  .btn.ghost{background:var(--accent-soft); color:var(--accent-ink)}
+  .btn.mini{padding:7px 11px; font-size:12px}
+  .btn.block{display:block; width:100%}
+  .btn:disabled{opacity:.55; cursor:default}
+  .answer{display:none; margin-top:10px; border-top:1px dashed #e6ebf3; padding-top:9px}
+  .answer.show{display:block}
+  .answer .alabel{font-size:11px; font-weight:700; color:var(--ok); margin-bottom:5px}
+  .answer ol{margin:0; padding-inline-start:18px; direction:ltr; text-align:left; font-size:13px}
+  .answer ol li{margin:4px 0}
+  .answer .gloss{font-size:11.5px; color:var(--ink-2); margin-top:6px; padding-inline-start:2px}
+  .answer pre.code{margin-top:6px}
+  .selfmark{display:flex; gap:6px; margin-top:10px; flex-wrap:wrap}
+  .selfmark button{flex:1 1 30%; min-width:0; border:1.5px solid var(--line); background:#fff;
+    border-radius:10px; padding:7px 4px; font:inherit; font-size:11.5px; font-weight:700; cursor:pointer;
+    color:var(--ink-2)}
+  .selfmark button b{display:block; font-size:12px; direction:ltr}
+  .selfmark button .ar{display:block; font-size:10px; font-weight:500; color:var(--ink-3); margin-top:1px}
+  .selfmark button[aria-pressed="true"]{border-color:var(--accent); background:var(--accent-soft); color:var(--accent-ink)}
+  .selfmark button[aria-pressed="true"] .ar{color:var(--accent-ink); opacity:.85}
+
+  /* misc */
+  .note{font-size:12px; color:var(--ink-2); background:#fbfcfe; border:1px solid var(--line);
+    border-radius:12px; padding:10px 11px; margin:0 0 12px}
+  .note b{color:var(--ink)}
+  .note > b, .note > div:not(.sar), .tag-note, .detail summary{direction:ltr; text-align:right}
+  .note > b{display:block}
+  .note > .sar, .tag-note span{direction:rtl; text-align:right}
+  .result .msg{direction:ltr; text-align:center}
+  .result .msg span{direction:rtl; text-align:center}
+  .note .e{font-size:11px; color:var(--ink-3); display:block; margin-top:3px}
+  .src{font-size:10.5px; color:var(--ink-3); margin-top:7px; word-break:break-word; direction:ltr; text-align:left}
+  .timerbar{position:sticky; top:0; z-index:5; background:rgba(255,255,255,.96); backdrop-filter:blur(6px);
+    border:1px solid var(--line); border-radius:13px; padding:8px 11px; margin:0 0 11px;
+    display:flex; align-items:center; gap:9px; box-shadow:0 3px 12px rgba(16,32,48,.07)}
+  .timerbar .t{font-size:15px; font-weight:700; font-variant-numeric:tabular-nums; color:var(--accent-ink)}
+  .timerbar .lbl{font-size:11px; color:var(--ink-3); flex:1}
+  .result{text-align:center; padding:18px 12px}
+  .result .score{font-size:34px; font-weight:800; color:var(--accent-ink); line-height:1.1}
+  .result .of{font-size:12px; color:var(--ink-3)}
+  .result .msg{font-size:13.5px; color:var(--ink-2); margin-top:8px}
+  .hidden{display:none !important}
+  footer.foot{text-align:center; font-size:10.5px; color:var(--ink-3); padding:16px 8px 0}
+  @media (max-width:360px){
+    .headline .ar{font-size:18px}
+    .tab{font-size:12px}
+    .sen{font-size:13px}
+    .q-h .qt{font-size:13px}
+    .cnt b{font-size:15px}
+  }
+</style>
+<style id="home-fab-style">
+.home-fab{position:fixed;left:10px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:90;
+  display:inline-flex;align-items:center;gap:7px;padding:6px 10px 6px 8px;border-radius:999px;
+  background:#fff;color:var(--accent-ink);border:1.5px solid var(--accent);
+  box-shadow:0 6px 18px rgba(16,24,40,.18);text-decoration:none;font-family:inherit;line-height:1;
+  -webkit-tap-highlight-color:transparent;transition:transform .12s ease,box-shadow .12s ease}
+.home-fab:active{transform:scale(.96)}
+.home-fab:hover{box-shadow:0 8px 22px rgba(16,24,40,.24)}
+.home-fab svg{width:15px;height:15px;flex:0 0 auto;stroke:var(--accent);fill:none;stroke-width:1.9;
+  stroke-linecap:round;stroke-linejoin:round}
+.home-fab .ar{display:block;font-size:12px;font-weight:800;direction:rtl;text-align:right;letter-spacing:0}
+.home-fab .en{display:block;font-size:8.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;
+  color:var(--ink-3);margin-top:3px;direction:ltr;text-align:right}
+body{padding-bottom:78px}
+@media print{.home-fab{display:none}}
+</style>
+</head>
+<body class="stage-prep1">
+<header class="top">
+  <div class="top-inner">
+    <div class="brand">
+      <div class="logo">MA</div>
+      <div>
+        <h1>Eng Marwa Ali</h1>
+        <div class="sub">ICT · Practical Work · Prep 1</div>
+      </div>
+    </div>
+    <div class="headline">
+      <div class="hl-en">Practical Work &mdash; Prep 1</div>
+      <div class="hl-ar">تجميعة العملي — الصف الأول الإعدادي · ترم أول</div>
+    </div>
+    <div class="stages" id="stages"></div>
+  </div>
+</header>
+<div class="wrap">
+  <div class="tabs" id="tabs"></div>
+  <main id="app"></main>
+  <footer class="foot">
+    <div>Eng Marwa Ali · تجميعة العملي / Practical Work · Prep 1</div>
+  </footer>
+</div>
+<script>
+"use strict";
+const DATA = {
+ "prep1": {
+  "ar": "أولى إعدادي",
+  "en": "Prep 1",
+  "grade": "Middle 1",
+  "minutes": 40,
+  "intro_en": "Every practical procedure of term 1 in one place: tick each step as you learn it, read the supervisor's model paper, then try the practice exam.",
+  "intro_ar": "كل خطوات العملي في الترم الأول في مكان واحد: علّم على كل خطوة وانت بتتعلمها، وبعدها النموذج الاسترشادي، وبعده امتحان تدريبي.",
+  "paper": {
+   "title_en": "Supervisor's model paper — Computer Studies practical",
+   "title_ar": "النموذج الاسترشادي — توجيه الكمبيوتر",
+   "meta_en": "Practical model questions, Prep 1 languages, Term 1 2026. Prepared by the computer studies supervisor, Mrs Maysa Ibrahim Abdel-Mawla.",
+   "meta_ar": "نماذج استرشادية عملي الصف الأول الإعدادي لغات، ترم أول ٢٠٢٦، إعداد موجه الكمبيوتر أ. مايسة إبراهيم عبد المولى.",
+   "honest_en": "These ten questions are the supervisor's paper exactly as written, with its own model answers. The steps in the Skills tab are the full procedures from the practical sheet.",
+   "honest_ar": "الأسئلة العشرة دي هي ورقة التوجيه زي ما هي بالظبط بإجاباتها النموذجية. أما خطوات تبويب المهارات فهي الإجراءات الكاملة من ورق العملي.",
+   "items": [
+    {
+     "q": "Mention the steps for installing a program from a CD or DVD.",
+     "ar": "اذكر خطوات تثبيت برنامج من قرص مضغوط أو DVD.",
+     "ans": [
+      [
+       "Insert the disc into the drive; the AutoPlay dialog box appears.",
+       "تحط الأسطوانة في المشغّل فيظهر مربع AutoPlay."
+      ],
+      [
+       "Click Run SETUP.EXE.",
+       "تدوس Run SETUP.EXE."
+      ],
+      [
+       "Follow the installation instructions.",
+       "تتبع تعليمات التثبيت."
+      ]
+     ]
+    },
+    {
+     "q": "Mention the steps for installing a program from a file downloaded from the Internet.",
+     "ar": "اذكر خطوات تثبيت برنامج من ملف تم تنزيله من الإنترنت.",
+     "ans": [
+      [
+       "Open This PC to reach the downloaded file.",
+       "تفتح This PC للوصول للملف اللي نزّلته."
+      ],
+      [
+       "Double-click the file.",
+       "تدوس دبل كليك على الملف."
+      ],
+      [
+       "Follow the installation instructions.",
+       "تتبع تعليمات التثبيت."
+      ]
+     ]
+    },
+    {
+     "q": "Mention the steps for installing a program from a compressed file.",
+     "ar": "اذكر خطوات تثبيت برنامج من ملف مضغوط.",
+     "ans": [
+      [
+       "Extract (decompress) the files.",
+       "تفك الضغط Extract عن الملفات."
+      ],
+      [
+       "Double-click the installation file (SETUP.EXE).",
+       "تدوس دبل كليك على ملف التثبيت SETUP.EXE."
+      ],
+      [
+       "Follow the installation instructions.",
+       "تتبع تعليمات التثبيت."
+      ]
+     ]
+    },
+    {
+     "q": "Practically, determine how to uninstall a program through the Control Panel.",
+     "ar": "عمليًا، حدد إزاي تشيل برنامج من خلال لوحة التحكم.",
+     "ans": [
+      [
+       "Open the Control Panel.",
+       "تفتح لوحة التحكم."
+      ],
+      [
+       "Click Uninstall a program.",
+       "تدوس Uninstall a program."
+      ],
+      [
+       "Select the program, then click Uninstall.",
+       "تختار البرنامج ثم تدوس Uninstall."
+      ]
+     ]
+    },
+    {
+     "q": "Practically, determine how to delete a program without entering the Control Panel.",
+     "ar": "عمليًا، حدد إزاي تحذف برنامج من غير ما تدخل لوحة التحكم.",
+     "ans": [
+      [
+       "Use the program's own remove or uninstall command (Uninstall).",
+       "تستخدم أمر الإزالة Uninstall اللي جوه البرنامج نفسه."
+      ]
+     ]
+    },
+    {
+     "q": "Mention the steps for installing a local printer that supports Plug and Play.",
+     "ar": "اذكر خطوات تثبيت طابعة محلية بتدعم Plug and Play.",
+     "ans": [
+      [
+       "Connect the printer to a USB port.",
+       "توصل الطابعة بمنفذ USB."
+      ],
+      [
+       "Plug and Play installs it automatically.",
+       "خاصية Plug and Play بتثبتها تلقائي."
+      ]
+     ]
+    },
+    {
+     "q": "Mention the steps for starting an instant meeting in Google Meet.",
+     "ar": "اذكر خطوات بدء اجتماع فوري في جوجل ميت.",
+     "ans": [
+      [
+       "Click \"New meeting\", then \"Start an instant meeting\".",
+       "تدوس New meeting ثم Start an instant meeting."
+      ],
+      [
+       "Click the copy icon to share the meeting link.",
+       "تدوس أيقونة النسخ عشان تشارك رابط الاجتماع."
+      ],
+      [
+       "Send the link to the participants (email or WhatsApp).",
+       "تبعت الرابط للمشاركين بالإيميل أو واتساب."
+      ]
+     ]
+    },
+    {
+     "q": "Practically, determine how to obtain a Gmail service.",
+     "ar": "عمليًا، حدد إزاي تحصل على خدمة جيميل.",
+     "ans": [
+      [
+       "Create a Google Account with a user name (User Name) and a password (Password).",
+       "تنشئ حساب جوجل باسم مستخدم User Name وكلمة مرور Password."
+      ]
+     ]
+    },
+    {
+     "q": "Practically, determine how to create a database named \"Student Results\" in Access.",
+     "ar": "عمليًا، حدد إزاي تنشئ قاعدة بيانات باسم Student Results في الأكسس.",
+     "ans": [
+      [
+       "Open Microsoft Access.",
+       "تفتح برنامج الأكسس."
+      ],
+      [
+       "Choose Blank desktop database and type the name \"Student Results\".",
+       "تختار Blank desktop database وتكتب اسم القاعدة."
+      ],
+      [
+       "Click Create.",
+       "تدوس Create."
+      ]
+     ]
+    },
+    {
+     "q": "Practically, determine how to create a form from the \"Student Grades\" table in Access.",
+     "ar": "عمليًا، حدد إزاي تنشئ نموذج Form من جدول Student Grades في الأكسس.",
+     "ans": [
+      [
+       "Click the \"Student Grades\" table in the Navigation Pane.",
+       "تدوس على اسم الجدول في جزء التنقل Navigation Pane."
+      ],
+      [
+       "Choose the Create tab.",
+       "تختار تبويب Create."
+      ],
+      [
+       "Click Form.",
+       "تدوس Form."
+      ]
+     ]
+    }
+   ]
+  },
+  "skills": [
+   {
+    "id": "s1",
+    "lesson": "Windows",
+    "en": "Steps to install a program from a CD or DVD",
+    "ar": "خطوات تثبيت برنامج من قرص CD أو DVD",
+    "steps": [
+     [
+      "Insert the program disc into your computer's CD or DVD drive. The AutoPlay dialog box appears.",
+      "تحط أسطوانة البرنامج في مشغّل CD أو DVD، فيظهر مربع التشغيل التلقائي AutoPlay."
+     ],
+     [
+      "Click Run SETUP.EXE, where SETUP.EXE is usually the name of the installation program.",
+      "تدوس Run SETUP.EXE، وده عادة اسم ملف التثبيت."
+     ],
+     [
+      "Follow the installation instructions provided by the program.",
+      "تتبع تعليمات التثبيت اللي بيعرضها البرنامج."
+     ]
+    ]
+   },
+   {
+    "id": "s2",
+    "lesson": "Windows",
+    "en": "Steps to install a program from a file downloaded from the Internet",
+    "ar": "خطوات تثبيت برنامج من ملف تم تنزيله من الإنترنت",
+    "steps": [
+     [
+      "Use the \"This PC\" icon to access the downloaded file.",
+      "تستخدم أيقونة This PC للوصول للملف اللي نزّلته."
+     ],
+     [
+      "Double-click the file to start the installation program.",
+      "تدوس دبل كليك على الملف عشان يبدأ برنامج التثبيت."
+     ]
+    ],
+    "note_en": "The ministry paper adds a third step: follow the installation instructions.",
+    "note_ar": "النموذج بيضيف خطوة تالتة: تتبع تعليمات التثبيت."
+   },
+   {
+    "id": "s3",
+    "lesson": "Windows",
+    "en": "Steps to install a program from a compressed file",
+    "ar": "خطوات تثبيت برنامج من ملف مضغوط",
+    "steps": [
+     [
+      "Extract the compressed files.",
+      "تفك الضغط Extract عن الملفات الأول."
+     ],
+     [
+      "Then double-click the installation file.",
+      "بعدها تدوس دبل كليك على ملف التثبيت."
+     ],
+     [
+      "Follow the installation instructions provided by the software.",
+      "تتبع تعليمات التثبيت اللي بيعرضها البرنامج."
+     ]
+    ]
+   },
+   {
+    "id": "s4",
+    "lesson": "Windows",
+    "en": "Steps to remove or uninstall a program",
+    "ar": "خطوات إزالة أو حذف برنامج من لوحة التحكم",
+    "steps": [
+     [
+      "Access the Control Panel window.",
+      "تفتح نافذة لوحة التحكم Control Panel."
+     ],
+     [
+      "Click on Uninstall a program, and the Installed Programs window appears.",
+      "تدوس Uninstall a program، فتظهر نافذة البرامج المثبتة."
+     ],
+     [
+      "Click on the program you want to uninstall.",
+      "تدوس على البرنامج اللي عايز تشيله."
+     ],
+     [
+      "Click Uninstall.",
+      "تدوس Uninstall."
+     ]
+    ]
+   },
+   {
+    "id": "s5",
+    "lesson": "Printers",
+    "en": "Steps to install a local printer that supports Plug and Play",
+    "ar": "خطوات تثبيت طابعة محلية بتدعم التوصيل والتشغيل Plug and Play",
+    "steps": [
+     [
+      "The printer is connected to a USB port.",
+      "بتوصل الطابعة بمنفذ USB."
+     ],
+     [
+      "Plug and Play will automatically install.",
+      "خاصية Plug and Play بتثبتها تلقائي."
+     ]
+    ]
+   },
+   {
+    "id": "s6",
+    "lesson": "Printers",
+    "en": "Steps to install a printer that does not support Plug and Play",
+    "ar": "خطوات تثبيت طابعة ما بتدعمش Plug and Play",
+    "steps": [
+     [
+      "Access the Control Panel.",
+      "تفتح لوحة التحكم."
+     ],
+     [
+      "Select Hardware and Sound.",
+      "تختار Hardware and Sound."
+     ],
+     [
+      "Open Devices and Printers.",
+      "تفتح Devices and Printers."
+     ],
+     [
+      "Click on Add a printer.",
+      "تدوس Add a printer."
+     ],
+     [
+      "Press The printer that I want isn't listed.",
+      "تدوس على: الطابعة اللي عايزها مش موجودة في القائمة."
+     ],
+     [
+      "Select Add a local printer or network printer with manual settings.",
+      "تختار إضافة طابعة محلية أو شبكية بإعدادات يدوية."
+     ],
+     [
+      "You must first determine the port to which the printer is connected. For most older printers that connect to a parallel port, the correct choice is the LPT1 port, while modern printers use the USB port.",
+      "لازم تحدد الأول المنفذ اللي الطابعة متوصلة بيه: LPT1 للطابعات القديمة اللي بتتوصل بمنفذ Parallel، و USB للطابعات الحديثة."
+     ],
+     [
+      "Click Next to select the correct driver.",
+      "تدوس Next عشان تختار برنامج التشغيل Driver الصح."
+     ],
+     [
+      "From the list of drivers available in the driver store, you can choose the program that is compatible with your printer type.",
+      "من قائمة برامج التشغيل المتاحة تختار اللي متوافق مع نوع طابعتك."
+     ]
+    ],
+    "note_en": "This full 9-step version is in the practical sheet; the model paper asks it in 2 lines.",
+    "note_ar": "النسخة الكاملة بتسع خطوات دي في ورق العملي؛ النموذج بيطلبها في سطرين."
+   },
+   {
+    "id": "s7",
+    "lesson": "Google",
+    "en": "Steps to create a Google account",
+    "ar": "خطوات إنشاء حساب جوجل",
+    "steps": [
+     [
+      "Download the Google website www.google.com.",
+      "تفتح موقع جوجل www.google.com."
+     ],
+     [
+      "Click Sign in.",
+      "تدوس Sign in (تسجيل الدخول)."
+     ],
+     [
+      "Choose Create Account.",
+      "تختار Create Account (إنشاء حساب)."
+     ],
+     [
+      "To create a personal account, choose Create an account for myself.",
+      "لإنشاء حساب شخصي تختار Create an account for myself."
+     ],
+     [
+      "Enter your first name (First Name) and last name (Last Name) then click Next.",
+      "تكتب الاسم الأول والأخير ثم تدوس Next."
+     ],
+     [
+      "Enter your date of birth and gender then click Next.",
+      "تدخل تاريخ الميلاد والنوع ثم تدوس Next."
+     ],
+     [
+      "Type the username you want in the Username field then click Next.",
+      "تكتب اسم المستخدم اللي تحبه ثم تدوس Next."
+     ],
+     [
+      "Choose the password you want, and confirm it again, making sure that it is difficult to guess.",
+      "تختار كلمة المرور وتأكدها، وتخليها صعبة التخمين."
+     ],
+     [
+      "Enter an alternative email address used to recover the account and you can skip this.",
+      "تدخل إيميل بديل لاستعادة الحساب، وممكن تتخطى الخطوة دي."
+     ],
+     [
+      "Review your email address and confirm it.",
+      "تراجع إيميلك وتأكده."
+     ],
+     [
+      "To complete the steps to create your email, review the terms of service and click I agree if you accept them.",
+      "عشان تكمّل إنشاء الإيميل، تراجع شروط الخدمة وتدوس I agree لو موافق."
+     ],
+     [
+      "Now you have a Google Account consisting of (username and password).",
+      "كده بقى عندك حساب جوجل مكوّن من اسم مستخدم وكلمة مرور."
+     ]
+    ],
+    "note_en": "The sheet's first step says \"Download the Google website\"; it means open the site in the browser.",
+    "note_ar": "الورقة مكتوب فيها Download في الخطوة الأولى، والمقصود تفتح الموقع في المتصفح."
+   },
+   {
+    "id": "s8",
+    "lesson": "Gmail",
+    "en": "Steps to change the interface language for Google Mail",
+    "ar": "خطوات تغيير لغة واجهة جيميل",
+    "steps": [
+     [
+      "Click on the settings icon, then choosing see all settings.",
+      "تدوس أيقونة الإعدادات Settings، وتختار See all settings."
+     ],
+     [
+      "From the menu, \"General\" and through Gmail display language, we choose the Arabic language.",
+      "من قائمة General، ومن خلال Gmail display language، تختار اللغة العربية."
+     ],
+     [
+      "Click on the Save Changes button, the Gmail email window interface appears in Arabic.",
+      "تدوس Save Changes، فتظهر واجهة جيميل بالعربي."
+     ]
+    ]
+   },
+   {
+    "id": "s9",
+    "lesson": "Gmail",
+    "en": "Steps to log out of your Gmail account",
+    "ar": "خطوات الخروج من حساب جيميل",
+    "steps": [
+     [
+      "Click on your profile picture icon and then choose Sign out.",
+      "تدوس على أيقونة صورتك الشخصية، وبعدها تختار Sign out."
+     ]
+    ]
+   },
+   {
+    "id": "s10",
+    "lesson": "Data",
+    "en": "Steps to process and store data in computing",
+    "ar": "خطوات معالجة وتخزين البيانات في الحوسبة",
+    "steps": [
+     [
+      "Collect data from different sources.",
+      "جمع البيانات من مصادر مختلفة."
+     ],
+     [
+      "Transfer data to cloud data centers.",
+      "نقل البيانات لمراكز البيانات السحابية."
+     ],
+     [
+      "Process data in cloud data centers and through powerful servers.",
+      "معالجة البيانات في مراكز البيانات السحابية ومن خلال سيرفرات قوية."
+     ],
+     [
+      "Data storage: data is stored on high-capacity storage units in cloud data centers.",
+      "تخزين البيانات: بتتخزن على وحدات تخزين كبيرة السعة في مراكز البيانات السحابية."
+     ],
+     [
+      "Data management: data is managed by database management systems in cloud data centers.",
+      "إدارة البيانات: بتُدار بأنظمة إدارة قواعد البيانات في مراكز البيانات السحابية."
+     ],
+     [
+      "Access to data: data can be accessed by users and applications over the Internet.",
+      "الوصول للبيانات: المستخدمين والتطبيقات بيوصلوا لها عن طريق الإنترنت."
+     ]
+    ]
+   },
+   {
+    "id": "s11",
+    "lesson": "Google Meet",
+    "en": "Steps to start an instant meeting in Google Meet",
+    "ar": "خطوات بدء اجتماع فوري في جوجل ميت",
+    "steps": [
+     [
+      "Click on the \"New meeting\" button.",
+      "تدوس على زرار New meeting."
+     ],
+     [
+      "Click on Start an instant meeting.",
+      "تدوس Start an instant meeting."
+     ],
+     [
+      "Click on Copy to share the meeting link.",
+      "تدوس Copy عشان تاخد رابط الاجتماع."
+     ],
+     [
+      "Send the meeting link to the participants via one of the communication tools (email - WhatsApp).",
+      "تبعت رابط الاجتماع للمشاركين بأي وسيلة تواصل (إيميل أو واتساب)."
+     ]
+    ]
+   },
+   {
+    "id": "s12",
+    "lesson": "Google Meet",
+    "en": "Steps to create a meeting for a later time",
+    "ar": "خطوات إنشاء اجتماع لوقت لاحق",
+    "steps": [
+     [
+      "Click on the \"New meeting\" button.",
+      "تدوس على زرار New meeting."
+     ],
+     [
+      "Click on \"Create a meeting for a later time.\"",
+      "تدوس Create a meeting for a later time."
+     ],
+     [
+      "A small window will appear containing a link to the session.",
+      "تظهر نافذة صغيرة فيها رابط الجلسة."
+     ],
+     [
+      "Copy the meeting link.",
+      "تنسخ رابط الاجتماع."
+     ],
+     [
+      "Send the link to the people you want to hold the meeting with.",
+      "تبعت الرابط للناس اللي عايز تعمل معاهم الاجتماع."
+     ]
+    ]
+   },
+   {
+    "id": "s13",
+    "lesson": "Access",
+    "en": "Steps to create a database under the name of Student Results",
+    "ar": "خطوات إنشاء قاعدة بيانات باسم Student Results",
+    "steps": [
+     [
+      "Open the Access program application.",
+      "تفتح برنامج Access."
+     ],
+     [
+      "Choose Blank desktop database to create a new blank database.",
+      "تختار Blank desktop database عشان تعمل قاعدة بيانات جديدة فاضية."
+     ],
+     [
+      "Write a name for the database, which is Student Results.",
+      "تكتب اسم قاعدة البيانات: Student Results."
+     ],
+     [
+      "Click on Create.",
+      "تدوس Create."
+     ]
+    ]
+   },
+   {
+    "id": "s14",
+    "lesson": "Access",
+    "en": "Steps to create a table in Access — design the table",
+    "ar": "خطوات إنشاء جدول في الأكسس — تصميم الجدول",
+    "steps": [
+     [
+      "Choose the \"CREATE\" tab.",
+      "تختار تبويب CREATE."
+     ],
+     [
+      "Choose the Table Design.",
+      "تختار Table Design."
+     ],
+     [
+      "Write the field names (ID - Arabic Grade - English Grade - Computer Grade).",
+      "تكتب أسماء الحقول: ID و Arabic Grade و English Grade و Computer Grade."
+     ]
+    ]
+   },
+   {
+    "id": "s15",
+    "lesson": "Access",
+    "en": "Steps to save the table",
+    "ar": "خطوات حفظ الجدول",
+    "steps": [
+     [
+      "Click the Save icon.",
+      "تدوس أيقونة الحفظ Save."
+     ],
+     [
+      "Write the name of the table Student Grades.",
+      "تكتب اسم الجدول: Student Grades."
+     ]
+    ]
+   },
+   {
+    "id": "s16",
+    "lesson": "Access",
+    "en": "Steps to enter data in the \"Datasheet View\" table",
+    "ar": "خطوات إدخال البيانات في عرض ورقة البيانات Datasheet View",
+    "steps": [
+     [
+      "Choose View.",
+      "تختار View."
+     ],
+     [
+      "Choose \"Datasheet View\".",
+      "تختار Datasheet View."
+     ],
+     [
+      "The Datasheet View window will appear.",
+      "تظهر نافذة Datasheet View."
+     ],
+     [
+      "Enter your data and your colleagues' data in the table.",
+      "تدخل بياناتك وبيانات زمايلك في الجدول."
+     ],
+     [
+      "To return to the design mode from \"View\", choose Design.",
+      "عشان ترجع لوضع التصميم من View، تختار Design."
+     ]
+    ]
+   },
+   {
+    "id": "s17",
+    "lesson": "Access",
+    "en": "Steps to create a form from the Student Grades table",
+    "ar": "خطوات إنشاء نموذج Form من جدول Student Grades",
+    "steps": [
+     [
+      "Click on the name of the table \"Student Grades\" in the Navigation Pane on the left of the screen, and the Student Grades table data will appear on the right of the screen.",
+      "تدوس على اسم جدول Student Grades في جزء التنقل Navigation Pane على شمال الشاشة، فتظهر بيانات الجدول على اليمين."
+     ],
+     [
+      "Choose the Create tab.",
+      "تختار تبويب Create."
+     ],
+     [
+      "Click on Form.",
+      "تدوس Form."
+     ]
+    ],
+    "note_en": "A form is used to enter and edit data, and what you enter appears in the table.",
+    "note_ar": "النموذج بيستخدم لإدخال وتعديل البيانات، واللي بتدخله بيظهر في الجدول."
+   },
+   {
+    "id": "s18",
+    "lesson": "Access",
+    "en": "Steps to create a new query using the query design method",
+    "ar": "خطوات إنشاء استعلام جديد بطريقة تصميم الاستعلام",
+    "steps": [
+     [
+      "Choose the Create tab.",
+      "تختار تبويب Create."
+     ],
+     [
+      "Click on Query Design.",
+      "تدوس Query Design."
+     ],
+     [
+      "A screen will appear with the database table.",
+      "تظهر شاشة فيها جدول قاعدة البيانات."
+     ],
+     [
+      "Choose the data source table to be used, which is the students' grades.",
+      "تختار الجدول اللي هتستخدمه كمصدر للبيانات، وهو درجات الطلبة."
+     ],
+     [
+      "Click on Add, then Close.",
+      "تدوس Add وبعدها Close."
+     ],
+     [
+      "The Design View window will appear.",
+      "تظهر نافذة Design View."
+     ]
+    ]
+   },
+   {
+    "id": "s19",
+    "lesson": "Access",
+    "en": "Steps to hide a field or fields from the query result",
+    "ar": "خطوات إخفاء حقل أو حقول من نتيجة الاستعلام",
+    "steps": [
+     [
+      "From the View menu, choose Design View.",
+      "من قائمة View تختار Design View."
+     ],
+     [
+      "The Query Design window will appear.",
+      "تظهر نافذة Query Design."
+     ],
+     [
+      "Click on the (V) sign in the check box in the Show row in the design grid below the Computer Grade and English Grade columns.",
+      "تدوس على علامة (V) في مربع الاختيار في صف Show تحت عمودي Computer Grade و English Grade عشان تشيلها."
+     ],
+     [
+      "Click on the Run icon in the Results group.",
+      "تدوس أيقونة Run في مجموعة Results عشان تشوف النتيجة."
+     ]
+    ]
+   },
+   {
+    "id": "s20",
+    "lesson": "Access",
+    "en": "Steps to add criteria in the query",
+    "ar": "خطوات إضافة معيار Criteria في الاستعلام",
+    "steps": [
+     [
+      "Open the query in Design View.",
+      "تفتح الاستعلام في Design View."
+     ],
+     [
+      "Type the criterion or criteria in the Criteria row.",
+      "تكتب المعيار أو المعايير في صف Criteria."
+     ]
+    ]
+   }
+  ],
+  "exam": {
+   "items": [
+    {
+     "q": "Mention the steps for installing a program from a CD or DVD.",
+     "ar": "اذكر خطوات تثبيت برنامج من قرص مضغوط أو DVD.",
+     "ans": [
+      [
+       "Insert the program disc into the drive; the AutoPlay dialog box appears.",
+       "تحط الأسطوانة في المشغّل فيظهر AutoPlay."
+      ],
+      [
+       "Click Run SETUP.EXE.",
+       "تدوس Run SETUP.EXE."
+      ],
+      [
+       "Follow the installation instructions.",
+       "تتبع تعليمات التثبيت."
+      ]
+     ]
+    },
+    {
+     "q": "Mention the steps for installing a program from a compressed file.",
+     "ar": "اذكر خطوات تثبيت برنامج من ملف مضغوط.",
+     "ans": [
+      [
+       "Extract the compressed files.",
+       "تفك الضغط الأول."
+      ],
+      [
+       "Double-click the installation file.",
+       "تدوس دبل كليك على ملف التثبيت."
+      ],
+      [
+       "Follow the installation instructions.",
+       "تتبع تعليمات التثبيت."
+      ]
+     ]
+    },
+    {
+     "q": "Practically, determine how to uninstall a program through the Control Panel.",
+     "ar": "عمليًا، إزاي تشيل برنامج من لوحة التحكم؟",
+     "ans": [
+      [
+       "Access the Control Panel.",
+       "تفتح لوحة التحكم."
+      ],
+      [
+       "Click Uninstall a program; the Installed Programs window appears.",
+       "تدوس Uninstall a program فتظهر نافذة البرامج المثبتة."
+      ],
+      [
+       "Click the program you want to uninstall, then click Uninstall.",
+       "تدوس على البرنامج ثم Uninstall."
+      ]
+     ]
+    },
+    {
+     "q": "Mention the steps for installing a printer that does not support Plug and Play.",
+     "ar": "اذكر خطوات تثبيت طابعة ما بتدعمش Plug and Play.",
+     "ans": [
+      [
+       "Open the Control Panel, then Hardware and Sound, then Devices and Printers.",
+       "لوحة التحكم ثم Hardware and Sound ثم Devices and Printers."
+      ],
+      [
+       "Click Add a printer, then \"The printer that I want isn't listed\".",
+       "Add a printer ثم إن الطابعة مش في القائمة."
+      ],
+      [
+       "Choose manual settings, determine the port (USB or LPT1), choose the correct driver, then click Next.",
+       "إعدادات يدوية، ثم المنفذ USB أو LPT1، ثم برنامج التشغيل الصح، ثم Next."
+      ]
+     ]
+    },
+    {
+     "q": "Practically, determine how to create a Google account.",
+     "ar": "عمليًا، إزاي تعمل حساب جوجل؟",
+     "ans": [
+      [
+       "Open www.google.com, click Sign in, then Create Account.",
+       "تفتح www.google.com وتدوس Sign in ثم Create Account."
+      ],
+      [
+       "Choose \"Create an account for myself\", enter your name, date of birth and gender.",
+       "تختار حساب شخصي، وتدخل اسمك وتاريخ الميلاد والنوع."
+      ],
+      [
+       "Type the username, then the password twice.",
+       "تكتب اسم المستخدم، وبعدها كلمة المرور مرتين."
+      ],
+      [
+       "Review the recovery email, accept the terms, then click I agree.",
+       "تراجع إيميل الاستعادة، وتقبل الشروط، وتدوس I agree."
+      ]
+     ]
+    },
+    {
+     "q": "Practically, determine how to change the interface language of Google Mail to Arabic.",
+     "ar": "عمليًا، إزاي تغيّر لغة واجهة جيميل للعربي؟",
+     "ans": [
+      [
+       "Click the settings icon, then See all settings.",
+       "تدوس أيقونة الإعدادات ثم See all settings."
+      ],
+      [
+       "From General, open Gmail display language and choose Arabic.",
+       "من General تفتح Gmail display language وتختار العربية."
+      ],
+      [
+       "Click Save Changes; the interface appears in Arabic.",
+       "تدوس Save Changes فتظهر الواجهة بالعربي."
+      ]
+     ]
+    },
+    {
+     "q": "Practically, determine how to log out of your Gmail account.",
+     "ar": "عمليًا، إزاي تخرج من حساب جيميل؟",
+     "ans": [
+      [
+       "Click your profile picture icon, then choose Sign out.",
+       "تدوس على أيقونة صورتك ثم Sign out."
+      ]
+     ]
+    },
+    {
+     "q": "Mention the steps to process and store data in computing.",
+     "ar": "اذكر خطوات معالجة وتخزين البيانات في الحوسبة.",
+     "ans": [
+      [
+       "Collect data from different sources.",
+       "جمع البيانات من مصادر مختلفة."
+      ],
+      [
+       "Transfer data to cloud data centers, then process it there through powerful servers.",
+       "نقل البيانات لمراكز البيانات السحابية ومعالجتها بسيرفرات قوية."
+      ],
+      [
+       "Store and manage data on high-capacity units and database management systems, then access it over the Internet.",
+       "تخزين وإدارة البيانات على وحدات كبيرة وأنظمة إدارة قواعد بيانات، ثم الوصول لها عن طريق الإنترنت."
+      ]
+     ]
+    },
+    {
+     "q": "Mention the steps for starting an instant meeting in Google Meet and sending the link.",
+     "ar": "اذكر خطوات بدء اجتماع فوري في جوجل ميت وإرسال الرابط.",
+     "ans": [
+      [
+       "Click \"New meeting\", then \"Start an instant meeting\".",
+       "New meeting ثم Start an instant meeting."
+      ],
+      [
+       "Click Copy to copy the meeting link.",
+       "تدوس Copy عشان تنسخ الرابط."
+      ],
+      [
+       "Send the link by email or WhatsApp.",
+       "تبعت الرابط بالإيميل أو واتساب."
+      ]
+     ]
+    },
+    {
+     "q": "Mention the steps for creating a meeting for a later time in Google Meet.",
+     "ar": "اذكر خطوات إنشاء اجتماع لوقت لاحق في جوجل ميت.",
+     "ans": [
+      [
+       "Click \"New meeting\", then \"Create a meeting for a later time\".",
+       "New meeting ثم Create a meeting for a later time."
+      ],
+      [
+       "A small window appears with a link to the session; copy the link.",
+       "تظهر نافذة صغيرة فيها رابط الجلسة، وتنسخه."
+      ],
+      [
+       "Send the link to the people you want to meet.",
+       "تبعت الرابط للناس اللي عايز الاجتماع معاهم."
+      ]
+     ]
+    },
+    {
+     "q": "Practically, determine how to create a database named \"Student Results\" in Access.",
+     "ar": "عمليًا، إزاي تنشئ قاعدة بيانات باسم Student Results؟",
+     "ans": [
+      [
+       "Open Access and choose Blank desktop database.",
+       "تفتح الأكسس وتختار Blank desktop database."
+      ],
+      [
+       "Write the name Student Results, then click Create.",
+       "تكتب الاسم Student Results ثم تدوس Create."
+      ]
+     ]
+    },
+    {
+     "q": "Practically, determine how to design the table Student Grades with the fields (ID - Arabic Grade - English Grade - Computer Grade) and save it.",
+     "ar": "عمليًا، إزاي تصمم جدول Student Grades بالحقول (ID - Arabic Grade - English Grade - Computer Grade) وتحفظه؟",
+     "ans": [
+      [
+       "Choose the Create tab, then Table Design.",
+       "تختار تبويب Create ثم Table Design."
+      ],
+      [
+       "Write the field names in order.",
+       "تكتب أسماء الحقول بالترتيب."
+      ],
+      [
+       "Click the Save icon and write the table name Student Grades.",
+       "تدوس أيقونة الحفظ وتكتب اسم الجدول Student Grades."
+      ]
+     ]
+    },
+    {
+     "q": "Practically, determine how to create a form from the Student Grades table.",
+     "ar": "عمليًا، إزاي تنشئ نموذج من جدول Student Grades؟",
+     "ans": [
+      [
+       "Click the Student Grades table in the Navigation Pane.",
+       "تدوس على جدول Student Grades في Navigation Pane."
+      ],
+      [
+       "Choose the Create tab.",
+       "تختار تبويب Create."
+      ],
+      [
+       "Click Form.",
+       "تدوس Form."
+      ]
+     ]
+    },
+    {
+     "q": "Practically, determine how to create a query from the Student Grades table, hide the Computer Grade and English Grade fields, and add a criterion.",
+     "ar": "عمليًا، إزاي تنشئ استعلام من جدول Student Grades وتخفي حقلي Computer Grade و English Grade وتضيف معيار؟",
+     "ans": [
+      [
+       "Choose Create, then Query Design, choose the table, then Add and Close.",
+       "Create ثم Query Design، تختار الجدول ثم Add ثم Close."
+      ],
+      [
+       "Click the (V) in the Show row under Computer Grade and English Grade to remove it.",
+       "تشيل علامة (V) من صف Show تحت العمودين."
+      ],
+      [
+       "Open Design View and type the criterion in the Criteria row, then click Run.",
+       "تفتح Design View وتكتب المعيار في صف Criteria ثم تدوس Run."
+      ]
+     ]
+    }
+   ]
+  }
+ }
+};
+/* ---------------- state ---------------- */
+const STORE_KEY = "marwa-prep1-practical-v1";
+const TABS = [
+  { k: "skills", ar: "المهارات", en: "Skills" },
+  { k: "paper", ar: "النموذج الرسمي", en: "Model paper" },
+  { k: "exam", ar: "الامتحان", en: "Exam" }
+];
+const STAGES = ["prep1"];
+const WA = "201006740560";
+
+let state = { name: "", stage: "prep1", tab: "skills", ticks: { prep1: {} }, best: { prep1: null }, open: {} };
+let exams = {};
+
+function freshExam() {
+  return { running: false, endsAt: 0, answers: {}, marks: {}, submitted: false, started: false, score: 0 };
+}
+STAGES.forEach(function (s) { exams[s] = freshExam(); });
+
+function load() {
+  try {
+    const raw = localStorage.getItem(STORE_KEY);
+    if (!raw) return;
+    const o = JSON.parse(raw);
+    if (o && typeof o === "object") {
+      if (typeof o.name === "string") state.name = o.name;
+      if (o.stage === "prep1" || o.stage === "prep2") state.stage = o.stage;
+      if (o.ticks && typeof o.ticks === "object") {
+        STAGES.forEach(function (s) { if (o.ticks[s] && typeof o.ticks[s] === "object") state.ticks[s] = o.ticks[s]; });
+      }
+      if (o.best && typeof o.best === "object") {
+        STAGES.forEach(function (s) { if (typeof o.best[s] === "number") state.best[s] = o.best[s]; });
+      }
+    }
+  } catch (e) {}
+}
+function save() {
+  try {
+    localStorage.setItem(STORE_KEY, JSON.stringify({ name: state.name, stage: state.stage, ticks: state.ticks, best: state.best }));
+  } catch (e) {}
+}
+function esc(s) {
+  return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+    return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+  });
+}
+function stepsDone(stage) {
+  const t = state.ticks[stage] || {};
+  let n = 0;
+  Object.keys(t).forEach(function (k) { if (t[k]) n++; });
+  return n;
+}
+function stepsTotal(stage) {
+  let n = 0;
+  DATA[stage].skills.forEach(function (sk) { n += sk.steps.length; });
+  return n;
+}
+
+/* ---------------- render ---------------- */
+const app = document.getElementById("app");
+const stagesEl = document.getElementById("stages");
+const tabsEl = document.getElementById("tabs");
+
+function renderShell() {
+  stagesEl.innerHTML = STAGES.map(function (s) {
+    const d = DATA[s];
+    return '<button class="stage-btn" data-stage="' + s + '" aria-pressed="' + (state.stage === s) + '">' +
+      "<b>" + esc(d.en) + " · " + esc(d.grade) + '</b><span class="ar">' + d.ar + "</span></button>";
+  }).join("");
+  tabsEl.innerHTML = TABS.map(function (t) {
+    return '<button class="tab" data-tab="' + t.k + '" aria-pressed="' + (state.tab === t.k) + '">' +
+      "<b>" + esc(t.en) + '</b><span class="ar">' + t.ar + "</span></button>";
+  }).join("");
+  if (STAGES.length < 2) stagesEl.style.display = "none";
+  document.body.className = "stage-" + state.stage;
+}
+
+function answerList(ans) {
+  if (!ans || !ans.length) return "";
+  return '<ol>' + ans.map(function (pair) {
+    return "<li><div>" + esc(pair[0]) + "</div>" + (pair[1] ? '<div class="sar">' + esc(pair[1]) + "</div>" : "") + "</li>";
+  }).join("") + "</ol>";
+}
+function codeBlock(code) {
+  return code ? '<pre class="code">' + esc(code) + "</pre>" : "";
+}
+function flipLesson(v) {
+  const parts = String(v || "").split(" · ");
+  return parts.length === 2 ? parts[1] + " · " + parts[0] : v;
+}
+
+function renderSkills() {
+  const d = DATA[state.stage];
+  const done = stepsDone(state.stage), total = stepsTotal(state.stage);
+  const best = state.best[state.stage];
+  const totalQ = d.exam.items.length;
+  let html = "";
+  html += '<div class="card">' +
+    '<div class="rowline">' +
+      '<div class="field"><label>Student name <span style="font-weight:400;color:var(--ink-3)">· اسم الطالب</span></label>' +
+      '<input type="text" id="nameInput" value="' + esc(state.name) + '" placeholder="Type your name here"></div>' +
+    "</div>" +
+    '<div class="counters">' +
+      '<div class="cnt"><b>' + done + "/" + total + '</b><span>steps learned<br>خطوات متعلَّمة</span></div>' +
+      '<div class="cnt"><b>' + (best == null ? "—" : best + "/" + totalQ) + '</b><span>best score<br>أفضل نتيجة</span></div>' +
+    "</div></div>";
+  html += '<button class="btn block" data-goto="exam" style="margin:0 0 12px"><b>Open the practice exam</b><span class="ar">افتح الامتحان التدريبي</span></button>' +
+    '<button class="btn ghost block" data-goto="paper" style="margin:0 0 12px"><b>Supervisor\'s model paper</b><span class="ar">النموذج الاسترشادي</span></button>';
+  html += '<div class="note"><b>' + esc(d.intro_en) + '</b><div class="sar" style="margin-top:5px">' + esc(d.intro_ar) + "</div></div>";
+  html += d.skills.map(function (sk, idx) {
+    const keys = sk.steps.map(function (_, i) { return sk.id + ":" + i; });
+    const n = keys.filter(function (k) { return state.ticks[state.stage][k]; }).length;
+    const rows = sk.steps.map(function (st, i) {
+      const on = !!state.ticks[state.stage][sk.id + ":" + i];
+      return '<li><button class="tick" data-tick="' + sk.id + ":" + i + '" aria-pressed="' + on + '" aria-label="tick">✓</button>' +
+        '<div class="st-n">' + (i + 1) + "</div>" +
+        '<div class="stepbody"><div class="sen">' + esc(st[0]) + "</div>" +
+        '<div class="sar">' + esc(st[1]) + "</div></div></li>";
+    }).join("");
+    let det = "";
+    if (sk.detail) {
+      det = '<details class="detail"><summary>Book detail steps · الخطوات التفصيلية من الكتاب</summary><ol>' +
+        sk.detail.map(function (x) { return "<li>" + esc(x[0]) + (x[1] ? ' <span class="sar">— ' + esc(x[1]) + "</span>" : "") + "</li>"; }).join("") +
+        "</ol></details>";
+    }
+    const isOpen = !!state.open[sk.id];
+    return '<section class="skill' + (isOpen ? " open" : "") + '" data-skill="' + sk.id + '">' +
+      '<div class="skill-h" data-open="' + sk.id + '">' +
+        '<div class="num">' + (idx + 1) + "</div>" +
+        '<div class="tt"><div class="t-en">' + esc(sk.en) + '</div><div class="t-ar">' + esc(sk.ar) + "</div>" +
+        '<span class="lesson">' + esc(flipLesson(sk.lesson)) + "</span></div>" +
+        '<div class="pg">' + n + "/" + sk.steps.length + "</div>" +
+      "</div>" +
+      '<div class="skill-b">' + codeBlock(sk.code) +
+        '<ol class="steps">' + rows + "</ol>" + det +
+        (sk.note_en || sk.note_ar ? '<div class="tag-note">' + esc(sk.note_en || "") +
+          (sk.note_ar ? '<span style="display:block;font-size:11px;margin-top:2px">' + esc(sk.note_ar) + "</span>" : "") + "</div>" : "") +
+      "</div></section>";
+  }).join("");
+  return html;
+}
+
+function renderPaper() {
+  const p = DATA[state.stage].paper;
+  let html = '<div class="note"><b>' + esc(p.title_en) + "</b>" +
+    '<div class="sar" style="margin-top:3px">' + esc(p.title_ar) + "</div>" +
+    '<div style="margin-top:8px;font-size:12px;color:var(--ink-2)">' + esc(p.meta_en) + "</div>" +
+    '<div class="sar" style="margin-top:4px">' + esc(p.meta_ar) + "</div></div>";
+  html += '<div class="note" style="border-color:#f6e2bd;background:#fffdf7"><b>Honest note</b>' +
+    '<div style="margin-top:5px;font-size:12px;color:var(--ink-2)">' + esc(p.honest_en) + "</div>" +
+    '<div class="sar" style="margin-top:4px">' + esc(p.honest_ar) + "</div></div>";
+  html += p.items.map(function (it, i) {
+    return '<article class="q"><div class="q-h"><div class="num">' + (i + 1) + "</div>" +
+      '<div class="qt">' + esc(it.q) + "</div></div>" +
+      '<div class="q-ar">' + esc(it.ar) + "</div>" + codeBlock(it.code) +
+      '<button class="btn ghost mini" data-show="paper:' + i + '" style="margin-top:9px"><b>Show model answer</b><span class="ar">اعرض الإجابة النموذجية</span></button>' +
+      '<div class="answer" id="ans-paper-' + i + '"><div class="alabel">Model answer</div>' + answerList(it.ans) + "</div></article>";
+  }).join("");
+  return html;
+}
+
+function renderExam() {
+  const d = DATA[state.stage];
+  const ex = exams[state.stage];
+  const items = d.exam.items;
+  const total = items.length;
+
+  if (!ex.started) {
+    const best = state.best[state.stage];
+    return '<div class="card result">' +
+      '<div style="font-size:16px;font-weight:700">Practice practical exam</div>' +
+      '<div class="sar" style="margin-top:2px">امتحان عملي تدريبي</div>' +
+      '<div class="msg">' + total + " questions in the paper's style, " + d.minutes + " minutes, with a model answer for each question to compare against." +
+      '<span style="display:block;margin-top:6px;font-size:12px;color:var(--ink-2)">' + total + " سؤال على شكل النموذج، " + d.minutes + " دقيقة، ومع كل سؤال إجابته النموذجية.</span></div>" +
+      '<div class="msg" style="font-size:12px;color:var(--ink-2)">Self-marked: open the model answer at any time, compare it with yours, then rate yourself full / partial / wrong and submit.' +
+      '<span style="display:block;margin-top:3px">التصحيح ذاتي: بعد ما تخلص، تقارن إجابتك بالنموذج وتقيّم نفسك كامل / ناقص / خطأ.</span></div>' +
+      '<div class="msg" style="font-size:12px;color:var(--ink-3)">Best score: ' + (best == null ? "not yet" : best + "/" + total) + " · أفضل نتيجة</div>" +
+      '<button class="btn block" data-exam="start" style="margin-top:14px"><b>Start the exam</b><span class="ar">ابدأ الامتحان</span></button></div>';
+  }
+
+  let html = '<div class="timerbar"><div class="t" id="clock">' + fmt(ex.endsAt - Date.now()) + "</div>" +
+    '<div class="lbl">' + (ex.submitted ? "Submitted · تم التسليم" : "Time left · الوقت الباقي") + "</div>" +
+    (ex.submitted ? "" : '<button class="btn mini" data-exam="submit"><b>Submit</b><span class="ar">سلّم</span></button>') + "</div>";
+
+  if (ex.submitted) {
+    const score = ex.score;
+    const pct = score / total;
+    const msgEn = pct >= 0.9 ? "Excellent!" : pct >= 0.7 ? "Good work, review what you missed." : pct >= 0.5 ? "Review the skills you missed." : "Start from the Skills tab and study each skill step by step.";
+    const msgAr = pct >= 0.9 ? "ممتاز جدًا!" : pct >= 0.7 ? "كويس جدًا، راجع اللي ناقص." : pct >= 0.5 ? "راجع المهارات اللي غلطت فيها." : "ابدأ من تبويب المهارات وذاكرها خطوة بخطوة.";
+    html += '<div class="card result"><div class="score">' + score + "/" + total + "</div>" +
+      '<div class="of">' + Math.round(pct * 100) + "%</div>" +
+      '<div class="msg">' + msgEn + '<span style="display:block;margin-top:3px;font-size:12.5px">' + msgAr + "</span></div>" +
+      '<div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap">' +
+      '<a class="btn" style="flex:1 1 150px;text-decoration:none;text-align:center" href="' + waLink() + '" target="_blank" rel="noopener"><b>Send result to Eng Marwa</b><span class="ar">ابعت النتيجة لميس مروة</span></a>' +
+      '<button class="btn ghost" data-exam="again" style="flex:1 1 110px"><b>Try again</b><span class="ar">امتحان تاني</span></button>' +
+      "</div></div>";
+  }
+
+  html += items.map(function (it, i) {
+    const mark = ex.marks[i];
+    const ans = ex.answers[i] || "";
+    const showAns = ex.submitted || (ex.revealed && ex.revealed[i]);
+    const sm = '<div class="selfmark">' +
+      [[1, "full", "كامل"], [0.5, "partial", "ناقص"], [0, "wrong", "خطأ"]].map(function (o) {
+        return '<button data-mark="' + i + ":" + o[0] + '" aria-pressed="' + (mark === o[0]) + '"><b>' + o[1] +
+          '</b><span class="ar">' + o[2] + "</span></button>";
+      }).join("") + "</div>";
+    return '<article class="q"><div class="q-h"><div class="num">' + (i + 1) + "</div>" +
+      '<div class="qt">' + esc(it.q) + "</div></div>" +
+      '<div class="q-ar">' + esc(it.ar) + "</div>" + codeBlock(it.code) +
+      '<textarea data-ans="' + i + '" placeholder="Write your steps here"' + (ex.submitted ? " readonly" : "") + ">" + esc(ans) + "</textarea>" +
+      '<button class="btn ghost mini" data-show="exam:' + i + '" style="margin-top:8px"><b>' + (showAns ? "Hide answer" : "Model answer") + '</b><span class="ar">' + (showAns ? "خبّي الإجابة" : "الإجابة النموذجية") + "</span></button>" +
+      '<div class="answer' + (showAns ? " show" : "") + '"><div class="alabel">Model answer</div>' + answerList(it.ans) +
+      (showAns ? '<div class="sar" style="margin-top:6px">Mark your own answer · قيّم إجابتك بنفسك</div>' : "") + "</div>" + sm + "</article>";
+  }).join("");
+  return html;
+}
+
+function refreshCounters() {
+  const d = DATA[state.stage];
+  const cells = app.querySelectorAll(".cnt b");
+  if (cells.length < 2) return;
+  cells[0].textContent = stepsDone(state.stage) + "/" + stepsTotal(state.stage);
+  const best = state.best[state.stage];
+  cells[1].textContent = best == null ? "—" : best + "/" + d.exam.items.length;
+}
+
+function fmt(ms) {
+  if (ms < 0) ms = 0;
+  const s = Math.floor(ms / 1000);
+  const m = Math.floor(s / 60);
+  const r = s % 60;
+  return (m < 10 ? "0" : "") + m + ":" + (r < 10 ? "0" : "") + r;
+}
+function waLink() {
+  const d = DATA[state.stage];
+  const ex = exams[state.stage];
+  const name = state.name || "Student";
+  const txt = "Practical Work, " + d.en + " (" + d.ar + ")\n" +
+    "Student: " + name + "\n" +
+    "Steps ticked: " + stepsDone(state.stage) + "/" + stepsTotal(state.stage) + "\n" +
+    "Exam score: " + ex.score + "/" + d.exam.items.length;
+  return "https://wa.me/" + WA + "?text=" + encodeURIComponent(txt);
+}
+
+function render() {
+  renderShell();
+  if (state.tab === "skills") app.innerHTML = renderSkills();
+  else if (state.tab === "paper") app.innerHTML = renderPaper();
+  else app.innerHTML = renderExam();
+  tickClock();
+}
+
+/* ---------------- interactions ---------------- */
+stagesEl.addEventListener("click", function (e) {
+  const b = e.target.closest("[data-stage]");
+  if (!b) return;
+  const s = b.getAttribute("data-stage");
+  if (s === state.stage) return;
+  state.stage = s;
+  save();
+  render();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+});
+
+tabsEl.addEventListener("click", function (e) {
+  const b = e.target.closest("[data-tab]");
+  if (!b) return;
+  state.tab = b.getAttribute("data-tab");
+  render();
+});
+
+app.addEventListener("click", function (e) {
+  const gt = e.target.closest("[data-goto]");
+  if (gt) {
+    state.tab = gt.getAttribute("data-goto");
+    render();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    return;
+  }
+  const t = e.target.closest("[data-tick]");
+  if (t) {
+    const k = t.getAttribute("data-tick");
+    const store = state.ticks[state.stage];
+    store[k] = !store[k];
+    save();
+    t.setAttribute("aria-pressed", store[k] ? "true" : "false");
+    const card = t.closest(".skill");
+    if (card) {
+      const sk = DATA[state.stage].skills.filter(function (x) { return x.id === card.getAttribute("data-skill"); })[0];
+      if (sk) {
+        let n = 0;
+        sk.steps.forEach(function (_, i) { if (store[sk.id + ":" + i]) n++; });
+        const pill = card.querySelector(".pg");
+        if (pill) pill.textContent = n + "/" + sk.steps.length;
+      }
+    }
+    refreshCounters();
+    return;
+  }
+  const op = e.target.closest("[data-open]");
+  if (op) {
+    const card = op.closest(".skill");
+    const id = op.getAttribute("data-open");
+    const now = !card.classList.contains("open");
+    card.classList.toggle("open", now);
+    state.open[id] = now;
+    return;
+  }
+  const sh = e.target.closest("[data-show]");
+  if (sh) {
+    const v = sh.getAttribute("data-show");
+    const kind = v.split(":")[0];
+    const i = parseInt(v.split(":")[1], 10);
+    if (kind === "paper") {
+      const box = document.getElementById("ans-paper-" + i);
+      box.classList.toggle("show");
+      return;
+    }
+    const ex = exams[state.stage];
+    ex.revealed = ex.revealed || {};
+    ex.revealed[i] = !ex.revealed[i];
+    render();
+    return;
+  }
+  const mk = e.target.closest("[data-mark]");
+  if (mk) {
+    const parts = mk.getAttribute("data-mark").split(":");
+    const i = parseInt(parts[0], 10);
+    const v = parseFloat(parts[1]);
+    const ex = exams[state.stage];
+    ex.marks[i] = v;
+    if (ex.submitted) {
+      const n = DATA[state.stage].exam.items.length;
+      let sc = 0;
+      for (let k = 0; k < n; k++) { const m = ex.marks[k]; if (typeof m === "number") sc += m; }
+      ex.score = Math.round(sc * 2) / 2;
+      const b = state.best[state.stage];
+      if (b == null || ex.score > b) state.best[state.stage] = ex.score;
+      save();
+    }
+    render();
+    return;
+  }
+  const exb = e.target.closest("[data-exam]");
+  if (exb) {
+    const act = exb.getAttribute("data-exam");
+    const d = DATA[state.stage];
+    const ex = exams[state.stage];
+    if (act === "start") {
+      ex.started = true;
+      ex.running = true;
+      ex.submitted = false;
+      ex.endsAt = Date.now() + d.minutes * 60000;
+      ex.answers = {};
+      ex.marks = {};
+      ex.revealed = {};
+      render();
+    } else if (act === "submit") {
+      submitExam();
+    } else if (act === "again") {
+      exams[state.stage] = freshExam();
+      render();
+    }
+  }
+});
+
+app.addEventListener("input", function (e) {
+  if (e.target.id === "nameInput") {
+    state.name = e.target.value;
+    save();
+    return;
+  }
+  if (e.target.hasAttribute("data-ans")) {
+    const i = e.target.getAttribute("data-ans");
+    exams[state.stage].answers[i] = e.target.value;
+  }
+});
+
+function submitExam() {
+  const d = DATA[state.stage];
+  const ex = exams[state.stage];
+  if (!ex.started || ex.submitted) return;
+  const total = d.exam.items.length;
+  let score = 0;
+  for (let i = 0; i < total; i++) {
+    const m = ex.marks[i];
+    if (typeof m === "number") score += m;
+  }
+  ex.score = Math.round(score * 2) / 2;
+  ex.submitted = true;
+  ex.running = false;
+  const best = state.best[state.stage];
+  if (best == null || ex.score > best) state.best[state.stage] = ex.score;
+  save();
+  render();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function tickClock() {
+  const ex = exams[state.stage];
+  const el = document.getElementById("clock");
+  if (!el) return;
+  if (!ex.running || ex.submitted) return;
+  const left = ex.endsAt - Date.now();
+  el.textContent = fmt(left);
+  if (left <= 0) submitExam();
+}
+
+setInterval(function () {
+  const ex = exams[state.stage];
+  if (ex && ex.running && !ex.submitted) tickClock();
+}, 1000);
+
+load();
+render();
+</script>
+<script>
+/* hub deep link: ...#exam opens the practice exam and starts it */
+(function(){try{
+  if (location.hash.replace("#","") !== "exam") return;
+  var n = 0;
+  var t = setInterval(function(){
+    try{
+      if (typeof state === "object" && typeof render === "function"){
+        state.tab = "exam"; render();
+        var b = document.querySelector('[data-exam="start"]');
+        if (b){ b.click(); clearInterval(t); }
+      }
+    }catch(e){}
+    if (++n > 100) clearInterval(t);
+  }, 50);
+}catch(e){}})();
+</script>
+<a class="home-fab" href="index.html" aria-label="الرئيسية · Home" title="الرئيسية · Home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 10.6 12 3.6l8.5 7"/><path d="M5.8 9.4V20h12.4V9.4"/><path d="M10 20v-5.2h4V20"/></svg><span><span class="ar">الرئيسية</span><span class="en">Home</span></span></a>
+</body>
+</html>

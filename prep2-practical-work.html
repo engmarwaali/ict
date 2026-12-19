@@ -1,0 +1,1368 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Practical Work · Prep 2 — Eng Marwa Ali</title>
+<style>
+  :root{
+    --accent:#0f8a7e; --accent-2:#12a396; --accent-soft:#e3f5f2; --accent-ink:#0a5f57;
+    --bg:#f4f6fa; --card:#ffffff; --ink:#16202b; --ink-2:#4b5a6b; --ink-3:#7b8798;
+    --line:#e3e8f0; --ok:#118a4b; --ok-soft:#e6f6ed; --warn:#b26a00; --warn-soft:#fff4e0;
+    --radius:16px;
+  }
+  body.stage-prep2{
+    --accent:#5b4bd6; --accent-2:#6d5df0; --accent-soft:#eceafd; --accent-ink:#3b2fa8;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:"Noto Sans Arabic","Segoe UI",system-ui,-apple-system,Tahoma,Arial,sans-serif;
+    font-size:16px; line-height:1.55; -webkit-text-size-adjust:100%;
+  }
+  .en{font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif; direction:ltr; text-align:right}
+  .e{direction:ltr; unicode-bidi:isolate; text-align:right}
+  .tab .e,.stage-btn .e,.cnt .e{text-align:center}
+  .hl-en{font-size:20px; font-weight:800; direction:ltr; text-align:right; line-height:1.25}
+  .hl-ar{font-size:12.5px; opacity:.92; margin-top:3px; font-weight:500}
+  .stage-btn b{display:block; font-size:13.5px; font-weight:700; direction:ltr; text-align:center; line-height:1.2}
+  .stage-btn .ar{display:block; font-size:10.5px; font-weight:500; opacity:.9; margin-top:2px}
+  .tab b{display:block; font-size:13px; font-weight:700; direction:ltr; text-align:center; line-height:1.2}
+  .tab .ar{display:block; font-size:10.5px; font-weight:500; color:var(--ink-3); margin-top:1px}
+  .tab[aria-pressed="true"] .ar{color:var(--accent-ink); opacity:.85}
+  .t-en{font-size:14.5px; font-weight:700; line-height:1.35; direction:ltr; text-align:right}
+  .t-ar{font-size:12px; color:var(--ink-2); margin-top:2px; font-weight:500}
+  .btn b{display:block; font-size:13px; line-height:1.2}
+  .btn .ar{display:block; font-size:10.5px; font-weight:500; opacity:.88; margin-top:1px}
+  .btn.mini b{font-size:12px}
+  .btn.mini .ar{font-size:9.5px}
+  .wrap{max-width:760px; margin:0 auto; padding:0 12px 40px}
+  a{color:var(--accent-ink)}
+
+  /* header */
+  header.top{
+    background:linear-gradient(135deg,var(--accent) 0%,var(--accent-2) 100%);
+    color:#fff; padding:16px 12px 18px; border-radius:0 0 22px 22px;
+    box-shadow:0 6px 18px rgba(12,30,45,.12);
+  }
+  .top-inner{max-width:760px; margin:0 auto}
+  .brand{display:flex; align-items:center; gap:10px}
+  .brand .logo{
+    width:42px;height:42px;border-radius:12px;background:rgba(255,255,255,.18);
+    display:grid;place-items:center;font-weight:700;font-size:15px;flex:0 0 auto;
+    border:1px solid rgba(255,255,255,.35)
+  }
+  .brand h1{margin:0; font-size:17px; line-height:1.2; font-weight:700}
+  .brand .sub{font-size:11.5px; opacity:.9; margin-top:2px; direction:ltr; text-align:right}
+  .headline{margin:14px 0 0}
+  .headline .ar{font-size:20px; font-weight:700; line-height:1.3}
+  .headline .en-line{font-size:12.5px; opacity:.92; margin-top:2px}
+  .result .msg .e{text-align:center}
+
+  /* stage switch */
+  .stages{display:flex; gap:8px; margin:12px 0 0; flex-wrap:wrap}
+  .stage-btn{
+    flex:1 1 130px; min-width:0; border:1px solid rgba(255,255,255,.45);
+    background:rgba(255,255,255,.14); color:#fff; border-radius:13px; padding:9px 10px;
+    font:inherit; font-size:13.5px; font-weight:700; cursor:pointer; text-align:center;
+  }
+  .stage-btn .e{display:block; font-size:10.5px; font-weight:500; opacity:.88; direction:ltr}
+  .stage-btn[aria-pressed="true"]{background:#fff; color:var(--accent-ink); border-color:#fff}
+
+  /* tabs */
+  .tabs{display:flex; gap:6px; margin:14px 0 12px; background:#fff; border:1px solid var(--line);
+    border-radius:14px; padding:5px; box-shadow:0 2px 8px rgba(16,32,48,.04)}
+  .tab{flex:1; border:0; background:transparent; font:inherit; font-size:13px; font-weight:700;
+    color:var(--ink-2); padding:8px 4px; border-radius:10px; cursor:pointer; line-height:1.2}
+  .tab .e{display:block; font-size:10px; font-weight:500; color:var(--ink-3); direction:ltr}
+  .tab[aria-pressed="true"]{background:var(--accent-soft); color:var(--accent-ink)}
+  .tab[aria-pressed="true"] .e{color:var(--accent-ink); opacity:.8}
+
+  /* student card */
+  .card{background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
+    padding:13px; margin:0 0 12px; box-shadow:0 2px 10px rgba(16,32,48,.045)}
+  .rowline{display:flex; gap:10px; align-items:center; flex-wrap:wrap}
+  .field{flex:1 1 150px; min-width:0}
+  .field label{display:block; font-size:11.5px; color:var(--ink-3); margin-bottom:4px; font-weight:600}
+  .field label .e{font-weight:400}
+  input[type=text], textarea{
+    width:100%; border:1px solid var(--line); border-radius:11px; padding:9px 11px;
+    font:inherit; font-size:14px; color:var(--ink); background:#fbfcfe
+  }
+  textarea{min-height:88px; resize:vertical; line-height:1.5; direction:ltr; text-align:left}
+  input[type=text]:focus, textarea:focus{outline:2px solid var(--accent-soft); border-color:var(--accent-2)}
+  .counters{display:flex; gap:8px; margin-top:10px}
+  .cnt{flex:1; background:var(--accent-soft); border-radius:11px; padding:8px 9px; text-align:center}
+  .cnt b{display:block; font-size:16px; color:var(--accent-ink); line-height:1.15}
+  .cnt span{font-size:10.5px; color:var(--ink-2)}
+
+  /* skill cards */
+  .skill{margin:0 0 12px; background:#fff; border:1px solid var(--line); border-radius:var(--radius);
+    overflow:hidden; box-shadow:0 2px 10px rgba(16,32,48,.045)}
+  .skill-h{display:flex; gap:10px; align-items:flex-start; padding:12px 13px; cursor:pointer;
+    background:linear-gradient(180deg,#fff,#fbfcfe)}
+  .skill-h .num{flex:0 0 auto; width:26px; height:26px; border-radius:9px; background:var(--accent-soft);
+    color:var(--accent-ink); font-size:12.5px; font-weight:700; display:grid; place-items:center}
+  .skill-h .tt{flex:1; min-width:0}
+  .skill-h .tt .ar{font-size:12px; color:var(--ink-2); margin-top:2px; font-weight:500}
+  .skill-h .tt .e{font-size:14.5px; font-weight:700; line-height:1.35}
+  .skill-h .pg{flex:0 0 auto; font-size:11px; color:var(--accent-ink); background:var(--accent-soft);
+    border-radius:20px; padding:3px 8px; font-weight:700; white-space:nowrap}
+  .lesson{direction:ltr; display:inline-block; font-size:10px; color:var(--ink-3); background:#f1f4f9;
+    border-radius:20px; padding:2px 7px; margin-top:5px}
+  .skill-b{display:none; padding:0 13px 13px; border-top:1px solid var(--line)}
+  .skill.open .skill-b{display:block}
+  .skill.open .skill-h{background:var(--accent-soft)}
+  ol.steps{list-style:none; margin:10px 0 0; padding:0}
+  ol.steps li{display:flex; gap:9px; padding:8px 0; border-bottom:1px dashed #eef1f6}
+  ol.steps li:last-child{border-bottom:0}
+  .tick{flex:0 0 auto; width:26px; height:26px; border-radius:8px; border:1.5px solid #cfd8e4;
+    background:#fff; color:transparent; font-size:14px; font-weight:700; cursor:pointer;
+    display:grid; place-items:center; padding:0; line-height:1}
+  .tick[aria-pressed="true"]{background:var(--ok); border-color:var(--ok); color:#fff}
+  .stepbody{flex:1; min-width:0}
+  .sen{font-size:14px; font-weight:600; color:var(--ink); direction:ltr; text-align:right}
+  .sar{font-size:11.5px; color:var(--ink-2); margin-top:2px; font-weight:400}
+  .st-n{font-size:11px; color:var(--ink-3); font-weight:700; flex:0 0 auto; padding-top:3px}
+  details.detail{margin-top:10px; background:#fbfcfe; border:1px solid var(--line); border-radius:11px; padding:8px 10px}
+  details.detail summary{font-size:12px; font-weight:700; color:var(--accent-ink); cursor:pointer}
+  details.detail ol{margin:8px 0 0; padding-inline-start:18px; font-size:12px; color:var(--ink-2)}
+  details.detail ol li{margin:3px 0}
+  pre.code{
+    direction:ltr; text-align:left; background:#111a24; color:#e8eef6; border-radius:11px;
+    padding:10px 11px; font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    font-size:12px; line-height:1.5; overflow-x:auto; margin:9px 0 0; white-space:pre;
+  }
+  .tag-note{font-size:11.5px; color:var(--warn); background:var(--warn-soft); border-radius:10px;
+    padding:7px 9px; margin-top:9px; border:1px solid #f6e2bd}
+
+  /* model paper / exam */
+  .q{background:#fff; border:1px solid var(--line); border-radius:var(--radius); padding:12px 13px;
+    margin:0 0 11px; box-shadow:0 2px 10px rgba(16,32,48,.045)}
+  .q-h{display:flex; gap:9px; align-items:flex-start}
+  .q-h .num{flex:0 0 auto; width:25px; height:25px; border-radius:50%; background:var(--accent);
+    color:#fff; font-size:12px; font-weight:700; display:grid; place-items:center}
+  .q-h .qt{flex:1; min-width:0; font-size:14px; font-weight:700; line-height:1.45; direction:ltr; text-align:right}
+  .q-ar{font-size:11.5px; color:var(--ink-3); margin:5px 0 0}
+  .btn{border:0; border-radius:11px; padding:9px 13px; font:inherit; font-size:13px; font-weight:700;
+    cursor:pointer; background:var(--accent); color:#fff; line-height:1.2}
+  .btn.ghost{background:var(--accent-soft); color:var(--accent-ink)}
+  .btn.mini{padding:7px 11px; font-size:12px}
+  .btn.block{display:block; width:100%}
+  .btn:disabled{opacity:.55; cursor:default}
+  .answer{display:none; margin-top:10px; border-top:1px dashed #e6ebf3; padding-top:9px}
+  .answer.show{display:block}
+  .answer .alabel{font-size:11px; font-weight:700; color:var(--ok); margin-bottom:5px}
+  .answer ol{margin:0; padding-inline-start:18px; direction:ltr; text-align:left; font-size:13px}
+  .answer ol li{margin:4px 0}
+  .answer .gloss{font-size:11.5px; color:var(--ink-2); margin-top:6px; padding-inline-start:2px}
+  .answer pre.code{margin-top:6px}
+  .selfmark{display:flex; gap:6px; margin-top:10px; flex-wrap:wrap}
+  .selfmark button{flex:1 1 30%; min-width:0; border:1.5px solid var(--line); background:#fff;
+    border-radius:10px; padding:7px 4px; font:inherit; font-size:11.5px; font-weight:700; cursor:pointer;
+    color:var(--ink-2)}
+  .selfmark button b{display:block; font-size:12px; direction:ltr}
+  .selfmark button .ar{display:block; font-size:10px; font-weight:500; color:var(--ink-3); margin-top:1px}
+  .selfmark button[aria-pressed="true"]{border-color:var(--accent); background:var(--accent-soft); color:var(--accent-ink)}
+  .selfmark button[aria-pressed="true"] .ar{color:var(--accent-ink); opacity:.85}
+
+  /* misc */
+  .note{font-size:12px; color:var(--ink-2); background:#fbfcfe; border:1px solid var(--line);
+    border-radius:12px; padding:10px 11px; margin:0 0 12px}
+  .note b{color:var(--ink)}
+  .note > b, .note > div:not(.sar), .tag-note, .detail summary{direction:ltr; text-align:right}
+  .note > b{display:block}
+  .note > .sar, .tag-note span{direction:rtl; text-align:right}
+  .result .msg{direction:ltr; text-align:center}
+  .result .msg span{direction:rtl; text-align:center}
+  .note .e{font-size:11px; color:var(--ink-3); display:block; margin-top:3px}
+  .src{font-size:10.5px; color:var(--ink-3); margin-top:7px; word-break:break-word; direction:ltr; text-align:left}
+  .timerbar{position:sticky; top:0; z-index:5; background:rgba(255,255,255,.96); backdrop-filter:blur(6px);
+    border:1px solid var(--line); border-radius:13px; padding:8px 11px; margin:0 0 11px;
+    display:flex; align-items:center; gap:9px; box-shadow:0 3px 12px rgba(16,32,48,.07)}
+  .timerbar .t{font-size:15px; font-weight:700; font-variant-numeric:tabular-nums; color:var(--accent-ink)}
+  .timerbar .lbl{font-size:11px; color:var(--ink-3); flex:1}
+  .result{text-align:center; padding:18px 12px}
+  .result .score{font-size:34px; font-weight:800; color:var(--accent-ink); line-height:1.1}
+  .result .of{font-size:12px; color:var(--ink-3)}
+  .result .msg{font-size:13.5px; color:var(--ink-2); margin-top:8px}
+  .hidden{display:none !important}
+  footer.foot{text-align:center; font-size:10.5px; color:var(--ink-3); padding:16px 8px 0}
+  @media (max-width:360px){
+    .headline .ar{font-size:18px}
+    .tab{font-size:12px}
+    .sen{font-size:13px}
+    .q-h .qt{font-size:13px}
+    .cnt b{font-size:15px}
+  }
+
+</style>
+<style id="home-fab-style">
+.home-fab{position:fixed;left:10px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:90;
+  display:inline-flex;align-items:center;gap:7px;padding:6px 10px 6px 8px;border-radius:999px;
+  background:#fff;color:var(--accent-ink);border:1.5px solid var(--accent);
+  box-shadow:0 6px 18px rgba(16,24,40,.18);text-decoration:none;font-family:inherit;line-height:1;
+  -webkit-tap-highlight-color:transparent;transition:transform .12s ease,box-shadow .12s ease}
+.home-fab:active{transform:scale(.96)}
+.home-fab:hover{box-shadow:0 8px 22px rgba(16,24,40,.24)}
+.home-fab svg{width:15px;height:15px;flex:0 0 auto;stroke:var(--accent-ink);fill:none;stroke-width:1.9;
+  stroke-linecap:round;stroke-linejoin:round}
+.home-fab .ar{display:block;font-size:12px;font-weight:800;direction:rtl;text-align:right;letter-spacing:0}
+.home-fab .en{display:block;font-size:8.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;
+  color:var(--ink-3);margin-top:3px;direction:ltr;text-align:right}
+body{padding-bottom:78px}
+@media print{.home-fab{display:none}}
+/* code must never be clipped on a phone */
+pre.code{white-space:pre-wrap; overflow-wrap:anywhere; word-break:break-word}
+</style>
+</head>
+<body class="stage-prep2">
+<a class="home-fab" href="index.html" aria-label="الرئيسية · Home" title="الرئيسية · Home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 10.6 12 3.6l8.5 7"/><path d="M5.8 9.4V20h12.4V9.4"/><path d="M10 20v-5.2h4V20"/></svg><span><span class="ar">الرئيسية</span><span class="en">Home</span></span></a>
+
+<header class="top">
+  <div class="top-inner">
+    <div class="brand">
+      <div class="logo">MA</div>
+      <div>
+        <h1>Eng Marwa Ali</h1>
+        <div class="sub">ICT · Practical Work · Prep 2</div>
+      </div>
+    </div>
+    <div class="headline">
+      <div class="hl-en">Practical Work &mdash; Prep 2</div>
+      <div class="hl-ar">تجميعة العملي — الصف الثاني الإعدادي · ترم أول</div>
+    </div>
+    <div class="stages" id="stages"></div>
+  </div>
+</header>
+<div class="wrap">
+  <div class="tabs" id="tabs"></div>
+  <main id="app"></main>
+  <footer class="foot">
+    <div>Eng Marwa Ali · تجميعة العملي / Practical Work · Prep 2</div>
+  </footer>
+</div>
+<script>
+"use strict";
+const DATA = {
+ "prep2": {
+  "ar": "تانية إعدادي",
+  "en": "Prep 2",
+  "grade": "Middle 2",
+  "minutes": 40,
+  "intro_en": "Everything practical in term 1 in one place: the website design skills of Unit Two step by step, the model paper built from the book's own project, then a practice exam with a model answer for every question.",
+  "intro_ar": "كل العملي في الترم الأول في مكان واحد: مهارات تصميم المواقع من الوحدة التانية خطوة بخطوة، وبعدها النموذج المبني على مشروع الكتاب نفسه، وبعده امتحان تدريبي مع إجابة نموذجية لكل سؤال.",
+  "paper": {
+   "title_en": "Practical model paper - website design and CSS",
+   "title_ar": "نموذج عملي - تصميم المواقع و CSS",
+   "meta_en": "Built from the ministry book for Prep 2 languages, term 1 2026/2027: Unit Two, Website Design and Creation (lessons 6 and 7). Ministry spec for this year: the end-of-term exam is 30 marks - 24 written in one hour, and 6 practical in one hour.",
+   "meta_ar": "مبني على كتاب الوزارة لتانية إعدادي لغات، ترم أول ٢٠٢٦/٢٠٢٧: الوحدة التانية تصميم وإنشاء مواقع الويب (الدرس السادس والسابع). ومواصفة الوزارة للسنة دي: امتحان آخر الترم ٣٠ درجة - ٢٤ تحريري في ساعة، و٦ عملي في ساعة.",
+   "honest_en": "We found no practical model paper issued for Prep 2 term 1 (the ministry's Prep 2 model papers are written-paper models, not practical). So these questions are built from the book's own practical lessons, and every answer is the book's code, unchanged.",
+   "honest_ar": "ملقيناش نموذج استرشادي عملي صادر لتانية إعدادي ترم أول (نماذج الوزارة لتانية إعدادي نماذج تحريري، مش عملي). فالأسئلة دي مبنية على دروس العملي في الكتاب نفسه، وكل إجابة هي كود الكتاب زي ما هو.",
+   "items": [
+    {
+     "q": "Practically, prepare the folder and the files needed for the school website project.",
+     "ar": "عمليًا، جهّز الفولدر والملفات اللازمة لمشروع موقع المدرسة.",
+     "ans": [
+      [
+       "Create a folder named project.",
+       "اعمل فولدر اسمه project."
+      ],
+      [
+       "Create School.htm inside it for the HTML of the school data page.",
+       "اعمل جواه School.htm لكود صفحة بيانات المدرسة."
+      ],
+      [
+       "Create Student.htm for the HTML of the student data page.",
+       "اعمل Student.htm لكود صفحة بيانات الطالب."
+      ],
+      [
+       "Create Style.css for the CSS that formats both pages.",
+       "اعمل Style.css لكود التنسيق اللي بيخص الصفحتين."
+      ]
+     ]
+    },
+    {
+     "q": "Write the HTML code of the school data page (School.htm).",
+     "ar": "اكتب كود HTML لصفحة بيانات المدرسة (School.htm).",
+     "ans": [
+      [
+       "The page is one div container holding a header, two sections and a footer, and the head links style.css.",
+       "الصفحة عبارة عن div container فيه header و section اتنين و footer، والـ head مربوط بملف style.css."
+      ]
+     ],
+     "ansCode": "<html>\n<head>\n<title>School Data</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n</head>\n<body>\n<div class=\"container\">\n<header>\n<h1>[School Name] Middle School</h1>\n</header>\n<section>\n<h2>Basic Information</h2>\n<img src=\"sc.jpg\" width=\"300\" height=\"200\"> <br><br>\nSchool Name: [Full School Name] <br><br>\nAddress: [Detailed School Address] <br><br>\nPhone Number: [School Phone Number] <br><br>\nEmail: [School Email]\n</section>\n<section>\n<h2>School Activities</h2>\n[List one or two activities offered at the school] <br><br>\n[List another activity, if applicable]\n</section>\n<footer>\n<p> School Information &copy; 2025 </p>\n</footer>\n</div>\n</body>\n</html>"
+    },
+    {
+     "q": "Write the HTML code of the student data page (Student.htm).",
+     "ar": "اكتب كود HTML لصفحة بيانات الطالب (Student.htm).",
+     "ans": [
+      [
+       "The same container structure, with Personal Information and Contact Information sections.",
+       "نفس تركيب الـ container، بس بأقسام Personal Information و Contact Information."
+      ]
+     ],
+     "ansCode": "<html>\n<head>\n<title>Student Data</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n</head>\n<body>\n<div class=\"container\">\n<header>\n<h1>Student Information</h1>\n</header>\n<section>\n<h2>Personal Information</h2>\n<img src=\"st.jpg\" width=\"300\" height=\"200\"><br><br>\nStudent Name: [Student's Full Name]<br><br>\nDate of Birth: [Student's Date of Birth]<br><br>\nGrade: [Student's Grade]<br><br>\nResidence: [Student's Residence]\n</section>\n<section>\n<h2>Contact Information</h2>\nParent Phone Number: [Parent Phone Number] <br><br>\nStudent Email (if applicable): [Student's Email]\n</section>\n<footer>\n<p> Student Information &copy; 2025</p>\n</footer>\n</div>\n</body>\n</html>"
+    },
+    {
+     "q": "Write the CSS code that gives the two pages one uniform format (Style.css).",
+     "ar": "اكتب كود CSS اللي بيدي الصفحتين تنسيق واحد (Style.css).",
+     "ans": [
+      [
+       "One rule for each element used in the two pages: body, container, header, section, h2, footer.",
+       "قاعدة لكل عنصر مستخدم في الصفحتين: body و container و header و section و h2 و footer."
+      ]
+     ],
+     "ansCode": "body {\ntext-align: center;\nfont-weight: bold;\n}\n.container {\nwidth: 80%;\nmargin: auto;\nbackground-color: lightcyan;\n}\nheader {\npadding: 10px;\ncolor: white;\nbackground-color: darkblue;\n}\nsection {\npadding: 15px;\n}\nh2 {\npadding-bottom: 10px;\ncolor: blue;\nborder-bottom: 5px solid blue;\n}\nfooter {\npadding: 5px 0;\ncolor: white;\nbackground-color: black;\n}"
+    },
+    {
+     "q": "Explain what each rule in your CSS file does to the page.",
+     "ar": "اشرح كل قاعدة في ملف الـ CSS بتعمل إيه في الصفحة.",
+     "ans": [
+      [
+       "body: centres the text of the whole page and makes it bold.",
+       "body: بتوسّط نص الصفحة كلها وتخنيه."
+      ],
+      [
+       "container: 80% of the page width, centred horizontally, light cyan background.",
+       "container: عرضها ٨٠٪ من الصفحة، ومتوسطة أفقيًا، وخلفيتها lightcyan."
+      ],
+      [
+       "header: the top bar gets 10px padding, white text on a dark blue background.",
+       "header: الشريط العلوي حشو ١٠ بكسل، نص أبيض على خلفية كحلي."
+      ],
+      [
+       "section: 15px padding so the content does not touch the border.",
+       "section: حشو ١٥ بكسل عشان المحتوى ما يلمسش الحد."
+      ],
+      [
+       "h2: 10px space under the subheading, blue text, and a 5px solid blue line under it.",
+       "h2: مسافة ١٠ بكسل تحت العنوان، ونص أزرق، وخط أزرق ٥ بكسل تحته."
+      ],
+      [
+       "footer: 5px padding top and bottom, white text on black.",
+       "footer: حشو ٥ بكسل فوق وتحت، نص أبيض على أسود."
+      ]
+     ]
+    },
+    {
+     "q": "Mention the steps for creating a website with the artificial intelligence tool Wegic.ai.",
+     "ar": "اذكر خطوات إنشاء موقع بأداة الذكاء الاصطناعي Wegic.ai.",
+     "ans": [
+      [
+       "Open wegic.ai/app and create a simple account with your email.",
+       "افتح wegic.ai/app واعمل حساب بسيط بإيميلك."
+      ],
+      [
+       "Click Start Now, then Build your site.",
+       "دوس Start Now وبعدها Build your site."
+      ],
+      [
+       "Write the first prompt: the type of site and its name, clearly and specifically.",
+       "اكتب أول Prompt: نوع الموقع واسمه، بوضوح وتحديد."
+      ],
+      [
+       "Write the design and colour prompt, with 2 or 3 colours.",
+       "اكتب Prompt التصميم والألوان، بلونين أو تلاتة."
+      ],
+      [
+       "Ask for the pages, then add the content, a gallery and a contact form.",
+       "اطلب الصفحات، وبعدها ضيف المحتوى ومعرض صور ونموذج تواصل."
+      ],
+      [
+       "Edit with new prompts, then publish and take your classmates' feedback.",
+       "عدّل بـ Prompts جديدة، وبعدها انشر وخد ملاحظات زمايلك."
+      ]
+     ]
+    }
+   ]
+  },
+  "skills": [
+   {
+    "id": "s1",
+    "lesson": "Unit 2 - Lesson 8: plan your site",
+    "en": "Plan the website before you open any tool",
+    "ar": "خطّط للموقع قبل ما تفتح أي أداة",
+    "steps": [
+     [
+      "Choose the topic of the website: a personal site, a blog, a hobby site or a school project.",
+      "اختار موضوع الموقع: موقع شخصي، بلوج، هواية، أو مشروع مدرسي."
+     ],
+     [
+      "Choose 2 or 3 colours that reflect your personality and suit the topic.",
+      "اختار لونين أو تلاتة يعبّروا عن شخصيتك ويناسبوا الموضوع."
+     ],
+     [
+      "Choose the design theme: modern, playful, professional or creative.",
+      "اختار شكل التصميم: حديث Modern، مرح Playful، احترافي Professional، أو مبتكر Creative."
+     ],
+     [
+      "Write the list of pages you need: home, about us, our activities, contact us.",
+      "اكتب قائمة الصفحات اللي محتاجها: الرئيسية، من نحن، أنشطتنا، اتصل بنا."
+     ],
+     [
+      "Write the type of content for each page: text, images, videos or a contact form.",
+      "اكتب نوع المحتوى في كل صفحة: نصوص، صور، فيديو، أو نموذج تواصل."
+     ],
+     [
+      "Write who is expected to visit the website.",
+      "اكتب مين اللي متوقع يزور الموقع."
+     ]
+    ]
+   },
+   {
+    "id": "s2",
+    "lesson": "Lesson 6 - Web page format",
+    "en": "Link an external CSS file to an HTML page",
+    "ar": "اربط ملف CSS خارجي بصفحة HTML",
+    "steps": [
+     [
+      "Create a text file with the .css extension, for example mystyle.css.",
+      "اعمل ملف نصي بامتداد .css، مثلاً mystyle.css."
+     ],
+     [
+      "Write the formatting rules inside it. The CSS file must not contain any HTML tags.",
+      "اكتب قواعد التنسيق جواه. ملف الـ CSS مينفعش يكون فيه أي وسوم HTML."
+     ],
+     [
+      "Open the HTML page and go to the head area.",
+      "افتح صفحة الـ HTML وروح لمنطقة الـ head."
+     ],
+     [
+      "Add the link tag inside the head, with href carrying the file name and its path.",
+      "ضيف وسم link جوه الـ head، وفيه href لاسم الملف ومساره."
+     ],
+     [
+      "Add rel=\"stylesheet\" so the browser knows the file is a CSS file to load and apply to the page.",
+      "ضيف rel=\"stylesheet\" عشان المتصفح يعرف إن الملف CSS ويتحمّل ويتطبق على الصفحة."
+     ],
+     [
+      "Save both files in the same folder, then open the HTML page in the browser to see the formatting.",
+      "احفظ الملفين في نفس الفولدر، وافتح صفحة الـ HTML في المتصفح تشوف التنسيق."
+     ]
+    ],
+    "code": "<link rel=\"stylesheet\" href=\"style.css\">",
+    "detail": [
+     [
+      "HTML file: the head carries the link, the body carries the content.",
+      "ملف الـ HTML: الـ head فيه وسم الـ link، والـ body فيه المحتوى."
+     ],
+     [
+      "CSS file: body {background-color: lightblue;} and h1 {color: brown; font-size: 24px;}.",
+      "ملف الـ CSS: قاعدة للـ body وقاعدة للـ h1 زي ما في مثال الكتاب."
+     ],
+     [
+      "The body rule paints the whole page light blue; the h1 rule makes the main heading brown and 24px.",
+      "قاعدة الـ body تلوّن الصفحة كلها أزرق فاتح، وقاعدة الـ h1 تخلي العنوان البني بمقاس ٢٤."
+     ]
+    ]
+   },
+   {
+    "id": "s3",
+    "lesson": "Lesson 6 - Web page format",
+    "en": "Write a CSS rule: selector, property, value",
+    "ar": "اكتب قاعدة CSS: محدد، خاصية، قيمة",
+    "steps": [
+     [
+      "Write the selector: the HTML element you want to format, such as body or h1.",
+      "اكتب المحدد Selector: العنصر اللي عايز تنسقه، زي body أو h1."
+     ],
+     [
+      "Open a curly bracket { after the selector.",
+      "افتح قوس { بعد المحدد."
+     ],
+     [
+      "Write the property you want to change, then a colon: color: , font-size: , background-color: .",
+      "اكتب الخاصية اللي عايز تغيّرها وبعدها نقطتين: color: أو font-size: أو background-color:."
+     ],
+     [
+      "Write the value, then a semicolon ;",
+      "اكتب القيمة وبعدها فاصلة منقوطة ;"
+     ],
+     [
+      "Close the bracket }",
+      "اقفل القوس }"
+     ]
+    ],
+    "code": "h1 {color: brown; font-size: 24px;}",
+    "note_en": "Selector = what you format. Property = what you change in it. Value = how you change it.",
+    "note_ar": "المحدد = اللي بتنسقه. الخاصية = اللي بتغيّره فيه. القيمة = إزاي بتغيّره."
+   },
+   {
+    "id": "s4",
+    "lesson": "Lesson 6 - Web page format",
+    "en": "Choose where the CSS goes: inline, internal or external",
+    "ar": "اختار مكان الـ CSS: بالسطر، بالصفحة، أو ملف خارجي",
+    "steps": [
+     [
+      "Inline CSS: written inside the element itself, and it formats that one element only.",
+      "Inline CSS: بيتكتب جوه العنصر نفسه، وبينسّق العنصر ده بس."
+     ],
+     [
+      "Internal CSS: written inside the page, and it formats that one page only.",
+      "Internal CSS: بيتكتب جوه الصفحة، وبينسّق الصفحة دي بس."
+     ],
+     [
+      "External CSS: a separate .css file, and it is the best choice for large websites because one file gives every page the same design.",
+      "External CSS: ملف .css منفصل، وده الأفضل في المواقع الكبيرة لأن ملف واحد بيدي كل الصفحات نفس الشكل."
+     ]
+    ]
+   },
+   {
+    "id": "s5",
+    "lesson": "Lesson 7 - My digital project for my school",
+    "en": "Prepare the project folder and its three files",
+    "ar": "جهّز فولدر المشروع والملفات التلاتة",
+    "steps": [
+     [
+      "Create a folder named project.",
+      "اعمل فولدر اسمه project."
+     ],
+     [
+      "Inside it, create School.htm and write the HTML code of the school data page in it.",
+      "جواه اعمل School.htm واكتب فيه كود HTML لصفحة بيانات المدرسة."
+     ],
+     [
+      "Create Student.htm and write the HTML code of the student data page in it.",
+      "اعمل Student.htm واكتب فيه كود HTML لصفحة بيانات الطالب."
+     ],
+     [
+      "Create Style.css and write the CSS code that formats both pages in it.",
+      "اعمل Style.css واكتب فيه كود CSS اللي بينسّق الصفحتين."
+     ],
+     [
+      "Save the two photos the code calls sc.jpg and st.jpg in the same folder.",
+      "احفظ الصورتين اللي الكود بيناديهم sc.jpg و st.jpg في نفس الفولدر."
+     ]
+    ]
+   },
+   {
+    "id": "s6",
+    "lesson": "Lesson 7 - My digital project for my school",
+    "en": "Write the HTML code of the school data page (School.htm)",
+    "ar": "اكتب كود HTML لصفحة بيانات المدرسة (School.htm)",
+    "steps": [
+     [
+      "Open with html, then head: title School Data and the link to style.css.",
+      "ابدأ بـ html وبعده head فيه title باسم School Data ووسم link لملف style.css."
+     ],
+     [
+      "Open body, then div class=\"container\" to hold the whole page.",
+      "افتح body وبعده div class=\"container\" يشيل الصفحة كلها."
+     ],
+     [
+      "Write header with h1 carrying the school name.",
+      "اكتب header جواه h1 فيه اسم المدرسة."
+     ],
+     [
+      "Write the first section: h2 Basic Information, the photo with img src=\"sc.jpg\", then the name, address, phone and email, each line followed by br.",
+      "اكتب أول section: h2 باسم Basic Information، والصورة بـ img src=\"sc.jpg\"، وبعدها الاسم والعنوان والتليفون والإيميل، وكل سطر بعده br."
+     ],
+     [
+      "Write the second section: h2 School Activities, then the activities.",
+      "اكتب تاني section: h2 باسم School Activities، وبعده الأنشطة."
+     ],
+     [
+      "Write footer with the copyright line using &copy;.",
+      "اكتب footer فيه سطر حقوق النشر بعلامة &copy;."
+     ],
+     [
+      "Close div, then body, then html.",
+      "اقفل div وبعده body وبعده html."
+     ]
+    ],
+    "code": "<html>\n<head>\n<title>School Data</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n</head>\n<body>\n<div class=\"container\">\n<header>\n<h1>[School Name] Middle School</h1>\n</header>\n<section>\n<h2>Basic Information</h2>\n<img src=\"sc.jpg\" width=\"300\" height=\"200\"> <br><br>\nSchool Name: [Full School Name] <br><br>\nAddress: [Detailed School Address] <br><br>\nPhone Number: [School Phone Number] <br><br>\nEmail: [School Email]\n</section>\n<section>\n<h2>School Activities</h2>\n[List one or two activities offered at the school] <br><br>\n[List another activity, if applicable]\n</section>\n<footer>\n<p> School Information &copy; 2025 </p>\n</footer>\n</div>\n</body>\n</html>"
+   },
+   {
+    "id": "s7",
+    "lesson": "Lesson 7 - My digital project for my school",
+    "en": "Write the HTML code of the student data page (Student.htm)",
+    "ar": "اكتب كود HTML لصفحة بيانات الطالب (Student.htm)",
+    "steps": [
+     [
+      "Open with html, then head: title Student Data and the same link to style.css.",
+      "ابدأ بـ html وبعده head فيه title باسم Student Data ونفس وسم الـ link لملف style.css."
+     ],
+     [
+      "Open body, then div class=\"container\".",
+      "افتح body وبعده div class=\"container\"."
+     ],
+     [
+      "Write header with h1 Student Information.",
+      "اكتب header جواه h1 باسم Student Information."
+     ],
+     [
+      "Write the first section: h2 Personal Information, the photo img src=\"st.jpg\", then name, date of birth, grade and residence.",
+      "اكتب أول section: h2 باسم Personal Information، والصورة img src=\"st.jpg\"، وبعدها الاسم وتاريخ الميلاد والصف والسكن."
+     ],
+     [
+      "Write the second section: h2 Contact Information, then the parent phone number and the student email.",
+      "اكتب تاني section: h2 باسم Contact Information، وبعده رقم تليفون ولي الأمر وإيميل الطالب."
+     ],
+     [
+      "Write footer with the copyright line, then close div, body and html.",
+      "اكتب footer فيه سطر حقوق النشر، وبعدها اقفل div و body و html."
+     ]
+    ],
+    "code": "<html>\n<head>\n<title>Student Data</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n</head>\n<body>\n<div class=\"container\">\n<header>\n<h1>Student Information</h1>\n</header>\n<section>\n<h2>Personal Information</h2>\n<img src=\"st.jpg\" width=\"300\" height=\"200\"><br><br>\nStudent Name: [Student's Full Name]<br><br>\nDate of Birth: [Student's Date of Birth]<br><br>\nGrade: [Student's Grade]<br><br>\nResidence: [Student's Residence]\n</section>\n<section>\n<h2>Contact Information</h2>\nParent Phone Number: [Parent Phone Number] <br><br>\nStudent Email (if applicable): [Student's Email]\n</section>\n<footer>\n<p> Student Information &copy; 2025</p>\n</footer>\n</div>\n</body>\n</html>"
+   },
+   {
+    "id": "s8",
+    "lesson": "Lesson 7 - My digital project for my school",
+    "en": "Write the CSS code that formats both pages (Style.css)",
+    "ar": "اكتب كود CSS اللي بينسّق الصفحتين (Style.css)",
+    "steps": [
+     [
+      "body: text-align center and font-weight bold, so all the text is centred and bold.",
+      "body: توسيط النص text-align: center وتخنيه font-weight: bold."
+     ],
+     [
+      "container: width 80%, margin auto, background lightcyan.",
+      "container: العرض ٨٠٪، وتوسيط أفقي بـ margin: auto، وخلفية lightcyan."
+     ],
+     [
+      "header: padding 10px, white text, darkblue background.",
+      "header: حشو ١٠ بكسل، ونص أبيض، وخلفية كحلي darkblue."
+     ],
+     [
+      "section: padding 15px, so the content is not stuck to the border.",
+      "section: حشو ١٥ بكسل عشان المحتوى ما يلزقش في الحد."
+     ],
+     [
+      "h2: padding-bottom 10px, blue text, and a 5px solid blue line under it.",
+      "h2: مسافة تحت ١٠ بكسل، ونص أزرق، وخط أزرق ٥ بكسل تحت العنوان."
+     ],
+     [
+      "footer: padding 5px 0, white text, black background.",
+      "footer: حشو ٥ بكسل فوق وتحت، ونص أبيض، وخلفية سوداء."
+     ]
+    ],
+    "code": "body {\ntext-align: center;\nfont-weight: bold;\n}\n.container {\nwidth: 80%;\nmargin: auto;\nbackground-color: lightcyan;\n}\nheader {\npadding: 10px;\ncolor: white;\nbackground-color: darkblue;\n}\nsection {\npadding: 15px;\n}\nh2 {\npadding-bottom: 10px;\ncolor: blue;\nborder-bottom: 5px solid blue;\n}\nfooter {\npadding: 5px 0;\ncolor: white;\nbackground-color: black;\n}",
+    "note_en": "One CSS file, two pages: change it once and both pages change.",
+    "note_ar": "ملف CSS واحد لصفحتين: تغيّره مرة، فالصفحتين يتغيروا مع بعض."
+   },
+   {
+    "id": "s9",
+    "lesson": "Lesson 8 - Create your website with AI",
+    "en": "Create a website with the AI tool Wegic.ai",
+    "ar": "اعمل موقع بأداة الذكاء الاصطناعي Wegic.ai",
+    "steps": [
+     [
+      "Open https://wegic.ai/app and create a simple account with your email.",
+      "افتح wegic.ai/app واعمل حساب بسيط بإيميلك."
+     ],
+     [
+      "Click Start Now, then choose Build your site.",
+      "دوس Start Now وبعدها اختار Build your site."
+     ],
+     [
+      "Write the first prompt with the type of site and its name, and be specific: \"Create a website for my school reading club. It should be simple and attractive for a 13-year-old student. Name the club (School Read Club).\"",
+      "اكتب أول Prompt فيه نوع الموقع واسمه، وكن محدد: \"Create a website for my school reading club...\" زي مثال الكتاب."
+     ],
+     [
+      "Write a second prompt for the design and colours: 2 or 3 colours only, and say who the site is for.",
+      "اكتب Prompt تاني للتصميم والألوان: لونين أو تلاتة بس، وقول الموقع لمين."
+     ],
+     [
+      "Ask for the pages you planned: home, about us, our activities and contact us.",
+      "اطلب الصفحات اللي خططت لها: الرئيسية، من نحن، أنشطتنا، اتصل بنا."
+     ],
+     [
+      "Add the content of each page, then ask for an image gallery in a grid.",
+      "ضيف محتوى كل صفحة، وبعدها اطلب معرض صور بشكل شبكة Grid."
+     ],
+     [
+      "Add a contact form on the Contact Us page with the club email and the meeting times.",
+      "ضيف نموذج تواصل في صفحة اتصل بنا فيه إيميل النادي ومواعيد اللقاء."
+     ],
+     [
+      "Edit the text, the colours and the photos with new prompts until you are happy with it.",
+      "عدّل النصوص والألوان والصور بـ Prompts جديدة لحد ما تكون راضي."
+     ],
+     [
+      "Publish the website, show it to your classmates and write down their feedback.",
+      "انشر الموقع، واعرضه على زمايلك، واكتب ملاحظاتهم."
+     ]
+    ],
+    "note_en": "Safety, from the book: add contact information only with your teacher's and parents' permission, and never publish your address or phone number. Use a contact form instead.",
+    "note_ar": "تحذير من الكتاب: ضيف بيانات التواصل بموافقة المدرس والأهل بس، ومتنشرش عنوانك أو رقم تليفونك. استخدم نموذج تواصل بدالهم."
+   }
+  ],
+  "exam": {
+   "items": [
+    {
+     "q": "Mention the steps for linking an external CSS file to an HTML page.",
+     "ar": "اذكر خطوات ربط ملف CSS خارجي بصفحة HTML.",
+     "ans": [
+      [
+       "Create a text file with the .css extension, for example mystyle.css.",
+       "اعمل ملف نصي بامتداد .css، مثلاً mystyle.css."
+      ],
+      [
+       "Write the formatting rules in it; it must not contain any HTML tags.",
+       "اكتب قواعد التنسيق جواه، ومينفعش يكون فيه وسوم HTML."
+      ],
+      [
+       "Add the link tag inside the head area of the HTML page.",
+       "ضيف وسم link جوه الـ head في صفحة الـ HTML."
+      ],
+      [
+       "Write href with the file name and path, and rel=\"stylesheet\".",
+       "اكتب href باسم الملف ومساره، و rel=\"stylesheet\"."
+      ],
+      [
+       "Save both files in the same folder and open the page in the browser.",
+       "احفظ الملفين في نفس الفولدر وافتح الصفحة في المتصفح."
+      ]
+     ]
+    },
+    {
+     "q": "Write the general form of a CSS rule, and say what the selector, the property and the value are.",
+     "ar": "اكتب الشكل العام لقاعدة CSS، وقول إيه المحدد والخاصية والقيمة.",
+     "ans": [
+      [
+       "The general form is: Selector {Property: Value};",
+       "الشكل العام: Selector {Property: Value};"
+      ],
+      [
+       "Selector: the HTML element or group of elements you want to format, such as body.",
+       "المحدد: العنصر أو مجموعة العناصر اللي عايز تنسقها، زي body."
+      ],
+      [
+       "Property: what you want to change, such as color or size.",
+       "الخاصية: اللي عايز تغيّره، زي color أو size."
+      ],
+      [
+       "Value: how you want to change the property.",
+       "القيمة: إزاي عايز تغيّر الخاصية."
+      ]
+     ],
+     "ansCode": "Selector {Property: Value};"
+    },
+    {
+     "q": "Mention the three ways of adding CSS to an HTML page, and say which one suits a large website.",
+     "ar": "اذكر الطرق التلاتة لإضافة CSS لصفحة HTML، وقول أنهي واحدة تناسب موقع كبير.",
+     "ans": [
+      [
+       "Inline CSS: inside the element itself, for that element only.",
+       "Inline: جوه العنصر نفسه، للعنصر ده بس."
+      ],
+      [
+       "Internal CSS: inside the page, for that page only.",
+       "Internal: جوه الصفحة، للصفحة دي بس."
+      ],
+      [
+       "External CSS: a separate .css file linked with the link tag.",
+       "External: ملف .css منفصل مربوط بوسم link."
+      ],
+      [
+       "External CSS is the one for large websites: one file gives every page the same design.",
+       "الخارجي هو اللي يناسب المواقع الكبيرة: ملف واحد بيدي كل الصفحات نفس الشكل."
+      ]
+     ]
+    },
+    {
+     "q": "Practically, prepare the folder and the files needed for the school website project.",
+     "ar": "عمليًا، جهّز الفولدر والملفات اللازمة لمشروع موقع المدرسة.",
+     "ans": [
+      [
+       "Create a folder named project.",
+       "اعمل فولدر اسمه project."
+      ],
+      [
+       "Create School.htm for the school data page.",
+       "اعمل School.htm لصفحة بيانات المدرسة."
+      ],
+      [
+       "Create Student.htm for the student data page.",
+       "اعمل Student.htm لصفحة بيانات الطالب."
+      ],
+      [
+       "Create Style.css for the formatting of both pages.",
+       "اعمل Style.css لتنسيق الصفحتين."
+      ]
+     ]
+    },
+    {
+     "q": "Write the HTML code of the head area of the school data page.",
+     "ar": "اكتب كود HTML لمنطقة الـ head في صفحة بيانات المدرسة.",
+     "ans": [
+      [
+       "A title for the browser bar, and the link to the CSS file.",
+       "title لشريط المتصفح، ووسم link لملف الـ CSS."
+      ]
+     ],
+     "ansCode": "<html>\n<head>\n<title>School Data</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n</head>"
+    },
+    {
+     "q": "Write the HTML code that shows the school name as a main heading, then the school photo in the basic information section.",
+     "ar": "اكتب كود HTML يعرض اسم المدرسة كعنوان رئيسي، وبعده صورة المدرسة في قسم المعلومات الأساسية.",
+     "ans": [
+      [
+       "header with h1 for the name, then section with h2 and the img tag for sc.jpg.",
+       "header فيه h1 للاسم، وبعده section فيه h2 ووسم img لصورة sc.jpg."
+      ]
+     ],
+     "ansCode": "<header>\n<h1>[School Name] Middle School</h1>\n</header>\n<section>\n<h2>Basic Information</h2>\n<img src=\"sc.jpg\" width=\"300\" height=\"200\"> <br><br>"
+    },
+    {
+     "q": "In the CSS file, write the rule that centres all the text of the page and makes it bold.",
+     "ar": "في ملف الـ CSS، اكتب القاعدة اللي بتوسّط كل نص الصفحة وتخنيه.",
+     "ans": [
+      [
+       "The selector is body, so the rule applies to the whole page.",
+       "المحدد body، فالقاعدة بتتطبق على الصفحة كلها."
+      ]
+     ],
+     "ansCode": "body {\ntext-align: center;\nfont-weight: bold;\n}"
+    },
+    {
+     "q": "Write the CSS rule that makes the container 80% wide, centred horizontally, with a light cyan background.",
+     "ar": "اكتب قاعدة CSS اللي بتخلي الـ container عرضه ٨٠٪ ومتوسط أفقيًا وخلفيته أزرق فاتح.",
+     "ans": [
+      [
+       "margin: auto centres the container horizontally.",
+       "margin: auto بتوسّط الـ container أفقيًا."
+      ]
+     ],
+     "ansCode": ".container {\nwidth: 80%;\nmargin: auto;\nbackground-color: lightcyan;\n}"
+    },
+    {
+     "q": "Write the CSS rule that puts a 5px solid blue line under every h2 subheading.",
+     "ar": "اكتب قاعدة CSS اللي بتحط خط أزرق ٥ بكسل تحت كل عنوان h2.",
+     "ans": [
+      [
+       "padding-bottom gives the space, and border-bottom draws the line.",
+       "padding-bottom بتدي المسافة، و border-bottom بترسم الخط."
+      ]
+     ],
+     "ansCode": "h2 {\npadding-bottom: 10px;\ncolor: blue;\nborder-bottom: 5px solid blue;\n}"
+    },
+    {
+     "q": "Why must an external CSS file not contain HTML tags? Mention two benefits of using it.",
+     "ar": "ليه ملف الـ CSS الخارجي مينفعش يكون فيه وسوم HTML؟ واذكر فايدتين لاستخدامه.",
+     "ans": [
+      [
+       "Because it holds only the formatting rules; the content and structure stay in the HTML page.",
+       "لأنه بيشيل قواعد التنسيق بس، والمحتوى والتركيب بيفضلوا في صفحة الـ HTML."
+      ],
+      [
+       "Time-saving: the same file is included in any number of pages.",
+       "توفير الوقت: نفس الملف بيتضمن في أي عدد من الصفحات."
+      ],
+      [
+       "Loading speed: the browser downloads it once, then uses the stored copy.",
+       "سرعة التحميل: المتصفح بيحمّله مرة وبعدها بيستخدم النسخة المحفوظة."
+      ],
+      [
+       "Ease of modification: change the file once and every linked page changes.",
+       "سهولة التعديل: تغيّر الملف مرة، فكل الصفحات المربوطة تتغير."
+      ],
+      [
+       "It separates the design from the content, and helps build pages that fit different screen sizes.",
+       "بيفصل التصميم عن المحتوى، وبيساعد تعمل صفحات تناسب مقاسات شاشات مختلفة."
+      ]
+     ]
+    },
+    {
+     "q": "Mention the steps for creating a website with the artificial intelligence tool Wegic.ai.",
+     "ar": "اذكر خطوات إنشاء موقع بأداة الذكاء الاصطناعي Wegic.ai.",
+     "ans": [
+      [
+       "Open https://wegic.ai/app and create an account with your email.",
+       "افتح wegic.ai/app واعمل حساب بإيميلك."
+      ],
+      [
+       "Click Start Now, then Build your site.",
+       "دوس Start Now وبعدها Build your site."
+      ],
+      [
+       "Write the first prompt with the type and name of the site.",
+       "اكتب أول Prompt بنوع الموقع واسمه."
+      ],
+      [
+       "Write the prompt for the design and colours, 2 or 3 colours.",
+       "اكتب Prompt التصميم والألوان، لونين أو تلاتة."
+      ],
+      [
+       "Add the pages, the content, a gallery and a contact form.",
+       "ضيف الصفحات والمحتوى ومعرض صور ونموذج تواصل."
+      ],
+      [
+       "Edit with new prompts, then publish the website.",
+       "عدّل بـ Prompts جديدة، وبعدها انشر الموقع."
+      ]
+     ]
+    },
+    {
+     "q": "Write a clear prompt to create a website for your school football club that shows the matches, the photos and the competition schedule.",
+     "ar": "اكتب Prompt واضح لإنشاء موقع لنادي كرة القدم في مدرستك يعرض المباريات والصور وجدول المسابقات.",
+     "ans": [
+      [
+       "\"Create a website for my school football club. It should show the team matches, a photo gallery of the matches and the competition schedule. Make the design modern and colourful, using blue and white, suitable for a 13-year-old student.\"",
+       "مثال: \"Create a website for my school football club...\" مع تحديد المباريات ومعرض الصور وجدول المسابقات، وتصميم حديث بلونين."
+      ],
+      [
+       "Being specific gives the AI a better result than a short request like: create a website for football.",
+       "التحديد بيدي نتيجة أحسن من طلب قصير زي: create a website for football."
+      ]
+     ]
+    },
+    {
+     "q": "Practically, what does the footer of the page contain, and how is it formatted in the CSS file?",
+     "ar": "عمليًا، الـ footer في الصفحة فيه إيه، وبيتنسّق إزاي في ملف الـ CSS؟",
+     "ans": [
+      [
+       "It contains the copyright line: School Information &copy; 2025, or Student Information.",
+       "فيه سطر حقوق النشر: School Information &copy; 2025، أو Student Information."
+      ],
+      [
+       "In the CSS file: footer {padding: 5px 0; color: white; background-color: black;}",
+       "في ملف الـ CSS: footer {padding: 5px 0; color: white; background-color: black;}"
+      ],
+      [
+       "So the bar is black, the text is white, with 5px padding above and below.",
+       "يعني الشريط أسود والنص أبيض، وحشو ٥ بكسل فوق وتحت."
+      ]
+     ]
+    }
+   ]
+  }
+ }
+};
+/* ---------------- state ---------------- */
+const STORE_KEY = "marwa-prep2-practical-v1";
+const TABS = [
+  { k: "skills", ar: "المهارات", en: "Skills" },
+  { k: "paper", ar: "نموذج الكتاب", en: "Model paper" },
+  { k: "exam", ar: "الامتحان", en: "Exam" }
+];
+const STAGES = ["prep2"];
+const WA = "201006740560";
+
+let state = { name: "", stage: "prep2", tab: "skills", ticks: { prep2: {} }, best: { prep2: null }, open: {} };
+let exams = {};
+
+function freshExam() {
+  return { running: false, endsAt: 0, answers: {}, marks: {}, submitted: false, started: false, score: 0 };
+}
+STAGES.forEach(function (s) { exams[s] = freshExam(); });
+
+function load() {
+  try {
+    const raw = localStorage.getItem(STORE_KEY);
+    if (!raw) return;
+    const o = JSON.parse(raw);
+    if (o && typeof o === "object") {
+      if (typeof o.name === "string") state.name = o.name;
+      state.stage = "prep2";
+      if (o.ticks && typeof o.ticks === "object") {
+        STAGES.forEach(function (s) { if (o.ticks[s] && typeof o.ticks[s] === "object") state.ticks[s] = o.ticks[s]; });
+      }
+      if (o.best && typeof o.best === "object") {
+        STAGES.forEach(function (s) { if (typeof o.best[s] === "number") state.best[s] = o.best[s]; });
+      }
+    }
+  } catch (e) {}
+}
+function save() {
+  try {
+    localStorage.setItem(STORE_KEY, JSON.stringify({ name: state.name, stage: state.stage, ticks: state.ticks, best: state.best }));
+  } catch (e) {}
+}
+function esc(s) {
+  return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+    return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+  });
+}
+function stepsDone(stage) {
+  const t = state.ticks[stage] || {};
+  let n = 0;
+  Object.keys(t).forEach(function (k) { if (t[k]) n++; });
+  return n;
+}
+function stepsTotal(stage) {
+  let n = 0;
+  DATA[stage].skills.forEach(function (sk) { n += sk.steps.length; });
+  return n;
+}
+
+/* ---------------- render ---------------- */
+const app = document.getElementById("app");
+const stagesEl = document.getElementById("stages");
+const tabsEl = document.getElementById("tabs");
+
+function renderShell() {
+  stagesEl.innerHTML = STAGES.map(function (s) {
+    const d = DATA[s];
+    return '<button class="stage-btn" data-stage="' + s + '" aria-pressed="' + (state.stage === s) + '">' +
+      "<b>" + esc(d.en) + " · " + esc(d.grade) + '</b><span class="ar">' + d.ar + "</span></button>";
+  }).join("");
+  tabsEl.innerHTML = TABS.map(function (t) {
+    return '<button class="tab" data-tab="' + t.k + '" aria-pressed="' + (state.tab === t.k) + '">' +
+      "<b>" + esc(t.en) + '</b><span class="ar">' + t.ar + "</span></button>";
+  }).join("");
+  if (STAGES.length < 2) stagesEl.style.display = "none";
+  document.body.className = "stage-" + state.stage;
+}
+
+function answerList(ans) {
+  if (!ans || !ans.length) return "";
+  return '<ol>' + ans.map(function (pair) {
+    return "<li><div>" + esc(pair[0]) + "</div>" + (pair[1] ? '<div class="sar">' + esc(pair[1]) + "</div>" : "") + "</li>";
+  }).join("") + "</ol>";
+}
+function codeBlock(code) {
+  return code ? '<pre class="code">' + esc(code) + "</pre>" : "";
+}
+function flipLesson(v) {
+  const parts = String(v || "").split(" · ");
+  return parts.length === 2 ? parts[1] + " · " + parts[0] : v;
+}
+
+function renderSkills() {
+  const d = DATA[state.stage];
+  const done = stepsDone(state.stage), total = stepsTotal(state.stage);
+  const best = state.best[state.stage];
+  const totalQ = d.exam.items.length;
+  let html = "";
+  html += '<div class="card">' +
+    '<div class="rowline">' +
+      '<div class="field"><label>Student name <span style="font-weight:400;color:var(--ink-3)">· اسم الطالب</span></label>' +
+      '<input type="text" id="nameInput" value="' + esc(state.name) + '" placeholder="Type your name here"></div>' +
+    "</div>" +
+    '<div class="counters">' +
+      '<div class="cnt"><b>' + done + "/" + total + '</b><span>steps learned<br>خطوات متعلَّمة</span></div>' +
+      '<div class="cnt"><b>' + (best == null ? "—" : best + "/" + totalQ) + '</b><span>best score<br>أفضل نتيجة</span></div>' +
+    "</div></div>";
+  html += '<button class="btn block" data-goto="exam" style="margin:0 0 12px"><b>Open the practice exam</b><span class="ar">افتح الامتحان التدريبي</span></button>' +
+    '<button class="btn ghost block" data-goto="paper" style="margin:0 0 12px"><b>Model paper built from the book</b><span class="ar">نموذج مبني على الكتاب</span></button>';
+  html += '<div class="note"><b>' + esc(d.intro_en) + '</b><div class="sar" style="margin-top:5px">' + esc(d.intro_ar) + "</div></div>";
+  html += d.skills.map(function (sk, idx) {
+    const keys = sk.steps.map(function (_, i) { return sk.id + ":" + i; });
+    const n = keys.filter(function (k) { return state.ticks[state.stage][k]; }).length;
+    const rows = sk.steps.map(function (st, i) {
+      const on = !!state.ticks[state.stage][sk.id + ":" + i];
+      return '<li><button class="tick" data-tick="' + sk.id + ":" + i + '" aria-pressed="' + on + '" aria-label="tick">✓</button>' +
+        '<div class="st-n">' + (i + 1) + "</div>" +
+        '<div class="stepbody"><div class="sen">' + esc(st[0]) + "</div>" +
+        '<div class="sar">' + esc(st[1]) + "</div></div></li>";
+    }).join("");
+    let det = "";
+    if (sk.detail) {
+      det = '<details class="detail"><summary>Book detail steps · الخطوات التفصيلية من الكتاب</summary><ol>' +
+        sk.detail.map(function (x) { return "<li>" + esc(x[0]) + (x[1] ? ' <span class="sar">— ' + esc(x[1]) + "</span>" : "") + "</li>"; }).join("") +
+        "</ol></details>";
+    }
+    const isOpen = !!state.open[sk.id];
+    return '<section class="skill' + (isOpen ? " open" : "") + '" data-skill="' + sk.id + '">' +
+      '<div class="skill-h" data-open="' + sk.id + '">' +
+        '<div class="num">' + (idx + 1) + "</div>" +
+        '<div class="tt"><div class="t-en">' + esc(sk.en) + '</div><div class="t-ar">' + esc(sk.ar) + "</div>" +
+        '<span class="lesson">' + esc(flipLesson(sk.lesson)) + "</span></div>" +
+        '<div class="pg">' + n + "/" + sk.steps.length + "</div>" +
+      "</div>" +
+      '<div class="skill-b">' + codeBlock(sk.code) +
+        '<ol class="steps">' + rows + "</ol>" + det +
+        (sk.note_en || sk.note_ar ? '<div class="tag-note">' + esc(sk.note_en || "") +
+          (sk.note_ar ? '<span style="display:block;font-size:11px;margin-top:2px">' + esc(sk.note_ar) + "</span>" : "") + "</div>" : "") +
+      "</div></section>";
+  }).join("");
+  return html;
+}
+
+function renderPaper() {
+  const p = DATA[state.stage].paper;
+  let html = '<div class="note"><b>' + esc(p.title_en) + "</b>" +
+    '<div class="sar" style="margin-top:3px">' + esc(p.title_ar) + "</div>" +
+    '<div style="margin-top:8px;font-size:12px;color:var(--ink-2)">' + esc(p.meta_en) + "</div>" +
+    '<div class="sar" style="margin-top:4px">' + esc(p.meta_ar) + "</div></div>";
+  html += '<div class="note" style="border-color:#f6e2bd;background:#fffdf7"><b>Honest note</b>' +
+    '<div style="margin-top:5px;font-size:12px;color:var(--ink-2)">' + esc(p.honest_en) + "</div>" +
+    '<div class="sar" style="margin-top:4px">' + esc(p.honest_ar) + "</div></div>";
+  html += p.items.map(function (it, i) {
+    return '<article class="q"><div class="q-h"><div class="num">' + (i + 1) + "</div>" +
+      '<div class="qt">' + esc(it.q) + "</div></div>" +
+      '<div class="q-ar">' + esc(it.ar) + "</div>" + codeBlock(it.code) +
+      '<button class="btn ghost mini" data-show="paper:' + i + '" style="margin-top:9px"><b>Show model answer</b><span class="ar">اعرض الإجابة النموذجية</span></button>' +
+      '<div class="answer" id="ans-paper-' + i + '"><div class="alabel">Model answer</div>' + answerList(it.ans) + codeBlock(it.ansCode) + "</div></article>";
+  }).join("");
+  return html;
+}
+
+function renderExam() {
+  const d = DATA[state.stage];
+  const ex = exams[state.stage];
+  const items = d.exam.items;
+  const total = items.length;
+
+  if (!ex.started) {
+    const best = state.best[state.stage];
+    return '<div class="card result">' +
+      '<div style="font-size:16px;font-weight:700">Practice practical exam</div>' +
+      '<div class="sar" style="margin-top:2px">امتحان عملي تدريبي</div>' +
+      '<div class="msg">' + total + " questions in the paper's style, " + d.minutes + " minutes, with a model answer for each question to compare against." +
+      '<span style="display:block;margin-top:6px;font-size:12px;color:var(--ink-2)">' + total + " سؤال على شكل النموذج، " + d.minutes + " دقيقة، ومع كل سؤال إجابته النموذجية.</span></div>" +
+      '<div class="msg" style="font-size:12px;color:var(--ink-2)">Self-marked: open the model answer at any time, compare it with yours, then rate yourself full / partial / wrong and submit.' +
+      '<span style="display:block;margin-top:3px">التصحيح ذاتي: بعد ما تخلص، تقارن إجابتك بالنموذج وتقيّم نفسك كامل / ناقص / خطأ.</span></div>' +
+      '<div class="msg" style="font-size:12px;color:var(--ink-3)">Best score: ' + (best == null ? "not yet" : best + "/" + total) + " · أفضل نتيجة</div>" +
+      '<button class="btn block" data-exam="start" style="margin-top:14px"><b>Start the exam</b><span class="ar">ابدأ الامتحان</span></button></div>';
+  }
+
+  let html = '<div class="timerbar"><div class="t" id="clock">' + fmt(ex.endsAt - Date.now()) + "</div>" +
+    '<div class="lbl">' + (ex.submitted ? "Submitted · تم التسليم" : "Time left · الوقت الباقي") + "</div>" +
+    (ex.submitted ? "" : '<button class="btn mini" data-exam="submit"><b>Submit</b><span class="ar">سلّم</span></button>') + "</div>";
+
+  if (ex.submitted) {
+    const score = ex.score;
+    const pct = score / total;
+    const msgEn = pct >= 0.9 ? "Excellent!" : pct >= 0.7 ? "Good work, review what you missed." : pct >= 0.5 ? "Review the skills you missed." : "Start from the Skills tab and study each skill step by step.";
+    const msgAr = pct >= 0.9 ? "ممتاز جدًا!" : pct >= 0.7 ? "كويس جدًا، راجع اللي ناقص." : pct >= 0.5 ? "راجع المهارات اللي غلطت فيها." : "ابدأ من تبويب المهارات وذاكرها خطوة بخطوة.";
+    html += '<div class="card result"><div class="score">' + score + "/" + total + "</div>" +
+      '<div class="of">' + Math.round(pct * 100) + "%</div>" +
+      '<div class="msg">' + msgEn + '<span style="display:block;margin-top:3px;font-size:12.5px">' + msgAr + "</span></div>" +
+      '<div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap">' +
+      '<a class="btn" style="flex:1 1 150px;text-decoration:none;text-align:center" href="' + waLink() + '" target="_blank" rel="noopener"><b>Send result to Eng Marwa</b><span class="ar">ابعت النتيجة لميس مروة</span></a>' +
+      '<button class="btn ghost" data-exam="again" style="flex:1 1 110px"><b>Try again</b><span class="ar">امتحان تاني</span></button>' +
+      "</div></div>";
+  }
+
+  html += items.map(function (it, i) {
+    const mark = ex.marks[i];
+    const ans = ex.answers[i] || "";
+    const showAns = ex.submitted || (ex.revealed && ex.revealed[i]);
+    const sm = '<div class="selfmark">' +
+      [[1, "full", "كامل"], [0.5, "partial", "ناقص"], [0, "wrong", "خطأ"]].map(function (o) {
+        return '<button data-mark="' + i + ":" + o[0] + '" aria-pressed="' + (mark === o[0]) + '"><b>' + o[1] +
+          '</b><span class="ar">' + o[2] + "</span></button>";
+      }).join("") + "</div>";
+    return '<article class="q"><div class="q-h"><div class="num">' + (i + 1) + "</div>" +
+      '<div class="qt">' + esc(it.q) + "</div></div>" +
+      '<div class="q-ar">' + esc(it.ar) + "</div>" + codeBlock(it.code) +
+      '<textarea data-ans="' + i + '" placeholder="Write your steps here"' + (ex.submitted ? " readonly" : "") + ">" + esc(ans) + "</textarea>" +
+      '<button class="btn ghost mini" data-show="exam:' + i + '" style="margin-top:8px"><b>' + (showAns ? "Hide answer" : "Model answer") + '</b><span class="ar">' + (showAns ? "خبّي الإجابة" : "الإجابة النموذجية") + "</span></button>" +
+      '<div class="answer' + (showAns ? " show" : "") + '"><div class="alabel">Model answer</div>' + answerList(it.ans) + codeBlock(it.ansCode) +
+      (showAns ? '<div class="sar" style="margin-top:6px">Mark your own answer · قيّم إجابتك بنفسك</div>' : "") + "</div>" + sm + "</article>";
+  }).join("");
+  return html;
+}
+
+function refreshCounters() {
+  const d = DATA[state.stage];
+  const cells = app.querySelectorAll(".cnt b");
+  if (cells.length < 2) return;
+  cells[0].textContent = stepsDone(state.stage) + "/" + stepsTotal(state.stage);
+  const best = state.best[state.stage];
+  cells[1].textContent = best == null ? "—" : best + "/" + d.exam.items.length;
+}
+
+function fmt(ms) {
+  if (ms < 0) ms = 0;
+  const s = Math.floor(ms / 1000);
+  const m = Math.floor(s / 60);
+  const r = s % 60;
+  return (m < 10 ? "0" : "") + m + ":" + (r < 10 ? "0" : "") + r;
+}
+function waLink() {
+  const d = DATA[state.stage];
+  const ex = exams[state.stage];
+  const name = state.name || "Student";
+  const txt = "Practical Work, " + d.en + " (" + d.ar + ")\n" +
+    "Student: " + name + "\n" +
+    "Steps ticked: " + stepsDone(state.stage) + "/" + stepsTotal(state.stage) + "\n" +
+    "Exam score: " + ex.score + "/" + d.exam.items.length;
+  return "https://wa.me/" + WA + "?text=" + encodeURIComponent(txt);
+}
+
+function render() {
+  renderShell();
+  if (state.tab === "skills") app.innerHTML = renderSkills();
+  else if (state.tab === "paper") app.innerHTML = renderPaper();
+  else app.innerHTML = renderExam();
+  tickClock();
+}
+
+/* ---------------- interactions ---------------- */
+stagesEl.addEventListener("click", function (e) {
+  const b = e.target.closest("[data-stage]");
+  if (!b) return;
+  const s = b.getAttribute("data-stage");
+  if (s === state.stage) return;
+  state.stage = s;
+  save();
+  render();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+});
+
+tabsEl.addEventListener("click", function (e) {
+  const b = e.target.closest("[data-tab]");
+  if (!b) return;
+  state.tab = b.getAttribute("data-tab");
+  render();
+});
+
+app.addEventListener("click", function (e) {
+  const gt = e.target.closest("[data-goto]");
+  if (gt) {
+    state.tab = gt.getAttribute("data-goto");
+    render();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    return;
+  }
+  const t = e.target.closest("[data-tick]");
+  if (t) {
+    const k = t.getAttribute("data-tick");
+    const store = state.ticks[state.stage];
+    store[k] = !store[k];
+    save();
+    t.setAttribute("aria-pressed", store[k] ? "true" : "false");
+    const card = t.closest(".skill");
+    if (card) {
+      const sk = DATA[state.stage].skills.filter(function (x) { return x.id === card.getAttribute("data-skill"); })[0];
+      if (sk) {
+        let n = 0;
+        sk.steps.forEach(function (_, i) { if (store[sk.id + ":" + i]) n++; });
+        const pill = card.querySelector(".pg");
+        if (pill) pill.textContent = n + "/" + sk.steps.length;
+      }
+    }
+    refreshCounters();
+    return;
+  }
+  const op = e.target.closest("[data-open]");
+  if (op) {
+    const card = op.closest(".skill");
+    const id = op.getAttribute("data-open");
+    const now = !card.classList.contains("open");
+    card.classList.toggle("open", now);
+    state.open[id] = now;
+    return;
+  }
+  const sh = e.target.closest("[data-show]");
+  if (sh) {
+    const v = sh.getAttribute("data-show");
+    const kind = v.split(":")[0];
+    const i = parseInt(v.split(":")[1], 10);
+    if (kind === "paper") {
+      const box = document.getElementById("ans-paper-" + i);
+      box.classList.toggle("show");
+      return;
+    }
+    const ex = exams[state.stage];
+    ex.revealed = ex.revealed || {};
+    ex.revealed[i] = !ex.revealed[i];
+    render();
+    return;
+  }
+  const mk = e.target.closest("[data-mark]");
+  if (mk) {
+    const parts = mk.getAttribute("data-mark").split(":");
+    const i = parseInt(parts[0], 10);
+    const v = parseFloat(parts[1]);
+    const ex = exams[state.stage];
+    ex.marks[i] = v;
+    if (ex.submitted) {
+      const n = DATA[state.stage].exam.items.length;
+      let sc = 0;
+      for (let k = 0; k < n; k++) { const m = ex.marks[k]; if (typeof m === "number") sc += m; }
+      ex.score = Math.round(sc * 2) / 2;
+      const b = state.best[state.stage];
+      if (b == null || ex.score > b) state.best[state.stage] = ex.score;
+      save();
+    }
+    render();
+    return;
+  }
+  const exb = e.target.closest("[data-exam]");
+  if (exb) {
+    const act = exb.getAttribute("data-exam");
+    const d = DATA[state.stage];
+    const ex = exams[state.stage];
+    if (act === "start") {
+      ex.started = true;
+      ex.running = true;
+      ex.submitted = false;
+      ex.endsAt = Date.now() + d.minutes * 60000;
+      ex.answers = {};
+      ex.marks = {};
+      ex.revealed = {};
+      render();
+    } else if (act === "submit") {
+      submitExam();
+    } else if (act === "again") {
+      exams[state.stage] = freshExam();
+      render();
+    }
+  }
+});
+
+app.addEventListener("input", function (e) {
+  if (e.target.id === "nameInput") {
+    state.name = e.target.value;
+    save();
+    return;
+  }
+  if (e.target.hasAttribute("data-ans")) {
+    const i = e.target.getAttribute("data-ans");
+    exams[state.stage].answers[i] = e.target.value;
+  }
+});
+
+function submitExam() {
+  const d = DATA[state.stage];
+  const ex = exams[state.stage];
+  if (!ex.started || ex.submitted) return;
+  const total = d.exam.items.length;
+  let score = 0;
+  for (let i = 0; i < total; i++) {
+    const m = ex.marks[i];
+    if (typeof m === "number") score += m;
+  }
+  ex.score = Math.round(score * 2) / 2;
+  ex.submitted = true;
+  ex.running = false;
+  const best = state.best[state.stage];
+  if (best == null || ex.score > best) state.best[state.stage] = ex.score;
+  save();
+  render();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function tickClock() {
+  const ex = exams[state.stage];
+  const el = document.getElementById("clock");
+  if (!el) return;
+  if (!ex.running || ex.submitted) return;
+  const left = ex.endsAt - Date.now();
+  el.textContent = fmt(left);
+  if (left <= 0) submitExam();
+}
+
+setInterval(function () {
+  const ex = exams[state.stage];
+  if (ex && ex.running && !ex.submitted) tickClock();
+}, 1000);
+
+load();
+render();
+</script>
+<script>
+/* hub deep link: ...#exam opens the practice exam and starts it */
+(function(){try{
+  if (location.hash.replace("#","") !== "exam") return;
+  var n = 0;
+  var t = setInterval(function(){
+    try{
+      if (typeof state === "object" && typeof render === "function"){
+        state.tab = "exam"; render();
+        var b = document.querySelector('[data-exam="start"]');
+        if (b){ b.click(); clearInterval(t); }
+      }
+    }catch(e){}
+    if (++n > 100) clearInterval(t);
+  }, 50);
+}catch(e){}})();
+</script>
+</body>
+</html>

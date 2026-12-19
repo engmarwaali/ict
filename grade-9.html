@@ -115,6 +115,10 @@ pre{
 .notice{background:#fffbeb;border:1px solid #fde68a;color:#78350f;border-radius:12px;padding:11px 13px;font-size:13.5px}
 .big{font-size:34px;font-weight:800;line-height:1.1;letter-spacing:-1px}
 .center{text-align:center}
+.stat.two{grid-template-columns:repeat(2,1fr)}
+.stat b.sm{font-size:15px}
+.selfmarks .btn{flex:1 1 88px;min-height:46px}
+.card.next{border-color:#bfe3dc}
 input[type=text]{
   width:100%;padding:12px 13px;border:1.5px solid var(--line);border-radius:12px;font-size:15px;font-family:inherit;
 }
@@ -158,6 +162,22 @@ details.ans .ansbody{margin-top:10px;font-size:14.5px;line-height:1.6;white-spac
 .mnum{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;
   background:#0f766e;color:#fff;font-size:12.5px;font-weight:800;margin-right:8px;vertical-align:1px}
 </style>
+<style id="home-fab-style">
+.home-fab{position:fixed;left:10px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:90;
+  display:inline-flex;align-items:center;gap:7px;padding:6px 10px 6px 8px;border-radius:999px;
+  background:#fff;color:#0f766e;border:1.5px solid #cfe6e1;
+  box-shadow:0 6px 18px rgba(16,24,40,.18);text-decoration:none;font-family:inherit;line-height:1;
+  -webkit-tap-highlight-color:transparent;transition:transform .12s ease,box-shadow .12s ease}
+.home-fab:active{transform:scale(.96)}
+.home-fab:hover{box-shadow:0 8px 22px rgba(16,24,40,.24)}
+.home-fab svg{width:15px;height:15px;flex:0 0 auto;stroke:#0f766e;fill:none;stroke-width:1.9;
+  stroke-linecap:round;stroke-linejoin:round}
+.home-fab .ar{display:block;font-size:12px;font-weight:800;direction:rtl;text-align:right;letter-spacing:0}
+.home-fab .en{display:block;font-size:8.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;
+  color:#6b7280;margin-top:3px;direction:ltr;text-align:right}
+body{padding-bottom:78px}
+@media print{.home-fab{display:none}}
+</style>
 </head>
 <body>
 <div id="app"></div>
@@ -177,8 +197,11 @@ var WEEKS = [{"n":3,"lesson":"1-2","title":"Artificial Intelligence Algorithms",
 var EXAM = [{"ref":"1-1#T1","lvl":"remember","marks":0.25},{"ref":"1-2#M2","lvl":"remember","marks":0.25},{"ref":"2-1#M7","lvl":"remember","marks":0.25},{"ref":"2-4#T3","lvl":"remember","marks":0.25},{"ref":"1-1#M9","lvl":"understand","marks":0.25},{"ref":"1-2#M11","lvl":"understand","marks":0.25},{"ref":"2-2#M3","lvl":"understand","marks":0.25},{"ref":"2-3#M7","lvl":"understand","marks":0.25},{"ref":"1-3#M10","lvl":"apply","marks":0.25},{"ref":"1-4#M8","lvl":"apply","marks":0.25},{"ref":"1-5#M18","lvl":"apply","marks":0.25},{"ref":"2-1#M15","lvl":"apply","marks":0.25},{"ref":"1-1#A3","lvl":"understand","marks":0.25},{"ref":"w4.1","lvl":"understand","marks":0.25},{"ref":"w5.3","lvl":"understand","marks":0.25},{"ref":"w8.3","lvl":"understand","marks":0.25},{"ref":"w10.4","lvl":"understand","marks":0.25},{"ref":"w12.7","lvl":"understand","marks":0.25},{"ref":"1-1#A4","lvl":"apply","marks":0.25},{"ref":"w3.1","lvl":"apply","marks":0.25},{"ref":"w3.7","lvl":"apply","marks":0.25},{"ref":"w5.4","lvl":"apply","marks":0.25},{"ref":"w7.1","lvl":"apply","marks":0.25},{"ref":"w8.9","lvl":"apply","marks":0.25},{"ref":"w9.9","lvl":"apply","marks":0.25},{"ref":"w10.9","lvl":"apply","marks":0.25},{"ref":"w3.3","lvl":"higher","marks":0.25},{"ref":"w4.6","lvl":"higher","marks":0.25},{"ref":"w5.9","lvl":"higher","marks":0.25},{"ref":"w6.10","lvl":"higher","marks":0.25},{"ref":"w7.7","lvl":"higher","marks":0.25},{"ref":"w7.9","lvl":"higher","marks":0.25},{"ref":"w9.7","lvl":"higher","marks":0.25},{"ref":"w11.7","lvl":"higher","marks":0.25},{"ref":"w11.9","lvl":"higher","marks":0.25},{"ref":"w12.9","lvl":"higher","marks":0.25},{"ref":"w13.0","lvl":"higher","marks":0.25},{"ref":"w13.9","lvl":"higher","marks":0.25},{"ref":"2-3#A3","lvl":"higher","marks":0.25},{"ref":"2-4#A1","lvl":"higher","marks":0.25}];
 </script>
 <script>
-var MODELS = [{"n": 1, "title": "First guidance model", "titleAr": "النموذج الاسترشادي الأول", "meta": "13 questions · 20 marks · one hour", "src": "The ministry's first guidance paper for the preparatory certificate, first term 2026/2027, ICT (لغات), as printed: 6 multiple choice and 7 written questions. The answers shown are the ministry paper's own key.", "items": [{"part": "Part 1 - Choose the correct answer (questions 1-6)", "t": "mcq", "q": "Which type of algorithm is similar to reading a book from the first page to the last?", "o": ["Conditional algorithm", "Iterative (loop) algorithm", "Sequential algorithm", "Search algorithm"], "a": 2, "why": "Reading from the first page to the last follows one step after another in order, which is a sequential algorithm."}, {"t": "mcq", "q": "What is the expected output of the following code?", "code": "text = \"hello\"\nprint(text[-1])", "o": ["\"e\"", "\"h\"", "\"o\"", "\"l\""], "a": 2, "why": "A negative index counts from the end, so text[-1] is the last character: o."}, {"t": "mcq", "q": "What is the expected output of the following code?", "code": "def add_numbers(a, b):\n    result = a + b\n    print(result)\n\nadd_numbers(3, 5)", "o": ["8", "35", "Prints nothing", "Program error"], "a": 0, "why": "3 + 5 = 8, and print shows the result."}, {"t": "mcq", "q": "What is the expected output of the following code?", "code": "try:\n    num = int(\"abc\")\nexcept:\n    print(\"Error!\")", "o": ["abc", "Prints nothing", "Error and the program stops", "Error!"], "a": 3, "why": "int(\"abc\") raises a ValueError, so the except block prints Error! and the program carries on."}, {"t": "mcq", "q": "In the equation y = 10x + 40, what is the expected score when x = 0?", "o": ["50", "40", "10", "0"], "a": 1, "why": "10 x 0 + 40 = 40."}, {"t": "mcq", "q": "What is meant by Dark Patterns in electronic games?", "o": ["Innovative educational methods", "Means to encourage cooperation between players", "Natural eye movement and blinking", "Hidden methods to keep the child addicted to playing"], "a": 3, "why": "Dark patterns are hidden design tricks that keep the player playing."}, {"part": "Part 2 - Answer the following questions (questions 7-13)", "t": "short", "q": "For a programmer to succeed in building any interactive program, he goes through ordered and logical stages of problem solving. Mention the problem-solving steps.", "ans": "Understanding the problem, identifying the inputs and outputs, setting the solution steps (designing the algorithm), converting the solution into code, and testing the solution."}, {"t": "short", "q": "Explain the statement: \"Artificial Intelligence includes several types of algorithms.\"", "ans": "Such as Machine Learning, which has types: supervised, unsupervised and reinforcement learning, and Deep Learning, which uses neural networks to simulate the way the human brain works."}, {"t": "short", "q": "Compare between the String and the List in Python.", "table": {"head": ["Property", "List", "String"], "rows": [["Data type", "Any type", "Letters, numbers and symbols"], ["Changeability", "Mutable", "Immutable"], ["Enclosed by", "[ ]", "\" \" or ' '"], ["Changing an element", "Allowed", "Not allowed"]]}, "ans": "A list is mutable and can hold any type; a string is immutable and holds letters, numbers and symbols only."}, {"t": "short", "q": "Define the concept of a Function in Python.", "ans": "It is a group of programming instructions that we write once and use several times in the program when it is called."}, {"t": "short", "q": "What is the main benefit of using try and except inside functions?", "ans": "Preventing the program from stopping when an error occurs, and giving the user a suitable message."}, {"t": "short", "q": "In the era of edited and misleading digital media, we must be very careful. What is the safe action when watching a video whose authenticity is doubtful?", "ans": "Verifying the source of the video, using detection tools, and not believing everything you see."}, {"t": "short", "q": "AI applications may keep the data uploaded to their servers. What is the main risk of sharing personal photos with untrusted AI applications?", "ans": "The possibility of misusing them or publishing them without your permission."}]}, {"n": 2, "title": "Second guidance model", "titleAr": "النموذج الاسترشادي الثاني", "meta": "13 questions · 6 multiple choice + 7 written", "src": "The ministry's second guidance paper for the first term 2026/2027, ICT (لغات). The answer key follows the solutions broadcast on the ministry's Madrasatna 2 channel.", "items": [{"part": "Part 1 - Choose the correct answer (questions 1-6)", "t": "mcq", "q": "What is the purpose of using return instead of print in a function?", "o": ["Displaying the result only on the screen", "Returning the value to a variable for use in other operations", "Creating a new variable inside the function", "Making the program slower"], "a": 1, "why": "return sends the value back to the caller, which can store it and use it again; print only shows it."}, {"t": "mcq", "q": "The goal of the competition between the Generator and the Discriminator in GANs is to ...", "o": ["Encrypt data", "Reduce data size", "Make the generated output more realistic as the competition advances", "Speed up the computer"], "a": 2, "why": "The generator tries to produce realistic data while the discriminator tries to tell real from generated."}, {"t": "mcq", "q": "The purpose of using while True with try and except is to ...", "o": ["Execute the code only once", "Speed up program execution", "Re-prompt the user for input until a valid value is entered", "Stop program execution"], "a": 2, "why": "An input validation loop asks again after an error, and break ends it when the input is valid."}, {"t": "mcq", "q": "One of the benefits of strategy games is ...", "o": ["Teaching children critical thinking and developing alternative plans", "Increasing social isolation", "Only wasting time", "Inciting violence"], "a": 0, "why": "Players weigh options and plan what to do if the first plan fails."}, {"t": "mcq", "q": "In the equation y = 10x + 40, what is the value of b (the bias or intercept)?", "o": ["10", "40", "x", "y"], "a": 1, "why": "In y = wx + b the constant term is b, and here it is 40."}, {"t": "mcq", "q": "Why should you avoid sharing family secrets with artificial intelligence applications?", "o": ["Because they are not stored in the application", "Because they are automatically deleted after use", "Because they are not important", "Because they may be used or leaked, affecting family privacy"], "a": 3, "why": "What you send can be kept on the app's servers and used or leaked later."}, {"part": "Part 2 - Answer the following questions (questions 7-13)", "t": "short", "q": "Explain the expected output of the following code.", "code": "names = [\"Adam\", \"Youssef\", \"Ramy\"]\nnames.remove(\"Adam\")\nprint(names)", "ans": "names.remove(\"Adam\") deletes the first occurrence of Adam and the other names keep their order. The output is ['Youssef', 'Ramy']."}, {"t": "short", "q": "Identify and explain the error in the following code.", "code": "def add(a, b):\n    result = a + b\n    print(result)\n\nadd(30, \"R\")", "ans": "The call passes the number 30 and the string \"R\". The error happens at a + b: adding a number to a string raises a TypeError, so print(result) never runs."}, {"t": "short", "q": "Rewrite the following code so that the result is of type int (without changing the numbers).", "code": "avg = (5 + 6 + 3) / 3", "ans": "avg = (5 + 6 + 3) // 3\nor\navg = int((5 + 6 + 3) / 3)\nBoth store the integer 4 in avg, because 14 / 3 is about 4.67."}, {"t": "short", "q": "What is the main purpose of using try and except?", "ans": "To handle exceptions so the program can display a suitable message and continue running. If an exception happens inside try, Python runs the first matching except block."}, {"t": "short", "q": "Algorithms are of many types. Mention two of them.", "ans": "Any two of: sequential algorithms, conditional algorithms, iterative (looping) algorithms, search algorithms, sorting algorithms."}, {"t": "short", "q": "What is meant by abstraction?", "ans": "Focusing on the essential information and ignoring the unnecessary details."}, {"t": "short", "q": "What is meant by \"strings\"?", "ans": "Sequences of characters such as letters, digits and symbols. In Python a string literal can be written between single or double quotation marks."}]}, {"n": 3, "title": "Third guidance model", "titleAr": "النموذج الاسترشادي الثالث", "meta": "13 questions · 6 multiple choice + 7 written", "src": "The ministry's third guidance paper for the first term 2026/2027, ICT (لغات). The suggested answers follow the Madrasatna 2 solutions, as published in the paper's answer key.", "items": [{"part": "Part 1 - Choose the correct answer (questions 1-6)", "t": "mcq", "q": "What is meant by the right to deletion in the terms of service of artificial intelligence applications?", "o": ["Permanently deleting the application from the phone", "Deleting your password", "Deleting photos from the phone gallery", "Permanently deleting the conversation history from the application's servers"], "a": 3, "why": "The right concerns the chat history the app stores on its own servers, not the app on your phone."}, {"t": "mcq", "q": "Which of the following is a global measure for reducing the negative effects of electronic games?", "o": ["Allowing children to play throughout the day", "Ignoring parental supervision", "Encouraging pay-to-win practices", "Completely banning gaming at school"], "a": 3, "why": "The book gives rules that limit gaming as the measure; the other three increase the harm."}, {"t": "mcq", "q": "Why is the float data type preferred over int when calculating the arithmetic average?", "o": ["Because it makes the program execute faster", "To preserve precision and avoid losing the fractional part of the result", "Because int requires more storage space", "Because the int function does not support printing"], "a": 1, "why": "(2 + 3) / 2 gives 2.5, while int(2.5) gives 2 and loses the fraction."}, {"t": "mcq", "q": "Which of the following represents the first and fundamental step in computational thinking skills when facing a new problem?", "o": ["Pattern Recognition", "Abstraction", "Problem Analysis", "Algorithm Design"], "a": 2, "why": "The book's first skill is problem decomposition: breaking the problem into smaller parts, which is problem analysis."}, {"t": "mcq", "q": "What are parameters in a function?", "o": ["The values returned by the function", "The names of variables created within the function", "The values sent to the function for it to work on", "The errors that occur when the program is executed"], "a": 2, "why": "In def add_numbers(a, b): a and b are the parameters; 3 and 5 in add_numbers(3, 5) are the arguments."}, {"t": "mcq", "q": "What is the expected output of the following code?", "code": "text = \"python\"\nprint(len(text))", "o": ["5", "6", "7", "A syntax error in the code"], "a": 1, "why": "\"python\" has six characters, so len() gives 6."}, {"part": "Part 2 - Answer the following questions (questions 7-13)", "t": "short", "q": "What does the \"Three-Source Rule\" mean when using artificial intelligence?", "ans": "Checking information using three different sources: start with an AI tool, use a search engine to find a reliable source, then check a book or consult an expert."}, {"t": "short", "q": "What is a deepfake?", "ans": "An image, video or audio recording created or altered using artificial intelligence to make it appear authentic."}, {"t": "short", "q": "What is the role of the generator in GANs?", "ans": "The generator creates fake data and tries to make it look as real as possible."}, {"t": "short", "q": "What is meant by traditional programming?", "ans": "The computer follows a set of instructions or fixed rules step by step to reach a specific result."}, {"t": "short", "q": "What does sum += i mean in programming?", "ans": "It is the same as sum = sum + i: for numbers it adds i to the current value of sum and stores the result in sum. The statement itself prints nothing."}, {"t": "short", "q": "What is the difference between a string and a list in terms of modifying their elements?", "ans": "A string is immutable and a list is mutable: you cannot change individual characters in a string, but you can change individual elements in a list."}, {"t": "short", "q": "What is the main goal of using try and except in a program?", "ans": "To handle exceptions so the program can display a suitable message and continue running; the first matching except block handles the exception."}]}];
+var MODELS = [{"n":1,"title":"First guidance model","titleAr":"النموذج الاسترشادي الأول","meta":"13 questions · 20 marks · one hour","src":"The ministry's first guidance paper for the preparatory certificate, first term 2026/2027, ICT (لغات), as printed: 6 multiple choice and 7 written questions. The answers shown are the ministry paper's own key.","items":[{"part":"Part 1 - Choose the correct answer (questions 1-6)","t":"mcq","q":"Which type of algorithm is similar to reading a book from the first page to the last?","o":["Conditional algorithm","Iterative (loop) algorithm","Sequential algorithm","Search algorithm"],"a":2,"why":"Reading from the first page to the last follows one step after another in order, which is a sequential algorithm."},{"t":"mcq","q":"What is the expected output of the following code?","code":"text = \"hello\"\nprint(text[-1])","o":["\"e\"","\"h\"","\"o\"","\"l\""],"a":2,"why":"A negative index counts from the end, so text[-1] is the last character: o."},{"t":"mcq","q":"What is the expected output of the following code?","code":"def add_numbers(a, b):\n    result = a + b\n    print(result)\n\nadd_numbers(3, 5)","o":["8","35","Prints nothing","Program error"],"a":0,"why":"3 + 5 = 8, and print shows the result."},{"t":"mcq","q":"What is the expected output of the following code?","code":"try:\n    num = int(\"abc\")\nexcept:\n    print(\"Error!\")","o":["abc","Prints nothing","Error and the program stops","Error!"],"a":3,"why":"int(\"abc\") raises a ValueError, so the except block prints Error! and the program carries on."},{"t":"mcq","q":"In the equation y = 10x + 40, what is the expected score when x = 0?","o":["50","40","10","0"],"a":1,"why":"10 x 0 + 40 = 40."},{"t":"mcq","q":"What is meant by Dark Patterns in electronic games?","o":["Innovative educational methods","Means to encourage cooperation between players","Natural eye movement and blinking","Hidden methods to keep the child addicted to playing"],"a":3,"why":"Dark patterns are hidden design tricks that keep the player playing."},{"part":"Part 2 - Answer the following questions (questions 7-13)","t":"short","q":"For a programmer to succeed in building any interactive program, he goes through ordered and logical stages of problem solving. Mention the problem-solving steps.","ans":"Understanding the problem, identifying the inputs and outputs, setting the solution steps (designing the algorithm), converting the solution into code, and testing the solution."},{"t":"short","q":"Explain the statement: \"Artificial Intelligence includes several types of algorithms.\"","ans":"Such as Machine Learning, which has types: supervised, unsupervised and reinforcement learning, and Deep Learning, which uses neural networks to simulate the way the human brain works."},{"t":"short","q":"Compare between the String and the List in Python.","table":{"head":["Property","List","String"],"rows":[["Data type","Any type","Letters, numbers and symbols"],["Changeability","Mutable","Immutable"],["Enclosed by","[ ]","\" \" or ' '"],["Changing an element","Allowed","Not allowed"]]},"ans":"A list is mutable and can hold any type; a string is immutable and holds letters, numbers and symbols only."},{"t":"short","q":"Define the concept of a Function in Python.","ans":"It is a group of programming instructions that we write once and use several times in the program when it is called."},{"t":"short","q":"What is the main benefit of using try and except inside functions?","ans":"Preventing the program from stopping when an error occurs, and giving the user a suitable message."},{"t":"short","q":"In the era of edited and misleading digital media, we must be very careful. What is the safe action when watching a video whose authenticity is doubtful?","ans":"Verifying the source of the video, using detection tools, and not believing everything you see."},{"t":"short","q":"AI applications may keep the data uploaded to their servers. What is the main risk of sharing personal photos with untrusted AI applications?","ans":"The possibility of misusing them or publishing them without your permission."}]},{"n":2,"title":"Second guidance model","titleAr":"النموذج الاسترشادي الثاني","meta":"13 questions · 6 multiple choice + 7 written","src":"The ministry's second guidance paper for the first term 2026/2027, ICT (لغات). The answer key follows the solutions broadcast on the ministry's Madrasatna 2 channel.","items":[{"part":"Part 1 - Choose the correct answer (questions 1-6)","t":"mcq","q":"What is the purpose of using return instead of print in a function?","o":["Displaying the result only on the screen","Returning the value to a variable for use in other operations","Creating a new variable inside the function","Making the program slower"],"a":1,"why":"return sends the value back to the caller, which can store it and use it again; print only shows it."},{"t":"mcq","q":"The goal of the competition between the Generator and the Discriminator in GANs is to ...","o":["Encrypt data","Reduce data size","Make the generated output more realistic as the competition advances","Speed up the computer"],"a":2,"why":"The generator tries to produce realistic data while the discriminator tries to tell real from generated."},{"t":"mcq","q":"The purpose of using while True with try and except is to ...","o":["Execute the code only once","Speed up program execution","Re-prompt the user for input until a valid value is entered","Stop program execution"],"a":2,"why":"An input validation loop asks again after an error, and break ends it when the input is valid."},{"t":"mcq","q":"One of the benefits of strategy games is ...","o":["Teaching children critical thinking and developing alternative plans","Increasing social isolation","Only wasting time","Inciting violence"],"a":0,"why":"Players weigh options and plan what to do if the first plan fails."},{"t":"mcq","q":"In the equation y = 10x + 40, what is the value of b (the bias or intercept)?","o":["10","40","x","y"],"a":1,"why":"In y = wx + b the constant term is b, and here it is 40."},{"t":"mcq","q":"Why should you avoid sharing family secrets with artificial intelligence applications?","o":["Because they are not stored in the application","Because they are automatically deleted after use","Because they are not important","Because they may be used or leaked, affecting family privacy"],"a":3,"why":"What you send can be kept on the app's servers and used or leaked later."},{"part":"Part 2 - Answer the following questions (questions 7-13)","t":"short","q":"Explain the expected output of the following code.","code":"names = [\"Adam\", \"Youssef\", \"Ramy\"]\nnames.remove(\"Adam\")\nprint(names)","ans":"names.remove(\"Adam\") deletes the first occurrence of Adam and the other names keep their order. The output is ['Youssef', 'Ramy']."},{"t":"short","q":"Identify and explain the error in the following code.","code":"def add(a, b):\n    result = a + b\n    print(result)\n\nadd(30, \"R\")","ans":"The call passes the number 30 and the string \"R\". The error happens at a + b: adding a number to a string raises a TypeError, so print(result) never runs."},{"t":"short","q":"Rewrite the following code so that the result is of type int (without changing the numbers).","code":"avg = (5 + 6 + 3) / 3","ans":"avg = (5 + 6 + 3) // 3\nor\navg = int((5 + 6 + 3) / 3)\nBoth store the integer 4 in avg, because 14 / 3 is about 4.67."},{"t":"short","q":"What is the main purpose of using try and except?","ans":"To handle exceptions so the program can display a suitable message and continue running. If an exception happens inside try, Python runs the first matching except block."},{"t":"short","q":"Algorithms are of many types. Mention two of them.","ans":"Any two of: sequential algorithms, conditional algorithms, iterative (looping) algorithms, search algorithms, sorting algorithms."},{"t":"short","q":"What is meant by abstraction?","ans":"Focusing on the essential information and ignoring the unnecessary details."},{"t":"short","q":"What is meant by \"strings\"?","ans":"Sequences of characters such as letters, digits and symbols. In Python a string literal can be written between single or double quotation marks."}]},{"n":3,"title":"Third guidance model","titleAr":"النموذج الاسترشادي الثالث","meta":"13 questions · 6 multiple choice + 7 written","src":"The ministry's third guidance paper for the first term 2026/2027, ICT (لغات). The suggested answers follow the Madrasatna 2 solutions, as published in the paper's answer key.","items":[{"part":"Part 1 - Choose the correct answer (questions 1-6)","t":"mcq","q":"What is meant by the right to deletion in the terms of service of artificial intelligence applications?","o":["Permanently deleting the application from the phone","Deleting your password","Deleting photos from the phone gallery","Permanently deleting the conversation history from the application's servers"],"a":3,"why":"The right concerns the chat history the app stores on its own servers, not the app on your phone."},{"t":"mcq","q":"Which of the following is a global measure for reducing the negative effects of electronic games?","o":["Allowing children to play throughout the day","Ignoring parental supervision","Encouraging pay-to-win practices","Completely banning gaming at school"],"a":3,"why":"The book gives rules that limit gaming as the measure; the other three increase the harm."},{"t":"mcq","q":"Why is the float data type preferred over int when calculating the arithmetic average?","o":["Because it makes the program execute faster","To preserve precision and avoid losing the fractional part of the result","Because int requires more storage space","Because the int function does not support printing"],"a":1,"why":"(2 + 3) / 2 gives 2.5, while int(2.5) gives 2 and loses the fraction."},{"t":"mcq","q":"Which of the following represents the first and fundamental step in computational thinking skills when facing a new problem?","o":["Pattern Recognition","Abstraction","Problem Analysis","Algorithm Design"],"a":2,"why":"The book's first skill is problem decomposition: breaking the problem into smaller parts, which is problem analysis."},{"t":"mcq","q":"What are parameters in a function?","o":["The values returned by the function","The names of variables created within the function","The values sent to the function for it to work on","The errors that occur when the program is executed"],"a":2,"why":"In def add_numbers(a, b): a and b are the parameters; 3 and 5 in add_numbers(3, 5) are the arguments."},{"t":"mcq","q":"What is the expected output of the following code?","code":"text = \"python\"\nprint(len(text))","o":["5","6","7","A syntax error in the code"],"a":1,"why":"\"python\" has six characters, so len() gives 6."},{"part":"Part 2 - Answer the following questions (questions 7-13)","t":"short","q":"What does the \"Three-Source Rule\" mean when using artificial intelligence?","ans":"Checking information using three different sources: start with an AI tool, use a search engine to find a reliable source, then check a book or consult an expert."},{"t":"short","q":"What is a deepfake?","ans":"An image, video or audio recording created or altered using artificial intelligence to make it appear authentic."},{"t":"short","q":"What is the role of the generator in GANs?","ans":"The generator creates fake data and tries to make it look as real as possible."},{"t":"short","q":"What is meant by traditional programming?","ans":"The computer follows a set of instructions or fixed rules step by step to reach a specific result."},{"t":"short","q":"What does sum += i mean in programming?","ans":"It is the same as sum = sum + i: for numbers it adds i to the current value of sum and stores the result in sum. The statement itself prints nothing."},{"t":"short","q":"What is the difference between a string and a list in terms of modifying their elements?","ans":"A string is immutable and a list is mutable: you cannot change individual characters in a string, but you can change individual elements in a list."},{"t":"short","q":"What is the main goal of using try and except in a program?","ans":"To handle exceptions so the program can display a suitable message and continue running; the first matching except block handles the exception."}]},{"n":4,"title":"Fourth guidance model","titleAr":"النموذج الاسترشادي الرابع","meta":"13 questions · 20 marks · one hour","src":"The fourth guidance paper for the preparatory certificate, first term 2026/2027, ICT (لغات), as printed: 6 multiple choice and 7 written questions.","items":[{"part":"Part 1 - Choose the correct answer (questions 1-6)","t":"mcq","q":"Which type of algorithm relies on an \"if\" statement to check a specific condition?","o":["Sequential","Conditional","Iterative","Sorting"],"a":1,"why":"An if statement tests a condition and runs one branch or the other, so the algorithm that depends on it is conditional."},{"t":"mcq","q":"What is the expected output of the following code?","code":"def add_numbers(a, b):\n    result = a + b\n    print(result)\n\nadd_numbers(3, 5)","o":["8","35","Nothing is printed","Programme error"],"a":0,"why":"3 + 5 = 8, and print shows the result."},{"t":"mcq","q":"Which of the following errors occurs when dividing by zero?","o":["ValueError","TypeError","ZeroDivisionError","IndexError"],"a":2,"why":"Python raises ZeroDivisionError when a number is divided by zero."},{"t":"mcq","q":"Which of the following information should be avoided when sharing with AI applications?","o":["A school project idea","Your full name and home address","A general math question","A short story you wrote"],"a":1,"why":"Your full name and home address identify you in real life, so they are the data to keep back from an AI application."},{"t":"mcq","q":"What are the world procedures to avoid the passive effect of electronic gaming?","o":["Allowing gaming all the day","Banning gaming in schools permanently","Encouraging by pay for winning","Ignoring following the family"],"a":1,"why":"Of the four options it is the only one that limits gaming; the others encourage it or leave the child without guidance."},{"t":"mcq","q":"How many parts does a GANs system consist of?","o":["One part","Two parts","Three parts","Four parts"],"a":1,"why":"A GAN is built from two parts: the generator and the discriminator."},{"part":"Part 2 - Answer the following questions (questions 7-13)","t":"short","q":"What are sequential algorithms?","ans":"Running the programme step by step in a permanent way as each step depends on the previous one."},{"t":"short","q":"What is machine learning?","ans":"It is a kind of AI makes the computer learn from data and take decisions."},{"t":"short","q":"What are parameters in a function?","ans":"Parameters are values passed to a function for it to operate on."},{"t":"short","q":"Explain the expected output of the following code:","code":"text = \"hello\"\nletters = list(text)\nprint(letters)","ans":"The list resulted in ['h', 'e', 'l', 'l', 'o']"},{"t":"short","q":"What is the correct definition of an artificial intelligence (machine learning) model?","ans":"A System that learns from data and uses what it has learned to predict know outcomes."},{"t":"short","q":"What is the purpose of disclosing that you used artificial intelligence in your research or writing?","ans":"To avoid literary dishonesty and scamming."},{"t":"short","q":"What are \"dark patterns\" in electronic games?","ans":"Hidden ways to keep the child addicted to gaming."}]},{"n":5,"title":"Fifth guidance model","titleAr":"النموذج الاسترشادي الخامس","meta":"13 questions · 20 marks · one hour","src":"The fifth guidance paper for the preparatory certificate, first term 2026/2027, ICT (لغات), as printed: 6 multiple choice and 7 written questions. The answers here are the proposed key that follows the Madrasatna 2 solutions, not a key issued by the ministry.","items":[{"part":"Part 1 - Choose the correct answer (questions 1-6)","t":"mcq","q":"The first step in problem-solving is ............","o":["Identifying Inputs and Outputs.","Create the solution steps.","Understand the problem.","Convert the solution into code."],"a":2,"why":"Problem solving starts with understanding the problem; after that you identify the inputs and outputs, create the solution steps, turn them into code and test the solution."},{"t":"mcq","q":"To convert the input into an integer we use ............","o":["print ()","input ()","range ()","int()"],"a":3,"why":"input() reads the value as text, and int() turns that text into a whole number."},{"t":"mcq","q":"The parallelogram in a flowchart is used for .........","o":["Input and Output.","Arithmetic operations.","Taking decision.","Start and End of the program."],"a":0,"why":"In a flowchart the parallelogram is input and output; the rectangle is processing, the diamond is a decision, and the oval is the start and end."},{"t":"mcq","q":"The result of executing the code:","code":"text=\"hello\"\nprint(\"z\" in text)","o":["True","False","print","Z"],"a":1,"why":"\"z\" is not in \"hello\", so \"z\" in text gives False and print shows False."},{"t":"mcq","q":"The function definition header with only one parameter is ......","o":["def add(a,b):","def multiply():","def square(x):","def calc(a,b,c):"],"a":2,"why":"def square(x) has one parameter. add(a, b) has two, calc(a, b, c) has three, and multiply() has none."},{"t":"mcq","q":"What is meant by the right to deletion in the terms of service of artificial intelligence applications?","o":["Permanently deleting the application from the phone.","Deleting your password.","Deleting photos from the phone gallery.","Permanently deleting the conversation history from the application's servers."],"a":3,"why":"The right to deletion means the conversation history is deleted permanently from the application's servers, not only from your phone."},{"part":"Part 2 - Answer the following questions (questions 7-13)","t":"short","q":"What is meant by Computational thinking?","ans":"The organized way of thinking that helps us solve problems in a way similar to how a computer does. (Textbook, p. 6)"},{"t":"short","q":"What is the difference between string and list in terms of mutability?","ans":"A string cannot be changed after it is created (immutable). A list can be changed: its elements can be added, removed or replaced (mutable). (Textbook, p. 40)"},{"t":"short","q":"Mention two types of electronic games.","ans":"Any two of: educational games, strategy games, multiplayer games, simulation games, entertainment games. (Textbook, p. 79)"},{"t":"short","q":"When is the ZeroDivisionError message displayed?","ans":"It is displayed when a number is divided by zero, for example 2 / 0. Note: multiplying the text \"10\" by 3 does not raise an exception - it repeats the text and gives \"101010\". (Textbook, p. 57)"},{"t":"short","q":"What's meant by traditional programming?","ans":"A set of instructions and fixed rules that are always executed step by step to reach a specific result. (Textbook, p. 65)"},{"t":"short","q":"Mention only two of the components of Generative Adversarial Networks.","ans":"The generator and the discriminator. (Textbook, p. 83)"},{"t":"short","q":"What's the function of append()?","ans":"append() adds a new element to the end of the list. (Textbook, p. 39)"}],"keyNote":true}];
 </script>
+<script src="firebase-config.js"></script>
+<script>window.MARWA_SHIELD_CFG={grade:"9",ar:"الصف الثالث الإعدادي",en:"Grade 9"};</script>
+<script src="shield.js"></script>
 <script>/* Grade 9 ICT - Term 1 app. Single file, offline, progress kept in this browser. */
 (function () {
   "use strict";
@@ -189,17 +212,18 @@ var MODELS = [{"n": 1, "title": "First guidance model", "titleAr": "النموذ
   /* ---------- storage ---------- */
   var storageOK = true;
   function loadState() {
-    var base = { name: "", obj: {}, essay: {}, exam: null };
+    var base = { name: "", obj: {}, essay: {}, self: {}, exam: null };
     try {
       var raw = window.localStorage.getItem(STORE_KEY);
       if (raw) {
         var s = JSON.parse(raw);
-        return { name: s.name || "", obj: s.obj || {}, essay: s.essay || {}, exam: s.exam || null };
+        return { name: s.name || "", obj: s.obj || {}, essay: s.essay || {}, self: s.self || {}, exam: s.exam || null };
       }
     } catch (e) { storageOK = false; }
     return base;
   }
   var st = loadState();
+  if (!st.self) st.self = {};
   function save() {
     try { window.localStorage.setItem(STORE_KEY, JSON.stringify(st)); }
     catch (e) { storageOK = false; }
@@ -279,6 +303,7 @@ var MODELS = [{"n": 1, "title": "First guidance model", "titleAr": "النموذ
   var view = { name: "home" };
 
   function render() {
+    window.scrollTo(0, 0);
     if (view.name === "lesson") return renderLesson(view.id);
     if (view.name === "week") return renderWeek(view.n);
     if (view.name === "exam") return renderExam();
@@ -301,6 +326,14 @@ var MODELS = [{"n": 1, "title": "First guidance model", "titleAr": "النموذ
     var tm = typeMastery();
     var h = topBar("ICT - Grade 9 (3rd Prep)", "Term 1 - Artificial Intelligence and Programming Languages");
     h += '<div class="wrap">';
+    var savedExamRun = loadRun();
+    if (savedExamRun) {
+      h += '<div class="card" style="border-color:#0f766e"><h2>You have an exam in progress · عندك امتحان مفتوح</h2>' +
+        '<p class="muted" style="margin-top:-4px">Question ' + (savedExamRun.at + 1) + ' of ' + examItems().length +
+        ' · ' + runAnswered(savedExamRun) + ' answered · ' + runLeftText(savedExamRun) + ' left</p>' +
+        '<div class="row"><button class="btn" data-act="resume">Continue the exam · كمّل الامتحان</button>' +
+        '<button class="btn grey" data-act="discard">Start a new paper</button></div></div>';
+    }
 
     h += '<div class="card">' +
       "<h2>Student</h2>" +
@@ -326,7 +359,7 @@ var MODELS = [{"n": 1, "title": "First guidance model", "titleAr": "النموذ
       "</div>";
 
     h += '<div class="card"><h2>النماذج الاسترشادية · Ministry model papers</h2>' +
-      '<p class="muted" style="margin-top:-4px">The three ICT (لغات) guidance papers the ministry released for this term, with the model answers. 13 questions each.</p>' +
+      '<p class="muted" style="margin-top:-4px">The five ICT (لغات) guidance model papers for this term: 13 questions each, all five with answers.</p>' +
       '<div class="row"><button class="btn alt" data-act="models">Open the model papers · افتح النماذج</button></div>' +
       "</div>";
 
@@ -369,9 +402,10 @@ var MODELS = [{"n": 1, "title": "First guidance model", "titleAr": "النموذ
     }
     h += "<footer>Ministry of Education student book, term 1, 2026/2027 - built for Eng. Marwa's students</footer></div>";
     app.innerHTML = h;
+    if (window.MarwaShield) MarwaShield.mount(app, "home");
 
     var ni = document.getElementById("nameInput");
-    if (ni) ni.addEventListener("input", function () { st.name = this.value; save(); });
+    if (ni) ni.addEventListener("input", function () { st.name = this.value; save(); if (window.MarwaShield) MarwaShield.rename(this.value); });
   }
 
   function renderWeek(n) {
@@ -398,6 +432,12 @@ var MODELS = [{"n": 1, "title": "First guidance model", "titleAr": "النموذ
   function renderLesson(id) {
     var l = lessonById(id);
     if (!l) { view = { name: "home" }; return renderHome(); }
+    var lessonIdx = -1;
+    for (var lj = 0; lj < LESSONS.length; lj++) { if (LESSONS[lj].id === l.id) { lessonIdx = lj; break; } }
+    var nextLesson = (lessonIdx >= 0 && lessonIdx + 1 < LESSONS.length) ? LESSONS[lessonIdx + 1] : null;
+    var navNext = nextLesson
+      ? '<button class="btn" data-act="lesson" data-id="' + nextLesson.id + '">Next lesson: ' + esc(nextLesson.no) + '</button>'
+      : '<button class="btn" data-act="home">Finish - back to the lesson list</button>';
     var m = lessonMastery(l);
     var h = topBar(l.title, l.titleAr, "All lessons");
     h += '<div class="wrap">';
@@ -446,7 +486,10 @@ var MODELS = [{"n": 1, "title": "First guidance model", "titleAr": "النموذ
         '<p class="muted" style="margin:0">The ministry publishes no weekly assessment sheet for this lesson. Its sheets for term 1 are weeks 3 to 13: week 6 is a review of unit 1, and the rest run from lesson 1-2 to lesson 2-2.</p></div>';
     }
 
-    h += '<div class="card"><div class="row"><button class="btn grey" data-act="home">Back to all lessons</button></div></div>';
+    h += '<div class="card"><h2>' + (nextLesson ? 'Next lesson' : 'That was the last lesson') + '</h2>' +
+      (nextLesson ? '<p class="muted" style="margin-top:-4px">' + esc(nextLesson.no) + ' - ' + esc(nextLesson.title) + '</p>'
+                  : '<p class="muted" style="margin-top:-4px">You reached the end of the course. The exam practice is on the home screen.</p>') +
+      '<div class="row">' + navNext + '<button class="btn grey" data-act="home">Back to all lessons</button></div></div>';
     h += "</div>";
     app.innerHTML = h;
     bindQuestions();
@@ -554,6 +597,54 @@ var MODELS = [{"n": 1, "title": "First guidance model", "titleAr": "النموذ
 
   /* ---------- exam ---------- */
   var examRun = null, timerId = null;
+  var RUN_KEY = STORE_KEY + "_run_v1";
+
+  function saveRun() {
+    try {
+      if (!examRun) { window.localStorage.removeItem(RUN_KEY); return; }
+      window.localStorage.setItem(RUN_KEY, JSON.stringify({
+        at: examRun.at, answers: examRun.answers, started: examRun.started, left: examRun.left
+      }));
+    } catch (e) { storageOK = false; }
+  }
+  function clearRun() { try { window.localStorage.removeItem(RUN_KEY); } catch (e) { } }
+  function loadRun() {
+    try {
+      var raw = window.localStorage.getItem(RUN_KEY);
+      if (!raw) return null;
+      var r = JSON.parse(raw);
+      if (!r || typeof r.started !== "number" || typeof r.left !== "number") return null;
+      if (r.left - Math.floor((Date.now() - r.started) / 1000) <= 0) { window.localStorage.removeItem(RUN_KEY); return null; }
+      var at = parseInt(r.at, 10);
+      var n = examItems().length;
+      if (!(at >= 0) || at > n - 1) at = 0;
+      return { at: at, answers: r.answers || {}, started: r.started, left: r.left };
+    } catch (e) { return null; }
+  }
+  function runLeftText(r) {
+    var left = r.left - Math.floor((Date.now() - r.started) / 1000);
+    if (left < 0) left = 0;
+    var m = Math.floor(left / 60), s = left % 60;
+    return m + ":" + (s < 10 ? "0" : "") + s;
+  }
+  function runAnswered(r) {
+    var items = examItems(), n = 0;
+    for (var i = 0; i < items.length; i++) {
+      var v = r.answers[items[i].i];
+      if (v === undefined || v === null || v === "") continue;
+      n++;
+    }
+    return n;
+  }
+  function confirmSubmit() {
+    var items = examItems();
+    var left = items.length - runAnswered(examRun);
+    var msg = "Finish the exam and see your result?";
+    if (left > 0) msg += "\n\n" + left + (left === 1 ? " question has" : " questions have") + " no answer yet and will count as empty.";
+    msg += "\n\nإنهاء الامتحان وعرض النتيجة؟";
+    if (left > 0) msg += "\n" + left + " سؤال من غير إجابة وهيتحسب فاضي.";
+    return window.confirm(msg);
+  }
 
   function resolveQ(ref) {
     if (ref.charAt(0) === "w") {
@@ -578,6 +669,8 @@ var MODELS = [{"n": 1, "title": "First guidance model", "titleAr": "النموذ
   }
 
   function startExam() {
+    var savedRun = loadRun();
+    if (savedRun) { examRun = savedRun; view = { name: "exam" }; render(); return; }
     examRun = { at: 0, answers: {}, started: Date.now(), left: 60 * 60 };
     view = { name: "exam" };
     render();
@@ -620,6 +713,7 @@ var MODELS = [{"n": 1, "title": "First guidance model", "titleAr": "النموذ
       '<p class="small-note">' + answered + " of " + items.length + " answered.</p></div></div>";
     app.innerHTML = h;
     bindExam(items);
+    saveRun();
     startClock();
   }
 
@@ -630,19 +724,20 @@ var MODELS = [{"n": 1, "title": "First guidance model", "titleAr": "النموذ
         examRun.answers[it.i] = parseInt(o.getAttribute("data-pick"), 10);
         Array.prototype.forEach.call(document.querySelectorAll("[data-pick]"), function (x) { x.classList.remove("sel"); });
         o.classList.add("sel");
+        saveRun();
       });
     });
     var w = document.getElementById("written");
-    if (w) w.addEventListener("input", function () { examRun.answers[it.i] = this.value; });
+    if (w) w.addEventListener("input", function () { examRun.answers[it.i] = this.value; saveRun(); });
     Array.prototype.forEach.call(document.querySelectorAll("[data-act]"), function (b) {
       var a = b.getAttribute("data-act");
       if (a === "next" || a === "prev" || a === "submit") {
         b.addEventListener("click", function () {
           var w2 = document.getElementById("written");
           if (w2) examRun.answers[it.i] = w2.value;
-          if (a === "next") { examRun.at++; render(); }
-          else if (a === "prev") { examRun.at--; render(); }
-          else finishExam();
+          if (a === "next") { examRun.at++; saveRun(); render(); }
+          else if (a === "prev") { examRun.at--; saveRun(); render(); }
+          else if (confirmSubmit()) finishExam();
         });
       }
     });
@@ -665,6 +760,7 @@ var MODELS = [{"n": 1, "title": "First guidance model", "titleAr": "النموذ
 
   function finishExam() {
     if (timerId) { clearInterval(timerId); timerId = null; }
+    clearRun();
     var items = examItems();
     var mcqOk = 0, mcqTotal = 0, marks = 0;
     items.forEach(function (it) {
@@ -685,36 +781,90 @@ var MODELS = [{"n": 1, "title": "First guidance model", "titleAr": "النموذ
       mcqOk: mcqOk, mcqTotal: mcqTotal, marks: Math.round(marks * 100) / 100
     };
     save();
+    if (window.MarwaShield) MarwaShield.record({ name: st.name, score: mcqOk, total: mcqTotal });
     examRun.result = { mcqOk: mcqOk, mcqTotal: mcqTotal, marks: marks };
     view = { name: "result" };
     render();
   }
 
+  function writtenItems() { return examItems().filter(function (it) { return it.written; }); }
+  function round1(n) { return Math.round(n * 100) / 100; }
+
   function renderResult() {
     var r = examRun.result;
     var items = examItems();
+    var written = items.filter(function (it) { return it.written; });
+    var objective = items.filter(function (it) { return !it.written; });
+    var writtenMarks = 0;
+    written.forEach(function (it) { writtenMarks += it.marks; });
+    var objMarks = 0;
+    objective.forEach(function (it) { objMarks += it.marks; });
+    var gotMarks = 0, nFull = 0, nHalf = 0, nNone = 0, nUnmarked = 0;
+    written.forEach(function (it) {
+      var v = st.self[it.key];
+      if (v === undefined) { nUnmarked++; return; }
+      if (v >= 1) nFull++; else if (v > 0) nHalf++; else nNone++;
+      gotMarks += it.marks * v;
+    });
+    var objPct = r.mcqTotal ? Math.round(r.mcqOk * 100 / r.mcqTotal) : 0;
+
     var h = topBar("Exam result", st.exam ? st.exam.date : "", "All lessons");
-    h += '<div class="wrap"><div class="card center">' +
-      '<p class="big">' + r.mcqOk + " / " + r.mcqTotal + "</p>" +
-      '<p class="muted">correct in the objective part = ' + (Math.round(r.marks * 100) / 100) + " of 3 marks</p>" +
-      '<div class="bar' + barClass(Math.round(r.mcqOk * 100 / r.mcqTotal)) + '"><i style="width:' + Math.round(r.mcqOk * 100 / r.mcqTotal) + '%"></i></div>' +
-      '<p class="small-note">The twenty-eight written items carry the other 7 marks. Read each model answer below and mark yourself honestly.</p>' +
+    h += '<div class="wrap">';
+
+    h += '<div class="card"><h2>Your paper is marked in two parts</h2>' +
+      '<div class="stat two" style="margin-top:6px">' +
+      '<div><b>' + r.mcqOk + " / " + r.mcqTotal + '</b><span>objective, marked for you</span></div>' +
+      '<div><b>' + (written.length - nUnmarked) + " / " + written.length + '</b><span>written, you mark</span></div>' +
+      '</div>' +
+      '<div class="bar"><i style="width:' + objPct + '%"></i></div>' +
+      '<p class="muted" style="margin:10px 0 0">' + r.mcqOk + " of " + r.mcqTotal + " objective questions are right. " +
+      "The " + written.length + " written answers carry the other " + round1(writtenMarks) + " marks: read the model answer, " +
+      "compare it with what you wrote, and mark yourself, one question at a time.</p>" +
       "</div>";
 
-    h += '<div class="card"><h2>Review</h2>';
-    items.forEach(function (it) {
+    if (written.length) {
+      var wAt = Math.max(0, Math.min(examRun.selfAt || 0, written.length - 1));
+      var wIt = written[wAt];
+      var wMark = st.self[wIt.key];
+      h += '<div class="card" id="selfmark"><h2>Mark your written answers</h2>' +
+        '<div class="row" style="align-items:center;margin:2px 0 6px">' +
+        '<span class="qcount">Written answer ' + (wAt + 1) + " of " + written.length + "</span>" +
+        '<span class="pill blue" style="flex:0 0 auto">' + (written.length - nUnmarked) + " marked</span></div>" +
+        '<div class="progressline"><i style="width:' + Math.round(wAt * 100 / written.length) + '%"></i></div>' +
+        '<p class="stem">' + wIt.q.q + "</p>" +
+        '<div class="model"><b>Your answer</b><br>' + (examRun.answers[wIt.i] ? esc(examRun.answers[wIt.i]) : "<i>You left this one empty.</i>") +
+        "<br><br><b>Model answer</b> (written for this app)<br>" + esc(wIt.q.model) + "</div>" +
+        '<p class="small-note">Full answer: ' + round1(wIt.marks) + " mark. Half of it: " + round1(wIt.marks / 2) + ". Nothing right: 0. Nobody sees this but you, so mark it as your teacher would.</p>" +
+        '<div class="row selfmarks">' +
+        '<button class="btn' + (wMark === 1 ? "" : " grey") + '" data-act="selfmark" data-v="1">Full mark</button>' +
+        '<button class="btn' + (wMark === 0.5 ? "" : " grey") + '" data-act="selfmark" data-v="0.5">Half</button>' +
+        '<button class="btn' + (wMark === 0 ? "" : " grey") + '" data-act="selfmark" data-v="0">None</button>' +
+        "</div>" +
+        '<div class="row" style="margin-top:10px">' +
+        (wAt > 0 ? '<button class="btn grey" data-act="selfprev">Back</button>' : "") +
+        '<button class="btn" data-act="selfnext">' + (wAt + 1 < written.length ? "Next answer" : "Done") + "</button>" +
+        "</div></div>";
+    }
+
+    h += '<div class="card"><h2>Where your marks stand</h2>' +
+      '<div class="stat">' +
+      "<div><b>" + r.mcqOk + "</b><span>objective</span></div>" +
+      "<div><b>" + round1(gotMarks) + " / " + round1(writtenMarks) + "</b><span>written</span></div>" +
+      "<div><b>" + round1(r.marks + gotMarks) + "</b><span>of " + round1(objMarks + writtenMarks) + "</span></div>" +
+      "</div>" +
+      '<p class="small-note">' + nFull + " full, " + nHalf + " half, " + nNone + " none" +
+      (nUnmarked ? ", and " + nUnmarked + " still to mark above." : " - every written answer is marked.") +
+      " This is practice: the mark is for you, to see what to revise.</p></div>";
+
+    h += '<div class="card"><h2>Review the objective questions</h2>' +
+      '<p class="muted" style="margin-top:-4px">Every objective question with its right answer and why.</p>';
+    objective.forEach(function (it) {
       var a = examRun.answers[it.i];
-      if (it.written) {
-        h += '<div class="q"><p class="stem">' + it.i + 1 + ". " + esc(it.q.q) + "</p>" +
-          '<div class="model"><b>Your answer</b><br>' + (a ? esc(a) : "<i>left empty</i>") +
-          "<br><br><b>Model answer</b> (written for this app)<br>" + esc(it.q.model) + "</div></div>";
-        return;
-      }
       var rightIdx = it.q.t === "mcq" ? it.q.a : (it.q.a ? 1 : 0);
       var ok = a !== undefined && (it.q.t === "mcq" ? (a === it.q.a) : ((a === 1) === it.q.a));
-      h += '<div class="q"><p class="stem">' + (it.i + 1) + ". " + esc(it.q.q) + "</p>" +
+      h += '<div class="q"><p class="stem">' + (it.i + 1) + ". " + it.q.q + "</p>" +
         '<div class="fb ' + (ok ? "ok" : "no") + '">' +
-        (ok ? "<b>Right.</b> " : "<b>Wrong.</b> ") +
+        (ok ? "<b>Right.</b> " : "<b>Not this time.</b> ") +
         "Correct answer: " + esc(it.q.t === "mcq" ? it.q.o[rightIdx] : (it.q.a ? "True" : "False")) +
         (it.q.why ? " - " + esc(it.q.why) : "") + "</div></div>";
     });
@@ -723,6 +873,7 @@ var MODELS = [{"n": 1, "title": "First guidance model", "titleAr": "النموذ
     h += '<div class="card"><div class="row"><button class="btn" data-act="send">Send my progress to Eng. Marwa</button>' +
       '<button class="btn alt" data-act="home">All lessons</button></div></div></div>';
     app.innerHTML = h;
+    if (window.MarwaShield) MarwaShield.mount(app, "result");
   }
 
   /* ---------- ministry model papers ---------- */
@@ -733,11 +884,13 @@ var MODELS = [{"n": 1, "title": "First guidance model", "titleAr": "النموذ
       h += it.o.map(function (o, k) {
         return '<div class="opt"><span class="k">' + "ABCD"[k] + "</span><span>" + esc(o) + "</span></div>";
       }).join("");
-      h += '<details class="ans"><summary>Show the answer · اعرض الإجابة</summary><div class="ansbody">' +
-        '<div class="opt right"><span class="k">' + "ABCD"[it.a] + "</span><span>" + esc(it.o[it.a]) + "</span></div>" +
-        (it.why ? '<div class="model"><b>Why</b><br>' + esc(it.why) + "</div>" : "") +
-        "</div></details>";
-    } else {
+      if (typeof it.a === "number") {
+        h += '<details class="ans"><summary>Show the answer · اعرض الإجابة</summary><div class="ansbody">' +
+          '<div class="opt right"><span class="k">' + "ABCD"[it.a] + "</span><span>" + esc(it.o[it.a]) + "</span></div>" +
+          (it.why ? '<div class="model"><b>Why</b><br>' + esc(it.why) + "</div>" : "") +
+          "</div></details>";
+      }
+    } else if (it.ans || it.table) {
       h += '<details class="ans"><summary>Show the model answer · اعرض الإجابة النموذجية</summary><div class="ansbody">';
       if (it.table) {
         h += '<table class="mtable"><tr>' + it.table.head.map(function (c) { return "<th>" + esc(c) + "</th>"; }).join("") + "</tr>" +
@@ -756,8 +909,8 @@ var MODELS = [{"n": 1, "title": "First guidance model", "titleAr": "النموذ
     var h = topBar("Ministry model papers", "النماذج الاسترشادية · ICT لغات · Term 1 2026/2027", "All lessons");
     h += '<div class="wrap">';
     h += '<div class="card"><h2>النماذج الاسترشادية · Guidance models</h2>' +
-      '<p class="muted" style="margin-top:-4px">The ministry released these guidance papers for the preparatory certificate, first term 2026/2027, for computer and ICT (لغات). ' +
-      MODELS.length + " models, " + total + " questions, each with its answer key.</p>" +
+      '<p class="muted" style="margin-top:-4px">The guidance model papers for the preparatory certificate, first term 2026/2027, for computer and ICT (لغات). ' +
+      MODELS.length + " models, " + total + " questions, all five with answers: models 1 to 4 carry their published keys, and model 5 carries the proposed key that follows the Madrasatna 2 solutions.</p>" +
       '<p class="small-note">Try the question first, then open the answer. Nothing here is marked or counted in your progress - it is a real paper to practise on.</p></div>';
     MODELS.forEach(function (m) {
       h += '<div class="card"><div class="meta" style="margin-bottom:8px"><span class="pill">Model ' + m.n + "</span>" +
@@ -765,7 +918,9 @@ var MODELS = [{"n": 1, "title": "First guidance model", "titleAr": "النموذ
         '<div class="lesson" data-act="model" data-n="' + m.n + '" style="margin:0 -6px"><div class="body">' +
         '<div class="t">' + esc(m.title) + "</div>" +
         '<div class="ar">' + esc(m.titleAr) + "</div>" +
-        '<div class="meta"><span class="pill grey">' + esc(m.meta) + "</span></div></div></div></div>";
+        '<div class="meta"><span class="pill grey">' + esc(m.meta) + "</span></div>" +
+        (m.keyNote ? '<div class="small-note" style="margin-top:6px"><span style="display:block;direction:rtl">الإجابات مفتاح مقترح على حلول قناة مدرستنا ٢، مش مفتاح من الوزارة.</span><span style="display:block;direction:ltr;text-align:left">Proposed key following the Madrasatna 2 solutions, not a ministry-issued key.</span></div>' : "") +
+        "</div></div></div>";
     });
     h += '<div class="card"><div class="row"><button class="btn grey" data-act="home">Back to all lessons</button></div></div></div>';
     app.innerHTML = h;
@@ -779,7 +934,8 @@ var MODELS = [{"n": 1, "title": "First guidance model", "titleAr": "النموذ
     h += '<div class="wrap">';
     h += '<div class="card"><h2>' + esc(m.titleAr) + "</h2>" +
       '<p class="muted" style="margin-top:-4px">' + esc(m.src) + "</p>" +
-      '<p class="small-note">Answers are the ministry key for this paper, not written by the app.</p></div>';
+      (m.keyNote ? '<p class="small-note"><span style="display:block;direction:rtl">الإجابات هنا مفتاح مقترح على حلول قناة مدرستنا ٢، مش مفتاح من الوزارة.</span><span style="display:block;direction:ltr;text-align:left">The answers here are the proposed key following the Madrasatna 2 solutions, not a ministry-issued key.</span></p>'
+               : '<p class="small-note">Answers are the paper\'s own key, not written by the app.</p>') + "</div>";
     var lastPart = "";
     m.items.forEach(function (it, i) {
       if (it.part && it.part !== lastPart) {
@@ -799,7 +955,24 @@ var MODELS = [{"n": 1, "title": "First guidance model", "titleAr": "النموذ
     var t = ev.target.closest ? ev.target.closest("[data-act]") : null;
     if (!t) return;
     var a = t.getAttribute("data-act");
-    if (a === "home") { if (timerId) { clearInterval(timerId); timerId = null; } view = { name: "home" }; render(); }
+    if (a === "home") {
+      if (view.name === "exam" && examRun && !window.confirm("Leave the exam?\n\nYour answers are saved, so you can come back and carry on.\n\nتخرج من الامتحان؟ إجاباتك محفوظة وتقدر ترجع تكمل.")) return;
+      if (timerId) { clearInterval(timerId); timerId = null; }
+      view = { name: "home" }; render();
+    }
+    else if (a === "resume") { var rr = loadRun(); if (!rr) { startExam(); return; } examRun = rr; view = { name: "exam" }; render(); }
+    else if (a === "discard") { if (!window.confirm("Start a new paper?\n\nYour saved answers will be replaced.\n\nتبدأ ورقة جديدة؟ الإجابات المحفوظة هتتمسح.")) return; clearRun(); startExam(); }
+    else if (a === "selfmark") {
+      var wl = writtenItems();
+      var cur = wl[Math.max(0, Math.min(examRun.selfAt || 0, wl.length - 1))];
+      if (cur) { st.self[cur.key] = parseFloat(t.getAttribute("data-v")); save(); render(); backToSelfmark(); }
+    }
+    else if (a === "selfnext") {
+      var wl2 = writtenItems();
+      var at2 = Math.max(0, Math.min(examRun.selfAt || 0, wl2.length - 1));
+      if (at2 + 1 < wl2.length) { examRun.selfAt = at2 + 1; render(); backToSelfmark(); }
+    }
+    else if (a === "selfprev") { examRun.selfAt = Math.max(0, (examRun.selfAt || 0) - 1); render(); backToSelfmark(); }
     else if (a === "lesson") { view = { name: "lesson", id: t.getAttribute("data-id") }; render(); }
     else if (a === "week") { view = { name: "week", n: parseInt(t.getAttribute("data-n"), 10) }; render(); }
     else if (a === "exam") { startExam(); }
@@ -807,6 +980,11 @@ var MODELS = [{"n": 1, "title": "First guidance model", "titleAr": "النموذ
     else if (a === "model") { view = { name: "model", n: parseInt(t.getAttribute("data-n"), 10) }; render(); }
     else if (a === "send") { sendProgress(); }
   });
+
+  function backToSelfmark() {
+    var el = document.getElementById("selfmark");
+    if (el && el.scrollIntoView) el.scrollIntoView({ block: "start" });
+  }
 
   function sendProgress() {
     var all = masteryOf(LESSONS);
@@ -834,7 +1012,8 @@ var MODELS = [{"n": 1, "title": "First guidance model", "titleAr": "النموذ
   if (hh && lessonById(hh)) { view = { name: "lesson", id: hh }; render(); }
   else if (hh && hh.charAt(0) === "w" && weekByN(parseInt(hh.slice(1), 10))) { view = { name: "week", n: parseInt(hh.slice(1), 10) }; render(); }
   else if (hh.indexOf("exam") === 0) {
-    examRun = { at: 0, answers: {}, started: Date.now(), left: 60 * 60 };
+    var runSaved = loadRun();
+    examRun = runSaved || { at: 0, answers: {}, started: Date.now(), left: 60 * 60 };
     var parts = hh.split("-");
     if (parts[1]) examRun.at = Math.min(parseInt(parts[1], 10) || 0, examItems().length - 1);
     view = { name: "exam" }; render();
@@ -1199,6 +1378,68 @@ var MODELS = [{"n": 1, "title": "First guidance model", "titleAr": "النموذ
   }
 })();
 
+</script>
+<a class="home-fab" href="index.html" aria-label="الرئيسية · Home" title="الرئيسية · Home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 10.6 12 3.6l8.5 7"/><path d="M5.8 9.4V20h12.4V9.4"/><path d="M10 20v-5.2h4V20"/></svg><span><span class="ar">الرئيسية</span><span class="en">Home</span></span></a>
+<style id="term-switch-style">
+/* term switcher: term 1 is open, term 2 shows a coming-soon page */
+.tsw{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px}
+.tsw .tsw-p{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;
+  font-size:12.5px;font-weight:800;line-height:1.25;text-decoration:none;font-family:inherit;
+  border:1.5px solid rgba(255,255,255,.34);background:rgba(255,255,255,.12);color:#fff;
+  -webkit-tap-highlight-color:transparent}
+.tsw .tsw-p .ar{font-size:.94em;font-weight:700;opacity:.8}
+.tsw .tsw-p.on{background:#fff;color:#0f766e;border-color:#fff}
+.tsw .tsw-p.on .ar{opacity:.72}
+.tsw .tsw-p.soon{border-style:dashed}
+.tsw .tsw-badge{font-size:10px;font-weight:800;background:#fde68a;color:#7c2d12;border-radius:999px;padding:1.5px 6px}
+.tsw .tsw-dot{width:7px;height:7px;border-radius:50%;background:currentColor;opacity:.85;flex:0 0 auto}
+.tsw.light .tsw-p{border-color:#dcd6d8;background:#fff;color:#5b6472}
+.tsw.light .tsw-p.on{background:#0f766e;border-color:#0f766e;color:#fff}
+@media print{.tsw{display:none}}
+</style>
+<script id="term-switch">
+/* Term switcher: term 1 open, term 2 comes soon. It re-attaches itself after
+   every screen this app draws, so it is there on every view. */
+(function(){
+  function keySuffix(){
+    try{
+      var k = new URLSearchParams(window.location.search).get("key");
+      return k ? "?key=" + encodeURIComponent(k) : "";
+    }catch(e){ return ""; }
+  }
+  function build(light){
+    var d = document.createElement("div");
+    d.className = "tsw" + (light ? " light" : "");
+    d.setAttribute("role","navigation");
+    d.setAttribute("aria-label","الترم · Term");
+    d.innerHTML = '<span class="tsw-p on" aria-current="true"><span class="tsw-dot"></span><span class="en">Term 1</span><span class="ar">الترم الأول</span></span>' +
+      '<a class="tsw-p soon" href="term-2.html' + keySuffix() + '"><span class="en">Term 2</span><span class="ar">الترم الثاني</span><span class="tsw-badge">قريبًا</span></a>';
+    return d;
+  }
+  function place(){
+    var app = document.getElementById("app");
+    if (!app) return;
+    var bar = app.querySelector(".top .wrap");
+    var head = app.querySelector("header.head") || app.querySelector(".head");
+    var host = bar || head;
+    if (!host) return;
+    if (host.querySelector(".tsw")) return;
+    var node = build(!bar);
+    if (bar){
+      var back = host.querySelector(".back");
+      if (back && back.nextSibling) host.insertBefore(node, back.nextSibling);
+      else host.insertBefore(node, host.firstChild);
+    } else {
+      var h1 = host.querySelector("h1");
+      if (h1) host.insertBefore(node, h1); else host.insertBefore(node, host.firstChild);
+    }
+  }
+  place();
+  var app = document.getElementById("app");
+  if (app && window.MutationObserver) new MutationObserver(place).observe(app, {childList:true});
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", place);
+  window.addEventListener("pageshow", place);
+})();
 </script>
 </body>
 </html>

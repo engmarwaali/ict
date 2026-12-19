@@ -190,6 +190,22 @@
   }
   .toast.on{opacity:1}
 </style>
+<style id="home-fab-style">
+.home-fab{position:fixed;left:10px;bottom:calc(88px + env(safe-area-inset-bottom));z-index:90;
+  display:inline-flex;align-items:center;gap:7px;padding:6px 10px 6px 8px;border-radius:999px;
+  background:#fff;color:#123a8f;border:1.5px solid #c9d6f2;
+  box-shadow:0 6px 18px rgba(16,24,40,.18);text-decoration:none;font-family:inherit;line-height:1;
+  -webkit-tap-highlight-color:transparent;transition:transform .12s ease,box-shadow .12s ease}
+.home-fab:active{transform:scale(.96)}
+.home-fab:hover{box-shadow:0 8px 22px rgba(16,24,40,.24)}
+.home-fab svg{width:15px;height:15px;flex:0 0 auto;stroke:#123a8f;fill:none;stroke-width:1.9;
+  stroke-linecap:round;stroke-linejoin:round}
+.home-fab .ar{display:block;font-size:12px;font-weight:800;direction:rtl;text-align:right;letter-spacing:0}
+.home-fab .en{display:block;font-size:8.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;
+  color:#5d6d88;margin-top:3px;direction:ltr;text-align:right}
+body{padding-bottom:156px}
+@media print{.home-fab{display:none}}
+</style>
 </head>
 <body>
 <header class="top">
@@ -1184,5 +1200,6 @@ document.addEventListener('click', (ev)=>{
 
 render();
 </script>
+<a class="home-fab" href="index.html" aria-label="الرئيسية · Home" title="الرئيسية · Home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 10.6 12 3.6l8.5 7"/><path d="M5.8 9.4V20h12.4V9.4"/><path d="M10 20v-5.2h4V20"/></svg><span><span class="ar">الرئيسية</span><span class="en">Home</span></span></a>
 </body>
 </html>

@@ -136,6 +136,22 @@ h1 .bi>.ar,h2 .bi>.ar{font-size:.68em;opacity:.72}
 .bi-para>.en{display:block;font-size:1em;font-style:normal;color:inherit;margin:0;direction:ltr;text-align:right}
 .bi-para>.ar{display:block;font-size:.88em;opacity:.72;margin-top:3px}
 </style>
+<style id="home-fab-style">
+.home-fab{position:fixed;left:10px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:90;
+  display:inline-flex;align-items:center;gap:7px;padding:6px 10px 6px 8px;border-radius:999px;
+  background:#fff;color:#0f766e;border:1.5px solid #cfe6e1;
+  box-shadow:0 6px 18px rgba(16,24,40,.18);text-decoration:none;font-family:inherit;line-height:1;
+  -webkit-tap-highlight-color:transparent;transition:transform .12s ease,box-shadow .12s ease}
+.home-fab:active{transform:scale(.96)}
+.home-fab:hover{box-shadow:0 8px 22px rgba(16,24,40,.24)}
+.home-fab svg{width:15px;height:15px;flex:0 0 auto;stroke:#0f766e;fill:none;stroke-width:1.9;
+  stroke-linecap:round;stroke-linejoin:round}
+.home-fab .ar{display:block;font-size:12px;font-weight:800;direction:rtl;text-align:right;letter-spacing:0}
+.home-fab .en{display:block;font-size:8.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;
+  color:#6b7280;margin-top:3px;direction:ltr;text-align:right}
+body{padding-bottom:78px}
+@media print{.home-fab{display:none}}
+</style>
 </head>
 <body>
 <div id="app"></div>
@@ -768,6 +784,9 @@ var WEEKS = [
 ];
 
 </script>
+<script src="firebase-config.js"></script>
+<script>window.MARWA_SHIELD_CFG={grade:"6",ar:"الصف السادس الابتدائي",en:"Grade 6"};</script>
+<script src="shield.js"></script>
 <script>/* Primary 6 ICT - Term 1 app. Single file, offline, progress kept in this browser. */
 (function () {
   "use strict";
@@ -881,6 +900,7 @@ var WEEKS = [
   var view = { name: "home" };
 
   function render() {
+    window.scrollTo(0, 0);
     if (view.name === "lesson") return renderLesson(view.id);
     if (view.name === "week") return renderWeek(view.n);
     if (view.name === "exam") return renderExam();
@@ -901,6 +921,14 @@ var WEEKS = [
     var tm = typeMastery();
     var h = topBar("ICT - Grade 6 (Primary 6)", "Term 1 - Information Technology in our lives and digital safety");
     h += '<div class="wrap">';
+    var savedExamRun = loadRun();
+    if (savedExamRun) {
+      h += '<div class="card" style="border-color:#0f766e"><h2>You have an exam in progress · عندك امتحان مفتوح</h2>' +
+        '<p class="muted" style="margin-top:-4px">Question ' + (savedExamRun.at + 1) + ' of ' + examItems().length +
+        ' · ' + runAnswered(savedExamRun) + ' answered · ' + runLeftText(savedExamRun) + ' left</p>' +
+        '<div class="row"><button class="btn" data-act="resume">Continue the exam · كمّل الامتحان</button>' +
+        '<button class="btn grey" data-act="discard">Start a new paper</button></div></div>';
+    }
 
     h += '<div class="card">' +
       "<h2>Student</h2>" +
@@ -964,9 +992,10 @@ var WEEKS = [
     }
     h += "<footer>Ministry of Education student book, term 1, 2026/2027 - built for Eng. Marwa's students</footer></div>";
     app.innerHTML = h;
+    if (window.MarwaShield) MarwaShield.mount(app, "home");
 
     var ni = document.getElementById("nameInput");
-    if (ni) ni.addEventListener("input", function () { st.name = this.value; save(); });
+    if (ni) ni.addEventListener("input", function () { st.name = this.value; save(); if (window.MarwaShield) MarwaShield.rename(this.value); });
   }
 
   function renderWeek(n) {
@@ -993,6 +1022,12 @@ var WEEKS = [
   function renderLesson(id) {
     var l = lessonById(id);
     if (!l) { view = { name: "home" }; return renderHome(); }
+    var lessonIdx = -1;
+    for (var lj = 0; lj < LESSONS.length; lj++) { if (LESSONS[lj].id === l.id) { lessonIdx = lj; break; } }
+    var nextLesson = (lessonIdx >= 0 && lessonIdx + 1 < LESSONS.length) ? LESSONS[lessonIdx + 1] : null;
+    var navNext = nextLesson
+      ? '<button class="btn" data-act="lesson" data-id="' + nextLesson.id + '">Next lesson: ' + esc(nextLesson.no) + '</button>'
+      : '<button class="btn" data-act="home">Finish - back to the lesson list</button>';
     var m = lessonMastery(l);
     var h = topBar(l.title, l.titleAr, "All lessons");
     h += '<div class="wrap">';
@@ -1026,7 +1061,10 @@ var WEEKS = [
       l.questions.map(function (q, i) { return qHtml(q, qKey(l.id, i)); }).join("") +
       "</div>";
 
-    h += '<div class="card"><div class="row"><button class="btn grey" data-act="home">Back to all lessons</button></div></div>';
+    h += '<div class="card"><h2>' + (nextLesson ? 'Next lesson' : 'That was the last lesson') + '</h2>' +
+      (nextLesson ? '<p class="muted" style="margin-top:-4px">' + esc(nextLesson.no) + ' - ' + esc(nextLesson.title) + '</p>'
+                  : '<p class="muted" style="margin-top:-4px">You reached the end of the course. The exam practice is on the home screen.</p>') +
+      '<div class="row">' + navNext + '<button class="btn grey" data-act="home">Back to all lessons</button></div></div>';
     h += "</div>";
     app.innerHTML = h;
     bindQuestions();
@@ -1134,6 +1172,54 @@ var WEEKS = [
 
   /* ---------- exam ---------- */
   var examRun = null, timerId = null;
+  var RUN_KEY = STORE_KEY + "_run_v1";
+
+  function saveRun() {
+    try {
+      if (!examRun) { window.localStorage.removeItem(RUN_KEY); return; }
+      window.localStorage.setItem(RUN_KEY, JSON.stringify({
+        at: examRun.at, answers: examRun.answers, started: examRun.started, left: examRun.left
+      }));
+    } catch (e) { storageOK = false; }
+  }
+  function clearRun() { try { window.localStorage.removeItem(RUN_KEY); } catch (e) { } }
+  function loadRun() {
+    try {
+      var raw = window.localStorage.getItem(RUN_KEY);
+      if (!raw) return null;
+      var r = JSON.parse(raw);
+      if (!r || typeof r.started !== "number" || typeof r.left !== "number") return null;
+      if (r.left - Math.floor((Date.now() - r.started) / 1000) <= 0) { window.localStorage.removeItem(RUN_KEY); return null; }
+      var at = parseInt(r.at, 10);
+      var n = examItems().length;
+      if (!(at >= 0) || at > n - 1) at = 0;
+      return { at: at, answers: r.answers || {}, started: r.started, left: r.left };
+    } catch (e) { return null; }
+  }
+  function runLeftText(r) {
+    var left = r.left - Math.floor((Date.now() - r.started) / 1000);
+    if (left < 0) left = 0;
+    var m = Math.floor(left / 60), s = left % 60;
+    return m + ":" + (s < 10 ? "0" : "") + s;
+  }
+  function runAnswered(r) {
+    var items = examItems(), n = 0;
+    for (var i = 0; i < items.length; i++) {
+      var v = r.answers[items[i].i];
+      if (v === undefined || v === null || v === "") continue;
+      n++;
+    }
+    return n;
+  }
+  function confirmSubmit() {
+    var items = examItems();
+    var left = items.length - runAnswered(examRun);
+    var msg = "Finish the exam and see your result?";
+    if (left > 0) msg += "\n\n" + left + (left === 1 ? " question has" : " questions have") + " no answer yet and will count as empty.";
+    msg += "\n\nإنهاء الامتحان وعرض النتيجة؟";
+    if (left > 0) msg += "\n" + left + " سؤال من غير إجابة وهيتحسب فاضي.";
+    return window.confirm(msg);
+  }
 
   function examItems() {
     return EXAM.map(function (e, i) {
@@ -1145,6 +1231,8 @@ var WEEKS = [
   }
 
   function startExam() {
+    var savedRun = loadRun();
+    if (savedRun) { examRun = savedRun; view = { name: "exam" }; render(); return; }
     examRun = { at: 0, answers: {}, started: Date.now(), left: 60 * 60 };
     view = { name: "exam" };
     render();
@@ -1187,6 +1275,7 @@ var WEEKS = [
       '<p class="small-note">' + answered + " of " + items.length + " answered.</p></div></div>";
     app.innerHTML = h;
     bindExam(items);
+    saveRun();
     startClock();
   }
 
@@ -1197,19 +1286,20 @@ var WEEKS = [
         examRun.answers[it.i] = parseInt(o.getAttribute("data-pick"), 10);
         Array.prototype.forEach.call(document.querySelectorAll("[data-pick]"), function (x) { x.classList.remove("sel"); });
         o.classList.add("sel");
+        saveRun();
       });
     });
     var w = document.getElementById("written");
-    if (w) w.addEventListener("input", function () { examRun.answers[it.i] = this.value; });
+    if (w) w.addEventListener("input", function () { examRun.answers[it.i] = this.value; saveRun(); });
     Array.prototype.forEach.call(document.querySelectorAll("[data-act]"), function (b) {
       var a = b.getAttribute("data-act");
       if (a === "next" || a === "prev" || a === "submit") {
         b.addEventListener("click", function () {
           var w2 = document.getElementById("written");
           if (w2) examRun.answers[it.i] = w2.value;
-          if (a === "next") { examRun.at++; render(); }
-          else if (a === "prev") { examRun.at--; render(); }
-          else finishExam();
+          if (a === "next") { examRun.at++; saveRun(); render(); }
+          else if (a === "prev") { examRun.at--; saveRun(); render(); }
+          else if (confirmSubmit()) finishExam();
         });
       }
     });
@@ -1232,6 +1322,7 @@ var WEEKS = [
 
   function finishExam() {
     if (timerId) { clearInterval(timerId); timerId = null; }
+    clearRun();
     var items = examItems();
     var mcqOk = 0, mcqTotal = 0, marks = 0;
     items.forEach(function (it) {
@@ -1252,6 +1343,7 @@ var WEEKS = [
       mcqOk: mcqOk, mcqTotal: mcqTotal, marks: Math.round(marks * 100) / 100
     };
     save();
+    if (window.MarwaShield) MarwaShield.record({ name: st.name, score: mcqOk, total: mcqTotal });
     examRun.result = { mcqOk: mcqOk, mcqTotal: mcqTotal, marks: marks };
     view = { name: "result" };
     render();
@@ -1272,14 +1364,14 @@ var WEEKS = [
     items.forEach(function (it) {
       var a = examRun.answers[it.i];
       if (it.written) {
-        h += '<div class="q"><p class="stem">' + it.i + 1 + ". " + esc(it.q.q) + "</p>" +
+        h += '<div class="q"><p class="stem">' + it.i + 1 + ". " + it.q.q + "</p>" +
           '<div class="model"><b>Your answer</b><br>' + (a ? esc(a) : "<i>left empty</i>") +
           "<br><br><b>Model answer</b> (written for this app)<br>" + esc(it.q.model) + "</div></div>";
         return;
       }
       var rightIdx = it.q.t === "mcq" ? it.q.a : (it.q.a ? 1 : 0);
       var ok = a !== undefined && (it.q.t === "mcq" ? (a === it.q.a) : ((a === 1) === it.q.a));
-      h += '<div class="q"><p class="stem">' + (it.i + 1) + ". " + esc(it.q.q) + "</p>" +
+      h += '<div class="q"><p class="stem">' + (it.i + 1) + ". " + it.q.q + "</p>" +
         '<div class="fb ' + (ok ? "ok" : "no") + '">' +
         (ok ? "<b>Right.</b> " : "<b>Wrong.</b> ") +
         "Correct answer: " + esc(it.q.t === "mcq" ? it.q.o[rightIdx] : (it.q.a ? "True" : "False")) +
@@ -1290,6 +1382,7 @@ var WEEKS = [
     h += '<div class="card"><div class="row"><button class="btn" data-act="send">Send my progress to Eng. Marwa</button>' +
       '<button class="btn alt" data-act="home">All lessons</button></div></div></div>';
     app.innerHTML = h;
+    if (window.MarwaShield) MarwaShield.mount(app, "result");
   }
 
   /* ---------- events ---------- */
@@ -1297,7 +1390,13 @@ var WEEKS = [
     var t = ev.target.closest ? ev.target.closest("[data-act]") : null;
     if (!t) return;
     var a = t.getAttribute("data-act");
-    if (a === "home") { if (timerId) { clearInterval(timerId); timerId = null; } view = { name: "home" }; render(); }
+    if (a === "home") {
+      if (view.name === "exam" && examRun && !window.confirm("Leave the exam?\n\nYour answers are saved, so you can come back and carry on.\n\nتخرج من الامتحان؟ إجاباتك محفوظة وتقدر ترجع تكمل.")) return;
+      if (timerId) { clearInterval(timerId); timerId = null; }
+      view = { name: "home" }; render();
+    }
+    else if (a === "resume") { var rr = loadRun(); if (!rr) { startExam(); return; } examRun = rr; view = { name: "exam" }; render(); }
+    else if (a === "discard") { if (!window.confirm("Start a new paper?\n\nYour saved answers will be replaced.\n\nتبدأ ورقة جديدة؟ الإجابات المحفوظة هتتمسح.")) return; clearRun(); startExam(); }
     else if (a === "lesson") { view = { name: "lesson", id: t.getAttribute("data-id") }; render(); }
     else if (a === "week") { view = { name: "week", n: parseInt(t.getAttribute("data-n"), 10) }; render(); }
     else if (a === "exam") { startExam(); }
@@ -1328,7 +1427,8 @@ var WEEKS = [
   if (hh && lessonById(hh)) { view = { name: "lesson", id: hh }; render(); }
   else if (hh && hh.charAt(0) === "w" && weekByN(parseInt(hh.slice(1), 10))) { view = { name: "week", n: parseInt(hh.slice(1), 10) }; render(); }
   else if (hh.indexOf("exam") === 0) {
-    examRun = { at: 0, answers: {}, started: Date.now(), left: 60 * 60 };
+    var runSaved = loadRun();
+    examRun = runSaved || { at: 0, answers: {}, started: Date.now(), left: 60 * 60 };
     var parts = hh.split("-");
     if (parts[1]) examRun.at = Math.min(parseInt(parts[1], 10) || 0, examItems().length - 1);
     view = { name: "exam" }; render();
@@ -1694,6 +1794,68 @@ var WEEKS = [
   }
 })();
 
+</script>
+<a class="home-fab" href="index.html" aria-label="الرئيسية · Home" title="الرئيسية · Home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 10.6 12 3.6l8.5 7"/><path d="M5.8 9.4V20h12.4V9.4"/><path d="M10 20v-5.2h4V20"/></svg><span><span class="ar">الرئيسية</span><span class="en">Home</span></span></a>
+<style id="term-switch-style">
+/* term switcher: term 1 is open, term 2 shows a coming-soon page */
+.tsw{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px}
+.tsw .tsw-p{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;
+  font-size:12.5px;font-weight:800;line-height:1.25;text-decoration:none;font-family:inherit;
+  border:1.5px solid rgba(255,255,255,.34);background:rgba(255,255,255,.12);color:#fff;
+  -webkit-tap-highlight-color:transparent}
+.tsw .tsw-p .ar{font-size:.94em;font-weight:700;opacity:.8}
+.tsw .tsw-p.on{background:#fff;color:#0f766e;border-color:#fff}
+.tsw .tsw-p.on .ar{opacity:.72}
+.tsw .tsw-p.soon{border-style:dashed}
+.tsw .tsw-badge{font-size:10px;font-weight:800;background:#fde68a;color:#7c2d12;border-radius:999px;padding:1.5px 6px}
+.tsw .tsw-dot{width:7px;height:7px;border-radius:50%;background:currentColor;opacity:.85;flex:0 0 auto}
+.tsw.light .tsw-p{border-color:#dcd6d8;background:#fff;color:#5b6472}
+.tsw.light .tsw-p.on{background:#0f766e;border-color:#0f766e;color:#fff}
+@media print{.tsw{display:none}}
+</style>
+<script id="term-switch">
+/* Term switcher: term 1 open, term 2 comes soon. It re-attaches itself after
+   every screen this app draws, so it is there on every view. */
+(function(){
+  function keySuffix(){
+    try{
+      var k = new URLSearchParams(window.location.search).get("key");
+      return k ? "?key=" + encodeURIComponent(k) : "";
+    }catch(e){ return ""; }
+  }
+  function build(light){
+    var d = document.createElement("div");
+    d.className = "tsw" + (light ? " light" : "");
+    d.setAttribute("role","navigation");
+    d.setAttribute("aria-label","الترم · Term");
+    d.innerHTML = '<span class="tsw-p on" aria-current="true"><span class="tsw-dot"></span><span class="en">Term 1</span><span class="ar">الترم الأول</span></span>' +
+      '<a class="tsw-p soon" href="term-2.html' + keySuffix() + '"><span class="en">Term 2</span><span class="ar">الترم الثاني</span><span class="tsw-badge">قريبًا</span></a>';
+    return d;
+  }
+  function place(){
+    var app = document.getElementById("app");
+    if (!app) return;
+    var bar = app.querySelector(".top .wrap");
+    var head = app.querySelector("header.head") || app.querySelector(".head");
+    var host = bar || head;
+    if (!host) return;
+    if (host.querySelector(".tsw")) return;
+    var node = build(!bar);
+    if (bar){
+      var back = host.querySelector(".back");
+      if (back && back.nextSibling) host.insertBefore(node, back.nextSibling);
+      else host.insertBefore(node, host.firstChild);
+    } else {
+      var h1 = host.querySelector("h1");
+      if (h1) host.insertBefore(node, h1); else host.insertBefore(node, host.firstChild);
+    }
+  }
+  place();
+  var app = document.getElementById("app");
+  if (app && window.MutationObserver) new MutationObserver(place).observe(app, {childList:true});
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", place);
+  window.addEventListener("pageshow", place);
+})();
 </script>
 </body>
 </html>

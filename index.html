@@ -61,6 +61,23 @@
   .jump a .ar{font-size:.8em;opacity:.7;font-weight:600;margin-right:6px}
   .jump a:active{background:rgba(255,255,255,.20)}
 
+  /* ================= term switcher ================= */
+  .terms{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:16px 0 0}
+  .terms .t{
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    min-height:58px;padding:8px 6px;border-radius:16px;text-decoration:none;text-align:center;
+    border:1.5px solid rgba(255,255,255,.30);background:rgba(255,255,255,.08);color:#e8eef6;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .terms .t .en{display:block;font-size:14.5px;font-weight:800;letter-spacing:.01em;direction:ltr;text-align:center}
+  .terms .t .ar{display:block;font-size:11.5px;font-weight:700;opacity:.72;margin-top:1px}
+  .terms .t.on{background:linear-gradient(160deg,#2dd4bf,#0d9488);border-color:transparent;color:#06302b;box-shadow:0 12px 26px -18px #2dd4bf}
+  .terms .t.on .ar{opacity:.8}
+  .terms .t.soon{border-style:dashed}
+  .terms .badge{display:inline-block;margin-top:4px;font-size:10.5px;font-weight:800;letter-spacing:.02em;
+    background:#fde68a;color:#7c2d12;border-radius:999px;padding:2px 8px;line-height:1.5}
+  @media(max-width:359px){ .terms .t .en{font-size:13px} .terms .t .ar{font-size:10.5px} }
+
   /* ================= resume ================= */
   .resume{
     display:flex;align-items:center;gap:14px;margin:16px 0 0;padding:14px;
@@ -185,6 +202,103 @@
   footer.site strong{color:var(--ink);font-weight:800}
   footer.site .en{display:block;direction:ltr}
   footer.site .ar{display:block;font-size:.92em;opacity:.7;margin-top:2px}
+  /* one card per row on a narrow phone, with type big enough to read */
+  @media(max-width:480px){
+    .grid{grid-template-columns:1fr;gap:14px}
+    .card .cover{aspect-ratio:16/9}
+    .card h3{font-size:20px}
+    .card h3 .ar{font-size:.62em}
+    .card .topic{font-size:13px;line-height:1.55}
+    .card .info{padding:12px 14px 14px;gap:6px}
+    .card .acts{flex-direction:row;flex-wrap:wrap;gap:8px}
+    .card .acts .btn{flex:1 1 46%}
+    .card.g4 .cover{aspect-ratio:16/10}
+    .card.g4 .acts{flex-direction:column}
+    .card.g4 .acts .btn{flex:1 1 100%}
+    .stage-head h2{font-size:18px}
+    .stage-head > span{font-size:10.5px}
+  }
+
+  /* ================= reviews wall + top students ================= */
+  .stage-rev{--c:#be185d}
+  .stage-top{--c:#b45309}
+  .panel{
+    background:#fff;border:1px solid rgba(15,23,42,.07);border-radius:var(--radius);padding:14px;
+    box-shadow:0 1px 2px rgba(15,23,42,.05),0 10px 22px -18px rgba(15,23,42,.6);
+  }
+  .hero-cta{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+  .hero-cta .btn{flex:1 1 auto;min-height:50px;font-size:14.5px}
+  .btn.book{background:linear-gradient(160deg,#fbbf24,#f59e0b);color:#3f2500;box-shadow:0 10px 22px -16px #f59e0b}
+  .btn.book:hover{background:linear-gradient(160deg,#fcd34d,#f59e0b)}
+  .btn .wa{width:18px;height:18px;flex:0 0 auto}
+
+  .rv-rail{display:flex;align-items:flex-start;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;
+    -webkit-overflow-scrolling:touch;padding:2px 2px 10px;scrollbar-width:none}
+  .rv-rail::-webkit-scrollbar{display:none}
+  .rv-card{flex:0 0 84%;scroll-snap-align:start;min-width:0;display:flex;flex-direction:column;gap:10px;
+    background:linear-gradient(180deg,#fff,#fbfdff);border:1px solid var(--line);border-radius:18px;padding:14px}
+  @media(min-width:620px){ .rv-card{flex:0 0 47%} }
+  .rv-mark{font-size:34px;line-height:.6;color:#cbd5e1;font-weight:800;height:15px}
+  .rv-quote{margin:0;font-size:14.5px;line-height:1.8;color:#1e293b;font-weight:600;overflow-wrap:anywhere}
+  .rv-shot{display:block;margin-top:auto;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#f8fafc;height:96px}
+  .rv-shot img{display:block;width:100%;height:100%;object-fit:cover}
+  .rv-who{display:flex;align-items:center;gap:9px;margin-top:auto;padding-top:4px}
+  .rv-av{flex:0 0 auto;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;
+    color:#fff;font-weight:800;font-size:15px;background:linear-gradient(155deg,#2dd4bf,#0f766e)}
+  .rv-meta{min-width:0;flex:1 1 auto}
+  .rv-meta b{display:block;font-size:13.5px;font-weight:800;line-height:1.35;overflow-wrap:anywhere}
+  .rv-chips{display:flex;gap:5px;flex-wrap:wrap;margin-top:4px}
+  .rv-chip{font-size:10.5px;font-weight:800;border-radius:999px;padding:2px 8px;background:#eef2f7;color:#475569;line-height:1.5}
+  .rv-chip.stu{background:#e0f2fe;color:#075985}
+  .rv-chip.par{background:#fef3c7;color:#92400e}
+  .rv-empty{flex:1 1 100%;align-items:center;text-align:center;border-style:dashed;border-color:#cbd5e1;background:#fbfdff}
+  .rv-empty .big{font-size:15px;font-weight:800;margin:0}
+  .rv-empty p{margin:0;font-size:12.5px;color:var(--muted);line-height:1.7;font-weight:600}
+  .rv-hint{display:flex;align-items:center;gap:6px;margin:2px 0 0;font-size:11.5px;font-weight:700;color:var(--muted)}
+  .rv-hint[hidden]{display:none}
+  .rv-acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+  .rv-acts .btn{flex:1 1 46%}
+  .btn-in{display:inline-flex;align-items:center;justify-content:center;gap:8px;max-width:100%}
+  @media(max-width:560px){ .rv-acts{flex-direction:column} .rv-acts .btn{flex:1 1 100%} }
+
+  .tp-row{display:flex;align-items:center;gap:10px;padding:10px 2px;border-bottom:1px dashed var(--line)}
+  .tp-row:last-child{border-bottom:0}
+  .tp-rank{flex:0 0 auto;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:13px;
+    color:#3f2500;background:linear-gradient(155deg,#fde68a,#f59e0b)}
+  .tp-name{flex:1 1 auto;min-width:0;font-size:14px;font-weight:800;line-height:1.4;overflow-wrap:anywhere}
+  .tp-name span{display:block;font-size:11.5px;font-weight:700;color:var(--muted);margin-top:1px}
+  .tp-score{flex:0 0 auto;font-size:13px;font-weight:800;color:#0f766e;background:#ecfdf5;border-radius:999px;padding:3px 10px;unicode-bidi:isolate}
+  .tp-empty{display:flex;gap:10px;align-items:flex-start;border:1px dashed #cbd5e1;border-radius:16px;padding:12px;background:#fbfdff}
+  .tp-empty p{margin:0;font-size:12.5px;color:var(--muted);line-height:1.7;font-weight:600}
+
+  /* ================= review form (Firebase) ================= */
+  .rv-form{margin:14px 0 0;border:1px solid var(--line);border-radius:16px;padding:12px;
+    background:linear-gradient(180deg,#fff,#f8fbff)}
+  .rv-form-h{margin:0 0 10px;font-size:13.5px;font-weight:800;color:#0f172a;line-height:1.4}
+  .rv-form-h span{display:block;font-size:11.5px;font-weight:700;color:var(--muted);margin-top:2px}
+  .rv-grid{display:grid;gap:8px}
+  @media(min-width:560px){ .rv-grid{grid-template-columns:1fr 1fr} }
+  .rv-f{display:block;min-width:0}
+  .rv-f.full{margin-top:8px}
+  .rv-f > span{display:block;font-size:11.5px;font-weight:800;color:#475569;margin:0 0 4px}
+  .rv-f input,.rv-f select,.rv-f textarea{
+    display:block;width:100%;min-height:46px;padding:10px 12px;border:1.5px solid var(--line);
+    border-radius:12px;background:#fff;color:var(--ink);font-family:inherit;font-size:15px;
+    font-weight:600;line-height:1.5;-webkit-appearance:none;appearance:none;
+  }
+  .rv-f select{
+    background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23475569' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat:no-repeat;background-position:left 12px center;background-size:16px 16px;
+    padding-left:34px;
+  }
+  .rv-f textarea{min-height:88px;resize:vertical;line-height:1.75}
+  .rv-f input:focus,.rv-f select:focus,.rv-f textarea:focus{outline:2px solid #0d9488;outline-offset:1px;border-color:#0d9488}
+  .rv-form .btn{width:100%;margin-top:10px}
+  .rv-form .btn[disabled]{opacity:.55}
+  .rv-note{margin:8px 0 0;font-size:12px;font-weight:700;line-height:1.7;color:var(--muted)}
+  .rv-note[hidden]{display:none}
+  .rv-note.ok{color:#0f766e}
+  .rv-note.warn{color:#92400e}
 </style>
 </head>
 <body>
@@ -197,11 +311,19 @@
       <span class="en">Pick your grade and start. Every app has the book questions, the assessments and a practice exam, and it saves your answers on your phone.</span>
       <span class="ar">اختار صفك وابدأ. كل تطبيق فيه أسئلة كتاب الوزارة والتقييمات وامتحان تدريبي، وإجاباتك بتتحفظ على الموبايل.</span>
     </p>
+    <div class="terms" role="navigation" aria-label="الترم · Term">
+      <span class="t on" aria-current="true"><span class="en">Term 1</span><span class="ar">الترم الأول</span></span>
+      <a class="t soon" id="term2Link" href="term-2.html"><span class="en">Term 2</span><span class="ar">الترم الثاني</span><span class="badge">قريبًا · Coming soon</span></a>
+    </div>
     <nav class="jump" aria-label="Go to a stage">
       <a href="#primary"><span class="bi inl"><span class="en">Primary</span><span class="ar">ابتدائي</span></span></a>
       <a href="#prep"><span class="bi inl"><span class="en">Prep</span><span class="ar">إعدادي</span></span></a>
       <a href="#sec"><span class="bi inl"><span class="en">Secondary</span><span class="ar">ثانوي</span></span></a>
+      <a href="#reviews"><span class="bi inl"><span class="en">Reviews</span><span class="ar">آراء</span></span></a>
     </nav>
+    <div class="hero-cta">
+      <a class="btn book" id="heroBook" href="https://wa.me/201006740560" target="_blank" rel="noopener"><span class="btn-in"><svg class="wa" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.6 2 2.2 6.4 2.2 11.84c0 1.74.46 3.44 1.32 4.94L2 22l5.36-1.4a9.84 9.84 0 0 0 4.68 1.2h.01c5.43 0 9.84-4.4 9.84-9.84S17.47 2 12.04 2zm0 18a8.2 8.2 0 0 1-4.18-1.14l-.3-.18-3.18.83.85-3.1-.2-.32a8.17 8.17 0 0 1-1.25-4.35c0-4.52 3.68-8.2 8.2-8.2 4.53 0 8.2 3.68 8.2 8.2 0 4.53-3.67 8.2-8.2 8.2zm4.5-6.14c-.25-.13-1.46-.72-1.69-.8-.23-.09-.4-.13-.56.12-.17.25-.65.8-.8.96-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.24-.74-.66-1.24-1.47-1.38-1.72-.14-.25-.02-.39.11-.51.11-.11.25-.29.37-.43.13-.15.17-.25.25-.42.09-.17.04-.31-.02-.44-.06-.12-.56-1.34-.77-1.84-.2-.48-.41-.42-.56-.42h-.48c-.17 0-.44.06-.67.31-.23.25-.88.86-.88 2.1 0 1.23.9 2.42 1.02 2.59.13.17 1.77 2.7 4.29 3.79.6.26 1.07.41 1.43.53.6.19 1.15.16 1.58.1.48-.07 1.48-.6 1.69-1.19.21-.58.21-1.08.15-1.19-.06-.11-.23-.18-.48-.31z"/></svg><span class="bi"><span class="en">Book a session</span><span class="ar">احجز مع ميس مروة</span></span></span></a>
+    </div>
   </div>
 </header>
 
@@ -252,6 +374,8 @@
         </a>
         <div class="info">
           <h3><span class="bi"><span class="en">Grade 4</span><span class="ar">الصف الرابع الابتدائي</span></span></h3>
+          <p class="topic"><span class="en">Information technology in our life, and digital safety <span class="cnt">12 lessons</span></span><span class="ar">تكنولوجيا المعلومات في حياتنا والأمان الرقمي <span class="cnt">١٢ درس</span></span></p>
+          <p class="topic"><span class="en">Practice exam: 20 questions in 45 minutes <span class="cnt">20 marks</span></span><span class="ar">امتحان تدريبي: ٢٠ سؤال في ٤٥ دقيقة <span class="cnt">٢٠ درجة</span></span></p>
           <div class="acts">
             <a class="btn primary wide-btn" href="grade-4.html" data-grade="4"><span class="bi"><span class="en">Let's start</span><span class="ar">يلا نبدأ</span></span></a>
             <a class="btn ghost wide-btn small" href="grade-4.html#exam" data-grade="4"><span class="bi"><span class="en">Test yourself</span><span class="ar">امتحن نفسك</span></span></a>
@@ -496,6 +620,60 @@
     </div>
   </section>
 
+  <!-- ================= آراء الطلبة وأولياء الأمور ================= -->
+  <section class="stage stage-rev" id="reviews" aria-labelledby="h-reviews">
+    <div class="stage-head">
+      <h2 id="h-reviews"><span class="bi"><span class="en">Student &amp; parent reviews</span><span class="ar">آراء الطلبة وأولياء الأمور</span></span></h2>
+      <span><span class="bi"><span class="en">From our sessions</span><span class="ar">من سيشناتنا</span></span></span>
+    </div>
+    <div class="panel">
+      <div class="rv-rail" id="rvRail"></div>
+      <p class="rv-hint" id="rvHint" hidden><span class="bi"><span class="en">Swipe for the next one</span><span class="ar">اسحب لتشوف الباقي</span></span></p>
+            <form class="rv-form" id="rvForm">
+        <p class="rv-form-h">اكتب رأيك هنا
+          <span>Write your review</span></p>
+        <div class="rv-grid">
+          <label class="rv-f"><span>الاسم</span>
+            <input id="rvName" name="name" type="text" maxlength="40" autocomplete="name" required placeholder="اسمك"></label>
+          <label class="rv-f"><span>طالب ولا ولي أمر؟</span>
+            <select id="rvRole" name="role">
+              <option value="student">طالب</option>
+              <option value="parent">ولي أمر</option>
+            </select></label>
+          <label class="rv-f"><span>الصف</span>
+            <input id="rvGrade" name="grade" type="text" maxlength="60" list="rvGrades" required placeholder="الصف الخامس الابتدائي"></label>
+        </div>
+        <datalist id="rvGrades">
+          <option value="الصف الرابع الابتدائي"></option>
+          <option value="الصف الخامس الابتدائي"></option>
+          <option value="الصف السادس الابتدائي"></option>
+          <option value="الصف الأول الإعدادي"></option>
+          <option value="الصف الثاني الإعدادي"></option>
+          <option value="الصف الثالث الإعدادي"></option>
+          <option value="الصف الأول الثانوي"></option>
+          <option value="الصف الثاني الثانوي"></option>
+        </datalist>
+        <label class="rv-f full"><span>رأيك</span>
+          <textarea id="rvText" name="text" maxlength="600" required placeholder="اكتب رأيك في التطبيق أو في الحصة..."></textarea></label>
+        <button class="btn primary" type="submit" id="rvSubmit">ابعت رأيك للمراجعة</button>
+        <p class="rv-note" id="rvNote" role="status" aria-live="polite" hidden></p>
+      </form>
+      <div class="rv-acts">
+        <a class="btn primary" id="rvSend" href="https://wa.me/201006740560" target="_blank" rel="noopener"><span class="btn-in"><svg class="wa" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.6 2 2.2 6.4 2.2 11.84c0 1.74.46 3.44 1.32 4.94L2 22l5.36-1.4a9.84 9.84 0 0 0 4.68 1.2h.01c5.43 0 9.84-4.4 9.84-9.84S17.47 2 12.04 2zm0 18a8.2 8.2 0 0 1-4.18-1.14l-.3-.18-3.18.83.85-3.1-.2-.32a8.17 8.17 0 0 1-1.25-4.35c0-4.52 3.68-8.2 8.2-8.2 4.53 0 8.2 3.68 8.2 8.2 0 4.53-3.67 8.2-8.2 8.2zm4.5-6.14c-.25-.13-1.46-.72-1.69-.8-.23-.09-.4-.13-.56.12-.17.25-.65.8-.8.96-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.24-.74-.66-1.24-1.47-1.38-1.72-.14-.25-.02-.39.11-.51.11-.11.25-.29.37-.43.13-.15.17-.25.25-.42.09-.17.04-.31-.02-.44-.06-.12-.56-1.34-.77-1.84-.2-.48-.41-.42-.56-.42h-.48c-.17 0-.44.06-.67.31-.23.25-.88.86-.88 2.1 0 1.23.9 2.42 1.02 2.59.13.17 1.77 2.7 4.29 3.79.6.26 1.07.41 1.43.53.6.19 1.15.16 1.58.1.48-.07 1.48-.6 1.69-1.19.21-.58.21-1.08.15-1.19-.06-.11-.23-.18-.48-.31z"/></svg><span class="bi"><span class="en">Send your review</span><span class="ar">ابعت رأيك</span></span></span></a>
+        <a class="btn book" id="rvBook" href="https://wa.me/201006740560" target="_blank" rel="noopener"><span class="btn-in"><svg class="wa" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.6 2 2.2 6.4 2.2 11.84c0 1.74.46 3.44 1.32 4.94L2 22l5.36-1.4a9.84 9.84 0 0 0 4.68 1.2h.01c5.43 0 9.84-4.4 9.84-9.84S17.47 2 12.04 2zm0 18a8.2 8.2 0 0 1-4.18-1.14l-.3-.18-3.18.83.85-3.1-.2-.32a8.17 8.17 0 0 1-1.25-4.35c0-4.52 3.68-8.2 8.2-8.2 4.53 0 8.2 3.68 8.2 8.2 0 4.53-3.67 8.2-8.2 8.2zm4.5-6.14c-.25-.13-1.46-.72-1.69-.8-.23-.09-.4-.13-.56.12-.17.25-.65.8-.8.96-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.24-.74-.66-1.24-1.47-1.38-1.72-.14-.25-.02-.39.11-.51.11-.11.25-.29.37-.43.13-.15.17-.25.25-.42.09-.17.04-.31-.02-.44-.06-.12-.56-1.34-.77-1.84-.2-.48-.41-.42-.56-.42h-.48c-.17 0-.44.06-.67.31-.23.25-.88.86-.88 2.1 0 1.23.9 2.42 1.02 2.59.13.17 1.77 2.7 4.29 3.79.6.26 1.07.41 1.43.53.6.19 1.15.16 1.58.1.48-.07 1.48-.6 1.69-1.19.21-.58.21-1.08.15-1.19-.06-.11-.23-.18-.48-.31z"/></svg><span class="bi"><span class="en">Book with Miss Marwa</span><span class="ar">احجز مع ميس مروة</span></span></span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= لوحة الأوائل ================= -->
+  <section class="stage stage-top" id="top-students" aria-labelledby="h-top">
+    <div class="stage-head">
+      <h2 id="h-top"><span class="bi"><span class="en">Top students</span><span class="ar">لوحة الأوائل</span></span></h2>
+      <span><span class="bi"><span class="en">Shield holders</span><span class="ar">أصحاب الدرع</span></span></span>
+    </div>
+    <div class="panel" id="topList"></div>
+  </section>
+
 </main>
 
 <footer class="site">
@@ -527,6 +705,15 @@
   function save(g){ try{ localStorage.setItem(KEY, String(g)); }catch(e){} }
   function load(){ try{ var v = localStorage.getItem(KEY); if(!v) return 0; if(G[v]) return v; var n = parseInt(v,10); return G[n] ? n : 0; }catch(e){ return 0; } }
 
+  /* the term 2 link keeps the preview key when this page was opened with it */
+  var t2 = document.getElementById('term2Link');
+  if (t2) {
+    try {
+      var k = new URLSearchParams(window.location.search).get('key');
+      if (k) t2.href = 'term-2.html?key=' + encodeURIComponent(k);
+    } catch (e) {}
+  }
+
   var links = document.querySelectorAll('[data-grade]');
   for (var i=0; i<links.length; i++){
     links[i].addEventListener('click', function(){ save(this.getAttribute('data-grade')); });
@@ -545,6 +732,204 @@
   document.getElementById('resumeBtn').href = G[last].href || ('grade-' + last + '.html');
   document.getElementById('resumeExam').href = G[last].exam || ('grade-' + last + '.html#exam');
   card.hidden = false;
+})();
+</script>
+
+<script src="reviews.js"></script>
+<script src="firebase-config.js"></script>
+<script>
+/* ================= آراء الطلبة + أزرار واتساب + لوحة الأوائل =================
+   الآراء والأوائل بيجوا من فايربيز (الموافق عليه بس، الأحدث الأول).
+   لو فايربيز مش متاح أو لسه مش متظبط، الموقع بيرجع لبيانات reviews.js
+   وبيكمل شغال عادي. الفورم بيكتب رأي جديد بـ approved = false. */
+(function(){
+  var WA = "201006740560";
+  function wa(text){ return "https://wa.me/" + WA + "?text=" + encodeURIComponent(text); }
+  function digits(v){
+    return String(v === null || v === undefined ? "" : v)
+      .replace(/[٠-٩]/g, function(d){ return String("٠١٢٣٤٥٦٧٨٩".indexOf(d)); });
+  }
+  function esc(s){
+    return String(s === null || s === undefined ? "" : s)
+      .replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+  }
+
+  var MSG_OPINION = [
+    "السلام عليكم ميس مروة 🌸",
+    "عندي رأي عن التطبيق:",
+    "",
+    "رأيي: ",
+    "الاسم: ",
+    "الصف: ",
+    "طالب / ولي أمر: "
+  ].join("\n");
+
+  var MSG_BOOK = [
+    "السلام عليكم ميس مروة 🌸",
+    "ممكن أحجز معاكي؟",
+    "",
+    "الاسم: ",
+    "الصف: ",
+    "المادة: ",
+    "الوقت اللي يناسبني: "
+  ].join("\n");
+
+  function setWa(id, text){
+    var a = document.getElementById(id);
+    if (a) a.href = wa(text);
+  }
+  setWa("heroBook", MSG_BOOK);
+  setWa("rvBook", MSG_BOOK);
+  setWa("rvSend", MSG_OPINION);
+
+  var rail = document.getElementById("rvRail");
+  var hint = document.getElementById("rvHint");
+  var topBox = document.getElementById("topList");
+  var form = document.getElementById("rvForm");
+  var note = document.getElementById("rvNote");
+  var submitBtn = document.getElementById("rvSubmit");
+  var F = window.MarwaFire || null;
+
+  function isStudent(role){
+    var s = String(role || "").toLowerCase();
+    return s.indexOf("stud") === 0 || s.indexOf("طالب") === 0;
+  }
+
+  /* ---------- reviews wall ---------- */
+  function localReviews(){
+    return (window.MARWA_REVIEWS || []).filter(function(r){ return r && (r.text || r.img); });
+  }
+
+  function reviewCard(r){
+    var st = isStudent(r.role);
+    var initial = String(r.name || "").trim().charAt(0) || "★";
+    var chips = '<span class="rv-chip ' + (st ? "stu" : "par") + '">' + (st ? "طالب" : "ولي أمر") + '</span>' +
+      (r.grade ? '<span class="rv-chip">' + esc(r.grade) + '</span>' : "");
+    var shot = r.img
+      ? '<a class="rv-shot" href="' + esc(r.img) + '" target="_blank" rel="noopener"><img src="' + esc(r.img) + '" alt="' + esc(r.name || "رأي") + '" loading="lazy"></a>'
+      : "";
+    return '<article class="rv-card">' +
+      '<div class="rv-mark" aria-hidden="true">”</div>' +
+      (r.text ? '<p class="rv-quote">' + esc(r.text) + '</p>' : "") +
+      shot +
+      '<div class="rv-who"><span class="rv-av" aria-hidden="true">' + esc(initial) + '</span>' +
+      '<span class="rv-meta"><b>' + esc(r.name || "من طلبة ميس مروة") + '</b>' +
+      '<span class="rv-chips">' + chips + '</span></span></div>' +
+      '</article>';
+  }
+
+  function drawReviews(list){
+    if (!rail) return;
+    list = (list || []).filter(function(r){ return r && (r.text || r.img); });
+    if (!list.length){
+      rail.innerHTML = '<div class="rv-card rv-empty">' +
+        '<p class="big">القسم ده لسه بيتجهز</p>' +
+        '<p>هنا هتظهر آراء الطلبة وأولياء الأمور. اكتب رأيك في الفورم اللي تحت، وأول ما ميس مروة تراجعه هيظهر هنا باسمك.</p>' +
+        '</div>';
+      if (hint) hint.hidden = true;
+      return;
+    }
+    rail.innerHTML = list.map(reviewCard).join("");
+    if (hint) hint.hidden = list.length < 2;
+    var imgs = rail.querySelectorAll("img");
+    for (var i = 0; i < imgs.length; i++){
+      imgs[i].addEventListener("error", function(){ if (this.parentNode) this.parentNode.style.display = "none"; });
+    }
+  }
+
+  /* ---------- top students ---------- */
+  function localTop(){
+    return (window.MARWA_TOP_STUDENTS || []).filter(function(t){ return t && t.name; });
+  }
+
+  function drawTop(list, live){
+    if (!topBox) return;
+    list = (list || []).filter(function(t){ return t && t.name; });
+    if (!list.length){
+      topBox.innerHTML = '<div class="tp-empty"><span class="tp-rank" aria-hidden="true">★</span>' +
+        '<p>' + (live
+          ? "لسه مفيش أسماء منشورة. خلّص امتحان صفك، دوس «سجّل درعك» جوه كارت الدرع، وأول ما ميس مروة توافق على درعك هيظهر اسمك هنا."
+          : "لوحة الأوائل بتتكتب من عند ميس مروة: الطلبة اللي خلّصوا امتحان صفهم وبعتوا الدرع على واتساب. خلّص امتحان صفك وابعت درعك، وهتلاقي اسمك هنا.") +
+        '</p></div>';
+      return;
+    }
+    topBox.innerHTML = list.map(function(t, i){
+      var sub = [t.grade, t.note].filter(Boolean).join(" · ");
+      return '<div class="tp-row"><span class="tp-rank" aria-hidden="true">' + (i + 1) + '</span>' +
+        '<span class="tp-name">' + esc(t.name) + (sub ? '<span>' + esc(sub) + '</span>' : "") + '</span>' +
+        (t.score ? '<span class="tp-score" dir="ltr">' + esc(digits(t.score)) + '</span>' : "") + '</div>';
+    }).join("");
+  }
+
+  /* first paint from the file on disk, so the section is never blank */
+  drawReviews(localReviews());
+  drawTop(localTop(), false);
+
+  /* ---------- the form ---------- */
+  function say(msg, kind){
+    if (!note) return;
+    note.hidden = !msg;
+    note.className = "rv-note" + (kind ? " " + kind : "");
+    note.textContent = msg || "";
+  }
+  function busy(on){
+    if (!submitBtn) return;
+    if (on){ submitBtn.disabled = true; submitBtn.textContent = "بيتبعت..."; }
+    else { submitBtn.disabled = false; submitBtn.textContent = "ابعت رأيك للمراجعة"; }
+  }
+  function offline(){
+    say("الإرسال المباشر مش شغال دلوقتي. ابعت رأيك على واتساب من زرار «ابعت رأيك» اللي تحت.", "warn");
+  }
+
+  var touched = false;
+
+  if (form){
+    form.addEventListener("input", function(){ touched = true; });
+    form.addEventListener("change", function(){ touched = true; });
+    form.addEventListener("submit", function(ev){
+      ev.preventDefault();
+      touched = true;
+      var name = (document.getElementById("rvName") || {}).value || "";
+      var role = (document.getElementById("rvRole") || {}).value || "student";
+      var grade = (document.getElementById("rvGrade") || {}).value || "";
+      var text = (document.getElementById("rvText") || {}).value || "";
+      if (String(name).trim().length < 2 || String(text).trim().length < 4){
+        say("اكتب اسمك ورأيك الأول.", "warn");
+        return;
+      }
+      if (!F || typeof F.submitReview !== "function"){ offline(); return; }
+      busy(true);
+      say("", "");
+      F.submitReview({ name: name, role: role, grade: grade, text: text }).then(function(res){
+        busy(false);
+        if (res && res.ok){
+          form.reset();
+          say("تم ✓ رأيك وصل لميس مروة. هيظهر هنا بعد ما تراجعه.", "ok");
+        } else {
+          offline();
+        }
+      }, function(){ busy(false); offline(); });
+    });
+  }
+
+  /* ---------- live data ---------- */
+  if (F){
+    if (typeof F.onReviews === "function"){
+      F.onReviews(function(list){ drawReviews(list); });
+    }
+    if (typeof F.onShields === "function"){
+      F.onShields(function(list){ drawTop(list, true); });
+    }
+    if (typeof F.onStatus === "function"){
+      F.onStatus(function(s){
+        if (s && s.ready){ busy(false); return; }
+        if (s && s.failed && !touched && note && note.hidden){
+          say("الإرسال المباشر لسه بيتجهز. تقدر تبعت رأيك على واتساب من الزرار اللي تحت.", "warn");
+        }
+      });
+    }
+    if (typeof F.warm === "function") F.warm();
+  }
 })();
 </script>
 
