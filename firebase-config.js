@@ -109,6 +109,12 @@
     } catch (e) { return 0; }
   }
   function newestFirst(a, b) { return (b.createdAt || 0) - (a.createdAt || 0); }
+  /* dd/mm/yyyy, the date the shield card shows (same as shield.js) */
+  function todayDMY() {
+    function p2(n) { return (n < 10 ? "0" : "") + n; }
+    var d = new Date();
+    return p2(d.getDate()) + "/" + p2(d.getMonth() + 1) + "/" + d.getFullYear();
+  }
 
   /* ---------- boot: load the SDK, open Firestore, subscribe ---------- */
   function boot() {
@@ -586,6 +592,32 @@
       if (!id) return Promise.resolve({ ok: false, reason: "id" });
       return adminWrite(function (lib, db) {
         return lib.deleteDoc(lib.doc(db, COL_SHIELDS, id));
+      });
+    },
+
+    /* a shield she adds by hand, for a student who sent it on WhatsApp:
+       name, grade, score, total, date -> approved:true (on the board at once),
+       the same document a student's own "سجّل درعك" writes */
+    addShield: function (data) {
+      var d = data || {};
+      var score = Number(d.score), total = Number(d.total);
+      var payload = {
+        name: str(d.name, 40),
+        grade: str(d.grade, 60),
+        score: isFinite(score) ? Math.round(score * 10) / 10 : 0,
+        total: isFinite(total) ? Math.round(total * 10) / 10 : 0,
+        date: str(d.date, 20) || todayDMY(),
+        /* shields are live the moment they are written: the board reads
+           approved == true, so a hand-added shield needs no moderation */
+        approved: true
+      };
+      if (payload.name.length < 2 || !(payload.total > 0)) {
+        return Promise.resolve({ ok: false, reason: "invalid" });
+      }
+      if (payload.score < 0) return Promise.resolve({ ok: false, reason: "invalid" });
+      return adminWrite(function (lib, db) {
+        payload.createdAt = lib.serverTimestamp();
+        return lib.addDoc(lib.collection(db, COL_SHIELDS), payload);
       });
     },
 
