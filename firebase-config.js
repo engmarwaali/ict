@@ -318,7 +318,17 @@
           authSt.mod = authMod;
         } catch (e) { done(false, "auth-init"); return; }
         try {
-          authMod.getRedirectResult(authSt.auth).catch(function () { });
+          authMod.getRedirectResult(authSt.auth).then(function (res) {
+            if (res && res.user) log("redirect sign-in complete");
+          }, function (err) {
+            /* coming back from Google failed: keep the reason so the page can
+               say what went wrong instead of sitting on a dead door */
+            authSt.reason = authError(err);
+            log("redirect result failed", err && err.code);
+            for (var i = 0; i < authFns.length; i++) {
+              try { authFns[i](whoami()); } catch (e) { }
+            }
+          });
           authMod.onAuthStateChanged(authSt.auth, function (u) {
             authSt.user = u || null;
             authSt.started = true;
@@ -336,6 +346,15 @@
       return ok;
     });
     return authSt.booting;
+  }
+
+  function isTouchish() {
+    try {
+      if (navigator.maxTouchPoints && navigator.maxTouchPoints > 0) return true;
+      if ("ontouchstart" in window) return true;
+      if (window.matchMedia && window.matchMedia("(pointer: coarse)").matches) return true;
+    } catch (e) { }
+    return false;
   }
 
   function whoami() {
@@ -510,6 +529,16 @@
         var m = authSt.mod, a = authSt.auth;
         var provider = new m.GoogleAuthProvider();
         provider.setCustomParameters({ prompt: "select_account" });
+        /* Phones and tablets block or instantly close the popup, which comes
+           back as a cancel. On any touch device go straight to the redirect,
+           which is the flow Google recommends there anyway. */
+        if (isTouchish()) {
+          return m.signInWithRedirect(a, provider).then(function () {
+            return { ok: true, redirected: true };
+          }, function (err) {
+            return { ok: false, reason: authError(err) };
+          });
+        }
         return m.signInWithPopup(a, provider).then(function () {
           return { ok: true };
         }, function (err) {
@@ -518,7 +547,8 @@
             return m.signInWithRedirect(a, provider).then(function () { return { ok: true, redirected: true }; },
               function (e2) { return { ok: false, reason: authError(e2) }; });
           }
-          if (reason === "cancelled") return { ok: false, reason: "cancelled" };
+          /* the window was closed before it finished: say so, never silence */
+          if (reason === "cancelled") return { ok: false, reason: "closed" };
           return { ok: false, reason: reason };
         });
       }, function () { return { ok: false, reason: "auth" }; });

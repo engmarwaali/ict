@@ -492,6 +492,7 @@
 
   /* ---------- the door and the page ---------- */
   var AUTH_EN = {
+    "closed": "The sign-in window closed before it finished. Try again.",
     "provider-off": "Google sign-in is not enabled on the Firebase project. Firebase Console > Authentication > Sign-in method > Google > Enable, then try again.",
     "domain": "This domain is not in the Firebase authorised domains list.",
     "network": "The network blocked the sign-in. Check the connection and try again.",
@@ -500,6 +501,7 @@
     "auth-timeout": "Sign-in took too long. Try again."
   };
   var AUTH_AR = {
+    "closed": "تسجيل الدخول اتقفل قبل ما يخلص. جرّبي تاني.",
     "provider-off": "تسجيل الدخول بجوجل مش متفعّل على مشروع فايربيز. من Firebase Console ← Authentication ← Sign-in method ← Google ← Enable، وبعدها جرّبي تاني.",
     "domain": "الدومين مش مضاف في authorised domains على فايربيز.",
     "network": "الشبكة منعت تسجيل الدخول. جرّبي تاني.",
@@ -530,7 +532,6 @@
         var b = $("signIn");
         if (b) b.disabled = false;
         if (res && res.ok) return;
-        if (res && res.reason === "cancelled") return;
         say(doorMsg, AUTH_AR[res && res.reason] || "حصلت مشكلة في تسجيل الدخول. جرّبي تاني.", "warn",
             AUTH_EN[res && res.reason] || (res && res.reason) || "");
       });
@@ -543,7 +544,7 @@
     $("doorOut").addEventListener("click", signOutNow);
 
     F.admin.onAuth(function (me) {
-      if (!me.signedIn) { $("doorOut").hidden = true; showDoor(""); return; }
+      if (!me.signedIn) { $("doorOut").hidden = true; showDoor(me.reason || ""); return; }
       if (!me.allowed) {
         $("doorOut").hidden = false;
         showDoor("");
