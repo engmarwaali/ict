@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#5b4bd6">
+<meta name="robots" content="noindex, nofollow">
+<title>Admin · لوحة الإدارة</title>
+<style>
+  :root{
+    --purple:#5b4bd6; --purple-2:#6d5df0; --purple-ink:#3b2fa8; --purple-soft:#eceafd;
+    --olive:#7a6a1f; --olive-2:#8a7a26; --olive-soft:#f4f1e2; --olive-line:#ddd6b8;
+    --bg:#f5f4fb; --card:#ffffff; --ink:#151329; --ink2:#4d4a63; --ink3:#7c7992;
+    --line:#e5e3f0; --danger:#b42318;
+    --radius:18px;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    font-size:14px; line-height:1.5; -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:430px;margin:0 auto;padding:0 12px 26px}
+  .ar{display:block;direction:rtl;text-align:right;font-size:.78em;font-weight:600;opacity:.62;margin-top:2px}
+  [hidden]{display:none !important}
+
+  .top{
+    background:linear-gradient(150deg,var(--purple-2),var(--purple) 52%,var(--purple-ink));
+    color:#fff;border-radius:0 0 24px 24px;padding:16px 16px 18px;margin:0 -12px 16px;
+    box-shadow:0 10px 24px -18px rgba(59,47,168,.9);
+  }
+  .top-row{display:flex;align-items:center;gap:11px}
+  .lock{
+    flex:0 0 auto;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;
+    background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);
+  }
+  .lock svg{width:19px;height:19px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .top h1{margin:0;font-size:19px;font-weight:800;line-height:1.15;direction:ltr;text-align:right}
+  .top h1 .ar{font-size:13px;font-weight:700;opacity:.82;margin-top:3px;direction:rtl}
+  .top .who{margin:11px 0 0;font-size:11.5px;font-weight:700;opacity:.9;direction:ltr;text-align:right}
+  .top .who span{opacity:.75}
+
+  .sec{margin:0 0 16px}
+  .sec-h{display:flex;align-items:center;gap:8px;margin:0 2px 8px}
+  .sec-h h2{margin:0;font-size:14.5px;font-weight:800;direction:ltr;text-align:right;flex:1 1 auto}
+  .sec-h h2 .ar{font-size:12px;font-weight:700;opacity:.6;margin-top:1px}
+  .pill{
+    flex:0 0 auto;min-width:22px;height:22px;padding:0 7px;border-radius:999px;display:grid;place-items:center;
+    font-size:11.5px;font-weight:800;color:var(--olive);background:var(--olive-soft);border:1px solid var(--olive-line);
+  }
+  .bar{width:4px;height:20px;border-radius:3px;background:var(--olive-2);flex:0 0 auto}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:12px;box-shadow:0 1px 2px rgba(20,18,40,.04)}
+
+  .rv{display:flex;flex-direction:column;gap:9px;margin-bottom:10px}
+  .rv-body{display:flex;gap:10px;align-items:flex-start}
+  .rv-txt{flex:1 1 auto;min-width:0}
+  .rv-name{font-size:13.5px;font-weight:800;direction:rtl;text-align:right}
+  .rv-grade{font-size:11.5px;font-weight:700;color:var(--ink3);margin-top:1px;direction:ltr;text-align:right}
+  .rv-p{font-size:12.5px;color:var(--ink2);line-height:1.7;margin:6px 0 0;direction:rtl;text-align:right;white-space:pre-wrap}
+  .thumb{flex:0 0 auto;width:64px;height:64px;border-radius:12px;border:1px solid var(--line);background:#f8f8fd;overflow:hidden}
+  .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+  .acts{display:flex;gap:8px}
+  .btn{
+    flex:1 1 0;border:0;border-radius:12px;padding:9px 10px;font:inherit;font-weight:800;font-size:12.5px;
+    cursor:pointer;direction:ltr;text-align:center;line-height:1.15
+  }
+  .btn .ar{font-size:10.5px;font-weight:700;opacity:.75;margin-top:2px;text-align:center}
+  .btn[disabled]{opacity:.55}
+  .btn-ok{background:linear-gradient(160deg,var(--purple-2),var(--purple));color:#fff;box-shadow:0 6px 14px -10px rgba(91,75,214,.95)}
+  .btn-ok .ar{opacity:.9}
+  .btn-no{background:#fff;color:var(--danger);border:1.5px solid #f0c9c4}
+  .btn-no.armed{background:#fdecea;border-color:#e6a9a2}
+
+  .drop{
+    display:block;border:1.5px dashed #c9c4ea;border-radius:14px;background:#fbfaff;padding:14px 10px;text-align:center;
+    color:var(--purple-ink);margin-bottom:11px;cursor:pointer
+  }
+  .drop .ic{width:26px;height:26px;margin:0 auto 6px;display:block;stroke:var(--purple);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+  .drop b{font-size:12.5px;font-weight:800;display:block;direction:ltr}
+  .drop .ar{font-size:11px;opacity:.62;margin-top:2px;text-align:center;direction:rtl}
+  .drop.has{padding:8px;border-style:solid;border-color:#c9c4ea}
+  .drop.has img{max-width:100%;border-radius:10px;display:block;margin:0 auto;max-height:190px;object-fit:contain}
+  .drop.has .hint{font-size:11px;font-weight:700;color:var(--purple-ink);margin-top:6px;direction:rtl}
+  .fld{margin-bottom:9px}
+  .fld label{display:flex;align-items:baseline;justify-content:flex-end;gap:6px;font-size:11px;font-weight:800;letter-spacing:.03em;text-transform:uppercase;color:var(--ink3);margin:0 0 4px}
+  .fld label .ar{display:inline;font-size:11px;text-transform:none;letter-spacing:0;margin:0;opacity:.85}
+  .inp{
+    width:100%;border:1.5px solid var(--line);border-radius:12px;padding:10px 11px;font:inherit;font-size:13px;
+    color:var(--ink);background:#fff;direction:rtl;text-align:right
+  }
+  .inp::placeholder{color:#a9a6bd}
+  textarea.inp{min-height:64px;resize:none;line-height:1.6}
+  .seg{display:flex;gap:6px;background:#f1effa;border:1px solid var(--line);border-radius:12px;padding:4px}
+  .seg button{
+    flex:1 1 0;border:0;background:transparent;border-radius:9px;padding:7px 4px;font:inherit;font-size:12px;font-weight:800;
+    color:var(--ink2);cursor:pointer;line-height:1.2
+  }
+  .seg button .ar{font-size:10px;font-weight:700;opacity:.6;margin-top:1px;text-align:center}
+  .seg button.on{background:#fff;color:var(--purple-ink);box-shadow:0 1px 3px rgba(20,18,40,.12)}
+  .save{
+    width:100%;border:0;border-radius:14px;padding:13px;margin-top:4px;font:inherit;font-size:14px;font-weight:800;color:#fff;
+    background:linear-gradient(160deg,var(--purple-2),var(--purple) 60%,var(--purple-ink));
+    box-shadow:0 10px 20px -14px rgba(59,47,168,.95);cursor:pointer;line-height:1.15
+  }
+  .save .ar{font-size:11.5px;font-weight:700;opacity:.86;margin-top:2px;text-align:center}
+  .save[disabled]{opacity:.6}
+
+  .sh-row{display:flex;align-items:center;gap:10px}
+  .sh-em{flex:0 0 auto;width:34px;height:37px}
+  .sh-txt{flex:1 1 auto;min-width:0}
+  .sh-name{font-size:13.5px;font-weight:800;direction:rtl;text-align:right}
+  .sh-grade{font-size:11px;font-weight:700;color:var(--ink3);direction:ltr;text-align:right;margin-top:1px}
+  .score{flex:0 0 auto;font-size:12.5px;font-weight:800;color:var(--purple-ink);background:var(--purple-soft);border-radius:999px;padding:4px 10px;direction:ltr}
+  .sh-acts{display:flex;gap:8px;margin-top:10px}
+  .cap{font-size:11.5px;font-weight:700;color:var(--ink3);margin:0 2px 8px;direction:rtl;text-align:right}
+
+  .msg{border-radius:14px;padding:10px 12px;font-size:12.5px;font-weight:700;line-height:1.6;margin:0 0 10px;direction:rtl;text-align:right}
+  .msg.ok{background:#eef7ee;color:#14532d;border:1px solid #cfe8cf}
+  .msg.warn{background:#fff6e6;color:#7a4a00;border:1px solid #f2ddb4}
+  .msg.err{background:#fdecea;color:#8a1c12;border:1px solid #f0c9c4}
+  .msg .en{display:block;direction:ltr;text-align:right;font-size:11.5px;opacity:.8;margin-top:3px;font-weight:700}
+
+  .empty{border:1.5px dashed #d6d3e8;border-radius:14px;padding:14px;text-align:center;color:var(--ink3);font-size:12.5px;font-weight:700}
+
+  .foot{margin:14px 2px 0;text-align:center;font-size:11.5px;font-weight:700;color:var(--ink3);line-height:1.7}
+  .foot .ar{font-size:12px;opacity:.9;color:var(--ink2);text-align:center}
+  .signout{
+    display:block;width:100%;margin:12px 0 0;padding:10px;border-radius:12px;border:1.5px solid var(--line);
+    background:#fff;color:var(--ink2);font:inherit;font-size:12px;font-weight:800;cursor:pointer
+  }
+
+  /* the door: shown when the page is not hers */
+  .door{max-width:430px;margin:0 auto;padding:56px 18px 0;text-align:center}
+  .door .lock2{width:64px;height:64px;margin:0 auto 16px;border-radius:20px;display:grid;place-items:center;
+    background:linear-gradient(150deg,var(--purple-2),var(--purple-ink));box-shadow:0 14px 30px -18px rgba(59,47,168,.95)}
+  .door .lock2 svg{width:30px;height:30px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .door h2{margin:0 0 6px;font-size:19px;font-weight:800;direction:rtl}
+  .door p{margin:0 0 18px;font-size:12.5px;color:var(--ink2);font-weight:700;direction:rtl;line-height:1.8}
+  .door .btn-ok{width:100%;max-width:320px;margin:0 auto;padding:13px;font-size:14px}
+  .door .msg{margin:12px auto 0;max-width:330px;text-align:right}
+  .door .note{margin:14px auto 0;max-width:330px;font-size:11.5px;color:var(--ink3);font-weight:700;direction:rtl;line-height:1.8}
+</style>
+</head>
+<body>
+
+<!-- ---------- the door: signed out, or signed in as somebody else ---------- -->
+<div class="door" id="door" hidden>
+  <div class="lock2" aria-hidden="true">
+    <svg viewBox="0 0 24 24"><rect x="4.5" y="10.5" width="15" height="9.5" rx="2.4"/><path d="M8.2 10.5V7.8a3.8 3.8 0 0 1 7.6 0v2.7"/><circle cx="12" cy="15.2" r="1.15" fill="#fff" stroke="none"/></svg>
+  </div>
+  <h2>الصفحة دي لمهندسة مروة بس</h2>
+  <p>لو انتي مهندسة مروة، سجّلي الدخول بحساب جوجل بتاعك.</p>
+  <button class="btn btn-ok" id="signIn" type="button">Sign in with Google<span class="ar">تسجيل الدخول بجوجل</span></button>
+  <div class="msg warn" id="doorMsg" hidden></div>
+  <p class="note">محدش يشوف الصفحة دي غيرك. الحساب المسموح: <span dir="ltr">eng.marwaali@gmail.com</span></p>
+  <button class="signout" id="doorOut" type="button" hidden>Sign out · تسجيل الخروج</button>
+</div>
+
+<!-- ---------- the page she works in ---------- -->
+<div class="wrap" id="page" hidden>
+  <header class="top">
+    <div class="top-row">
+      <span class="lock" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><rect x="4.5" y="10.5" width="15" height="9.5" rx="2.4"/><path d="M8.2 10.5V7.8a3.8 3.8 0 0 1 7.6 0v2.7"/><circle cx="12" cy="15.2" r="1.15" fill="#fff" stroke="none"/></svg>
+      </span>
+      <h1>Admin<span class="ar">لوحة الإدارة</span></h1>
+    </div>
+    <p class="who" id="who">Eng Marwa Ali <span>· ICT site</span></p>
+  </header>
+
+  <div class="msg" id="netMsg" hidden></div>
+
+  <!-- 1 · reviews waiting -->
+  <section class="sec">
+    <div class="sec-h">
+      <span class="bar" aria-hidden="true"></span>
+      <h2>Waiting for your approval<span class="ar">آراء مستنية موافقتك</span></h2>
+      <span class="pill" id="pendCount">0</span>
+    </div>
+    <div id="pendList"></div>
+  </section>
+
+  <!-- 2 · add a review -->
+  <section class="sec">
+    <div class="sec-h">
+      <span class="bar" aria-hidden="true"></span>
+      <h2>Add a review yourself<span class="ar">أضيفي رأي بنفسك</span></h2>
+    </div>
+    <div class="card">
+      <div class="msg" id="formMsg" hidden></div>
+      <label class="drop" id="drop" for="shot">
+        <svg class="ic" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="M4.5 17.5 10 12l3.4 3.4 2.3-2.2 3.8 4.3"/></svg>
+        <b id="dropTitle">Tap to add a screenshot</b>
+        <span class="ar" id="dropAr">حطي الصورة هنا</span>
+      </label>
+      <input id="shot" type="file" accept="image/*" hidden>
+      <div class="fld">
+        <label>Name<span class="ar">الاسم</span></label>
+        <input class="inp" id="fName" type="text" placeholder="اسم الطالب أو ولي الأمر" autocomplete="off">
+      </div>
+      <div class="fld">
+        <label>Grade<span class="ar">الصف</span></label>
+        <input class="inp" id="fGrade" type="text" placeholder="Grade 6 · الصف السادس الابتدائي" autocomplete="off">
+      </div>
+      <div class="fld">
+        <label>Role<span class="ar">الصفة</span></label>
+        <div class="seg" id="roleSeg">
+          <button type="button" class="on" data-role="student">Student<span class="ar">طالب</span></button>
+          <button type="button" data-role="parent">Parent<span class="ar">ولي أمر</span></button>
+        </div>
+      </div>
+      <div class="fld">
+        <label>Review<span class="ar">الرأي</span></label>
+        <textarea class="inp" id="fText" placeholder="اكتبي الرأي هنا..."></textarea>
+      </div>
+      <button class="save" id="save" type="button">Save and publish<span class="ar">حفظ ونشر</span></button>
+    </div>
+  </section>
+
+  <!-- 3 · shields on the board -->
+  <section class="sec">
+    <div class="sec-h">
+      <span class="bar" aria-hidden="true"></span>
+      <h2>Shields on the board<span class="ar">أدروع ظاهرة على الموقع</span></h2>
+      <span class="pill" id="shCount">0</span>
+    </div>
+    <p class="cap">الدرع بيظهر على الموقع أول ما الطالب يسجّله. الحذف بيشيله من اللوحة.</p>
+    <div id="shList"></div>
+  </section>
+
+  <p class="foot">
+    Password protected · only you can open it
+    <span class="ar">الصفحة دي بكلمة سر، ومحدش يشوفها غيرك</span>
+  </p>
+  <button class="signout" id="signOut" type="button">Sign out · تسجيل الخروج</button>
+</div>
+
+<script src="firebase-config.js"></script>
+<script>
+(function () {
+  "use strict";
+
+  var F = window.MarwaFire;
+  var $ = function (id) { return document.getElementById(id); };
+  var door = $("door"), page = $("page"), doorMsg = $("doorMsg"), netMsg = $("netMsg");
+  var pendList = $("pendList"), pendCount = $("pendCount");
+  var shList = $("shList"), shCount = $("shCount");
+  var formMsg = $("formMsg");
+  var drop = $("drop"), shot = $("shot"), fName = $("fName"), fGrade = $("fGrade"), fText = $("fText");
+  var saveBtn = $("save"), roleSeg = $("roleSeg");
+  var role = "student";
+  var picture = "";                 /* the data URL we will store */
+  var MAX_CHARS = 700000;           /* keeps the document well under 1 MB */
+
+  function esc(s) {
+    return String(s === null || s === undefined ? "" : s)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+  }
+  function say(el, text, kind, en) {
+    if (!el) return;
+    if (!text) { el.hidden = true; el.innerHTML = ""; return; }
+    el.className = "msg " + (kind || "");
+    el.innerHTML = esc(text) + (en ? '<span class="en">' + esc(en) + "</span>" : "");
+    el.hidden = false;
+  }
+  function sizeText(n) {
+    if (n > 1024 * 1024) return (n / (1024 * 1024)).toFixed(1) + " MB";
+    return Math.max(1, Math.round(n / 1024)) + " KB";
+  }
+
+  /* ---------- the shield emblem, same artwork as the site ---------- */
+  var emSeq = 0;
+  function emblem() {
+    var g = "ad" + (++emSeq);
+    return '<svg class="sh-em" viewBox="0 0 200 220" aria-hidden="true">' +
+      '<defs>' +
+      '<linearGradient id="' + g + 'f" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2dd4bf"/><stop offset=".5" stop-color="#0d9488"/><stop offset="1" stop-color="#0b5f57"/></linearGradient>' +
+      '<linearGradient id="' + g + 'r" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fde68a"/><stop offset=".55" stop-color="#f0b429"/><stop offset="1" stop-color="#b45309"/></linearGradient>' +
+      '<linearGradient id="' + g + 'b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fde68a"/><stop offset="1" stop-color="#d97706"/></linearGradient>' +
+      '</defs>' +
+      '<path d="M100 4 192 38v82c0 51-39 90-92 112C47 210 8 171 8 120V38z" fill="url(#' + g + 'r)"/>' +
+      '<path d="M100 17 180 46v72c0 44-34 78-80 98-46-20-80-54-80-98V46z" fill="url(#' + g + 'f)"/>' +
+      '<path d="M100 47l6.9 14 15.4 2.3-11.1 10.9 2.6 15.3L100 82.3l-13.8 7.2 2.6-15.3-11.1-10.9L93.1 61z" fill="url(#' + g + 'b)" stroke="#b45309" stroke-width="1.2" stroke-linejoin="round"/>' +
+      '</svg>';
+  }
+
+  /* ---------- render the pending queue ---------- */
+  function reviewCard(r) {
+    var thumb = r.img ? '<div class="thumb"><img src="' + esc(r.img) + '" alt=""></div>' : "";
+    return '<article class="card rv" data-id="' + esc(r.id) + '">' +
+      '<div class="rv-body"><div class="rv-txt">' +
+        '<div class="rv-name">' + esc(r.name) + "</div>" +
+        (r.grade ? '<div class="rv-grade">' + esc(r.grade) + "</div>" : "") +
+        (r.text ? '<p class="rv-p">' + esc(r.text) + "</p>" : "") +
+      "</div>" + thumb + "</div>" +
+      '<div class="acts">' +
+        '<button class="btn btn-ok" type="button" data-act="approve">Approve<span class="ar">موافقة</span></button>' +
+        '<button class="btn btn-no" type="button" data-act="delete">Delete<span class="ar">حذف</span></button>' +
+      "</div></article>";
+  }
+
+  function drawPending(list, reason) {
+    pendCount.textContent = String(list.length);
+    if (reason) {
+      pendList.innerHTML = '<div class="empty">تعذّر تحميل الآراء. اسحبي الصفحة لتحت وحاولي تاني.</div>';
+      return;
+    }
+    if (!list.length) {
+      pendList.innerHTML = '<div class="empty">مفيش آراء مستنية موافقتك دلوقتي ✓</div>';
+      return;
+    }
+    pendList.innerHTML = list.map(reviewCard).join("");
+  }
+
+  function shieldCard(s) {
+    return '<article class="card rv" data-id="' + esc(s.id) + '">' +
+      '<div class="sh-row">' + emblem() +
+        '<div class="sh-txt"><div class="sh-name">' + esc(s.name) + "</div>" +
+        (s.grade ? '<div class="sh-grade">' + esc(s.grade) + "</div>" : "") + "</div>" +
+        (s.total && s.total !== "0" ? '<span class="score" dir="ltr">' + esc(s.score) + " / " + esc(s.total) + "</span>" : "") +
+      "</div>" +
+      '<div class="sh-acts">' +
+        '<button class="btn btn-no" type="button" data-act="delshield">Delete<span class="ar">حذف</span></button>' +
+      "</div></article>";
+  }
+
+  function drawShields(list, reason) {
+    shCount.textContent = String(list.length);
+    if (reason) {
+      shList.innerHTML = '<div class="empty">تعذّر تحميل الأدروع. حاولي تاني.</div>';
+      return;
+    }
+    if (!list.length) {
+      shList.innerHTML = '<div class="empty">مفيش أدروع على اللوحة دلوقتي.</div>';
+      return;
+    }
+    shList.innerHTML = list.map(shieldCard).join("");
+  }
+
+  /* ---------- two taps to delete, no browser dialog ---------- */
+  function arm(btn, run) {
+    if (btn.getAttribute("data-armed") === "1") {
+      btn.setAttribute("data-armed", "0");
+      run();
+      return;
+    }
+    btn.setAttribute("data-armed", "1");
+    btn.classList.add("armed");
+    btn.innerHTML = "Tap again to delete<span class=\"ar\">دوسي تاني للتأكيد</span>";
+    setTimeout(function () {
+      if (btn.getAttribute("data-armed") === "1") {
+        btn.setAttribute("data-armed", "0");
+        btn.classList.remove("armed");
+        btn.innerHTML = "Delete<span class=\"ar\">حذف</span>";
+      }
+    }, 4000);
+  }
+
+  document.addEventListener("click", function (ev) {
+    var t = ev.target && ev.target.closest ? ev.target.closest("[data-act]") : null;
+    if (!t) return;
+    var card = t.closest("[data-id]");
+    if (!card || !F || !F.admin) return;
+    var id = card.getAttribute("data-id");
+    var act = t.getAttribute("data-act");
+
+    if (act === "approve") {
+      t.disabled = true;
+      F.admin.approveReview(id).then(function (res) {
+        t.disabled = false;
+        if (!res || !res.ok) say(netMsg, "مقدرتش أوافق على الرأي. جرّبي تاني.", "err", res && res.reason);
+      });
+      return;
+    }
+    if (act === "delete") {
+      arm(t, function () {
+        t.disabled = true;
+        F.admin.deleteReview(id).then(function (res) {
+          t.disabled = false;
+          if (!res || !res.ok) say(netMsg, "مقدرتش أحذف الرأي. جرّبي تاني.", "err", res && res.reason);
+        });
+      });
+      return;
+    }
+    if (act === "delshield") {
+      arm(t, function () {
+        t.disabled = true;
+        F.admin.deleteShield(id).then(function (res) {
+          t.disabled = false;
+          if (!res || !res.ok) say(netMsg, "مقدرتش أحذف الدرع. جرّبي تاني.", "err", res && res.reason);
+        });
+      });
+    }
+  });
+
+  /* ---------- the role switch ---------- */
+  roleSeg.addEventListener("click", function (ev) {
+    var b = ev.target.closest("[data-role]");
+    if (!b) return;
+    role = b.getAttribute("data-role");
+    Array.prototype.forEach.call(roleSeg.querySelectorAll("button"), function (x) {
+      x.classList.toggle("on", x === b);
+    });
+  });
+
+  /* ---------- the picture: file -> canvas 700px -> JPEG 0.7 ---------- */
+  function resetPicture() {
+    picture = "";
+    drop.classList.remove("has");
+    drop.innerHTML = '<svg class="ic" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="M4.5 17.5 10 12l3.4 3.4 2.3-2.2 3.8 4.3"/></svg>' +
+      '<b id="dropTitle">Tap to add a screenshot</b><span class="ar" id="dropAr">حطي الصورة هنا</span>';
+  }
+
+  shot.addEventListener("change", function () {
+    var file = shot.files && shot.files[0];
+    if (!file) return;
+    if (!/^image\//.test(file.type)) {
+      say(formMsg, "الملف ده مش صورة. اختاري صورة من الجاليري.", "warn");
+      return;
+    }
+    say(formMsg, "", "");
+    var url = URL.createObjectURL(file);
+    var img = new Image();
+    img.onload = function () {
+      try {
+        var w = img.naturalWidth || img.width, h = img.naturalHeight || img.height;
+        var target = Math.min(700, w);
+        var scale = target / w;
+        var cw = Math.round(w * scale), ch = Math.round(h * scale);
+        var cv = document.createElement("canvas");
+        cv.width = cw; cv.height = ch;
+        var ctx = cv.getContext("2d");
+        ctx.fillStyle = "#fff";
+        ctx.fillRect(0, 0, cw, ch);
+        ctx.drawImage(img, 0, 0, cw, ch);
+        var data = cv.toDataURL("image/jpeg", 0.7);
+        URL.revokeObjectURL(url);
+        if (data.length > MAX_CHARS) {
+          resetPicture();
+          say(formMsg, "الصورة كبيرة أوي (" + sizeText(Math.round(data.length * 0.75)) + "). اقصيها من الجاليري أو خديها تاني وأنا هصغّرها.",
+              "warn", "Too big for one document");
+          return;
+        }
+        picture = data;
+        drop.classList.add("has");
+        drop.innerHTML = '<img src="' + data + '" alt="">' +
+          '<div class="hint">الصورة جاهزة · ' + sizeText(Math.round(data.length * 0.75)) + " · دوسي عشان تغيّريها</div>";
+        say(formMsg, "", "");
+      } catch (e) {
+        resetPicture();
+        say(formMsg, "مقدرتش أقرا الصورة دي. جرّبي صورة تانية.", "warn");
+      }
+    };
+    img.onerror = function () {
+      URL.revokeObjectURL(url);
+      say(formMsg, "مقدرتش أقرا الصورة دي. جرّبي صورة تانية.", "warn");
+    };
+    img.src = url;
+  });
+
+  /* ---------- save the review ---------- */
+  saveBtn.addEventListener("click", function () {
+    if (!F || !F.admin) { say(formMsg, "الصفحة مش متوصلة بفايربيز.", "err"); return; }
+    var name = (fName.value || "").trim();
+    var grade = (fGrade.value || "").trim();
+    var text = (fText.value || "").trim();
+    if (name.length < 2) { say(formMsg, "اكتبي الاسم الأول.", "warn"); return; }
+    if (text.length < 4 && !picture) { say(formMsg, "اكتبي الرأي أو حطي صورة.", "warn"); return; }
+    saveBtn.disabled = true;
+    say(formMsg, "بيتحفظ...", "");
+    F.admin.addReview({ name: name, grade: grade, role: role, text: text, img: picture }).then(function (res) {
+      saveBtn.disabled = false;
+      if (res && res.ok) {
+        fName.value = ""; fGrade.value = ""; fText.value = "";
+        role = "student";
+        Array.prototype.forEach.call(roleSeg.querySelectorAll("button"), function (x) {
+          x.classList.toggle("on", x.getAttribute("data-role") === "student");
+        });
+        shot.value = "";
+        resetPicture();
+        say(formMsg, "تم ✓ الرأي اتنشر وظهر على الموقع.", "ok");
+      } else {
+        say(formMsg, "مقدرتش أحفظ الرأي. جرّبي تاني.", "err", (res && res.reason) || "");
+      }
+    }, function () {
+      saveBtn.disabled = false;
+      say(formMsg, "مقدرتش أحفظ الرأي. جرّبي تاني.", "err");
+    });
+  });
+
+  /* ---------- the door and the page ---------- */
+  var AUTH_EN = {
+    "provider-off": "Google sign-in is not enabled on the Firebase project. Firebase Console > Authentication > Sign-in method > Google > Enable, then try again.",
+    "domain": "This domain is not in the Firebase authorised domains list.",
+    "network": "The network blocked the sign-in. Check the connection and try again.",
+    "popup-blocked": "The browser blocked the sign-in window. Try again from Safari or Chrome.",
+    "sdk-blocked": "The Firebase sign-in library could not be loaded.",
+    "auth-timeout": "Sign-in took too long. Try again."
+  };
+  var AUTH_AR = {
+    "provider-off": "تسجيل الدخول بجوجل مش متفعّل على مشروع فايربيز. من Firebase Console ← Authentication ← Sign-in method ← Google ← Enable، وبعدها جرّبي تاني.",
+    "domain": "الدومين مش مضاف في authorised domains على فايربيز.",
+    "network": "الشبكة منعت تسجيل الدخول. جرّبي تاني.",
+    "popup-blocked": "المتصفح منع نافذة تسجيل الدخول. جرّبي تاني.",
+    "sdk-blocked": "مكتبة تسجيل الدخول مش اتحمّلت.",
+    "auth-timeout": "تسجيل الدخول خد وقت طويل. جرّبي تاني."
+  };
+
+  function showDoor(why) {
+    door.hidden = false;
+    page.hidden = true;
+    if (why) say(doorMsg, AUTH_AR[why] || "حصلت مشكلة في تسجيل الدخول. جرّبي تاني.", "warn", AUTH_EN[why] || why);
+  }
+
+  function showPage(me) {
+    door.hidden = true;
+    page.hidden = false;
+    $("who").innerHTML = "Eng Marwa Ali <span>· " + esc(me.email) + "</span>";
+  }
+
+  if (!F || !F.admin) {
+    showDoor("sdk-blocked");
+  } else {
+    $("signIn").addEventListener("click", function () {
+      say(doorMsg, "", "");
+      this.disabled = true;
+      F.admin.signIn().then(function (res) {
+        var b = $("signIn");
+        if (b) b.disabled = false;
+        if (res && res.ok) return;
+        if (res && res.reason === "cancelled") return;
+        say(doorMsg, AUTH_AR[res && res.reason] || "حصلت مشكلة في تسجيل الدخول. جرّبي تاني.", "warn",
+            AUTH_EN[res && res.reason] || (res && res.reason) || "");
+      });
+    });
+
+    function signOutNow() {
+      F.admin.signOut().then(function () { location.reload(); });
+    }
+    $("signOut").addEventListener("click", signOutNow);
+    $("doorOut").addEventListener("click", signOutNow);
+
+    F.admin.onAuth(function (me) {
+      if (!me.signedIn) { $("doorOut").hidden = true; showDoor(""); return; }
+      if (!me.allowed) {
+        $("doorOut").hidden = false;
+        showDoor("");
+        say(doorMsg, "الحساب " + me.email + " مش مسموح له بالصفحة دي.", "err", "This account is not allowed.");
+        return;
+      }
+      showPage(me);
+      F.admin.pendingReviews(drawPending);
+      F.admin.liveShields(drawShields);
+    });
+  }
+})();
+</script>
+</body>
+</html>

@@ -91,6 +91,13 @@
     var s = String(v === null || v === undefined ? "" : v).replace(/\s+/g, " ").trim();
     return s.slice(0, max);
   }
+  /* a review picture is either a path in the repo ("reviews/1.jpg") or an
+     inline data URL written by admin.html; both must reach the wall intact */
+  function imgField(v) {
+    var s = String(v === null || v === undefined ? "" : v);
+    if (/^data:image\//i.test(s)) return s.slice(0, 900000);
+    return str(s, 300);
+  }
   function millis(ts) {
     try {
       if (!ts) return 0;
@@ -178,7 +185,7 @@
                 role: v.role === "parent" ? "parent" : "student",
                 grade: str(v.grade, 80),
                 text: str(v.text, 900),
-                img: str(v.img, 300),
+                img: imgField(v.img),
                 createdAt: millis(v.createdAt)
               });
             });
@@ -278,6 +285,137 @@
     });
   }
 
+  /* ---------- the admin page: auth + moderation (v8) ----------
+     Nothing here runs unless admin.html asks for it, so the home page and the
+     grade pages behave exactly as before. */
+  var ALLOWED_EMAIL = "eng.marwaali@gmail.com";
+  var authSt = { mod: null, auth: null, user: null, booting: null, started: false };
+  var authFns = [];
+
+  function bootAuth() {
+    if (authSt.started) return Promise.resolve(true);
+    if (authSt.booting) return authSt.booting;
+    authSt.booting = new Promise(function (resolve) {
+      var settled = false;
+      function done(ok, reason) {
+        if (settled) return;
+        settled = true;
+        if (!ok) authSt.reason = reason || "auth";
+        resolve(ok);
+      }
+      setTimeout(function () { done(false, "auth-timeout"); }, BOOT_TIMEOUT);
+      var appP, authP;
+      try {
+        appP = import(BASE + "firebase-app.js");
+        authP = import(BASE + "firebase-auth.js");
+      } catch (e) { done(false, "import-blocked"); return; }
+      Promise.all([appP, authP]).then(function (mods) {
+        var appMod = mods[0], authMod = mods[1];
+        var app;
+        try {
+          app = (appMod.getApps && appMod.getApps().length) ? appMod.getApp() : appMod.initializeApp(CONFIG);
+          authSt.auth = authMod.getAuth(app);
+          authSt.mod = authMod;
+        } catch (e) { done(false, "auth-init"); return; }
+        try {
+          authMod.getRedirectResult(authSt.auth).catch(function () { });
+          authMod.onAuthStateChanged(authSt.auth, function (u) {
+            authSt.user = u || null;
+            authSt.started = true;
+            for (var i = 0; i < authFns.length; i++) {
+              try { authFns[i](whoami()); } catch (e) { }
+            }
+          }, function (err) {
+            log("auth state failed", err && err.code);
+          });
+          done(true);
+        } catch (e) { done(false, "auth-state"); }
+      }, function () { done(false, "sdk-blocked"); });
+    }).then(function (ok) {
+      if (!ok) authSt.booting = null;
+      return ok;
+    });
+    return authSt.booting;
+  }
+
+  function whoami() {
+    var u = authSt.user;
+    var email = u && u.email ? String(u.email).toLowerCase() : "";
+    return {
+      signedIn: !!u,
+      email: email,
+      name: (u && (u.displayName || u.email)) || "",
+      allowed: !!email && email === ALLOWED_EMAIL,
+      reason: authSt.reason || ""
+    };
+  }
+
+  function authError(err) {
+    var code = (err && err.code) || "";
+    if (/operation-not-allowed|admin-restricted-operation|configuration-not-found/.test(code)) return "provider-off";
+    if (/popup-closed-by-user|cancelled-popup-request/.test(code)) return "cancelled";
+    if (/popup-blocked/.test(code)) return "popup-blocked";
+    if (/unauthorized-domain/.test(code)) return "domain";
+    if (/network-request-failed/.test(code)) return "network";
+    return code || "auth";
+  }
+
+  /* admin reads and writes; every call needs a signed-in Marwa */
+  function adminReady() {
+    return bootAuth().then(function (ok) {
+      if (!ok) return { ok: false, reason: whoami().reason || "auth" };
+      if (!whoami().allowed) return { ok: false, reason: "not-allowed" };
+      return boot().then(function (dbok) {
+        if (!dbok || !st.db || !st.lib) return { ok: false, reason: st.reason || "unavailable" };
+        return { ok: true };
+      });
+    });
+  }
+
+  function adminWatch(col, approvedValue, fn) {
+    adminReady().then(function (r) {
+      if (!r.ok) { try { fn([], r.reason); } catch (e) { } return; }
+      try {
+        var q = st.lib.query(st.lib.collection(st.db, col), st.lib.where("approved", "==", approvedValue));
+        st.lib.onSnapshot(q, function (snap) {
+          var out = [];
+          snap.forEach(function (d) {
+            var v = d.data() || {};
+            out.push({
+              id: d.id,
+              name: str(v.name, 60),
+              role: v.role === "parent" ? "parent" : "student",
+              grade: str(v.grade, 80),
+              text: str(v.text, 900),
+              img: imgField(v.img),
+              score: num(v.score),
+              total: num(v.total),
+              date: str(v.date, 20),
+              createdAt: millis(v.createdAt)
+            });
+          });
+          out.sort(newestFirst);
+          try { fn(out.slice(0, MAX_ITEMS), ""); } catch (e) { }
+        }, function (err) {
+          log("admin read failed", col, err && err.code);
+          try { fn([], (err && err.code) || "read"); } catch (e) { }
+        });
+      } catch (e) { try { fn([], "query"); } catch (e2) { } }
+    });
+  }
+
+  function adminWrite(fn) {
+    return adminReady().then(function (r) {
+      if (!r.ok) return { ok: false, reason: r.reason };
+      try {
+        return Promise.resolve(fn(st.lib, st.db)).then(function () { return { ok: true }; }, function (err) {
+          log("admin write failed", err && err.code);
+          return { ok: false, reason: (err && err.code) || "write" };
+        });
+      } catch (e) { return { ok: false, reason: "write" }; }
+    }, function () { return { ok: false, reason: "unavailable" }; });
+  }
+
   /* ---------- public API ---------- */
   var api = {
     config: CONFIG,
@@ -353,6 +491,94 @@
   };
 
   window.MarwaFire = api;
+
+  api.admin = {
+    allowedEmail: ALLOWED_EMAIL,
+
+    /* fn({signedIn, email, name, allowed, reason}) now and on every change */
+    onAuth: function (fn) {
+      if (typeof fn === "function") authFns.push(fn);
+      bootAuth().then(function () {
+        if (typeof fn === "function") { try { fn(whoami()); } catch (e) { } }
+      });
+      return api;
+    },
+
+    signIn: function () {
+      return bootAuth().then(function (ok) {
+        if (!ok) return { ok: false, reason: whoami().reason || "auth" };
+        var m = authSt.mod, a = authSt.auth;
+        var provider = new m.GoogleAuthProvider();
+        provider.setCustomParameters({ prompt: "select_account" });
+        return m.signInWithPopup(a, provider).then(function () {
+          return { ok: true };
+        }, function (err) {
+          var reason = authError(err);
+          if (reason === "popup-blocked") {
+            return m.signInWithRedirect(a, provider).then(function () { return { ok: true, redirected: true }; },
+              function (e2) { return { ok: false, reason: authError(e2) }; });
+          }
+          if (reason === "cancelled") return { ok: false, reason: "cancelled" };
+          return { ok: false, reason: reason };
+        });
+      }, function () { return { ok: false, reason: "auth" }; });
+    },
+
+    signOut: function () {
+      if (!authSt.auth || !authSt.mod) return Promise.resolve({ ok: true });
+      return authSt.mod.signOut(authSt.auth).then(function () { return { ok: true }; },
+        function () { return { ok: false, reason: "signout" }; });
+    },
+
+    me: whoami,
+
+    /* fn(list, reason) for reviews waiting for approval */
+    pendingReviews: function (fn) { adminWatch(COL_REVIEWS, false, fn); return api; },
+
+    /* fn(list, reason) for the shields that are already on the board */
+    liveShields: function (fn) { adminWatch(COL_SHIELDS, true, fn); return api; },
+
+    approveReview: function (id) {
+      if (!id) return Promise.resolve({ ok: false, reason: "id" });
+      return adminWrite(function (lib, db) {
+        return lib.updateDoc(lib.doc(db, COL_REVIEWS, id), { approved: true });
+      });
+    },
+
+    deleteReview: function (id) {
+      if (!id) return Promise.resolve({ ok: false, reason: "id" });
+      return adminWrite(function (lib, db) {
+        return lib.deleteDoc(lib.doc(db, COL_REVIEWS, id));
+      });
+    },
+
+    deleteShield: function (id) {
+      if (!id) return Promise.resolve({ ok: false, reason: "id" });
+      return adminWrite(function (lib, db) {
+        return lib.deleteDoc(lib.doc(db, COL_SHIELDS, id));
+      });
+    },
+
+    /* a review she writes herself: published at once, picture optional */
+    addReview: function (data) {
+      var d = data || {};
+      var payload = {
+        name: str(d.name, 40),
+        role: d.role === "parent" ? "parent" : "student",
+        grade: str(d.grade, 60),
+        text: str(d.text, 900),
+        img: imgField(d.img),
+        approved: true
+      };
+      if (payload.name.length < 2 || (payload.text.length < 4 && !payload.img)) {
+        return Promise.resolve({ ok: false, reason: "invalid" });
+      }
+      return adminWrite(function (lib, db) {
+        payload.createdAt = lib.serverTimestamp();
+        return lib.addDoc(lib.collection(db, COL_REVIEWS), payload);
+      });
+    }
+  };
 
   /* index.html asks for live data straight away; grade pages warm it in the
      background so the shield button is instant when a student taps it */
