@@ -355,11 +355,22 @@ body{padding-bottom:78px}
         var essayPool = [];
         LESSONS.forEach(function (l) {
             if (ids.indexOf(l.id) < 0) return;
-            l.essays.forEach(function (e) { if (!e.diagram) essayPool.push({ essay: e, lesson: l.id, marks: 1 }); });
+            (l.essays || []).forEach(function (e) { if (!e.diagram) essayPool.push({ essay: e, lesson: l.id, marks: 1 }); });
+        });
+        // the ministry's weekly sheets carry written questions too; they keep the essay part filled
+        (window.__WEEKS__ || []).forEach(function (w) {
+            (w.tests || []).forEach(function (t) {
+                (t.essays || []).forEach(function (e, i) {
+                    var prompt = (e && typeof e === 'object') ? e.prompt : e;
+                    var model = (e && typeof e === 'object') ? e.model : '';
+                    if (!prompt) return;
+                    essayPool.push({ essay: { id: 'w' + w.week + '-' + i, prompt: prompt, model: model, official: true, week: w.week }, lesson: '', marks: 1 });
+                });
+            });
         });
         var essays = shuffle(essayPool).slice(0, 15);
-        var n = Math.min(15, essays.length);
-        var objectives = shuffle(questionsFor(ids)).slice(0, n);
+        var pool = questionsFor(ids);
+        var objectives = shuffle(pool).slice(0, Math.min(15, pool.length));
         return {
             essays: essays,
             objectives: objectives,
@@ -875,7 +886,8 @@ body{padding-bottom:78px}
 
     function startExam(ids) {
         if (loadExamRun() && !window.confirm('You have an unfinished exam.\n\nStart a new paper and replace it?\n\nعندك امتحان مفتوح. تبدأ ورقة جديدة وتلغي المحفوظ؟')) return;
-        state.exam = { paper: buildExam(ids), ids: ids, phase: 'essay', essayIndex: 0, answers: {}, revealed: {}, objIndex: 0, given: undefined, checked: false, results: [], endsAt: Date.now() + 60 * 60 * 1000 };
+        var __paper = buildExam(ids);
+        state.exam = { paper: __paper, ids: ids, phase: (__paper.essays.length ? 'essay' : 'objective'), essayIndex: 0, answers: {}, revealed: {}, objIndex: 0, given: undefined, checked: false, results: [], endsAt: Date.now() + 60 * 60 * 1000 };
         state.view = 'exam';
         render();
     }
