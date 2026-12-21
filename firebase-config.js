@@ -21,7 +21,7 @@
 
   /* ---------- the project (public by design; safe to sit in the page) ---------- */
   var CONFIG = {
-    apiKey: "AIzaSyDFEMZ2peI-n2kTIacOpRtMXUgxsse3nM",
+    apiKey: "AIzaSyDFEMZ2peI-n2kTIacOpRtiMXUgxsse3nM",
     authDomain: "teacher-app-16f49.firebaseapp.com",
     databaseURL: "https://teacher-app-16f49-default-rtdb.firebaseio.com",
     projectId: "teacher-app-16f49",
