@@ -19,6 +19,9 @@
        اكتبي الدرجة رقمين وبينهم شرطة زي "18 / 20" (أرقام إنجليزي أسهل في القراءة).
    EN: Same idea, one line per student: name, grade, score, optional note.
        Write the score as two numbers with a slash, like "18 / 20".
+       Add shield: true to a student who earned the achievement shield, and the
+       small shield emblem appears next to their name on the board.
+   AR: عشان يظهر درع صغير جنب اسم الطالب، اكتبي shield: true في سطره.
    ========================================================================== */
 
 window.MARWA_REVIEWS = [
@@ -29,6 +32,8 @@ window.MARWA_REVIEWS = [
 
 window.MARWA_TOP_STUDENTS = [
   /* مثال · example — امسحي // من أول السطر ده عشان يظهر:
-  { name: "يوسف أحمد", grade: "الصف التاسع", score: "١٢ / ١٢", note: "خلّص امتحان الترم" },
+  { name: "يوسف أحمد", grade: "Grade 9 · الصف التاسع", score: "18 / 20", note: "خلّص امتحان الترم" },
   */
+  { name: "مازن محمد", grade: "Grade 4 · الصف الرابع الابتدائي", score: "20 / 20", note: "", shield: true },
+  { name: "سيف أحمد", grade: "Grade 4 · الصف الرابع الابتدائي", score: "20 / 20", note: "", shield: true }
 ];

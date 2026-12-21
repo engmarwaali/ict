@@ -189,7 +189,7 @@
   /* the button that puts the shield on the top-students board */
   function regButton(rec) {
     if (sameAsSent(rec)) {
-      return '<button class="sh-reg sent" type="button" disabled>اتسجل ✓ هستنى موافقة مهندسة مروة علي</button>';
+      return '<button class="sh-reg sent" type="button" disabled>اتسجل ✓ اسمك في لوحة الأوائل</button>';
     }
     return '<button class="sh-reg" type="button" data-sh-reg="1">سجّل درعك في لوحة الأوائل</button>';
   }
@@ -207,7 +207,7 @@
     if (!CFG || !btn) return;
     var rec = read(CFG.grade);
     if (!rec) return;
-    if (sameAsSent(rec)) { btn.disabled = true; btn.className = "sh-reg sent"; btn.textContent = "اتسجل ✓ هستنى موافقة مهندسة مروة علي"; return; }
+    if (sameAsSent(rec)) { btn.disabled = true; btn.className = "sh-reg sent"; btn.textContent = "اتسجل ✓ اسمك في لوحة الأوائل"; return; }
     var F = window.MarwaFire;
     if (!F || typeof F.submitShield !== "function") {
       regNote(btn, "الإرسال المباشر مش شغال دلوقتي. ابعت الدرع على واتساب من الزرار اللي فوق.", "warn");
@@ -219,7 +219,7 @@
     regNote(btn, "", "");
     F.submitShield({
       name: rec.name,
-      grade: (CFG.ar || CFG.en || ""),
+      grade: (CFG.en && CFG.ar) ? (CFG.en + " · " + CFG.ar) : (CFG.ar || CFG.en || ""),
       score: rec.score,
       total: rec.total,
       date: rec.date
@@ -227,8 +227,8 @@
       if (res && res.ok) {
         markSent(CFG.grade, rec);
         btn.className = "sh-reg sent";
-        btn.textContent = "اتسجل ✓ هستنى موافقة مهندسة مروة علي";
-        regNote(btn, "تم ✓ درعك اتبعت لمهندسة مروة علي. اسمك هيظهر في لوحة الأوائل بعد ما توافق على الدرع.", "ok");
+        btn.textContent = "اتسجل ✓ اسمك في لوحة الأوائل";
+        regNote(btn, "تم ✓ درعك اتسجل، واسمك ظهر في لوحة الأوائل في الصفحة الرئيسية.", "ok");
       } else {
         btn.disabled = false;
         btn.textContent = label;

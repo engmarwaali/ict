@@ -312,6 +312,7 @@
   .tp-rank{flex:0 0 auto;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:13px;
     color:#3f2500;background:linear-gradient(155deg,#fde68a,#f59e0b)}
   .tp-name{flex:1 1 auto;min-width:0;font-size:14px;font-weight:800;line-height:1.4;overflow-wrap:anywhere}
+  .tp-name .tp-shield{width:18px;height:20px;vertical-align:-4px;margin-inline-end:6px}
   .tp-name span{display:block;font-size:11.5px;font-weight:700;color:var(--muted);margin-top:1px}
   .tp-score{flex:0 0 auto;font-size:13px;font-weight:800;color:#0f766e;background:#ecfdf5;border-radius:999px;padding:3px 10px;unicode-bidi:isolate}
   .tp-empty{display:flex;gap:10px;align-items:flex-start;border:1px dashed #cbd5e1;border-radius:16px;padding:12px;background:#fbfdff}
@@ -1067,13 +1068,54 @@
     return (window.MARWA_TOP_STUDENTS || []).filter(function(t){ return t && t.name; });
   }
 
+  /* the small shield emblem, the same artwork the shield card draws on the grade pages */
+  var tpShieldSeq = 0;
+  function tpShield(){
+    var g = "tpsh" + (++tpShieldSeq);
+    return '<svg class="tp-shield" viewBox="0 0 200 220" aria-hidden="true" focusable="false">' +
+      '<defs>' +
+      '<linearGradient id="' + g + 'f" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2dd4bf"/><stop offset=".5" stop-color="#0d9488"/><stop offset="1" stop-color="#0b5f57"/></linearGradient>' +
+      '<linearGradient id="' + g + 'r" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fde68a"/><stop offset=".55" stop-color="#f0b429"/><stop offset="1" stop-color="#b45309"/></linearGradient>' +
+      '<linearGradient id="' + g + 'b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fde68a"/><stop offset="1" stop-color="#d97706"/></linearGradient>' +
+      '</defs>' +
+      '<path d="M100 4 192 38v82c0 51-39 90-92 112C47 210 8 171 8 120V38z" fill="url(#' + g + 'r)"/>' +
+      '<path d="M100 17 180 46v72c0 44-34 78-80 98-46-20-80-54-80-98V46z" fill="url(#' + g + 'f)"/>' +
+      '<path d="M100 47l6.9 14 15.4 2.3-11.1 10.9 2.6 15.3L100 82.3l-13.8 7.2 2.6-15.3-11.1-10.9L93.1 61z" fill="url(#' + g + 'b)" stroke="#b45309" stroke-width="1.2" stroke-linejoin="round"/>' +
+      '</svg>';
+  }
+
+  /* the names written in reviews.js come first, so a live Firebase list never hides them */
+  function mergeTop(live){
+    var out = [], seen = {};
+    function add(t, isLive){
+      if (!t || !t.name) return;
+      var k = String(t.name).replace(/\s+/g, " ").trim();
+      if (!k) return;
+      if (seen[k]){
+        var ex = seen[k];
+        if (!ex.score && t.score) ex.score = t.score;
+        if (!ex.grade && t.grade) ex.grade = t.grade;
+        if (!ex.note && t.note) ex.note = t.note;
+        if (t.shield || isLive) ex.shield = true;
+        return;
+      }
+      var row = { name: t.name, grade: t.grade || "", score: t.score || "", note: t.note || "", shield: !!(t.shield || isLive) };
+      seen[k] = row;
+      out.push(row);
+    }
+    localTop().forEach(function(t){ add(t, false); });
+    /* every approved shield is a shield win, so live rows carry the emblem too */
+    (live || []).forEach(function(t){ add(t, true); });
+    return out;
+  }
+
   function drawTop(list, live){
     if (!topBox) return;
-    list = (list || []).filter(function(t){ return t && t.name; });
+    list = mergeTop(list);
     if (!list.length){
       topBox.innerHTML = '<div class="tp-empty"><span class="tp-rank" aria-hidden="true">★</span>' +
         '<p>' + (live
-          ? "لسه مفيش أسماء منشورة. خلّص امتحان صفك، دوس «سجّل درعك» جوه كارت الدرع، وأول ما مهندسة مروة علي توافق على درعك هيظهر اسمك هنا."
+          ? "لسه مفيش أسماء. خلّص امتحان صفك، دوس «سجّل درعك» جوه كارت الدرع، واسمك هيظهر هنا فورًا."
           : "لوحة الأوائل بتتكتب من عند مهندسة مروة علي: الطلبة اللي خلّصوا امتحان صفهم وبعتوا الدرع على واتساب. خلّص امتحان صفك وابعت درعك، وهتلاقي اسمك هنا.") +
         '</p></div>';
       return;
@@ -1081,7 +1123,7 @@
     topBox.innerHTML = list.map(function(t, i){
       var sub = [t.grade, t.note].filter(Boolean).join(" · ");
       return '<div class="tp-row"><span class="tp-rank" aria-hidden="true">' + (i + 1) + '</span>' +
-        '<span class="tp-name">' + esc(t.name) + (sub ? '<span>' + esc(sub) + '</span>' : "") + '</span>' +
+        '<span class="tp-name">' + (t.shield ? tpShield() : "") + esc(t.name) + (sub ? '<span>' + esc(sub) + '</span>' : "") + '</span>' +
         (t.score ? '<span class="tp-score" dir="ltr">' + esc(digits(t.score)) + '</span>' : "") + '</div>';
     }).join("");
   }

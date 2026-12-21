@@ -326,7 +326,7 @@
       });
     },
 
-    /* a shield: name, grade, score, total, date -> approved:false */
+    /* a shield: name, grade, score, total, date -> approved:true (live at once) */
     submitShield: function (data) {
       var d = data || {};
       var score = Number(d.score), total = Number(d.total);
@@ -336,7 +336,10 @@
         score: isFinite(score) ? Math.round(score * 10) / 10 : 0,
         total: isFinite(total) ? Math.round(total * 10) / 10 : 0,
         date: str(d.date, 20),
-        approved: false
+        /* shields go live the moment the student registers: the board reads
+           approved == true, so there is no moderation step for shields.
+           Reviews below stay moderated (approved: false). */
+        approved: true
       };
       if (payload.name.length < 2 || !(payload.total > 0)) {
         return Promise.resolve({ ok: false, reason: "invalid" });
