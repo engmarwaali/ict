@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0f172a">
-<title>تطبيقات الترم الأول · Term 1 Apps · Eng Marwa Ali</title>
-<meta name="description" content="تطبيقات تكنولوجيا المعلومات من الصف الرابع الابتدائي إلى الثاني الثانوي: أسئلة كتاب الوزارة والتقييمات وامتحان تدريبي.">
+<title>تكنولوجيا المعلومات · المدارس القومية والتجريبية · ICT · Eng Marwa Ali</title>
+<meta name="description" content="تطبيقات تكنولوجيا المعلومات للمدارس القومية والتجريبية، من الصف الرابع الابتدائي إلى الثاني الثانوي: أسئلة كتاب الوزارة والتقييمات وامتحان تدريبي.">
 <style>
   *,*::before,*::after{box-sizing:border-box}
   :root{
@@ -43,6 +43,7 @@
     background-size:20px 20px;
   }
   .hero .wrap{position:relative;z-index:1}
+  .hero-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
   .brandline{display:inline-flex;align-items:center;gap:8px;font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;color:#99f6e4;font-weight:800}
   .brandline i{width:8px;height:8px;border-radius:50%;background:#2dd4bf;display:block}
   .hero h1{margin:8px 0 6px;font-size:clamp(23px,6.4vw,34px);line-height:1.22;font-weight:800;letter-spacing:-.3px}
@@ -115,12 +116,57 @@
   .btn.small{min-height:44px;font-size:13.5px;padding:5px 13px;border-radius:12px}
   .btn.wide-btn{width:100%}
 
+
+  /* ================= the slider (new at the top) ================= */
+  .slides{position:relative;margin:14px 0 2px}
+  .slides-track{
+    display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;
+    -webkit-overflow-scrolling:touch;scrollbar-width:none;padding:2px 0 4px;
+  }
+  .slides-track::-webkit-scrollbar{display:none}
+  .slide{
+    flex:0 0 100%;scroll-snap-align:center;position:relative;overflow:hidden;
+    border-radius:20px;color:#fff;text-decoration:none;
+    padding:14px 16px 15px;display:flex;flex-direction:column;gap:5px;min-height:138px;
+    background:linear-gradient(150deg,var(--a),var(--b));
+    box-shadow:0 16px 30px -24px rgba(15,23,42,.95);
+  }
+  .slide::after{
+    content:"";position:absolute;width:170px;height:170px;border-radius:50%;
+    left:-56px;bottom:-92px;background:rgba(255,255,255,.13);pointer-events:none;
+  }
+  .slide.s-files{--a:#0d9488;--b:#0f766e}
+  .slide.s-app{--a:#4f46e5;--b:#3730a3}
+  .slide.s-exam{--a:#d97706;--b:#b45309}
+  .s-kick{display:flex;align-items:center;gap:6px;font-size:10px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;opacity:.92}
+  .s-kick svg{width:13px;height:13px;flex:0 0 auto}
+  .s-title{font-size:17px;font-weight:900;line-height:1.28;letter-spacing:-.2px;position:relative;z-index:1}
+  .s-title .ar{display:block;font-size:.74em;font-weight:700;opacity:.9;margin-top:3px;letter-spacing:0}
+  .s-sub{font-size:11.5px;font-weight:700;opacity:.88;position:relative;z-index:1}
+  .s-cta{
+    align-self:flex-start;margin-top:auto;display:inline-flex;align-items:center;gap:6px;
+    background:rgba(255,255,255,.96);color:var(--b);border-radius:11px;
+    min-height:38px;padding:4px 14px;font-size:12.5px;font-weight:900;position:relative;z-index:1;
+  }
+  .s-dots{display:flex;gap:6px;justify-content:center;align-items:center;margin-top:6px;min-height:14px}
+  .s-dots button{
+    width:7px;height:7px;border-radius:50%;border:0;padding:0;background:#cbd5e1;cursor:pointer;
+    transition:width .2s ease,background .2s ease;-webkit-tap-highlight-color:transparent;
+  }
+  .s-dots button.on{width:20px;border-radius:99px;background:#0d9488}
+  @media(min-width:700px){
+    .slide{min-height:150px;padding:18px 20px}
+    .s-title{font-size:20px}
+    .s-sub{font-size:12.5px}
+  }
+
   /* ================= stage ================= */
   main{padding:22px 0 6px}
   .stage{margin:0 0 26px;scroll-margin-top:12px}
-  .stage-head{display:flex;align-items:center;gap:8px;margin:0 0 12px;flex-wrap:wrap}
-  .stage-head h2{margin:0;font-size:clamp(15px,4.1vw,19px);font-weight:800;display:flex;align-items:center;gap:8px;min-width:0;flex:1 1 auto}
-  .stage-head h2::before{content:"";width:6px;height:22px;border-radius:3px;background:var(--c)}
+  .stage-head{display:flex;align-items:center;gap:10px;margin:0 0 12px;padding:0 0 9px;flex-wrap:wrap;
+    border-bottom:1px solid var(--line)}
+  .stage-head h2{margin:0;font-size:clamp(15px,4.1vw,19px);font-weight:800;display:flex;align-items:stretch;gap:9px;min-width:0;flex:0 1 auto}
+  .stage-head h2::before{content:"";width:6px;border-radius:3px;background:var(--c);flex:0 0 auto;align-self:stretch}
   .stage-head h2 .ar{font-size:.62em;opacity:.6;font-weight:700;margin-top:2px}
   .stage-head > span{flex:0 0 auto;white-space:nowrap;font-size:11px;color:var(--muted);font-weight:700;background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px 10px;text-align:center;line-height:1.35}
   .stage-head > span .bi{background:none;border:0;border-radius:0;padding:0;white-space:normal;font-size:inherit;font-weight:inherit;color:inherit;line-height:1.3;text-align:center}
@@ -213,8 +259,8 @@
     .card .acts{flex-direction:row;flex-wrap:wrap;gap:8px}
     .card .acts .btn{flex:1 1 46%}
     .card.g4 .cover{aspect-ratio:16/10}
-    .card.g4 .acts{flex-direction:column}
-    .card.g4 .acts .btn{flex:1 1 100%}
+    .card.g4 .acts{flex-direction:column;flex-wrap:nowrap}
+    .card.g4 .acts .btn{flex:0 0 auto;width:100%}
     .stage-head h2{font-size:18px}
     .stage-head > span{font-size:10.5px}
   }
@@ -299,21 +345,102 @@
   .rv-note[hidden]{display:none}
   .rv-note.ok{color:#0f766e}
   .rv-note.warn{color:#92400e}
+  /* ================= international (soft gate) ================= */
+  .stage-intl{--c:#6d28d9}
+  .terms .t.intl{
+    grid-column:1/-1;flex-direction:row;align-items:center;justify-content:space-between;
+    gap:10px;min-height:56px;padding:9px 14px;text-align:right;
+  }
+  .terms .t.intl .t-l{display:flex;align-items:center;gap:9px;min-width:0}
+  .terms .t.intl .t-txt{display:block;min-width:0}
+  .terms .t.intl .en{font-size:14px;text-align:right}
+  .terms .t.intl .ar{font-size:11px;text-align:right;margin-top:1px}
+  .terms .t.intl .globe{width:22px;height:22px;flex:0 0 auto;opacity:.92}
+  .terms .t.intl .badge{margin-top:0;flex:0 0 auto;font-size:10px;padding:2px 7px}
+  @media(max-width:359px){ .terms .t.intl .en{font-size:13px} .terms .t.intl .ar{font-size:10.5px} .terms .t.intl .badge{font-size:9.5px} }
+
+  .intl-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .intl-card{
+    display:flex;flex-direction:column;align-items:center;gap:9px;text-align:center;
+    background:#fff;border:1.5px dashed #c7d2e4;border-radius:18px;padding:16px 12px;
+    box-shadow:0 1px 2px rgba(15,23,42,.04);
+  }
+  .intl-card .intl-dot{
+    width:52px;height:52px;border-radius:50%;display:grid;place-items:center;
+    font-weight:800;font-size:15px;letter-spacing:.04em;color:#fff;direction:ltr;
+    background:linear-gradient(155deg,#8b5cf6,#4338ca);
+    box-shadow:0 10px 20px -14px #4338ca,inset 0 0 0 1px rgba(255,255,255,.20);
+  }
+  .intl-card strong{font-size:15.5px;font-weight:800;line-height:1.25}
+  .intl-card strong .en{display:block;direction:ltr}
+  .intl-card strong .ar{display:block;font-size:.72em;font-weight:700;opacity:.6;margin-top:2px}
+  .intl-card .badge{
+    display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.02em;
+    background:#fde68a;color:#7c2d12;border-radius:999px;padding:2px 9px;line-height:1.6;
+  }
+  .intl-note{
+    margin:10px 0 0;font-size:12.5px;font-weight:600;color:var(--muted);line-height:1.75;
+    background:#fbfdff;border:1px dashed #dbe3ee;border-radius:14px;padding:10px 12px;
+  }
+  .intl-note .en{display:block;direction:ltr;text-align:right}
+  .intl-note .ar{display:block;margin-top:3px}
+
+  /* ================= social round buttons ================= */
+  .stage-follow{--c:#0369a1}
+  .socials{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;max-width:520px;margin:0 auto}
+  .soc{
+    flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:7px;
+    text-decoration:none;-webkit-tap-highlight-color:transparent;
+  }
+  .soc .ring{
+    width:56px;height:56px;border-radius:50%;display:grid;place-items:center;color:#fff;
+    box-shadow:0 12px 22px -14px rgba(15,23,42,.75),inset 0 0 0 1px rgba(255,255,255,.18);
+    transition:transform .14s ease,box-shadow .14s ease;
+  }
+  .soc .ring svg{width:26px;height:26px;fill:currentColor;display:block}
+  .soc:active .ring{transform:scale(.94)}
+  .soc-lbl{font-size:11px;font-weight:800;color:#475569;text-align:center;line-height:1.3}
+  .soc.fb .ring{background:linear-gradient(160deg,#4f7cf7,#1d4ed8)}
+  .soc.edu .ring{background:linear-gradient(160deg,#8b5cf6,#4338ca)}
+  .soc.yt .ring{background:linear-gradient(160deg,#ff5252,#c81e1e)}
+  .soc.tg .ring{background:linear-gradient(160deg,#3ab8e6,#1d8fc4)}
+  @media(max-width:359px){ .soc .ring{width:50px;height:50px} .soc .ring svg{width:23px;height:23px} .soc-lbl{font-size:10px} }
+  /* ================= Edu Tech Club mark ================= */
+  .et-badge{
+    display:inline-flex;align-items:center;gap:7px;padding:4px 10px 4px 7px;border-radius:999px;
+    background:#fff;border:1px solid rgba(15,23,42,.10);box-shadow:0 1px 3px rgba(15,23,42,.08);
+    line-height:1;vertical-align:middle;max-width:100%;direction:ltr;
+  }
+  .et-badge .et-mark{display:block;flex:0 0 auto}
+  .et-badge svg{display:block;height:24px;width:auto}
+  .et-badge .et-name{font-size:11px;font-weight:800;color:#7d4b9b;letter-spacing:.01em;white-space:nowrap;direction:ltr}
+  .et-line{display:flex;justify-content:flex-start;margin:9px 0 0}
+  @media(max-width:359px){ .et-badge svg{height:20px} .et-badge .et-name{font-size:10.5px} }
 </style>
 </head>
 <body>
 
 <header class="hero">
   <div class="wrap">
-    <div class="brandline"><i></i>Eng Marwa Ali</div>
-    <h1><span class="bi"><span class="en">Term 1 Apps</span><span class="ar">تطبيقات الترم الأول</span></span></h1>
+    <div class="hero-top">
+      <div class="brandline"><i></i>Eng Marwa Ali</div>
+      <span class="et-badge"><span class="et-mark"><svg viewBox="0 0 300 220" aria-hidden="true" focusable="false"><g fill="none" stroke-width="13" stroke-linejoin="round"><rect x="6" y="6" width="80" height="80" rx="20" stroke="#a9b13c"/><rect x="96" y="6" width="80" height="80" rx="20" stroke="#96399f"/><rect x="6" y="96" width="80" height="80" rx="20" stroke="#3f9b46"/></g><rect x="96" y="88" width="190" height="108" rx="16" fill="none" stroke="#333338" stroke-width="13"/><path d="M150 196h64l12 16h-88z" fill="#333338"/></svg></span><span class="et-name">Edu Tech Club</span></span>
+    </div>
+    <h1><span class="bi"><span class="en">ICT for National &amp; Experimental Schools</span><span class="ar">تكنولوجيا المعلومات · المدارس القومية والتجريبية</span></span></h1>
     <p>
-      <span class="en">Pick your grade and start. Every app has the book questions, the assessments and a practice exam, and it saves your answers on your phone.</span>
-      <span class="ar">اختار صفك وابدأ. كل تطبيق فيه أسئلة كتاب الوزارة والتقييمات وامتحان تدريبي، وإجاباتك بتتحفظ على الموبايل.</span>
+      <span class="en">Grades 4 to 11: the book questions, the assessments and a practice exam for every grade. Term 1 is open now, and it saves your answers on your phone.</span>
+      <span class="ar">من الصف الرابع الابتدائي للثاني الثانوي: أسئلة كتاب الوزارة والتقييمات وامتحان تدريبي لكل صف. الترم الأول مفتوح دلوقتي، وإجاباتك بتتحفظ على الموبايل.</span>
     </p>
     <div class="terms" role="navigation" aria-label="الترم · Term">
       <span class="t on" aria-current="true"><span class="en">Term 1</span><span class="ar">الترم الأول</span></span>
       <a class="t soon" id="term2Link" href="term-2.html"><span class="en">Term 2</span><span class="ar">الترم الثاني</span><span class="badge">قريبًا · Coming soon</span></a>
+      <a class="t intl" id="intlLink" href="#international" aria-controls="international" aria-expanded="false">
+        <span class="t-l">
+          <svg class="globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3.2 12h17.6M12 3c2.6 2.7 3.9 5.7 3.9 9s-1.3 6.3-3.9 9c-2.6-2.7-3.9-5.7-3.9-9S9.4 5.7 12 3z"/></svg>
+          <span class="t-txt"><span class="en">International</span><span class="ar">الدولي · أمريكان وبريتش</span></span>
+        </span>
+        <span class="badge">قريبًا · Coming soon</span>
+      </a>
     </div>
     <nav class="jump" aria-label="Go to a stage">
       <a href="#primary"><span class="bi inl"><span class="en">Primary</span><span class="ar">ابتدائي</span></span></a>
@@ -322,12 +449,40 @@
       <a href="#reviews"><span class="bi inl"><span class="en">Reviews</span><span class="ar">آراء</span></span></a>
     </nav>
     <div class="hero-cta">
-      <a class="btn book" id="heroBook" href="https://wa.me/201006740560" target="_blank" rel="noopener"><span class="btn-in"><svg class="wa" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.6 2 2.2 6.4 2.2 11.84c0 1.74.46 3.44 1.32 4.94L2 22l5.36-1.4a9.84 9.84 0 0 0 4.68 1.2h.01c5.43 0 9.84-4.4 9.84-9.84S17.47 2 12.04 2zm0 18a8.2 8.2 0 0 1-4.18-1.14l-.3-.18-3.18.83.85-3.1-.2-.32a8.17 8.17 0 0 1-1.25-4.35c0-4.52 3.68-8.2 8.2-8.2 4.53 0 8.2 3.68 8.2 8.2 0 4.53-3.67 8.2-8.2 8.2zm4.5-6.14c-.25-.13-1.46-.72-1.69-.8-.23-.09-.4-.13-.56.12-.17.25-.65.8-.8.96-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.24-.74-.66-1.24-1.47-1.38-1.72-.14-.25-.02-.39.11-.51.11-.11.25-.29.37-.43.13-.15.17-.25.25-.42.09-.17.04-.31-.02-.44-.06-.12-.56-1.34-.77-1.84-.2-.48-.41-.42-.56-.42h-.48c-.17 0-.44.06-.67.31-.23.25-.88.86-.88 2.1 0 1.23.9 2.42 1.02 2.59.13.17 1.77 2.7 4.29 3.79.6.26 1.07.41 1.43.53.6.19 1.15.16 1.58.1.48-.07 1.48-.6 1.69-1.19.21-.58.21-1.08.15-1.19-.06-.11-.23-.18-.48-.31z"/></svg><span class="bi"><span class="en">Book a session</span><span class="ar">احجز مع ميس مروة</span></span></span></a>
+      <a class="btn book" id="heroBook" href="https://wa.me/201006740560" target="_blank" rel="noopener"><span class="btn-in"><svg class="wa" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.6 2 2.2 6.4 2.2 11.84c0 1.74.46 3.44 1.32 4.94L2 22l5.36-1.4a9.84 9.84 0 0 0 4.68 1.2h.01c5.43 0 9.84-4.4 9.84-9.84S17.47 2 12.04 2zm0 18a8.2 8.2 0 0 1-4.18-1.14l-.3-.18-3.18.83.85-3.1-.2-.32a8.17 8.17 0 0 1-1.25-4.35c0-4.52 3.68-8.2 8.2-8.2 4.53 0 8.2 3.68 8.2 8.2 0 4.53-3.67 8.2-8.2 8.2zm4.5-6.14c-.25-.13-1.46-.72-1.69-.8-.23-.09-.4-.13-.56.12-.17.25-.65.8-.8.96-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.24-.74-.66-1.24-1.47-1.38-1.72-.14-.25-.02-.39.11-.51.11-.11.25-.29.37-.43.13-.15.17-.25.25-.42.09-.17.04-.31-.02-.44-.06-.12-.56-1.34-.77-1.84-.2-.48-.41-.42-.56-.42h-.48c-.17 0-.44.06-.67.31-.23.25-.88.86-.88 2.1 0 1.23.9 2.42 1.02 2.59.13.17 1.77 2.7 4.29 3.79.6.26 1.07.41 1.43.53.6.19 1.15.16 1.58.1.48-.07 1.48-.6 1.69-1.19.21-.58.21-1.08.15-1.19-.06-.11-.23-.18-.48-.31z"/></svg><span class="bi"><span class="en">Book a session</span><span class="ar">احجز مع مهندسة مروة علي</span></span></span></a>
     </div>
   </div>
 </header>
 
 <div class="wrap">
+
+  <section class="slides" id="slides" aria-roledescription="carousel" aria-label="جديد الموقع · What's new">
+    <div class="slides-track" id="slidesTrack">
+
+      <a class="slide s-files" href="downloads.html">
+        <span class="s-kick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg> جديد · New</span>
+        <span class="s-title">ملفات التقييمات PDF — على القناة والمجتمع<span class="ar">Assessment files · on the channel and the community</span></span>
+        <span class="s-sub">16 ملف · أسئلة وإجابات · من رابع لثاني ثانوي</span>
+        <span class="s-cta">شوف الملفات ←</span>
+      </a>
+
+      <a class="slide s-app" href="#stages">
+        <span class="s-kick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.4"/><path d="M11 18.5h2"/></svg> تطبيقات المراجعة · Apps</span>
+        <span class="s-title">تطبيق المراجعة لكل صف<span class="ar">The review app for every grade</span></span>
+        <span class="s-sub">أسئلة الوزارة والتقييمات · إجاباتك بتتحفظ على الموبايل</span>
+        <span class="s-cta">اختار صفك ←</span>
+      </a>
+
+      <a class="slide s-exam" href="#stages">
+        <span class="s-kick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5V12l3 2"/></svg> امتحان تجريبي · Mock exam</span>
+        <span class="s-title">امتحان زي اللي في المدرسة<span class="ar">A timed practice exam</span></span>
+        <span class="s-sub">نفس شكل الورقة · والدرجة بتظهر على طول</span>
+        <span class="s-cta">ابدأ الامتحان ←</span>
+      </a>
+
+    </div>
+    <div class="s-dots" id="sDots" aria-label="الشرائح · slides"></div>
+  </section>
 
   <section class="resume" id="resume" hidden>
     <div class="art" id="resumeArt"><span id="resumeNum"></span></div>
@@ -343,7 +498,31 @@
 
 </div>
 
-<main class="wrap">
+<main class="wrap" id="stages">
+
+  <!-- ================= المدارس الدولية ================= -->
+  <section class="stage stage-intl" id="international" aria-labelledby="h-intl" hidden>
+    <div class="stage-head">
+      <h2 id="h-intl"><span class="bi"><span class="en">International</span><span class="ar">المدارس الدولية</span></span></h2>
+      <span><span class="bi"><span class="en">American &amp; British</span><span class="ar">أمريكان وبريتش</span></span></span>
+    </div>
+    <div class="intl-grid">
+      <article class="intl-card">
+        <span class="intl-dot" aria-hidden="true">US</span>
+        <strong><span class="en">American</span><span class="ar">أمريكان</span></strong>
+        <span class="badge">قريبًا · Coming soon</span>
+      </article>
+      <article class="intl-card">
+        <span class="intl-dot" aria-hidden="true">UK</span>
+        <strong><span class="en">British</span><span class="ar">بريتش</span></strong>
+        <span class="badge">قريبًا · Coming soon</span>
+      </article>
+    </div>
+    <p class="intl-note">
+      <span class="en">The international curriculum is still being prepared. The national and experimental apps above are open now.</span>
+      <span class="ar">منهج المدارس الدولية لسه بيتجهز. تطبيقات القومي والتجريبي اللي فوق مفتوحة دلوقتي.</span>
+    </p>
+  </section>
 
   <!-- ================= الابتدائي ================= -->
   <section class="stage stage-primary" id="primary" aria-labelledby="h-primary">
@@ -660,7 +839,7 @@
       </form>
       <div class="rv-acts">
         <a class="btn primary" id="rvSend" href="https://wa.me/201006740560" target="_blank" rel="noopener"><span class="btn-in"><svg class="wa" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.6 2 2.2 6.4 2.2 11.84c0 1.74.46 3.44 1.32 4.94L2 22l5.36-1.4a9.84 9.84 0 0 0 4.68 1.2h.01c5.43 0 9.84-4.4 9.84-9.84S17.47 2 12.04 2zm0 18a8.2 8.2 0 0 1-4.18-1.14l-.3-.18-3.18.83.85-3.1-.2-.32a8.17 8.17 0 0 1-1.25-4.35c0-4.52 3.68-8.2 8.2-8.2 4.53 0 8.2 3.68 8.2 8.2 0 4.53-3.67 8.2-8.2 8.2zm4.5-6.14c-.25-.13-1.46-.72-1.69-.8-.23-.09-.4-.13-.56.12-.17.25-.65.8-.8.96-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.24-.74-.66-1.24-1.47-1.38-1.72-.14-.25-.02-.39.11-.51.11-.11.25-.29.37-.43.13-.15.17-.25.25-.42.09-.17.04-.31-.02-.44-.06-.12-.56-1.34-.77-1.84-.2-.48-.41-.42-.56-.42h-.48c-.17 0-.44.06-.67.31-.23.25-.88.86-.88 2.1 0 1.23.9 2.42 1.02 2.59.13.17 1.77 2.7 4.29 3.79.6.26 1.07.41 1.43.53.6.19 1.15.16 1.58.1.48-.07 1.48-.6 1.69-1.19.21-.58.21-1.08.15-1.19-.06-.11-.23-.18-.48-.31z"/></svg><span class="bi"><span class="en">Send your review</span><span class="ar">ابعت رأيك</span></span></span></a>
-        <a class="btn book" id="rvBook" href="https://wa.me/201006740560" target="_blank" rel="noopener"><span class="btn-in"><svg class="wa" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.6 2 2.2 6.4 2.2 11.84c0 1.74.46 3.44 1.32 4.94L2 22l5.36-1.4a9.84 9.84 0 0 0 4.68 1.2h.01c5.43 0 9.84-4.4 9.84-9.84S17.47 2 12.04 2zm0 18a8.2 8.2 0 0 1-4.18-1.14l-.3-.18-3.18.83.85-3.1-.2-.32a8.17 8.17 0 0 1-1.25-4.35c0-4.52 3.68-8.2 8.2-8.2 4.53 0 8.2 3.68 8.2 8.2 0 4.53-3.67 8.2-8.2 8.2zm4.5-6.14c-.25-.13-1.46-.72-1.69-.8-.23-.09-.4-.13-.56.12-.17.25-.65.8-.8.96-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.24-.74-.66-1.24-1.47-1.38-1.72-.14-.25-.02-.39.11-.51.11-.11.25-.29.37-.43.13-.15.17-.25.25-.42.09-.17.04-.31-.02-.44-.06-.12-.56-1.34-.77-1.84-.2-.48-.41-.42-.56-.42h-.48c-.17 0-.44.06-.67.31-.23.25-.88.86-.88 2.1 0 1.23.9 2.42 1.02 2.59.13.17 1.77 2.7 4.29 3.79.6.26 1.07.41 1.43.53.6.19 1.15.16 1.58.1.48-.07 1.48-.6 1.69-1.19.21-.58.21-1.08.15-1.19-.06-.11-.23-.18-.48-.31z"/></svg><span class="bi"><span class="en">Book with Miss Marwa</span><span class="ar">احجز مع ميس مروة</span></span></span></a>
+        <a class="btn book" id="rvBook" href="https://wa.me/201006740560" target="_blank" rel="noopener"><span class="btn-in"><svg class="wa" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.6 2 2.2 6.4 2.2 11.84c0 1.74.46 3.44 1.32 4.94L2 22l5.36-1.4a9.84 9.84 0 0 0 4.68 1.2h.01c5.43 0 9.84-4.4 9.84-9.84S17.47 2 12.04 2zm0 18a8.2 8.2 0 0 1-4.18-1.14l-.3-.18-3.18.83.85-3.1-.2-.32a8.17 8.17 0 0 1-1.25-4.35c0-4.52 3.68-8.2 8.2-8.2 4.53 0 8.2 3.68 8.2 8.2 0 4.53-3.67 8.2-8.2 8.2zm4.5-6.14c-.25-.13-1.46-.72-1.69-.8-.23-.09-.4-.13-.56.12-.17.25-.65.8-.8.96-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.24-.74-.66-1.24-1.47-1.38-1.72-.14-.25-.02-.39.11-.51.11-.11.25-.29.37-.43.13-.15.17-.25.25-.42.09-.17.04-.31-.02-.44-.06-.12-.56-1.34-.77-1.84-.2-.48-.41-.42-.56-.42h-.48c-.17 0-.44.06-.67.31-.23.25-.88.86-.88 2.1 0 1.23.9 2.42 1.02 2.59.13.17 1.77 2.7 4.29 3.79.6.26 1.07.41 1.43.53.6.19 1.15.16 1.58.1.48-.07 1.48-.6 1.69-1.19.21-.58.21-1.08.15-1.19-.06-.11-.23-.18-.48-.31z"/></svg><span class="bi"><span class="en">Book with Eng Marwa Ali</span><span class="ar">احجز مع مهندسة مروة علي</span></span></span></a>
       </div>
     </div>
   </section>
@@ -674,13 +853,42 @@
     <div class="panel" id="topList"></div>
   </section>
 
+  <!-- ================= تابعني ================= -->
+  <section class="stage stage-follow" id="follow" aria-labelledby="h-follow">
+    <div class="stage-head">
+      <h2 id="h-follow"><span class="bi"><span class="en">Follow</span><span class="ar">تابعني</span></span></h2>
+      <span><span class="bi"><span class="en">Every new lesson lands here first</span><span class="ar">كل جديد بينزل هنا الأول</span></span></span>
+    </div>
+    <div class="panel">
+      <div class="socials">
+        <a class="soc fb" href="https://www.facebook.com/share/1AEZ464znn/" target="_blank" rel="noopener" aria-label="Facebook — Eng Marwa Ali">
+          <span class="ring"><svg viewBox="0 0 320 512" aria-hidden="true"><path d="M279.14 288l14.22-92.66h-88.91v-60.13c0-25.35 12.42-50.06 52.24-50.06h40.42V6.26S260.43 0 225.36 0c-73.22 0-121.08 44.38-121.08 124.72v70.62H22.89V288h81.39v224h100.17V288z"/></svg></span>
+          <span class="soc-lbl">فيسبوك</span>
+        </a>
+        <!-- Edu Tech page -->
+        <a class="soc edu" href="https://www.facebook.com/share/1CgDDA8AqY/" target="_blank" rel="noopener" aria-label="Edu Tech page">
+          <span class="ring"><svg viewBox="0 0 640 512" aria-hidden="true"><path d="M622.34 153.2L343.4 67.5c-15.2-4.67-31.6-4.67-46.79 0L17.66 153.2c-23.54 7.23-23.54 41.38 0 48.6l277.3 85.7c15.2 4.67 31.6 4.67 46.79 0l277.3-85.7c23.54-7.22 23.54-41.37 0-48.6zM64 340.7v75.6c0 4.9 2.4 9.4 6.5 12.2 44.4 30.3 115.6 74.5 217.5 74.5s173.1-44.2 217.5-74.5c4.1-2.8 6.5-7.3 6.5-12.2v-75.6l-169.5 52.4c-28.9 8.9-60.1 8.9-89 0L64 340.7z"/></svg></span>
+          <span class="soc-lbl" dir="ltr">Edu Tech</span>
+        </a>
+        <a class="soc yt" href="https://youtube.com/@marwaali2021" target="_blank" rel="noopener" aria-label="YouTube channel — Eng Marwa Ali">
+          <span class="ring"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M4.2 5h15.6A3.2 3.2 0 0 1 23 8.2v7.6a3.2 3.2 0 0 1-3.2 3.2H4.2A3.2 3.2 0 0 1 1 15.8V8.2A3.2 3.2 0 0 1 4.2 5zm6.3 4.1v5.8l5.2-2.9-5.2-2.9z"/></svg></span>
+          <span class="soc-lbl">يوتيوب</span>
+        </a>
+        <a class="soc tg" href="https://t.me/edutechclub" target="_blank" rel="noopener" aria-label="Telegram — Eng Marwa Ali">
+          <span class="ring"><svg viewBox="0 0 448 512" aria-hidden="true"><path d="M446.7 98.6l-67.6 318.8c-5.1 22.5-18.4 28.1-37.3 17.5l-103-75.9-49.7 47.8c-5.5 5.5-10.1 10.1-20.7 10.1l7.4-104.9 190.9-172.5c8.3-7.4-1.8-11.5-12.9-4.1L117.8 284 16.2 252.2c-22.1-6.9-22.5-22.1 4.6-32.7L418.2 66.4c18.4-6.9 34.5 4.1 28.5 32.2z"/></svg></span>
+          <span class="soc-lbl">تليجرام</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
 </main>
 
 <footer class="site">
   <div class="wrap">
     <strong>Eng Marwa Ali</strong><br>
-    <span class="en">ICT · Term 1 · 2026 / 2027</span>
-    <span class="ar">تكنولوجيا المعلومات · الترم الأول 2026 / 2027</span>
+    <span class="en">ICT · National &amp; Experimental Schools · 2026 / 2027</span>
+    <span class="ar">تكنولوجيا المعلومات · المدارس القومية والتجريبية · 2026 / 2027</span>
     <span class="en">Every app works on a phone, with no download and no sign-in.</span>
     <span class="ar">كل تطبيق بيشتغل على الموبايل من غير تحميل أو تسجيل.</span>
   </div>
@@ -735,6 +943,23 @@
 })();
 </script>
 
+<script>
+/* ================= International — soft gate ================= */
+(function(){
+  var link = document.getElementById('intlLink');
+  var sec  = document.getElementById('international');
+  if (!link || !sec) return;
+  function open(){
+    sec.hidden = false;
+    link.setAttribute('aria-expanded', 'true');
+  }
+  link.addEventListener('click', open);
+  if (window.location.hash === '#international') open();
+  window.addEventListener('hashchange', function(){
+    if (window.location.hash === '#international') open();
+  });
+})();
+</script>
 <script src="reviews.js"></script>
 <script src="firebase-config.js"></script>
 <script>
@@ -755,7 +980,7 @@
   }
 
   var MSG_OPINION = [
-    "السلام عليكم ميس مروة 🌸",
+    "السلام عليكم مهندسة مروة علي 🌸",
     "عندي رأي عن التطبيق:",
     "",
     "رأيي: ",
@@ -765,7 +990,7 @@
   ].join("\n");
 
   var MSG_BOOK = [
-    "السلام عليكم ميس مروة 🌸",
+    "السلام عليكم مهندسة مروة علي 🌸",
     "ممكن أحجز معاكي؟",
     "",
     "الاسم: ",
@@ -813,7 +1038,7 @@
       (r.text ? '<p class="rv-quote">' + esc(r.text) + '</p>' : "") +
       shot +
       '<div class="rv-who"><span class="rv-av" aria-hidden="true">' + esc(initial) + '</span>' +
-      '<span class="rv-meta"><b>' + esc(r.name || "من طلبة ميس مروة") + '</b>' +
+      '<span class="rv-meta"><b>' + esc(r.name || "من طلبة مهندسة مروة علي") + '</b>' +
       '<span class="rv-chips">' + chips + '</span></span></div>' +
       '</article>';
   }
@@ -824,7 +1049,7 @@
     if (!list.length){
       rail.innerHTML = '<div class="rv-card rv-empty">' +
         '<p class="big">القسم ده لسه بيتجهز</p>' +
-        '<p>هنا هتظهر آراء الطلبة وأولياء الأمور. اكتب رأيك في الفورم اللي تحت، وأول ما ميس مروة تراجعه هيظهر هنا باسمك.</p>' +
+        '<p>هنا هتظهر آراء الطلبة وأولياء الأمور. اكتب رأيك في الفورم اللي تحت، وأول ما مهندسة مروة علي تراجعه هيظهر هنا باسمك.</p>' +
         '</div>';
       if (hint) hint.hidden = true;
       return;
@@ -848,8 +1073,8 @@
     if (!list.length){
       topBox.innerHTML = '<div class="tp-empty"><span class="tp-rank" aria-hidden="true">★</span>' +
         '<p>' + (live
-          ? "لسه مفيش أسماء منشورة. خلّص امتحان صفك، دوس «سجّل درعك» جوه كارت الدرع، وأول ما ميس مروة توافق على درعك هيظهر اسمك هنا."
-          : "لوحة الأوائل بتتكتب من عند ميس مروة: الطلبة اللي خلّصوا امتحان صفهم وبعتوا الدرع على واتساب. خلّص امتحان صفك وابعت درعك، وهتلاقي اسمك هنا.") +
+          ? "لسه مفيش أسماء منشورة. خلّص امتحان صفك، دوس «سجّل درعك» جوه كارت الدرع، وأول ما مهندسة مروة علي توافق على درعك هيظهر اسمك هنا."
+          : "لوحة الأوائل بتتكتب من عند مهندسة مروة علي: الطلبة اللي خلّصوا امتحان صفهم وبعتوا الدرع على واتساب. خلّص امتحان صفك وابعت درعك، وهتلاقي اسمك هنا.") +
         '</p></div>';
       return;
     }
@@ -904,7 +1129,7 @@
         busy(false);
         if (res && res.ok){
           form.reset();
-          say("تم ✓ رأيك وصل لميس مروة. هيظهر هنا بعد ما تراجعه.", "ok");
+          say("تم ✓ رأيك وصل لمهندسة مروة علي. هيظهر هنا بعد ما تراجعه.", "ok");
         } else {
           offline();
         }
@@ -933,5 +1158,83 @@
 })();
 </script>
 
+<script>
+/* ================= the slider: auto, swipeable, pausable ================= */
+(function(){
+  var track = document.getElementById('slidesTrack');
+  var dots  = document.getElementById('sDots');
+  if (!track || !dots) return;
+  var slides = [].slice.call(track.querySelectorAll('.slide'));
+  if (slides.length < 2) return;
+
+  var i = 0, timer = null, paused = false, resumeT = null;
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  slides.forEach(function(_, n){
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.setAttribute('aria-label', 'الشريحة ' + (n + 1) + ' من ' + slides.length);
+    b.addEventListener('click', function(){ hold(); go(n); });
+    dots.appendChild(b);
+  });
+  function paint(){
+    for (var n = 0; n < dots.children.length; n++) dots.children[n].classList.toggle('on', n === i);
+  }
+  var fixT = null;
+  function go(n){
+    i = (n + slides.length) % slides.length;
+    var s = slides[i];
+    /* RTL-safe: move by the distance between this slide and the track, so the
+       scroll position works the same in every browser (scrollLeft is negative
+       in RTL) and never touches the page's own vertical scroll */
+    var delta  = s.getBoundingClientRect().left - track.getBoundingClientRect().left;
+    var target = track.scrollLeft + delta;
+    try { track.scrollTo({ left: target, behavior: reduce ? 'auto' : 'smooth' }); }
+    catch (e) { track.scrollLeft = target; }
+    clearTimeout(fixT);
+    fixT = setTimeout(function(){ if (nearest() !== i) track.scrollLeft = target; }, 480);
+    paint();
+  }
+  function nearest(){
+    var tr = track.getBoundingClientRect(), mid = tr.left + tr.width / 2;
+    var best = 0, bd = 1e9;
+    for (var n = 0; n < slides.length; n++) {
+      var r = slides[n].getBoundingClientRect();
+      var d = Math.abs(r.left + r.width / 2 - mid);
+      if (d < bd) { bd = d; best = n; }
+    }
+    return best;
+  }
+  function sync(){ var n = nearest(); if (n !== i) { i = n; paint(); } }
+
+  var st = null;
+  track.addEventListener('scroll', function(){
+    clearTimeout(st); st = setTimeout(sync, 90);
+  }, { passive: true });
+
+  function tick(){
+    clearInterval(timer);
+    if (reduce) return;
+    timer = setInterval(function(){
+      if (paused || document.hidden) return;
+      go(i + 1);
+    }, 5200);
+  }
+  function hold(){ paused = true; clearTimeout(resumeT); resumeT = setTimeout(function(){ paused = false; }, 9000); }
+
+  track.addEventListener('pointerdown', hold, { passive: true });
+  track.addEventListener('mouseenter', function(){ paused = true; });
+  track.addEventListener('mouseleave', function(){ paused = false; });
+  track.addEventListener('focusin', function(){ paused = true; });
+  document.addEventListener('visibilitychange', function(){ if (!document.hidden) sync(); });
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'ArrowLeft')  { hold(); go(i - 1); }
+    if (e.key === 'ArrowRight') { hold(); go(i + 1); }
+  });
+
+  paint();
+  tick();
+})();
+</script>
 </body>
 </html>

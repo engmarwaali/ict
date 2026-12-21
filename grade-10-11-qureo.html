@@ -1201,5 +1201,49 @@ document.addEventListener('click', (ev)=>{
 render();
 </script>
 <a class="home-fab" href="index.html" aria-label="الرئيسية · Home" title="الرئيسية · Home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 10.6 12 3.6l8.5 7"/><path d="M5.8 9.4V20h12.4V9.4"/><path d="M10 20v-5.2h4V20"/></svg><span><span class="ar">الرئيسية</span><span class="en">Home</span></span></a>
+<style id="et-logo-style">
+.et-badge{display:inline-flex;align-items:center;gap:7px;padding:4px 10px 4px 7px;border-radius:999px;
+  background:#fff;border:1px solid rgba(15,23,42,.10);box-shadow:0 1px 3px rgba(15,23,42,.08);
+  line-height:1;vertical-align:middle;max-width:100%}
+.et-badge .et-mark{display:block;flex:0 0 auto}
+.et-badge svg{display:block;height:24px;width:auto}
+.et-badge .et-name{font-size:11px;font-weight:800;color:#7d4b9b;letter-spacing:.01em;white-space:nowrap;direction:ltr}
+.et-line{display:flex;justify-content:flex-start;margin:9px 0 0}
+@media(max-width:359px){.et-badge svg{height:20px}.et-badge .et-name{font-size:10.5px}}
+@media print{.et-line{display:none}}
+</style>
+<script id="et-logo">
+/* Edu Tech Club mark: it re-attaches itself after every screen the app draws. */
+(function(){
+  var SVG = '<svg viewBox="0 0 300 220" aria-hidden="true" focusable="false"><g fill="none" stroke-width="13" stroke-linejoin="round"><rect x="6" y="6" width="80" height="80" rx="20" stroke="#a9b13c"/><rect x="96" y="6" width="80" height="80" rx="20" stroke="#96399f"/><rect x="6" y="96" width="80" height="80" rx="20" stroke="#3f9b46"/></g><rect x="96" y="88" width="190" height="108" rx="16" fill="none" stroke="#333338" stroke-width="13"/><path d="M150 196h64l12 16h-88z" fill="#333338"/></svg>';
+  function badge(){
+    var s = document.createElement("span");
+    s.className = "et-badge";
+    s.innerHTML = '<span class="et-mark">' + SVG + '</span><span class="et-name">Edu Tech Club</span>';
+    return s;
+  }
+  function host(){
+    return document.querySelector("header.top .top-inner")
+        || document.querySelector(".top .wrap")
+        || document.querySelector("header.head")
+        || document.querySelector(".head")
+        || document.querySelector(".hero .wrap");
+  }
+  function place(){
+    var h = host();
+    if (!h || h.querySelector(".et-badge")) return;
+    var line = document.createElement("div");
+    line.className = "et-line";
+    line.appendChild(badge());
+    h.appendChild(line);
+  }
+  place();
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", place);
+  window.addEventListener("pageshow", place);
+  document.addEventListener("click", function(){ setTimeout(place, 0); }, true);
+  var app = document.getElementById("app");
+  if (app && window.MutationObserver) new MutationObserver(place).observe(app, {childList:true});
+})();
+</script>
 </body>
 </html>

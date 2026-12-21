@@ -175,7 +175,7 @@
     var name = (rec.name || "").trim() || "طالب · Student";
     var gradeLine = ((CFG && CFG.ar) || "") + (CFG && CFG.en ? " · " + CFG.en : "");
     var msg = [
-      "السلام عليكم ميس مروة 🌸",
+      "السلام عليكم مهندسة مروة علي 🌸",
       "أنا خلّصت امتحان الصف ومعايا الدرع 🛡️",
       "",
       "الاسم: " + name,
@@ -189,7 +189,7 @@
   /* the button that puts the shield on the top-students board */
   function regButton(rec) {
     if (sameAsSent(rec)) {
-      return '<button class="sh-reg sent" type="button" disabled>اتسجل ✓ هستنى موافقة ميس مروة</button>';
+      return '<button class="sh-reg sent" type="button" disabled>اتسجل ✓ هستنى موافقة مهندسة مروة علي</button>';
     }
     return '<button class="sh-reg" type="button" data-sh-reg="1">سجّل درعك في لوحة الأوائل</button>';
   }
@@ -207,7 +207,7 @@
     if (!CFG || !btn) return;
     var rec = read(CFG.grade);
     if (!rec) return;
-    if (sameAsSent(rec)) { btn.disabled = true; btn.className = "sh-reg sent"; btn.textContent = "اتسجل ✓ هستنى موافقة ميس مروة"; return; }
+    if (sameAsSent(rec)) { btn.disabled = true; btn.className = "sh-reg sent"; btn.textContent = "اتسجل ✓ هستنى موافقة مهندسة مروة علي"; return; }
     var F = window.MarwaFire;
     if (!F || typeof F.submitShield !== "function") {
       regNote(btn, "الإرسال المباشر مش شغال دلوقتي. ابعت الدرع على واتساب من الزرار اللي فوق.", "warn");
@@ -227,8 +227,8 @@
       if (res && res.ok) {
         markSent(CFG.grade, rec);
         btn.className = "sh-reg sent";
-        btn.textContent = "اتسجل ✓ هستنى موافقة ميس مروة";
-        regNote(btn, "تم ✓ درعك اتبعت لميس مروة. اسمك هيظهر في لوحة الأوائل بعد ما توافق على الدرع.", "ok");
+        btn.textContent = "اتسجل ✓ هستنى موافقة مهندسة مروة علي";
+        regNote(btn, "تم ✓ درعك اتبعت لمهندسة مروة علي. اسمك هيظهر في لوحة الأوائل بعد ما توافق على الدرع.", "ok");
       } else {
         btn.disabled = false;
         btn.textContent = label;
@@ -258,7 +258,7 @@
       '<p class="sh-date" dir="ltr">' + esc(rec.date) + '</p>' +
       '</div>' +
       '<a class="sh-btn" href="' + href + '" target="_blank" rel="noopener">' + WA_ICON +
-      '<span>ابعت الدرع لميس مروة</span></a>' +
+      '<span>ابعت الدرع لمهندسة مروة علي</span></a>' +
       regButton(rec) +
       '<p class="sh-regnote" data-sh-note hidden></p>' +
       '<p class="sh-note">الدرع محفوظ على الموبايل ده، وتقدر تبعته تاني من الشاشة الرئيسية في أي وقت. الدرجة هي اللي التطبيق بيصححها لوحده.</p>' +
@@ -274,7 +274,7 @@
       '<div class="sh-locktext">' +
       '<p class="sh-kick"><span class="en">Achievement shield</span><span class="ar">درع الإنجاز</span></p>' +
       '<p class="sh-lockt">درعك مستنيك · Your shield is waiting</p>' +
-      '<p class="sh-lockd">خلّص امتحان ' + esc(gradeAr || gradeEn) + ' مرة واحدة، والدرع بيظهر هنا باسمك ودرجتك، وتقدر تبعته لميس مروة.</p>' +
+      '<p class="sh-lockd">خلّص امتحان ' + esc(gradeAr || gradeEn) + ' مرة واحدة، والدرع بيظهر هنا باسمك ودرجتك، وتقدر تبعته لمهندسة مروة علي.</p>' +
       '</div></div>' +
       '</div>';
   }
