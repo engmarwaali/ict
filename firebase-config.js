@@ -621,7 +621,12 @@
       });
     },
 
-    /* a review she writes herself: published at once, picture optional */
+    /* a review she writes herself, picture optional. The rules only let a
+       review be created unapproved, the same shape a student's own review
+       takes, so it is created that way and then published in the same
+       signed-in session. If the publish is refused the review is still saved:
+       it waits in her approval list, she taps Approve there, and the caller
+       gets reason "pending" instead of a failure. */
     addReview: function (data) {
       var d = data || {};
       var payload = {
@@ -630,14 +635,29 @@
         grade: str(d.grade, 60),
         text: str(d.text, 900),
         img: imgField(d.img),
-        approved: true
+        approved: false
       };
       if (payload.name.length < 2 || (payload.text.length < 4 && !payload.img)) {
         return Promise.resolve({ ok: false, reason: "invalid" });
       }
+      var newId = "";
       return adminWrite(function (lib, db) {
         payload.createdAt = lib.serverTimestamp();
-        return lib.addDoc(lib.collection(db, COL_REVIEWS), payload);
+        return lib.addDoc(lib.collection(db, COL_REVIEWS), payload).then(function (ref) {
+          newId = (ref && ref.id) || "";
+        });
+      }).then(function (res) {
+        /* the create itself was refused: nothing was saved */
+        if (!res || !res.ok) return res;
+        if (!newId) return { ok: false, reason: "pending" };
+        return adminWrite(function (lib, db) {
+          return lib.updateDoc(lib.doc(db, COL_REVIEWS, newId), { approved: true });
+        }).then(function (up) {
+          if (up && up.ok) return { ok: true, id: newId };
+          return { ok: false, reason: "pending", id: newId };
+        }, function () {
+          return { ok: false, reason: "pending", id: newId };
+        });
       });
     }
   };

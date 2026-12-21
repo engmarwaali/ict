@@ -516,6 +516,16 @@
   });
 
   /* ---------- save the review ---------- */
+  function clearReviewForm() {
+    fName.value = ""; fGrade.value = ""; fText.value = "";
+    role = "student";
+    Array.prototype.forEach.call(roleSeg.querySelectorAll("button"), function (x) {
+      x.classList.toggle("on", x.getAttribute("data-role") === "student");
+    });
+    shot.value = "";
+    resetPicture();
+  }
+
   saveBtn.addEventListener("click", function () {
     if (!F || !F.admin) { say(formMsg, "الصفحة مش متوصلة بفايربيز.", "err"); return; }
     var name = (fName.value || "").trim();
@@ -528,14 +538,13 @@
     F.admin.addReview({ name: name, grade: grade, role: role, text: text, img: picture }).then(function (res) {
       saveBtn.disabled = false;
       if (res && res.ok) {
-        fName.value = ""; fGrade.value = ""; fText.value = "";
-        role = "student";
-        Array.prototype.forEach.call(roleSeg.querySelectorAll("button"), function (x) {
-          x.classList.toggle("on", x.getAttribute("data-role") === "student");
-        });
-        shot.value = "";
-        resetPicture();
+        clearReviewForm();
         say(formMsg, "تم ✓ الرأي اتنشر وظهر على الموقع.", "ok");
+      } else if (res && res.reason === "pending") {
+        /* saved, but the publish was refused: it is sitting in her queue */
+        clearReviewForm();
+        say(formMsg, "تم ✓ الرأي اتحفظ، بس لسه مستني موافقتك قبل ما ينشر. هتلاقيه فوق في «آراء مستنية موافقتك»، دوسي موافقة وهينشر على الموقع.", "warn",
+            "Saved and waiting in your approval list. Tap Approve there to publish it.");
       } else {
         say(formMsg, "مقدرتش أحفظ الرأي. جرّبي تاني.", "err", (res && res.reason) || "");
       }
