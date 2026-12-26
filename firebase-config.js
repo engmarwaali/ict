@@ -579,16 +579,11 @@
         var m = authSt.mod, a = authSt.auth;
         var provider = new m.GoogleAuthProvider();
         provider.setCustomParameters({ prompt: "select_account" });
-        /* Phones and tablets block or instantly close the popup, which comes
-           back as a cancel. On any touch device go straight to the redirect,
-           which is the flow Google recommends there anyway. */
-        if (isTouchish()) {
-          return m.signInWithRedirect(a, provider).then(function () {
-            return { ok: true, redirected: true };
-          }, function (err) {
-            return { ok: false, reason: authError(err) };
-          });
-        }
+        /* Popup first on every device. Chrome on Android now blocks the
+           third-party storage the redirect flow needs, so a redirect comes
+           back signed out and the page just shows the door again. A popup is
+           top-level, so it works there. Redirect stays as the fallback for a
+           browser that really cannot open a popup. */
         return m.signInWithPopup(a, provider).then(function () {
           return { ok: true };
         }, function (err) {
