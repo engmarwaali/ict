@@ -1,0 +1,1576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#0b1026">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Coin Tower · ICT Grade 4 · Eng Marwa Ali</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:#0b1026;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans Arabic","Noto Naskh Arabic",Arial,sans-serif;
+  color:#0f172a;user-select:none;-webkit-user-select:none;overscroll-behavior:none;touch-action:none}
+button{font-family:inherit;cursor:pointer;border:0}
+#app{position:fixed;inset:0;display:flex;flex-direction:column;
+  padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}
+
+/* ---------- HUD ---------- */
+#hud{flex:0 0 auto;display:flex;align-items:center;gap:8px;padding:6px 10px;
+  background:linear-gradient(#101a33,#1b2748);color:#fff;font-size:13px;font-weight:800}
+#lvChip{font-size:10px;font-weight:900;letter-spacing:.3px;color:#2a1a00;background:#ffd23f;
+  border-radius:8px;padding:3px 7px;white-space:nowrap}
+#hearts{display:flex;gap:2px}
+.heart{width:17px;height:17px;display:block;transition:transform .2s}
+.heart.off{opacity:.22;transform:scale(.82)}
+#coinBox{display:flex;align-items:center;gap:4px;background:#3a2a06;border:1px solid #8a6a12;
+  border-radius:20px;padding:2px 9px 2px 5px;color:#ffd23f}
+#coinBox .dot{width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff2b0,#ffd23f 45%,#c98f00);display:block}
+#progWrap{flex:1;display:flex;align-items:center;gap:6px;min-width:60px}
+#progTrack{flex:1;height:9px;border-radius:9px;background:#0a1024;overflow:hidden;border:1px solid #2b3a5e}
+#progBar{height:100%;width:0%;border-radius:9px;background:linear-gradient(90deg,#22c55e,#a3e635);transition:width .35s}
+#progTxt{font-size:11px;color:#b9c7e6;min-width:34px;text-align:right}
+#muteBtn{width:30px;height:30px;border-radius:9px;background:#243154;color:#cfe0ff;font-size:14px;line-height:1}
+
+/* ---------- stage ---------- */
+#stage{position:relative;flex:1 1 auto;min-height:0;overflow:hidden;background:#bfe9ff}
+#cv{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+
+/* ---------- controls ---------- */
+#pad{flex:0 0 auto;display:flex;gap:8px;padding:8px 10px 6px;background:#0b1026}
+.padBtn{flex:1;height:62px;border-radius:16px;background:#1f2a44;color:#eaf2ff;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
+  font-size:22px;font-weight:900;line-height:1;transition:transform .06s,background .1s;
+  box-shadow:inset 0 -3px 0 rgba(0,0,0,.35)}
+.padBtn .ar{font-size:10px;font-weight:700;opacity:.8;font-family:"Noto Sans Arabic",Arial,sans-serif}
+.padBtn:active,.padBtn.down{transform:scale(.95);background:#2c3d66}
+.padBtn.jump{flex:1.35;background:linear-gradient(#ffc02e,#f78d00);color:#2a1a00;
+  box-shadow:inset 0 -3px 0 rgba(120,60,0,.35)}
+.padBtn.jump:active,.padBtn.jump.down{background:linear-gradient(#ffcf5c,#ff9d1a)}
+#pad.locked .padBtn{opacity:.4}
+#foot{flex:0 0 auto;text-align:center;font-size:10px;letter-spacing:.4px;color:#93a5c9;
+  background:#0b1026;padding:1px 0 5px;font-weight:600}
+
+/* ---------- level intro ---------- */
+#lvlIntro{position:fixed;inset:0;z-index:40;display:none;align-items:center;justify-content:center;
+  text-align:center;color:#fff;padding:20px;background:transparent;pointer-events:none}
+#lvlIntro.on{display:flex}
+.liPanel{max-width:88%;padding:20px 26px 18px;border-radius:24px;
+  background:rgba(8,12,26,.74);border:1px solid rgba(255,255,255,.16);
+  box-shadow:0 18px 50px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.10);
+  backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);
+  animation:lvlIn .32s ease-out}
+@keyframes lvlIn{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
+.liTag{font-size:12px;font-weight:900;letter-spacing:3px;color:#ffe27a;text-transform:uppercase;
+  text-shadow:0 2px 8px rgba(0,0,0,.85)}
+.liOf{opacity:.75;letter-spacing:1px}
+.liName{font-size:34px;font-weight:900;margin-top:7px;line-height:1.1;
+  text-shadow:0 2px 0 rgba(0,0,0,.45),0 10px 26px rgba(0,0,0,.85)}
+.liAr{font-size:16px;margin-top:5px;font-family:"Noto Sans Arabic",Arial,sans-serif;
+  text-shadow:0 2px 10px rgba(0,0,0,.85)}
+.liQ{margin-top:13px;font-size:12px;font-weight:800;background:rgba(255,255,255,.12);
+  padding:6px 14px;border-radius:20px;display:inline-block}
+
+/* ---------- question card ---------- */
+#qcard{position:fixed;left:8px;right:8px;bottom:calc(30px + env(safe-area-inset-bottom));z-index:30;display:none;
+  max-height:82vh;overflow-y:auto;-webkit-overflow-scrolling:touch;
+  background:rgba(255,255,255,.985);border-radius:18px;padding:11px 12px 12px;
+  box-shadow:0 12px 34px rgba(4,12,32,.42);border:1px solid #dbe4f0}
+#qcard.on{display:block;animation:qin .2s ease-out}
+@keyframes qin{from{transform:translateY(18px);opacity:0}to{transform:none;opacity:1}}
+#qcard.shake{animation:shk .42s}
+@keyframes shk{0%,100%{transform:translateX(0)}15%{transform:translateX(-9px)}30%{transform:translateX(8px)}
+  45%{transform:translateX(-6px)}60%{transform:translateX(4px)}80%{transform:translateX(-2px)}}
+.qtop{display:flex;justify-content:space-between;align-items:center;font-size:11px;font-weight:800;
+  color:#0d9488;text-transform:uppercase;letter-spacing:.5px}
+#qles{color:#7c8aa5;font-weight:700;text-transform:none;letter-spacing:0}
+#qtext{font-size:16px;font-weight:800;line-height:1.32;margin:5px 0 3px;color:#101a33}
+#qar{font-size:11.5px;color:#66748e;direction:rtl;text-align:right;line-height:1.45;
+  font-family:"Noto Sans Arabic",Arial,sans-serif}
+#qopts{display:flex;flex-direction:column;gap:6px;margin-top:9px}
+#qopts.tf{flex-direction:row}
+#qopts.tf .opt{flex:1;justify-content:center}
+.opt{display:flex;align-items:center;gap:8px;text-align:left;min-height:44px;padding:9px 10px;
+  border:2px solid #d6dfea;background:#fff;border-radius:12px;font-size:14px;font-weight:700;
+  color:#132039;transition:transform .08s,background .12s,border-color .12s;line-height:1.25}
+.opt .k{flex:0 0 auto;width:22px;height:22px;border-radius:50%;background:#eef3f9;color:#4a5a75;
+  display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:900}
+.opt:active{transform:scale(.985)}
+.opt.ok{border-color:#16a34a;background:#e8f8ee}
+.opt.ok .k{background:#16a34a;color:#fff}
+.opt.bad{border-color:#dc2626;background:#fdeaea}
+.opt.bad .k{background:#dc2626;color:#fff}
+.opt:disabled{cursor:default}
+#qwhy{display:none;margin-top:9px;padding:8px 10px;border-radius:11px;font-size:12.5px;
+  font-weight:600;line-height:1.4;background:#eef7ff;color:#12456f;border-left:4px solid #0ea5e9}
+#qwhy.on{display:block}
+#qwhy.good{background:#e8f8ee;color:#14532d;border-left-color:#16a34a}
+#qwhy.bad{background:#fff4e5;color:#7c2d12;border-left-color:#f59e0b}
+#qnext{display:none;width:100%;margin-top:9px;height:44px;border-radius:12px;
+  background:linear-gradient(#3b82f6,#2563eb);color:#fff;font-size:15px;font-weight:900;
+  position:sticky;bottom:0;box-shadow:0 -10px 14px rgba(255,255,255,.96)}
+#qnext.on{display:block}
+
+@media (max-height:700px){
+  #qtext{font-size:15px}
+  .opt{min-height:40px;font-size:13.5px;padding:7px 9px}
+  #qar{font-size:10.5px}
+  #qopts{gap:5px;margin-top:7px}
+  h1{font-size:29px}
+  .char canvas{width:74px;height:88px}
+  .howto{font-size:11px}
+  .pickTitle{margin:12px 0 6px}
+  #nameIn{margin-top:10px;height:44px}
+  .bigBtn{height:50px;margin-top:9px}
+}
+
+/* ---------- screens ---------- */
+.screen{position:fixed;inset:0;z-index:20;display:none;overflow-y:auto;
+  background:radial-gradient(circle at 50% 8%,#254b8f 0%,#101a33 55%,#080d1c 100%);color:#fff;
+  padding:calc(14px + env(safe-area-inset-top)) 16px calc(14px + env(safe-area-inset-bottom))}
+.screen.on{display:flex}
+.sInner{width:100%;max-width:430px;margin:auto;text-align:center}
+.brandTag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:1.6px;color:#8fd8c9;
+  border:1px solid #2f6f63;background:#0f2b27;border-radius:20px;padding:3px 11px;margin-bottom:9px}
+h1{margin:0;font-size:34px;line-height:1.05;font-weight:900;
+  background:linear-gradient(#ffd76b,#ff9d1a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{margin-top:3px;font-size:13px;font-weight:800;color:#cfe0ff;letter-spacing:.4px}
+.subAr{margin-top:1px;font-size:12px;color:#8fa6cf;direction:rtl;font-family:"Noto Sans Arabic",Arial,sans-serif}
+.pickTitle{margin:16px 0 7px;font-size:13px;font-weight:800;color:#e8f1ff}
+.pickTitle .ar{color:#8fa6cf;font-size:11px;font-weight:600}
+.chars{display:flex;gap:10px}
+.char{flex:1;background:#16213e;border:3px solid #2b3a5e;border-radius:18px;padding:6px 4px 8px;
+  color:#fff;display:flex;flex-direction:column;align-items:center;gap:2px;transition:.15s}
+.char canvas{width:84px;height:100px;display:block}
+.char b{font-size:14px;font-weight:900}
+.char .ar{font-size:10px;color:#9fb3d8;font-family:"Noto Sans Arabic",Arial,sans-serif}
+.char.sel{border-color:#ffc02e;background:#1e2b4d;box-shadow:0 0 0 3px rgba(255,192,46,.22)}
+#nameIn{width:100%;height:46px;margin-top:13px;border-radius:13px;border:2px solid #2b3a5e;
+  background:#0e1730;color:#fff;padding:0 12px;font-size:15px;font-weight:700;text-align:center;outline:none}
+#nameIn:focus{border-color:#ffc02e}
+#nameIn::placeholder{color:#6b7ea6;font-weight:600}
+.bigBtn{width:100%;height:54px;margin-top:11px;border-radius:15px;font-size:17px;font-weight:900;
+  background:linear-gradient(#2fe07a,#16a34a);color:#04240f;box-shadow:inset 0 -4px 0 rgba(0,0,0,.22)}
+.bigBtn:active{transform:scale(.985)}
+.bigBtn.alt{background:linear-gradient(#59a3ff,#2563eb);color:#fff}
+.bigBtn.wa{background:linear-gradient(#4ade80,#25d366);color:#04301a}
+.bigBtn.ghost{background:#1b2748;color:#cfe0ff;box-shadow:inset 0 -3px 0 rgba(0,0,0,.3)}
+.howto{margin-top:13px;font-size:11.5px;line-height:1.5;color:#9fb3d8;font-weight:600}
+.howto .ar{display:block;direction:rtl;margin-top:2px;font-family:"Noto Sans Arabic",Arial,sans-serif;color:#7f95bd}
+.miniFoot{margin-top:14px;font-size:10px;letter-spacing:.5px;color:#7186ac;font-weight:700}
+
+/* result */
+.trophy{display:flex;justify-content:center;filter:drop-shadow(0 8px 18px rgba(255,190,60,.4))}
+#rTitle{margin:6px 0 2px;font-size:25px;font-weight:900;color:#fff}
+.stars{font-size:34px;letter-spacing:6px;color:#3a4a6b;margin:2px 0 4px}
+.stars .lit{color:#ffc02e;text-shadow:0 0 14px rgba(255,192,46,.6)}
+.rName{font-size:21px;font-weight:900;color:#8fd8c9;margin-top:2px}
+#rLevels{font-size:12px;font-weight:800;color:#9fb3d8;margin-top:6px}
+.rGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0 4px}
+.rGrid>div{background:#152140;border:1px solid #27365c;border-radius:14px;padding:9px 4px}
+.rGrid b{display:block;font-size:21px;font-weight:900;color:#fff}
+.rGrid span{display:block;font-size:9.5px;color:#93a5c9;font-weight:700;margin-top:1px}
+.rGrid .ar{font-family:"Noto Sans Arabic",Arial,sans-serif;font-size:9px;color:#7f95bd}
+#waHint{font-size:11px;color:#93a5c9;margin-top:8px;font-weight:600;line-height:1.45}
+#waHint .ar{display:block;direction:rtl;font-family:"Noto Sans Arabic",Arial,sans-serif;color:#7f95bd}
+
+/* ---------- access code lock ---------- */
+#lockScr{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;
+  padding:18px;background:rgba(4,8,20,.88);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+#lockScr.on{display:flex}
+.lkPanel{width:100%;max-width:360px;border-radius:22px;padding:20px 18px 16px;text-align:center;color:#fff;
+  background:linear-gradient(#101a33,#1b2748);border:1px solid rgba(255,255,255,.16);
+  box-shadow:0 22px 60px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.10)}
+.lkIcon{font-size:38px;line-height:1}
+.lkTag{margin-top:4px;font-size:11px;font-weight:900;letter-spacing:3px;color:#ffe27a;text-transform:uppercase}
+.lkName{font-size:22px;font-weight:900;margin-top:6px;line-height:1.15}
+.lkAr{font-size:13.5px;line-height:1.5;margin-top:8px;font-family:"Noto Sans Arabic",Arial,sans-serif;opacity:.95}
+.lkLab{margin-top:12px;font-size:11.5px;font-weight:800;color:#b9c7e6;letter-spacing:.3px}
+.lkIn{width:100%;margin-top:5px;padding:11px 10px;border-radius:12px;border:1px solid #3a4a6b;background:#0b1026;
+  color:#fff;font-size:18px;font-weight:900;text-align:center;letter-spacing:2px;text-transform:uppercase;line-height:1.35;height:auto}
+.lkInName{text-transform:none;letter-spacing:0;font-size:16px;font-weight:800;height:50px;padding:0 10px;line-height:normal}
+.lkIn:focus{outline:2px solid #ffd23f}
+.lkBtn{width:100%;margin-top:10px;padding:13px;border-radius:12px;font-size:15px;font-weight:900;
+  background:#ffd23f;color:#2a1a00}
+.lkBtn.wa{background:#25d366;color:#062b14}
+.lkBtn.back{background:transparent;border:1px solid #3a4a6b;color:#cfe0ff}
+.lkErr{margin-top:8px;font-size:12.5px;font-weight:800;color:#ff8a8a;display:none}
+.lkErr.on{display:block}
+.lkFoot{margin-top:12px;font-size:11px;opacity:.7}
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="hud">
+    <span id="lvChip">Lv 1/7</span>
+    <div id="hearts"></div>
+    <div id="coinBox"><span class="dot"></span><span id="coinNum">0</span></div>
+    <div id="progWrap">
+      <div id="progTrack"><div id="progBar"></div></div>
+      <span id="progTxt">0/12</span>
+    </div>
+    <button id="muteBtn" aria-label="sound">🔊</button>
+  </div>
+
+  <div id="stage">
+    <canvas id="cv"></canvas>
+    <div id="lvlIntro"></div>
+    <div id="qcard" role="dialog" aria-live="polite">
+      <div class="qtop"><span id="qtag">Question 1 of 12</span><span id="qles"></span></div>
+      <div id="qtext"></div>
+      <div id="qar"></div>
+      <div id="qopts"></div>
+      <div id="qwhy"></div>
+      <button id="qnext">Continue · كمّل</button>
+    </div>
+  </div>
+
+  <div id="pad">
+    <button class="padBtn" id="btnL" aria-label="left">◀<span class="ar">شمال</span></button>
+    <button class="padBtn jump" id="btnJ" aria-label="jump">JUMP<span class="ar">اقفز</span></button>
+    <button class="padBtn" id="btnR" aria-label="right">▶<span class="ar">يمين</span></button>
+  </div>
+  <div id="foot">Eng Marwa Ali · +20 100 674 0560</div>
+</div>
+
+<!-- ================= START ================= -->
+<div class="screen on" id="start">
+  <div class="sInner">
+    <div class="brandTag">ENG MARWA ALI</div>
+    <h1>COIN TOWER</h1>
+    <div class="sub">ICT · Grade 4 · Term 1</div>
+    <div class="subAr">برج الكنوز · تكنولوجيا المعلومات · الصف الرابع الابتدائي</div>
+
+    <div class="pickTitle">Choose your hero <span class="ar">اختار شخصيتك</span></div>
+    <div class="chars">
+      <button class="char sel" data-c="boy"><canvas width="168" height="200"></canvas><b>Adam</b><span class="ar">ولد</span></button>
+      <button class="char" data-c="girl"><canvas width="168" height="200"></canvas><b>Mona</b><span class="ar">بنت</span></button>
+    </div>
+
+    <input id="nameIn" placeholder="Write your name · اكتب اسمك" maxlength="24" autocomplete="off">
+    <button class="bigBtn" id="btnStart">START · ابدأ</button>
+    <div class="howto">
+      Jump from step to step and answer the question on every step.
+      Right answer = coins and the next step opens. Wrong answer = you lose a heart.
+      <span class="ar">انط من سلمة لسلمة وجاوب السؤال. الإجابة الصح = كوينز والسلمة اللي بعدها تفتح. الغلط = تخسر قلب.</span>
+    </div>
+    <div class="miniFoot">Eng Marwa Ali · +20 100 674 0560</div>
+  </div>
+</div>
+
+<!-- ================= RESULT ================= -->
+<div class="screen" id="result">
+  <div class="sInner">
+    <div class="trophy"><svg viewBox="0 0 64 64" width="88" height="88" aria-hidden="true">
+      <path d="M20 12h24v9a12 12 0 0 1-24 0z" fill="#ffd23f" stroke="#c98f00" stroke-width="2.4"/>
+      <path d="M20 14h-8a8 8 0 0 0 8 12" fill="none" stroke="#ffd23f" stroke-width="4.4" stroke-linecap="round"/>
+      <path d="M44 14h8a8 8 0 0 1-8 12" fill="none" stroke="#ffd23f" stroke-width="4.4" stroke-linecap="round"/>
+      <rect x="28" y="33" width="8" height="9" fill="#e0a400"/>
+      <rect x="19" y="42" width="26" height="8" rx="3" fill="#ffd23f" stroke="#c98f00" stroke-width="2.2"/>
+      <rect x="14" y="50" width="36" height="7" rx="3.5" fill="#e0a400"/>
+    </svg></div>
+    <div id="rTitle">You did it!</div>
+    <div class="stars" id="rStars">★★★</div>
+    <div class="rName" id="rName">—</div>
+    <div id="rLevels">Levels completed: 0 / 7</div>
+    <div class="rGrid">
+      <div><b id="rCorrect">0</b><span>Right</span><span class="ar">صح</span></div>
+      <div><b id="rWrong">0</b><span>Wrong</span><span class="ar">غلط</span></div>
+      <div><b id="rCoins">0</b><span>Coins</span><span class="ar">كوينز</span></div>
+    </div>
+    <button class="bigBtn wa" id="btnWA">Send my result · ابعت نتيجتي</button>
+    <button class="bigBtn ghost" id="btnAgain">Play again · العب تاني</button>
+    <div id="waHint">The button opens WhatsApp with your name, score and coins.
+      <span class="ar">الزرار يفتح واتساب ومكتوب فيه اسمك ودرجتك والكوينز.</span></div>
+    <div class="miniFoot">Eng Marwa Ali · +20 100 674 0560</div>
+  </div>
+</div>
+
+<!-- ================= GAME OVER ================= -->
+<div class="screen" id="over">
+  <div class="sInner">
+    <div class="trophy"><svg viewBox="0 0 64 64" width="88" height="88" aria-hidden="true">
+      <path d="M32 56S8 41 8 24A13 13 0 0 1 32 15a13 13 0 0 1 24 9c0 17-24 32-24 32z" fill="#3a4a6b" stroke="#5a6c92" stroke-width="2.4"/>
+      <path d="M32 12l-6 16 9 6-7 20" fill="none" stroke="#0f172a" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg></div>
+    <div id="rTitle2">Out of hearts</div>
+    <div class="stars" id="rStars2">★★★</div>
+    <div class="rName" id="rName2">—</div>
+    <div class="rGrid">
+      <div><b id="rCorrect2">0</b><span>Right</span><span class="ar">صح</span></div>
+      <div><b id="rWrong2">0</b><span>Wrong</span><span class="ar">غلط</span></div>
+      <div><b id="rCoins2">0</b><span>Coins</span><span class="ar">كوينز</span></div>
+    </div>
+    <button class="bigBtn" id="btnAgain2">Try again · جرّب تاني</button>
+    <button class="bigBtn ghost" id="btnWA2">Send my result · ابعت نتيجتي</button>
+    <div class="miniFoot">Eng Marwa Ali · +20 100 674 0560</div>
+  </div>
+</div>
+
+<!-- ================= ACCESS CODE LOCK ================= -->
+<div id="lockScr">
+  <div class="lkPanel">
+    <div class="lkIcon">🔒</div>
+    <div class="lkTag">Locked level · مستوى مقفول</div>
+    <div class="lkName" id="lkWorld">—</div>
+    <div class="lkAr">أول ليفلين مفتوحين لأي حد. الليفل الجاي بكود الدخول — اكتب الكود، أو اطلبه من Eng Marwa Ali على واتساب.</div>
+    <div class="lkLab">Your name · اسمك</div>
+    <input id="lkName" class="lkIn lkInName" type="text" autocomplete="off" spellcheck="false" dir="auto" placeholder="Your name">
+    <div class="lkLab">Access code · كود الدخول</div>
+    <input id="lkIn" class="lkIn" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ACCESS CODE">
+    <div class="lkErr" id="lkErr">Wrong code · الكود غلط، جرّب تاني</div>
+    <button class="lkBtn" id="lkGo">Unlock · افتح</button>
+    <button class="lkBtn wa" id="lkWa">Ask for the code · اطلب الكود</button>
+    <button class="lkBtn back" id="lkBack">Back · رجوع</button>
+    <div class="lkFoot">Eng Marwa Ali · +20 100 674 0560</div>
+  </div>
+</div>
+
+<script id="question-bank">
+/* =====================================================================
+   QUESTION BANK  -  Coin Tower / ICT Grade 4 / Term 1
+
+   Two lists, same shape. To add questions later, add them to MINISTRY
+   or to PONY. Nothing else in the game has to change: the game draws
+   twelve questions at random from POOL and never repeats one.
+
+     MINISTRY  the ministry weekly assessment sheets, weeks 1-14
+     PONY      the Pony (Bunny) book, grade 4, term 1, Final Revision
+
+   Each question:
+     n    unique number
+     les  lesson, e.g. "1-3"
+     src  "ministry" or "pony"
+     t    "mcq" (two to four options) or "tf" (True / False)
+     q    the question in English  (dots mark the blank)
+     o    the options in order
+     a    index of the right option (0 = the first one)
+     why  one short sentence that explains the answer
+     ar   the same question in Arabic (the small line under the English)
+   ===================================================================== */
+var MINISTRY = [{"n":1,"w":1,"les":"1-1","t":"mcq","q":"The .............. devices are used to discover coins under the ground.","o":["Satellite","Ground positioning system (GPS)","Drone","Ground penetrating radar"],"a":3,"why":"The ground-penetrating radar finds objects buried under the surface.","ar":"يستخدم جهاز ................. في الكشف عن العملات المعدنية في باطن الأرض.","src":"ministry"},{"n":2,"w":1,"les":"1-1","t":"mcq","q":"GPS depends on ............... to find places and positions.","o":["Magnetometer","Ground penetrating radar","Drone","Satellite"],"a":3,"why":"The satellites give the position.","ar":"يعتمد نظام تحديد المواقع العالمي (GPS) على ............ لتحديد الأماكن والمواقع.","src":"ministry"},{"n":3,"w":1,"les":"1-1","t":"mcq","q":"You can take photos by using ..............","o":["Magnetometer","Ground positioning system (GPS)","Ground penetrating radar","Drone"],"a":3,"why":"Drones carry cameras and give photographs of the place from above.","ar":"يمكن التقاط الصور الفوتوغرافية باستخدام ...................","src":"ministry"},{"n":4,"w":1,"les":"1-1","t":"mcq","q":"The archaeologists depend on .............. to search for metals under the ground.","o":["Drone","Photography","Ground positioning system (GPS)","Magnetometer"],"a":3,"why":"The magnetometer finds metals in the ground.","ar":"اعتمد علماء الآثار على ................. للبحث عن المعادن تحت الأرض.","src":"ministry"},{"n":5,"w":2,"les":"1-2","t":"mcq","q":".............. is used to output sounds from the computer.","o":["Speech synthesizer","Microphone","Keyboard","Printer"],"a":0,"why":"A speech synthesizer is an output unit: it turns text into speech you can hear.","ar":"تستخدم ............... لإخراج الأصوات من جهاز الكمبيوتر.","src":"ministry"},{"n":6,"w":2,"les":"1-2","t":"mcq","q":"The .............. is used to display data, photos and videos.","o":["Screen","Sound","Keyboard","Printer"],"a":0,"why":"The screen displays pictures and video.","ar":"تستخدم ................. لعرض البيانات والصور ومقاطع الفيديو.","src":"ministry"},{"n":7,"w":2,"les":"1-2","t":"mcq","q":".............. is one of the input units.","o":["Microphone","Speech synthesizer","Screen","Printer"],"a":0,"why":"The microphone enters sound into the computer.","ar":"من وحدات الإدخال ..............","src":"ministry"},{"n":8,"w":2,"les":"1-2","t":"mcq","q":"The .............. is used to help nonverbal people to use the computer.","o":["Speech synthesizer","Microphone","Speaker","Printer"],"a":0,"why":"The speech synthesizer turns typed words into sound.","ar":"جهاز ................. يساعد الأشخاص غير الناطقين على استخدام جهاز الكمبيوتر.","src":"ministry"},{"n":9,"w":2,"les":"1-2","t":"mcq","q":".............. helps blind people to use the computer.","o":["Braille terminal","Mouse","Keyboard","Printer"],"a":0,"why":"The Braille device is the output unit for blind users.","ar":"يسمح ................. للمكفوفين باستخدام الكمبيوتر.","src":"ministry"},{"n":10,"w":2,"les":"1-2","t":"mcq","q":"The .............. is used to enter text and photos from paper to the computer.","o":["Scanner","Microphone","Mouse","Printer"],"a":0,"why":"A scanner reads the paper and sends it in as data.","ar":"يستخدم ................. لإدخال النصوص والصور من الورق إلى جهاز الكمبيوتر.","src":"ministry"},{"n":11,"w":2,"les":"1-2","t":"mcq","q":"The keyboard is used to enter .............. to the computer.","o":["Letters and numbers","Images","Sound","Videos"],"a":0,"why":"The keyboard enters letters and numbers.","ar":"تستخدم لوحة المفاتيح لإدخال ............ إلى جهاز الكمبيوتر.","src":"ministry"},{"n":12,"w":3,"les":"1-3","t":"mcq","q":"The .............. receives data from the operating system.","o":["Keyboard","Central processing unit (CPU)","Screen","Word program"],"a":1,"why":"The operating system passes the data to the CPU, which processes it.","ar":"تستقبل ...................... البيانات من نظام التشغيل.","src":"ministry"},{"n":13,"w":3,"les":"1-3","t":"mcq","q":"The .............. is considered one of the operating systems.","o":["Google","Windows","PowerPoint","Word"],"a":1,"why":"Windows is an operating system.","ar":"يعتبر برنامج ................ أحد برامج أنظمة التشغيل.","src":"ministry"},{"n":14,"w":3,"les":"1-3","t":"mcq","q":"The ............... program is used to write and format texts and insert pictures.","o":["Google Chrome","Word","Windows","PowerPoint"],"a":1,"why":"Word is the word processor.","ar":"يستخدم برنامج ............ لكتابة النصوص وتنسيقها وإدراج الصور.","src":"ministry"},{"n":15,"w":3,"les":"1-3","t":"mcq","q":"............... is one of the software needed to run the computer.","o":["Google Chrome","Operating system","Microsoft Word","PowerPoint"],"a":1,"why":"The operating system is the essential software.","ar":"يعتبر ............. من البرمجيات الضرورية لتشغيل جهاز الكمبيوتر.","src":"ministry"},{"n":16,"w":3,"les":"1-3","t":"mcq","q":"The CPU processes ...............","o":["Keyboard","Data","Screen","Mouse"],"a":1,"why":"The CPU processes the data.","ar":"تقوم وحدة المعالجة المركزية CPU بمعالجة ..................","src":"ministry"},{"n":17,"w":3,"les":"1-3","t":"mcq","q":"The .............. application is one of the programs that are used to browse the internet.","o":["Windows","Google Chrome","PowerPoint","Word"],"a":1,"why":"Google Chrome is the browser; the others are not.","ar":"التطبيق .................. هو أحد البرامج التي تتيح لك تصفح الإنترنت.","src":"ministry"},{"n":18,"w":4,"les":"1-4","t":"mcq","q":"The .............. helps people with poor vision to deal with and zoom the screen.","o":["Hearing aids","Screen magnification software","Sporting tools","Alternative communication software"],"a":1,"why":"Screen magnifiers enlarge the screen.","ar":"تساعد ....................... ضعاف البصر من التفاعل مع شاشة الكمبيوتر وتكبيرها.","src":"ministry"},{"n":19,"w":4,"les":"1-4","t":"mcq","q":"The .............. helps people with trouble hearing.","o":["Hearing aids","Keyboard","Printer","Screen magnification software"],"a":0,"why":"Hearing aids help people who have trouble hearing to hear more clearly.","ar":"تساعد ................................ الأشخاص ضعاف السمع.","src":"ministry"},{"n":20,"w":4,"les":"1-4","t":"tf","q":"Assistive technology allows people of determination to carry out their daily tasks.","o":["True","False"],"a":0,"why":"That is what assistive technology is for.","ar":"تُمكن التكنولوجيا المساعدة الأشخاص ذوي الهمم في القيام بأعمالهم.","src":"ministry"},{"n":21,"w":4,"les":"1-4","t":"tf","q":"Alternative communication software helps people of determination to communicate verbally and linguistically.","o":["True","False"],"a":0,"why":"That is its purpose.","ar":"تساعد برمجيات التواصل البديلة الأشخاص ذوي الهمم من التواصل الشفهي واللغوي.","src":"ministry"},{"n":22,"w":5,"les":"1-5","t":"mcq","q":"To solve the problem of screen freeze (not displaying information), press .............. together.","o":["Alt +Ctrl +Del","Alt + Shift","Alt +F8","Del + F10"],"a":0,"why":"Alt+Ctrl+Del is the combination for a frozen screen.","ar":"يمكنك حل مشكلة توقف الشاشة عن عرض المعلومات بالضغط على مفاتيح ................... معاً.","src":"ministry"},{"n":23,"w":5,"les":"1-5","t":"mcq","q":"To solve the problem that the keyboard isn't typing ..............","o":["Make sure to connect printer","Connect hearing aids","Change the mouse","Make sure to connect keyboard cable"],"a":3,"why":"The first check is the keyboard cable.","ar":"من الحلول المقترحة لحل مشكلة عدم التمكن من الكتابة باستخدام لوحة المفاتيح .............","src":"ministry"},{"n":24,"w":5,"les":"1-5","t":"tf","q":"Software Update is one of the suggested solutions to solve the problem of an app not opening.","o":["True","False"],"a":0,"why":"The lesson's table gives the update as the second step.","ar":"يعتبر تحديث البرمجيات من الحلول المقترحة لحل مشكلة عدم التمكن من فتح التطبيقات.","src":"ministry"},{"n":25,"w":5,"les":"1-5","t":"tf","q":"To solve the problem of the mouse not working, buy a new keyboard.","o":["True","False"],"a":1,"why":"The mouse is checked or replaced; the keyboard is not the cure.","ar":"لحل مشكلة عطل فأرة التحكم Mouse، يتم شراء لوحة مفاتيح جديدة.","src":"ministry"},{"n":26,"w":6,"les":"1-6","t":"mcq","q":"Which of the following programs is considered the best to express data in a chart?","o":["PowerPoint","Paint","Word","Excel"],"a":3,"why":"Excel is the spreadsheet program: it turns numbers into charts.","ar":"أي من البرامج التالية تُعد الأفضل في عملية تمثيل البيانات بيانياً ..........................","src":"ministry"},{"n":27,"w":6,"les":"1-6","t":"tf","q":"You must be sure about the accuracy of the information you collected about any phenomenon or problem.","o":["True","False"],"a":0,"why":"That is one of the lesson's rules.","ar":"يجب التأكد من صحة المعلومات التي يتم جمعها عن أي ظاهرة أو مشكلة.","src":"ministry"},{"n":28,"w":6,"les":"1-6","t":"tf","q":"Paint program is one of the useful tools used to collect and express data.","o":["True","False"],"a":1,"why":"Excel is the tool for that; Paint is for drawing.","ar":"برنامج الرسام Paint من الأدوات الرقمية المفيدة في تحليل البيانات والتعبير عنها.","src":"ministry"},{"n":29,"w":6,"les":"1-6","t":"tf","q":"Books and articles are reliable sources when you collect data.","o":["True","False"],"a":0,"why":"Books and articles are checked sources, so they are reliable.","ar":"المجلات والكتب والمقالات من المصادر الموثوقة في جمع البيانات.","src":"ministry"},{"n":30,"w":7,"les":"Mixed review of unit 1","t":"tf","q":"PowerPoint program is one of the operating system programs.","o":["True","False"],"a":1,"why":"PowerPoint is a presentation program, not an operating system.","ar":"يعتبر برنامج Power Point أحد برامج أنظمة التشغيل.","src":"ministry"},{"n":31,"w":8,"les":"2-1","t":"mcq","q":"You received an unknown video from someone you don't know on your social media account, you must ..............","o":["Download the file to see it","Tell your parents and don't open the file","Tell all your friends","Open the file then tell your parents"],"a":1,"why":"You do not open it and you tell the adult responsible for you.","ar":"تم إرسال ملف فيديو من شخص لا تعرفه على حسابك على أحد مواقع التواصل الاجتماعي، فيجب عليك ............","src":"ministry"},{"n":32,"w":8,"les":"2-1","t":"tf","q":"Computers and cell phones are used to communicate through the internet.","o":["True","False"],"a":0,"why":"They are the devices named in the lesson.","ar":"تُستخدم أجهزة الكمبيوتر والهواتف الذكية للتواصل عبر شبكة الإنترنت.","src":"ministry"},{"n":33,"w":8,"les":"2-1","t":"tf","q":"You must share your personal data with all users to see and save them.","o":["True","False"],"a":1,"why":"Personal data stays private.","ar":"يجب إتاحة بياناتك الشخصية لجميع المستخدمين لرؤيتها والاحتفاظ بها.","src":"ministry"},{"n":34,"w":8,"les":"2-1","t":"tf","q":"Spam messages are unwanted messages that include advertising about a product, received from an unknown address.","o":["True","False"],"a":0,"why":"That is the definition in the lesson.","ar":"الرسائل المزعجة Spam هي رسائل إلكترونية تصلك من عنوان بريد إلكتروني غير معروف وتحتوي على إعلان.","src":"ministry"},{"n":35,"w":8,"les":"2-1","t":"tf","q":"You must know who you are chatting with through the internet.","o":["True","False"],"a":0,"why":"You should not deal with unknown people online.","ar":"من الضروري معرفة هوية الشخص الذي تجري معه المحادثة عبر شبكة الإنترنت.","src":"ministry"},{"n":36,"w":8,"les":"2-1","t":"tf","q":"Use the download feature to block people that you don't want to communicate with on social media.","o":["True","False"],"a":1,"why":"Blocking is done with the block feature; download saves a file.","ar":"خاصية download تُمكنك من حجب الأشخاص غير المرغوب فيهم عبر مواقع التواصل الاجتماعي.","src":"ministry"},{"n":37,"w":9,"les":"2-2","t":"mcq","q":".............. is one of the negative effects of using ICT tools.","o":["Get the information easily","Connect with friends in any time and place","Strain eyes and headache","Read the news"],"a":2,"why":"The other three are advantages; eye strain is the harm.","ar":"..................... من الآثار السلبية لاستخدام أدوات تكنولوجيا المعلومات والاتصالات.","src":"ministry"},{"n":38,"w":9,"les":"2-2","t":"mcq","q":".............. is a feature used to mention one of your friends on social media.","o":["Tag","Send","Share","Like"],"a":0,"why":"Tag is the feature that points to a person.","ar":"............... خاصية تستخدم لعمل إشارة لأحد أصدقائك على مواقع التواصل الاجتماعي.","src":"ministry"},{"n":39,"w":9,"les":"2-2","t":"tf","q":"It isn't important to credit sources when sharing on social media.","o":["True","False"],"a":1,"why":"Attributing information to its source is a rule of the lesson.","ar":"ليس من الضروري ذكر مصدر المعلومات عند نشرها على مواقع التواصل الاجتماعي.","src":"ministry"},{"n":40,"w":9,"les":"2-2","t":"tf","q":"You can post information about your friends on social media without their permission.","o":["True","False"],"a":1,"why":"You must respect people and ask first.","ar":"يمكنك نشر معلومات عن أصدقائك على مواقع التواصل الاجتماعي دون الاستئذان منهم.","src":"ministry"},{"n":41,"w":9,"les":"2-2","t":"tf","q":"You must use ICT tools in an ethical way.","o":["True","False"],"a":0,"why":"That is the message of the lesson.","ar":"يجب استخدام أدوات تكنولوجيا المعلومات والاتصالات بطريقة أخلاقية.","src":"ministry"},{"n":42,"w":10,"les":"2-3","t":"mcq","q":"The .............. symbol is used when searching the internet, before the words you want to ignore in your results.","o":["( - )","( + )","( # )","( / )"],"a":0,"why":"The minus sign excludes a word.","ar":"يستخدم الرمز ....................... أثناء عملية البحث على شبكة الإنترنت قبل الكلمات التي لا تريد أن تشملها نتائج البحث.","src":"ministry"},{"n":43,"w":10,"les":"2-3","t":"tf","q":"Safety browsers send alerts to users when they try to enter an unsafe site.","o":["True","False"],"a":0,"why":"That is the definition of a safe browser in the lesson.","ar":"المتصفحات الآمنة هي التي ترسل تنبيهات إلى المستخدمين عند محاولة الدخول إلى موقع إلكتروني غير آمن.","src":"ministry"},{"n":44,"w":10,"les":"2-3","t":"tf","q":"To get good search results, it is preferable to use accurate keywords.","o":["True","False"],"a":0,"why":"Precise keywords narrow the results to what you need.","ar":"من الأفضل كتابة كلمات مفتاحية دقيقة للحصول على نتائج بحث أفضل.","src":"ministry"},{"n":45,"w":10,"les":"2-3","t":"tf","q":"Specialized kids browsers display results suitable for their ages.","o":["True","False"],"a":0,"why":"Kids browsers show results that are right for the age of the child.","ar":"تعرض المتصفحات المخصصة للأطفال محتوى مناسباً لفئاتهم العمرية.","src":"ministry"},{"n":46,"w":10,"les":"2-3","t":"tf","q":"You can use an image to search for information instead of words.","o":["True","False"],"a":0,"why":"The camera button searches with the picture.","ar":"باستخدام صورة معينة يمكنك البحث عن معلومات حولها بدلاً من الكلمات.","src":"ministry"},{"n":47,"w":12,"les":"2-4","t":"mcq","q":".............. is a repeated bad behavior towards someone.","o":["Brainstorming","Bullying","Cooperation","Exchange experience"],"a":1,"why":"Bullying is behaviour that is repeated, and it hurts someone.","ar":"......................... هو تصرف أحد الأشخاص بطريقة سيئة تجاه شخص آخر بشكل متكرر.","src":"ministry"},{"n":48,"w":12,"les":"2-4","t":"mcq","q":"If you feel uncomfortable, you can .............. the one who is bullying you.","o":["Block","Share","Send","Like"],"a":0,"why":"Blocking stops their messages.","ar":"عندما تتعرض للمضايقة يمكنك عمل ........................ للشخص الذي يتنمر عليك.","src":"ministry"},{"n":49,"w":12,"les":"2-4","t":"tf","q":"Identity theft means using your accounts and personal information on social media without permission.","o":["True","False"],"a":0,"why":"That is the definition in the lesson.","ar":"سرقة الهوية هي استخدام الآخرين معلوماتك الشخصية وحساباتك على مواقع التواصل الاجتماعي بدون إذن.","src":"ministry"},{"n":50,"w":12,"les":"2-4","t":"tf","q":"Nasty posts are considered a type of bullying over the internet.","o":["True","False"],"a":0,"why":"Hurtful repeated posts are bullying.","ar":"المنشورات البذيئة تُعتبر من أشكال التنمر عبر شبكة الإنترنت.","src":"ministry"},{"n":51,"w":12,"les":"2-4","t":"tf","q":"You can ask your teacher to help solve the problems that you face on the internet.","o":["True","False"],"a":0,"why":"The teacher is the first person the lesson names.","ar":"يمكنك الاستعانة بمعلمك لمساعدتك في معالجة المشكلات التي تواجهها عبر شبكة الإنترنت.","src":"ministry"},{"n":52,"w":12,"les":"2-4","t":"tf","q":"You can ask for help from (the general department for combating internet crimes in Egypt) if your information or accounts are stolen.","o":["True","False"],"a":0,"why":"It takes the legal steps.","ar":"يمكنك طلب المساعدة من إدارة مكافحة جرائم الإنترنت إذا تم سرقة معلوماتك وحساباتك الشخصية.","src":"ministry"},{"n":53,"w":13,"les":"2-5","t":"mcq","q":"You can protect your personal accounts on the internet by creating ..............","o":["Strong password","Personal data","Home","Birthdate"],"a":0,"why":"A strong password is the protection.","ar":"يمكنك حماية حساباتك الشخصية على شبكة الإنترنت عن طريق إنشاء ....................","src":"ministry"},{"n":54,"w":13,"les":"2-5","t":"tf","q":"Viruses are among the useful programs for the computer.","o":["True","False"],"a":1,"why":"Viruses are harmful programs, not useful ones.","ar":"تعتبر الفيروسات من البرمجيات المفيدة لجهاز الكمبيوتر.","src":"ministry"},{"n":55,"w":13,"les":"2-5","t":"tf","q":"The password (756QdvL!@VtM) is a strong password.","o":["True","False"],"a":0,"why":"It mixes capital and small letters, numbers and special symbols, and it is long.","ar":"تعتبر كلمة المرور (756QdvL!@VtM) من كلمات المرور القوية.","src":"ministry"},{"n":56,"w":13,"les":"2-5","t":"tf","q":"Anti-virus is used to protect your files from damage.","o":["True","False"],"a":0,"why":"It finds viruses and repairs the files they damage.","ar":"يستخدم برنامج مكافحة الفيروسات في حماية ملفاتك على جهاز الكمبيوتر من التلف.","src":"ministry"},{"n":57,"w":14,"les":"2-6","t":"mcq","q":"The ............... program is used to prepare a fun and attractive presentation.","o":["Word","PowerPoint","Excel","Paint"],"a":1,"why":"PowerPoint is the presentation program.","ar":"يستخدم برنامج ......................... في إعداد عرض تقديمي ممتع وجذاب.","src":"ministry"},{"n":58,"w":14,"les":"2-6","t":"mcq","q":"Presentation software lets you make ...............","o":["Advertising posters","Video conference","Voice chat","Email"],"a":0,"why":"Making advertising posters is one of the uses of presentation software in the lesson.","ar":"يمكنك برنامج العروض التقديمية من عمل ....................................","src":"ministry"},{"n":59,"w":14,"les":"2-6","t":"tf","q":"Presentation software is used to prepare digital reports about different topics.","o":["True","False"],"a":0,"why":"That is what the lesson says it is for.","ar":"يستخدم برنامج العروض التقديمية في إعداد التقارير الرقمية حول الموضوعات المختلفة.","src":"ministry"},{"n":60,"w":14,"les":"2-6","t":"tf","q":"Presentation software does not allow adding pictures and effects to the slides.","o":["True","False"],"a":1,"why":"You add pictures, effects and even sound.","ar":"لا يسمح برنامج العروض التقديمية من إضافة صور وتأثيرات على الشرائح.","src":"ministry"}];
+
+var PONY = [{"les":"1-1","src":"pony","t":"mcq","q":"The Rover C4 is a/an .......... scanner.","o":["2D","3D","audio","visual"],"a":1,"why":"The Rover C4 scans the ground and draws three-dimensional images of what is buried under it.","ar":"جهاز Rover C4 هو ماسح .................","n":61},{"les":"1-2","src":"pony","t":"mcq","q":".......... is used to print the text and images on paper.","o":["Screen","Printer","Scanner","Speaker"],"a":1,"why":"The printer is the output unit that puts text and images on paper.","ar":"يُستخدم ................. لطباعة النصوص والصور على الورق.","n":62},{"les":"1-2","src":"pony","t":"tf","q":"The computer is an electronic device for storing and processing data.","o":["True","False"],"a":0,"why":"Storing data and processing it is exactly what a computer is for.","ar":"الحاسب جهاز إلكتروني لتخزين البيانات ومعالجتها.","n":63},{"les":"1-1","src":"pony","t":"tf","q":"GPS is used mainly to measure the magnetic field.","o":["True","False"],"a":1,"why":"GPS finds places through satellites. The magnetometer is the device that measures the magnetic field.","ar":"يُستخدم GPS أساسًا لقياس المجال المغناطيسي.","n":64},{"les":"1-5","src":"pony","t":"mcq","q":"You can look for a Microsoft Word file inside the .......... folder.","o":["Documents","Pictures","Games","Music"],"a":0,"why":"Word documents are kept in the Documents folder.","ar":"يمكنك البحث عن ملف Word داخل مجلد .................","n":65},{"les":"1-5","src":"pony","t":"mcq","q":"If you want to find a file in your PC, you should .......... .","o":["restart the device","press Del + Alt + Tab","use the Search Box","open the data theft"],"a":2,"why":"The Search Box in the Start menu finds any file on the computer.","ar":"لو عايز تلاقي ملف على الجهاز، استخدم .................","n":66},{"les":"1-6","src":"pony","t":"mcq","q":"The first step of solving any problem is .......... the data.","o":["graphing","collecting","analyzing","reviewing"],"a":1,"why":"You collect the data first, then you analyze it and show it in a chart.","ar":"أول خطوة في حل أي مشكلة هي ................. البيانات.","n":67},{"les":"1-6","src":"pony","t":"mcq","q":"The best way to interpret a lot of data is to look for .......... .","o":["records","surveys","trends","interviews"],"a":2,"why":"Trends are the repeated patterns inside a large amount of data.","ar":"أفضل طريقة لتفسير كمية كبيرة من البيانات هي البحث عن .................","n":68},{"les":"1-6","src":"pony","t":"mcq","q":"A .......... uses rectangular bars to present and compare information.","o":["Line graph","circle graph","bar graph","pie graph"],"a":2,"why":"The bar (column) graph compares information with rectangular bars.","ar":"................. يستخدم أعمدة مستطيلة لعرض المعلومات ومقارنتها.","n":69},{"les":"2-1","src":"pony","t":"mcq","q":"Some individuals communicate online to steal your .......... .","o":["personal information","reports","pictures","games"],"a":0,"why":"They want your personal information, such as your name, address and passwords.","ar":"بعض الأشخاص يتواصلون على الإنترنت ليسرقوا .................","n":70},{"les":"2-1","src":"pony","t":"mcq","q":"If you view an inappropriate site, what should you do?","o":["Stop using technology","Keep the site open","Open the site again","Leave the site"],"a":3,"why":"Leave the site at once, then tell your teacher or a family member.","ar":"لو فتحت موقع غير مناسب، لازم .................","n":71},{"les":"2-1","src":"pony","t":"mcq","q":"Your .......... includes your name, address, and your date of birth.","o":["personal data","link","download","spam"],"a":0,"why":"Name, address and date of birth are personal data, and you keep them private.","ar":"................. بتاعك يشمل اسمك وعنوانك وتاريخ ميلادك.","n":72},{"les":"2-1","src":"pony","t":"mcq","q":"Be careful when downloading a file because viruses can .......... .","o":["protect your information","track your information","clean your computer","improve your device speed"],"a":1,"why":"A virus can damage the device and track your information.","ar":"خد بالك وانت بتنزّل ملف لأن الفيروسات ممكن .................","n":73},{"les":"2-1","src":"pony","t":"mcq","q":"Saving a file from the Internet to your computer is called .......... .","o":["share","download","upload","block"],"a":1,"why":"Downloading is bringing a file from the Internet onto your device.","ar":"حفظ ملف من الإنترنت على جهازك اسمه .................","n":74},{"les":"2-3","src":"pony","t":"mcq","q":"You can use .......... to search for information online.","o":["results","Excel","a search engine","books"],"a":2,"why":"A search engine is the tool that searches the Internet for you.","ar":"يمكنك استخدام ................. للبحث عن معلومات على الإنترنت.","n":75},{"les":"2-3","src":"pony","t":"mcq","q":"To search for an exact sentence, we put the sentence between .......... .","o":["+","-","quotation marks","@"],"a":2,"why":"Quotation marks search for the exact words in the same order.","ar":"للبحث عن جملة بالظبط، بنحط الجملة بين .................","n":76},{"les":"2-3","src":"pony","t":"mcq","q":"Some websites may include .......... to avoid seeing inappropriate videos.","o":["anti-virus","personal data","filters","hardware"],"a":2,"why":"A filter hides the videos that are not right for children.","ar":"بعض المواقع فيها ................. لمنع الفيديوهات غير المناسبة.","n":77},{"les":"2-3","src":"pony","t":"mcq","q":"The + sign before a word tells the search engine to .......... that word in the search results.","o":["avoid","include","ignore","neglect"],"a":1,"why":"The plus sign makes sure the word is included in the results.","ar":"علامة + قبل الكلمة تجعل محرك البحث ................. الكلمة في النتائج.","n":78},{"les":"2-5","src":"pony","t":"mcq","q":".......... means that someone can access your computer through the Internet.","o":["Curiosity","Hacking","Sharing","Bullying"],"a":1,"why":"Hacking is getting into someone's computer or account without permission.","ar":"................. معناها أن حد يوصل لجهازك من خلال الإنترنت.","n":79},{"les":"2-6","src":"pony","t":"mcq","q":"A .......... is required to conduct a video conference.","o":["printer","camera","scanner","none of them"],"a":1,"why":"A video conference needs a camera and a microphone.","ar":"................. مطلوب لعمل مؤتمر فيديو.","n":80},{"les":"2-6","src":"pony","t":"mcq","q":"When you are creating a poster, make sure the text is .......... .","o":["too big","too small","easy to read","none of them"],"a":2,"why":"A poster works only when people can read its text easily.","ar":"وانت بتعمل بوستر، خلي الكلام .................","n":81},{"les":"1-3","src":"pony","t":"tf","q":"Information is the final result we get after processing the data.","o":["True","False"],"a":0,"why":"Data goes in, the computer processes it, and information comes out.","ar":"المعلومات هي النتيجة النهائية بعد معالجة البيانات.","n":82},{"les":"1-2","src":"pony","t":"tf","q":"The most important element of the computer system is you.","o":["True","False"],"a":0,"why":"The user is the most important part of any computer system.","ar":"أهم عنصر في نظام الحاسب هو أنت.","n":83},{"les":"1-4","src":"pony","t":"tf","q":"Modern hearing aids can be connected to mobile devices.","o":["True","False"],"a":0,"why":"New hearing aids come with apps that work with a mobile phone.","ar":"أجهزة السمع الحديثة يمكن توصيلها بالموبايل.","n":84},{"les":"1-5","src":"pony","t":"tf","q":"Restarting the device helps to solve most problems.","o":["True","False"],"a":0,"why":"A restart is the first thing to try when a device misbehaves.","ar":"إعادة تشغيل الجهاز تساعد في حل معظم المشاكل.","n":85},{"les":"1-6","src":"pony","t":"tf","q":"There are two types of books: printed and digital.","o":["True","False"],"a":0,"why":"Books you can collect data from are printed or digital.","ar":"فيه نوعين من الكتب: مطبوعة ورقمية.","n":86},{"les":"2-1","src":"pony","t":"tf","q":"You must check the privacy settings in the social networking sites.","o":["True","False"],"a":0,"why":"The privacy settings decide who can see what you post.","ar":"لازم تراجع إعدادات الخصوصية في مواقع التواصل.","n":87},{"les":"2-1","src":"pony","t":"tf","q":"You cannot see a video after downloading it without the Internet.","o":["True","False"],"a":1,"why":"A downloaded video is saved on your device, so you can watch it offline.","ar":"مش هتقدر تشوف فيديو نزّلته من غير إنترنت.","n":88},{"les":"2-1","src":"pony","t":"tf","q":"Email is a form of viruses that are sent to your device.","o":["True","False"],"a":1,"why":"Email is a way to send messages. A virus can arrive inside an attachment, but email itself is not a virus.","ar":"الإيميل نوع من الفيروسات اللي بتتبعت لجهازك.","n":89},{"les":"2-1","src":"pony","t":"tf","q":"It is safe to click on links that you are unsure of.","o":["True","False"],"a":1,"why":"Never click a link you are not sure of. It may download a virus.","ar":"آمن إنك تضغط على لينكات مش متأكد منها.","n":90},{"les":"1-2","src":"pony","t":"tf","q":"All computer devices have the same shape.","o":["True","False"],"a":1,"why":"Computers come in different sizes and shapes.","ar":"كل أجهزة الحاسب لها نفس الشكل.","n":91}];
+
+var POOL = MINISTRY.concat(PONY);
+</script><script>
+/* =========================================================================
+   COIN TOWER — ICT Grade 4, term 1 — Eng Marwa Ali
+   Questions: the ministry's weekly assessment sheets for grade 4, term 1
+   (weeks 1-14). One question per step, no question appears twice.
+   ========================================================================= */
+"use strict";
+
+/* ================== ACCESS CODE · كود الدخول ==================
+   السطر اللي تحت هو الكود وبس: غيّري الكلمة بين العلامتين لو عايزة كود جديد.
+   أول ليفلين (أول عالمين) مفتوحين لأي حد، والقفل بيبدأ من الليفل الثالث. */
+var GAME_NAME = 'Coin Tower · Grade 4';
+var ACCESS_CODE = 'MARWA2027';         // ← كود فتح الليفل الثالث
+var ACCESS_KEY  = 'marwa_access_ok';   // مكان حفظ الكود في المتصفح بعد أول مرة
+var LOCK_FROM   = 2;                   // 0 و 1 مفتوحين · القفل من الليفل الثالث (رقم 2)
+/* ============================================================== */
+
+var POOL = window.POOL || [];
+
+/* ---------------- tiny helpers ---------------- */
+var $ = function(id){ return document.getElementById(id); };
+function clamp(v,a,b){ return v<a?a:(v>b?b:v); }
+function lerp(a,b,t){ return a+(b-a)*t; }
+function rnd(a,b){ return a+Math.random()*(b-a); }
+function shuffle(a){ for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i];a[i]=a[j];a[j]=t; } return a; }
+var TAU = Math.PI*2;
+
+/* ---------------- sound (no files, works offline) ---------------- */
+var AC=null, muted=false;
+function audio(){
+  if(!AC){
+    try{ AC = new (window.AudioContext||window.webkitAudioContext)(); }catch(e){ AC=null; }
+  }
+  if(AC && AC.state==='suspended'){ try{ AC.resume(); }catch(e){} }
+  return AC;
+}
+function tone(f1,f2,dur,type,vol,when){
+  var a=audio(); if(!a||muted) return;
+  var t0=a.currentTime+(when||0);
+  var o=a.createOscillator(), g=a.createGain();
+  o.type=type||'sine';
+  o.frequency.setValueAtTime(f1,t0);
+  if(f2 && f2!==f1) o.frequency.exponentialRampToValueAtTime(Math.max(30,f2),t0+dur);
+  g.gain.setValueAtTime(0.0001,t0);
+  g.gain.exponentialRampToValueAtTime(vol||0.06,t0+0.012);
+  g.gain.exponentialRampToValueAtTime(0.0001,t0+dur);
+  o.connect(g); g.connect(a.destination);
+  o.start(t0); o.stop(t0+dur+0.02);
+}
+var SFX = {
+  jump:function(){ tone(300,520,0.13,'square',0.045); },
+  coin:function(){ tone(1050,1050,0.07,'sine',0.05); tone(1560,1560,0.09,'sine',0.045,0.055); },
+  right:function(){ tone(523,523,0.11,'triangle',0.06); tone(659,659,0.11,'triangle',0.06,0.09); tone(784,784,0.16,'triangle',0.06,0.18); },
+  wrong:function(){ tone(220,110,0.28,'sawtooth',0.05); tone(160,80,0.3,'square',0.03,0.03); },
+  heart:function(){ tone(180,90,0.2,'square',0.05); },
+  win:function(){ [523,659,784,1047,1319].forEach(function(f,i){ tone(f,f,0.18,'triangle',0.06,i*0.11); }); },
+  land:function(){ tone(140,90,0.07,'sine',0.035); },
+  tap:function(){ tone(660,660,0.05,'square',0.03); }
+};
+
+/* ---------------- levels & worlds ---------------- */
+var LEVEL_SIZE = 15;         // questions per level
+var THEMES = [
+ {id:'sky', en:'Sky & Clouds', ar:'السماء والسحاب',
+  sky:['#8fd3ff','#c8ecff','#eafaff'], orb:'255,240,170',
+  top:'#8ee06a', done:'#7ed957', b1:'#c99259', b2:'#8d5a2f', line:'rgba(90,52,20,.28)',
+  coin:['#fff6c4','#ffd23f','#d99b00','#b57f00'], mark:'$', accent:'#ff8a00', glow:'255,214,80'},
+ {id:'space', en:'Space', ar:'الفضاء',
+  sky:['#0a0e2e','#171a48','#2a1f5e'], orb:'150,170,255',
+  top:'#9b8cff', done:'#7c6cf0', b1:'#3b3a6e', b2:'#232248', line:'rgba(180,180,255,.16)',
+  coin:['#eafcff','#7fe3ff','#2aa8d8','#1d7fa8'], mark:'*', accent:'#7fe3ff', glow:'120,220,255'},
+ {id:'sea', en:'Under the Sea', ar:'تحت البحر',
+  sky:['#0a5c8a','#0f7fa8','#1aa3b8'], orb:'170,255,240',
+  top:'#2fd0a5', done:'#22b48f', b1:'#2a6f8f', b2:'#154a63', line:'rgba(200,240,255,.15)',
+  coin:['#ffffff','#bff3ff','#69c9e8','#3f9dbb'], mark:'o', accent:'#38e8c8', glow:'110,240,220'},
+ {id:'desert', en:'Desert', ar:'الصحرا',
+  sky:['#ffd27a','#ffb85c','#ff9a4d'], orb:'255,255,220',
+  top:'#e8c06a', done:'#d8ae52', b1:'#c98a4b', b2:'#8f5c2e', line:'rgba(90,50,10,.25)',
+  coin:['#fff0c0','#ffcf6b','#d99a2b','#a87418'], mark:'*', accent:'#ff7a00', glow:'255,180,80'},
+ {id:'forest', en:'Forest', ar:'الغابة',
+  sky:['#0d3b2e','#14513c','#1d6b4b'], orb:'200,255,190',
+  top:'#7be07a', done:'#57c85c', b1:'#5a6b3a', b2:'#33421f', line:'rgba(20,40,10,.35)',
+  coin:['#e9ffe8','#9bf59b','#3fbf5f','#2a8f45'], mark:'*', accent:'#b6ff6b', glow:'150,255,140'},
+ {id:'neon', en:'Neon City', ar:'مدينة النيون',
+  sky:['#12002b','#2a0a4a','#43126b'], orb:'255,120,240',
+  top:'#ff4fd8', done:'#e03cbb', b1:'#2b1b4d', b2:'#150c2b', line:'rgba(255,120,240,.25)',
+  coin:['#fff0ff','#ff9df0','#c93cc0','#8f1f88'], mark:'*', accent:'#39f5ff', glow:'255,110,240'},
+ {id:'candy', en:'Candy Land', ar:'أرض الحلوى',
+  sky:['#ffd7ef','#ffe6c7','#fff3d6'], orb:'255,255,255',
+  top:'#ff9ad5', done:'#f27cc0', b1:'#ffb3d9', b2:'#e07cb0', line:'rgba(150,40,90,.18)',
+  coin:['#ffffff','#ffd9f2','#ff7ac2','#d94a95'], mark:'*', accent:'#ff5fa8', glow:'255,150,210'}
+];
+function theme(){ return THEMES[S.level % THEMES.length]; }
+
+/* ---------------- state ---------------- */
+var NQ = LEVEL_SIZE;         // questions (and steps) in the level being played
+var STEP_H = 96;             // vertical gap between steps
+var GRAV = 2000, JUMP_V = -730, ACC = 2000, MAXV = 205, FRIC = 2400;
+
+var S = {
+  screen:'start', char:'boy', name:'',
+  queue:[], levels:[], level:0, levelStart:0,
+  run:[], qi:0, answered:0, correct:0, wrong:0,
+  step:0, hearts:3, coins:0, paused:true, over:false, won:false,
+  keys:{left:false,right:false}, coyote:0, chestOpen:0, t:0, camBias:0.62
+};
+var P = { x:0, y:0, vx:0, vy:0, onGround:true, face:1, walk:0, squash:1, alive:true };
+var camY = 0, camTarget = 0;
+var particles=[], popups=[], confetti=[];
+var W=0,H=0,DPR=1;
+var cv, ctx, skyGrad=null;
+
+/* ---------------- character drawing ---------------- */
+var SKIN='#f8cda6', SKIN_D='#e0ab7f';
+function drawHero(g, cx, feetY, s, face, phase, girl, t){
+  g.save();
+  g.translate(cx, feetY);
+  g.scale(face*s, s);
+
+  var sw = Math.sin(phase)*0.55;
+  var bob = Math.abs(Math.sin(phase))*1.6;
+
+  /* ---- legs ---- */
+  var legY = -16 - bob*0.2;
+  g.save();
+  g.translate(-5, legY); g.rotate(sw*0.9);
+  g.fillStyle = girl? SKIN : '#22304f';
+  g.beginPath(); g.roundRect(-3.2,0,6.4,15,3); g.fill();
+  g.fillStyle='#f5f5f5';
+  g.beginPath(); g.roundRect(-4.4,13.4,9,4.6,2.2); g.fill();
+  g.restore();
+  g.save();
+  g.translate(5, legY); g.rotate(-sw*0.9);
+  g.fillStyle = girl? SKIN : '#22304f';
+  g.beginPath(); g.roundRect(-3.2,0,6.4,15,3); g.fill();
+  g.fillStyle='#f5f5f5';
+  g.beginPath(); g.roundRect(-4.4,13.4,9,4.6,2.2); g.fill();
+  g.restore();
+
+  /* ---- body ---- */
+  g.save();
+  g.translate(0, -bob*0.3);
+  if(girl){
+    /* dress */
+    g.fillStyle='#e8447f';
+    g.beginPath();
+    g.moveTo(-7,-34); g.lineTo(7,-34); g.lineTo(11.5,-13); g.lineTo(-11.5,-13); g.closePath(); g.fill();
+    g.fillStyle='#c9316a';
+    g.beginPath(); g.roundRect(-11.5,-15,23,3.4,1.6); g.fill();
+  }else{
+    g.fillStyle='#2f6df6';
+    g.beginPath(); g.roundRect(-9.5,-35,19,20,5); g.fill();
+    g.fillStyle='#1d4fd0';
+    g.beginPath(); g.roundRect(-9.5,-20.5,19,6,2); g.fill();
+  }
+  /* arms */
+  g.fillStyle = girl? SKIN : '#2559d6';
+  g.save(); g.translate(-9.5,-32); g.rotate(-sw*0.8);
+  g.beginPath(); g.roundRect(-3,-1,5.6,14,2.8); g.fill(); g.restore();
+  g.save(); g.translate(9.5,-32); g.rotate(sw*0.8);
+  g.beginPath(); g.roundRect(-2.6,-1,5.6,14,2.8); g.fill(); g.restore();
+  g.restore();
+
+  /* ---- head ---- */
+  var hy = -45 - bob*0.3;
+  g.fillStyle = SKIN;
+  g.beginPath(); g.arc(0,hy,9.4,0,TAU); g.fill();
+  /* ear */
+  g.beginPath(); g.arc(-1.5,hy+1,2.4,0,TAU); g.fillStyle=SKIN_D; g.fill();
+
+  if(girl){
+    /* long hair + ponytail + bow */
+    g.fillStyle='#3a2418';
+    g.beginPath(); g.arc(0,hy-0.8,9.8,Math.PI*0.98,Math.PI*2.02); g.fill();
+    g.beginPath(); g.roundRect(-10.6,hy-3,4.2,11,2.1); g.fill();
+    g.save(); g.translate(-9.6,hy-1.4); g.rotate(-0.62+Math.sin(t*3)*0.1);
+    g.beginPath(); g.ellipse(-4.4,5.6,4.2,9.4,0.18,0,TAU); g.fill(); g.restore();
+    g.fillStyle='#ffd23f';
+    g.save(); g.translate(-9.0,hy-3.4); g.rotate(-0.5);
+    g.beginPath(); g.ellipse(-3.1,0,3.4,2.3,0,0,TAU); g.fill();
+    g.beginPath(); g.ellipse(3.1,0,3.4,2.3,0,0,TAU); g.fill();
+    g.beginPath(); g.arc(0,0,1.7,0,TAU); g.fill();
+    g.restore();
+  }else{
+    /* cap */
+    g.fillStyle='#1b2a4a';
+    g.beginPath(); g.arc(0,hy-4.0,9.6,Math.PI,TAU); g.fill();
+    g.beginPath(); g.roundRect(2.4,hy-9.6,12.4,3.4,1.7); g.fill();
+    g.fillStyle='#ffd23f';
+    g.beginPath(); g.arc(0.6,hy-10.8,2.0,0,TAU); g.fill();
+  }
+
+  /* eyes + smile */
+  g.fillStyle='#17202e';
+  g.beginPath(); g.arc(3.4,hy-0.4,1.35,0,TAU); g.fill();
+  g.beginPath(); g.arc(7.4,hy-0.4,1.15,0,TAU); g.fill();
+  g.strokeStyle='#b4735a'; g.lineWidth=1.1; g.beginPath();
+  g.arc(5.2,hy+3.1,2.7,0.15*Math.PI,0.85*Math.PI); g.stroke();
+  g.restore();
+}
+
+/* ---------------- canvas / world ---------------- */
+if(!CanvasRenderingContext2D.prototype.roundRect){
+  CanvasRenderingContext2D.prototype.roundRect = function(x,y,w,h,r){
+    r = Math.min(r===undefined?0:r, Math.abs(w)/2, Math.abs(h)/2);
+    this.beginPath();
+    this.moveTo(x+r,y);
+    this.lineTo(x+w-r,y); this.quadraticCurveTo(x+w,y,x+w,y+r);
+    this.lineTo(x+w,y+h-r); this.quadraticCurveTo(x+w,y+h,x+w-r,y+h);
+    this.lineTo(x+r,y+h); this.quadraticCurveTo(x,y+h,x,y+h-r);
+    this.lineTo(x,y+r); this.quadraticCurveTo(x,y,x+r,y);
+    this.closePath();
+    return this;
+  };
+}
+
+var clouds=[], STARS=[], STEPS=[], COINS=[];
+
+function resize(){
+  var r = cv.parentNode.getBoundingClientRect();
+  W = Math.max(240, Math.round(r.width));
+  H = Math.max(200, Math.round(r.height));
+  DPR = Math.min(window.devicePixelRatio||1, 2);
+  cv.width = Math.round(W*DPR); cv.height = Math.round(H*DPR);
+  ctx.setTransform(DPR,0,0,DPR,0,0);
+  skyGrad = ctx.createLinearGradient(0,0,0,H);
+  skyGrad.addColorStop(0,'#8fd3ff');
+  skyGrad.addColorStop(0.55,'#c8ecff');
+  skyGrad.addColorStop(1,'#eafaff');
+  buildWorld();
+  camY = P.y - H*0.62; camTarget = camY;
+}
+
+function buildWorld(){
+  var stepW = Math.min(206, Math.max(146, W*0.5));
+  var amp   = Math.min(W*0.14, 52);
+  var got = {};
+  COINS.forEach(function(c){ if(c.got) got[c.id]=1; });
+
+  STEPS = [];
+  for(var i=0;i<=NQ+1;i++){
+    var off = (i%2 ? amp : -amp);
+    STEPS.push({ i:i, x: Math.round(W/2 + off - stepW/2), y: -i*STEP_H, w: Math.round(stepW), h: 17 });
+  }
+
+  COINS = [];
+  for(var i=1;i<=NQ+1;i++){
+    var a = STEPS[i-1], b = STEPS[i];
+    for(var k=1;k<=3;k++){
+      var t = k/4;
+      var cx = lerp(a.x+a.w/2, b.x+b.w/2, t);
+      var cy = lerp(a.y, b.y, t) - Math.sin(Math.PI*t)*44 - 20;
+      var id = i*10+k;
+      COINS.push({ id:id, x:cx, y:cy, got:!!got[id], ph:Math.random()*TAU });
+    }
+  }
+
+  STARS = [];
+  for(var st=0;st<70;st++){
+    STARS.push({ x:Math.random(), y:Math.random()*2400, r:0.7+Math.random()*1.7, ph:Math.random()*TAU });
+  }
+
+  clouds = [];
+  for(var c=0;c<9;c++){
+    clouds.push({ x: Math.random(), y: Math.random()*1400, r: 20+Math.random()*26, sp: 0.1+Math.random()*0.25 });
+  }
+}
+
+/* ---------------- particles ---------------- */
+function burst(x,y,color,n,spd){
+  for(var i=0;i<n;i++){
+    var a = Math.random()*TAU, v = rnd(spd*0.35,spd);
+    particles.push({ x:x, y:y, vx:Math.cos(a)*v, vy:Math.sin(a)*v-40, life:rnd(.5,1.05), t:0,
+      c:color, s:rnd(2,4.2) });
+  }
+}
+function popup(x,y,text,color){ popups.push({x:x,y:y,text:text,c:color||'#ffd23f',t:0,life:1.0}); }
+
+/* ---------------- render ---------------- */
+var skyKey='';
+function skyFor(th){
+  if(skyKey!==th.id){
+    skyGrad = ctx.createLinearGradient(0,0,0,H);
+    skyGrad.addColorStop(0,th.sky[0]);
+    skyGrad.addColorStop(0.55,th.sky[1]);
+    skyGrad.addColorStop(1,th.sky[2]);
+    skyKey = th.id;
+  }
+  return skyGrad;
+}
+
+function render(){
+  var g = ctx;
+  var th = theme();
+  g.clearRect(0,0,W,H);
+  g.fillStyle = skyFor(th); g.fillRect(0,0,W,H);
+  drawDeco(g, th);
+
+  /* steps */
+  for(var i=0;i<STEPS.length;i++){
+    var s = STEPS[i];
+    var sy = s.y - camY;
+    if(sy > H+80 || sy < -140) continue;
+    var nextTarget = (i === S.step+1 && !S.paused);
+    drawStep(g, s.x, sy, s.w, s.h, i, nextTarget, i<=S.step, th);
+  }
+
+  /* chest on the top step */
+  var top = STEPS[NQ+1];
+  var tsy = top.y - camY;
+  if(tsy < H+120 && tsy > -200) drawChest(g, top.x+top.w/2, tsy, S.chestOpen, th);
+
+  /* coins */
+  for(var k=0;k<COINS.length;k++){
+    var co=COINS[k];
+    if(co.got) continue;
+    var cyy = co.y - camY;
+    if(cyy > H+40 || cyy < -40) continue;
+    drawCoin(g, co.x, cyy, S.t*3 + co.ph, th);
+  }
+
+  /* player */
+  var py = P.y - camY;
+  if(py > -80 && py < H+120){
+    var sup = supportStep();
+    if(sup){
+      var shY = sup.y - camY;
+      g.save(); g.globalAlpha=.16; g.fillStyle='#0b3a2a';
+      g.beginPath(); g.ellipse(P.x, shY+1, 15, 4.5, 0, 0, TAU); g.fill(); g.restore();
+    }
+    g.save();
+    g.translate(P.x, py);
+    g.scale(1, P.squash);
+    g.translate(-P.x, -py);
+    drawHero(g, P.x, py, 1.16, P.face, P.walk, S.char==='girl', S.t);
+    g.restore();
+  }
+
+  /* particles */
+  for(var pi=0;pi<particles.length;pi++){
+    var pa=particles[pi];
+    var a = 1 - pa.t/pa.life;
+    if(a<=0) continue;
+    g.globalAlpha = Math.max(0,a);
+    g.fillStyle = pa.c;
+    g.beginPath(); g.arc(pa.x, pa.y-camY, pa.s*a+0.6, 0, TAU); g.fill();
+  }
+  g.globalAlpha = 1;
+
+  /* confetti */
+  for(var fi=0;fi<confetti.length;fi++){
+    var f=confetti[fi];
+    g.save(); g.globalAlpha=Math.max(0,1-f.t/f.life);
+    g.translate(f.x, f.y-camY); g.rotate(f.rot);
+    g.fillStyle=f.c; g.fillRect(-3,-5,6,10); g.restore();
+  }
+  g.globalAlpha=1;
+
+  /* popups */
+  for(var qi=0;qi<popups.length;qi++){
+    var pu=popups[qi];
+    var al = 1 - pu.t/pu.life;
+    g.save(); g.globalAlpha=Math.max(0,al);
+    g.font='900 17px -apple-system,Segoe UI,Roboto,Arial';
+    g.textAlign='center'; g.lineWidth=3; g.strokeStyle='rgba(8,20,40,.55)';
+    g.strokeText(pu.text, pu.x, pu.y-camY);
+    g.fillStyle=pu.c; g.fillText(pu.text, pu.x, pu.y-camY);
+    g.restore();
+  }
+
+  /* glow + arrow on the next step */
+  if(!S.paused && S.step<NQ+1){
+    var nx = STEPS[S.step+1];
+    var nxY = nx.y - camY;
+    var pulse = 0.5+0.5*Math.sin(S.t*4);
+    g.save();
+    g.globalAlpha = .35+0.35*pulse;
+    var gg = g.createRadialGradient(nx.x+nx.w/2, nxY-6, 4, nx.x+nx.w/2, nxY-6, 62);
+    gg.addColorStop(0,'rgba('+th.glow+',.95)'); gg.addColorStop(1,'rgba('+th.glow+',0)');
+    g.fillStyle=gg; g.beginPath(); g.arc(nx.x+nx.w/2, nxY-6, 62, 0, TAU); g.fill();
+    g.restore();
+    g.save();
+    g.globalAlpha=.9; g.fillStyle=th.accent;
+    var ay = nxY - 40 - pulse*8;
+    g.beginPath(); g.moveTo(nx.x+nx.w/2, ay); g.lineTo(nx.x+nx.w/2-11, ay-13); g.lineTo(nx.x+nx.w/2+11, ay-13);
+    g.closePath(); g.fill();
+    g.restore();
+  }
+}
+
+
+/* ---------------- per-world scenery ---------------- */
+function drawDeco(g, th){
+  var t = S.t, i, id = th.id;
+  if(id==='sky'){
+    var sunY = 90 - camY*0.06;
+    g.save(); g.globalAlpha=.9;
+    var sg = g.createRadialGradient(W*0.82,sunY,4,W*0.82,sunY,70);
+    sg.addColorStop(0,'rgba(255,240,170,1)'); sg.addColorStop(1,'rgba(255,240,170,0)');
+    g.fillStyle=sg; g.beginPath(); g.arc(W*0.82,sunY,70,0,TAU); g.fill(); g.restore();
+    g.fillStyle='rgba(255,255,255,.82)';
+    for(i=0;i<clouds.length;i++){
+      var c=clouds[i];
+      var sx=((c.x*W + t*c.sp*14)%(W+160))-80;
+      var sy=((c.y - camY*0.22)%(H+240)+H+240)%(H+240)-120;
+      g.beginPath(); g.arc(sx,sy,c.r,0,TAU);
+      g.arc(sx+c.r*0.95,sy+3,c.r*0.78,0,TAU); g.arc(sx-c.r*0.95,sy+4,c.r*0.66,0,TAU); g.fill();
+    }
+    g.fillStyle='#a9e0b6';
+    var hy=-camY*0.12+H*0.72;
+    g.beginPath(); g.moveTo(-20,H+40);
+    for(var hx=-20;hx<=W+40;hx+=60){ g.quadraticCurveTo(hx+30,hy-38,hx+60,hy+6); }
+    g.lineTo(W+40,H+40); g.closePath(); g.fill();
+  }
+  else if(id==='space'){
+    for(i=0;i<STARS.length;i++){
+      var st=STARS[i];
+      var yy=((st.y - camY*0.35)%(H+300)+H+300)%(H+300)-150;
+      g.globalAlpha=.4+.6*Math.abs(Math.sin(t*1.5+st.ph));
+      g.fillStyle='#ffffff';
+      g.beginPath(); g.arc(st.x*W, yy, st.r, 0, TAU); g.fill();
+    }
+    g.globalAlpha=1;
+    var py=150-camY*0.07;
+    var pg=g.createRadialGradient(W*0.18,py,6,W*0.18,py,70);
+    pg.addColorStop(0,'rgba(170,130,255,.55)'); pg.addColorStop(1,'rgba(170,130,255,0)');
+    g.fillStyle=pg; g.beginPath(); g.arc(W*0.18,py,70,0,TAU); g.fill();
+    g.fillStyle='#7a5be0'; g.beginPath(); g.arc(W*0.18,py,26,0,TAU); g.fill();
+    g.strokeStyle='rgba(255,255,255,.4)'; g.lineWidth=3;
+    g.beginPath(); g.ellipse(W*0.18,py,44,11,-0.35,0,TAU); g.stroke();
+    for(i=0;i<5;i++){
+      var sx2=((i*0.23+t*0.02)%1)*W, sy2=((i*137 - camY*0.5)%(H+200)+H+200)%(H+200)-100;
+      g.globalAlpha=.7; g.fillStyle='#cfe4ff';
+      g.beginPath(); g.arc(sx2,sy2,1.4,0,TAU); g.fill();
+    }
+    g.globalAlpha=1;
+  }
+  else if(id==='sea'){
+    g.save(); g.globalAlpha=.10; g.fillStyle='#eaffff';
+    for(i=0;i<4;i++){
+      var rx=W*(0.06+i*0.27)+Math.sin(t*0.3+i)*10;
+      g.beginPath(); g.moveTo(rx,-10); g.lineTo(rx+44,-10); g.lineTo(rx+160,H+20); g.lineTo(rx+52,H+20); g.closePath(); g.fill();
+    }
+    g.restore();
+    g.strokeStyle='rgba(225,250,255,.5)'; g.lineWidth=1.6;
+    for(i=0;i<16;i++){
+      var bx=((i*97)%W)+Math.sin(t*0.9+i)*9;
+      var by=H - ((t*26 + i*61) % (H+120));
+      g.beginPath(); g.arc(bx,by,3+(i%3)*2.2,0,TAU); g.stroke();
+    }
+    g.fillStyle='rgba(20,90,90,.45)';
+    var fy=-camY*0.1+H*0.86;
+    g.beginPath(); g.moveTo(-20,H+40);
+    for(var fx=-20;fx<=W+40;fx+=70){ g.quadraticCurveTo(fx+35,fy-26,fx+70,fy+4); }
+    g.lineTo(W+40,H+40); g.closePath(); g.fill();
+  }
+  else if(id==='desert'){
+    var dy=110-camY*0.06;
+    g.save(); g.globalAlpha=.85;
+    var dg=g.createRadialGradient(W*0.78,dy,6,W*0.78,dy,64);
+    dg.addColorStop(0,'rgba(255,255,220,1)'); dg.addColorStop(1,'rgba(255,255,220,0)');
+    g.fillStyle=dg; g.beginPath(); g.arc(W*0.78,dy,64,0,TAU); g.fill(); g.restore();
+    g.fillStyle='rgba(214,150,80,.45)';
+    var d1=-camY*0.10+H*0.68;
+    g.beginPath(); g.moveTo(-20,H+40);
+    for(var dx1=-20;dx1<=W+40;dx1+=80){ g.quadraticCurveTo(dx1+40,d1-30,dx1+80,d1+10); }
+    g.lineTo(W+40,H+40); g.closePath(); g.fill();
+    g.fillStyle='rgba(180,110,50,.55)';
+    var d2=-camY*0.16+H*0.80;
+    g.beginPath(); g.moveTo(-20,H+40);
+    for(var dx2=-20;dx2<=W+40;dx2+=64){ g.quadraticCurveTo(dx2+32,d2-34,dx2+64,d2+8); }
+    g.lineTo(W+40,H+40); g.closePath(); g.fill();
+  }
+  else if(id==='forest'){
+    for(i=0;i<7;i++){
+      var tx=(i*0.17*W + 20);
+      var ty=-camY*0.14 + H*0.74 + (i%2)*26;
+      g.fillStyle= i%2 ? 'rgba(20,70,45,.55)' : 'rgba(14,55,36,.7)';
+      g.beginPath(); g.moveTo(tx,ty-92); g.lineTo(tx+30,ty); g.lineTo(tx-30,ty); g.closePath(); g.fill();
+      g.fillStyle='rgba(60,40,20,.6)';
+      g.fillRect(tx-5, ty, 10, 26);
+    }
+    for(i=0;i<14;i++){
+      var fxx=((i*0.19*W)+Math.sin(t*0.7+i)*14)%W;
+      var fyy=((H*0.2 + ((i*83 + t*9)%(H*0.7))) - camY*0.06);
+      g.globalAlpha=.35+.5*Math.abs(Math.sin(t*2+i));
+      g.fillStyle='#d9ff8a';
+      g.beginPath(); g.arc(fxx, fyy, 2.1, 0, TAU); g.fill();
+    }
+    g.globalAlpha=1;
+  }
+  else if(id==='neon'){
+    for(i=0;i<9;i++){
+      var bw=W*0.11, bh=60+((i*53)%130);
+      var bx3=i*bw*1.05-10;
+      var by3=-camY*0.12 + H*0.78 - bh;
+      g.fillStyle='rgba(30,10,60,.85)';
+      g.fillRect(bx3,by3,bw,bh+60);
+      g.fillStyle= i%2 ? 'rgba(57,245,255,.55)' : 'rgba(255,79,216,.55)';
+      for(var wy=by3+10; wy<by3+bh; wy+=16){
+        for(var wx=bx3+6; wx<bx3+bw-8; wx+=13){
+          if((wx+wy)%3<2) g.fillRect(wx,wy,5,7);
+        }
+      }
+    }
+    g.strokeStyle='rgba(255,120,240,.28)'; g.lineWidth=1.4;
+    var gy=-camY*0.12+H*0.78;
+    for(i=0;i<6;i++){
+      g.beginPath(); g.moveTo(0,gy+i*i*5); g.lineTo(W,gy+i*i*5); g.stroke();
+    }
+  }
+  else if(id==='candy'){
+    for(i=0;i<10;i++){
+      var cxx=((i*0.11*W)+t*6)%(W+60)-30;
+      var cyy2=((i*137 - camY*0.18)%(H+160)+H+160)%(H+160)-80;
+      g.globalAlpha=.55;
+      g.fillStyle= i%3===0 ? '#ff9ad5' : (i%3===1 ? '#ffd6a5' : '#a5e6ff');
+      g.beginPath(); g.arc(cxx,cyy2,9+(i%4)*4,0,TAU); g.fill();
+    }
+    g.globalAlpha=1;
+    g.fillStyle='rgba(255,255,255,.35)';
+    for(i=0;i<5;i++){
+      g.beginPath(); g.arc(W*(0.12+i*0.2), (-camY*0.1+H*0.8)+Math.sin(t*0.5+i)*8, 26, 0, TAU); g.fill();
+    }
+  }
+}
+
+function drawStep(g,x,y,w,h,i,glow,done,th){
+  g.save();
+  g.fillStyle='rgba(30,70,60,.13)';
+  g.beginPath(); g.ellipse(x+w/2, y+h+7, w*0.44, 8, 0, 0, TAU); g.fill();
+  g.restore();
+
+  var body = g.createLinearGradient(0,y,0,y+h);
+  body.addColorStop(0,th.b1);
+  body.addColorStop(1,th.b2);
+  g.fillStyle = body;
+  g.beginPath(); g.roundRect(x, y, w, h, 7); g.fill();
+
+  g.fillStyle = glow ? '#ffe27a' : (done ? th.done : th.top);
+  g.beginPath(); g.roundRect(x, y-6, w, 10, 5); g.fill();
+
+  if(glow){
+    g.save(); g.globalAlpha=.55;
+    g.fillStyle='#fff3b0';
+    g.beginPath(); g.roundRect(x-3, y-9, w+6, 15, 7); g.fill(); g.restore();
+  }
+
+  g.strokeStyle=th.line; g.lineWidth=1.5;
+  for(var bx=x+22; bx<x+w-8; bx+=30){
+    g.beginPath(); g.moveTo(bx, y+3); g.lineTo(bx, y+h-3); g.stroke();
+  }
+
+  if(done && i>0){
+    g.save(); g.globalAlpha=.9;
+    g.fillStyle='#15803d';
+    g.beginPath(); g.arc(x+w-14, y-3, 8, 0, TAU); g.fill();
+    g.strokeStyle='#fff'; g.lineWidth=2.4; g.lineCap='round';
+    g.beginPath(); g.moveTo(x+w-18, y-3); g.lineTo(x+w-15, y+0.5); g.lineTo(x+w-10, y-7); g.stroke();
+    g.restore();
+  }
+}
+
+function drawCoin(g,x,y,ph,th){
+  th = th || THEMES[0];
+  var sx = Math.abs(Math.cos(ph));
+  var r = 10.5;
+  g.save(); g.translate(x,y); g.scale(0.35+0.65*sx,1);
+  var gr = g.createRadialGradient(-3,-3,1,0,0,r);
+  gr.addColorStop(0,th.coin[0]); gr.addColorStop(.5,th.coin[1]); gr.addColorStop(1,th.coin[2]);
+  g.fillStyle=gr; g.beginPath(); g.arc(0,0,r,0,TAU); g.fill();
+  g.strokeStyle=th.coin[3]; g.lineWidth=1.6; g.beginPath(); g.arc(0,0,r,0,TAU); g.stroke();
+  g.fillStyle=th.coin[3]; g.font='900 11px Arial'; g.textAlign='center'; g.textBaseline='middle';
+  g.fillText(th.mark,0,0.5);
+  g.restore();
+}
+
+function drawChest(g,cx,y,open,th){
+  g.save();
+  g.translate(cx, y);
+  th = th || THEMES[0];
+  var gl = g.createRadialGradient(0,-14,4,0,-14,58);
+  gl.addColorStop(0,'rgba('+th.glow+',.55)'); gl.addColorStop(1,'rgba('+th.glow+',0)');
+  g.fillStyle=gl; g.beginPath(); g.arc(0,-14,58,0,TAU); g.fill();
+
+  g.fillStyle='#a8632b';
+  g.beginPath(); g.roundRect(-24,-24,48,24,5); g.fill();
+  g.fillStyle='#8a4d1f';
+  g.fillRect(-24,-14,48,5);
+
+  g.save();
+  if(open){ g.translate(-24,-24); g.rotate(-0.9); g.translate(24,24); }
+  g.fillStyle='#c47a35';
+  g.beginPath(); g.roundRect(-24,-40,48,17,6); g.fill();
+  g.fillStyle='#ffd23f';
+  g.beginPath(); g.roundRect(-24,-26,48,4,2); g.fill();
+  g.restore();
+
+  g.fillStyle='#ffd23f';
+  g.beginPath(); g.roundRect(-5,-26,10,11,3); g.fill();
+  g.fillStyle='#a87600'; g.beginPath(); g.arc(0,-21,2.2,0,TAU); g.fill();
+  if(open){
+    g.fillStyle='#ffe680';
+    g.beginPath(); g.arc(0,-30,4+Math.sin(S.t*6)*1.5,0,TAU); g.fill();
+  }
+  g.restore();
+}
+
+/* ---------------- physics ---------------- */
+function supportStep(){
+  for(var i=0;i<STEPS.length;i++){
+    var s=STEPS[i];
+    if(Math.abs(P.y - s.y) < 3 && P.x > s.x-8 && P.x < s.x+s.w+8) return s;
+  }
+  return null;
+}
+
+function physics(dt){
+  var dir = (S.keys.right?1:0) - (S.keys.left?1:0);
+  if(dir!==0){ P.vx += dir*ACC*dt; P.face = dir; }
+  else {
+    var sg = P.vx>0?1:(P.vx<0?-1:0);
+    if(sg){ P.vx -= sg*FRIC*dt; if(P.vx*sg < 0) P.vx = 0; }
+  }
+  P.vx = clamp(P.vx,-MAXV,MAXV);
+
+  var prevFeet = P.y;
+  P.vy += GRAV*dt;
+  P.y  += P.vy*dt;
+  P.x  += P.vx*dt;
+  P.x = clamp(P.x, 12, W-12);
+
+  if(P.onGround) S.coyote = 0.09; else S.coyote = Math.max(0, S.coyote-dt);
+
+  var landed = null;
+  if(P.vy >= 0){
+    for(var i=0;i<STEPS.length;i++){
+      var s=STEPS[i];
+      if(prevFeet <= s.y+1.5 && P.y >= s.y && P.x > s.x-9 && P.x < s.x+s.w+9){
+        if(!landed || s.y < landed.y) landed = s;
+      }
+    }
+  }
+  if(landed){
+    P.y = landed.y; P.vy = 0;
+    if(!P.onGround){
+      P.onGround = true;
+      P.squash = 0.82;
+      burst(P.x, P.y, '#e8d9b0', 6, 90);
+      SFX.land();
+      onLand(landed.i);
+    }
+    P.onGround = true;
+  } else {
+    P.onGround = false;
+  }
+
+  if(P.onGround) P.walk += Math.abs(P.vx)*dt*0.06;
+  P.squash += (1-P.squash)*Math.min(1,dt*10);
+
+  var curStep = STEPS[Math.min(S.step, STEPS.length-1)];
+  if(P.y > curStep.y + 190){
+    var cur = curStep;
+    P.x = cur.x + cur.w/2; P.y = cur.y; P.vx=0; P.vy=0; P.onGround=true;
+    P.squash = 0.8;
+    popup(P.x, P.y-70, 'Oops!', '#ff7043');
+  }
+
+  for(var k=0;k<COINS.length;k++){
+    var co=COINS[k];
+    if(co.got) continue;
+    var dx = co.x-P.x, dy = co.y-(P.y-26);
+    if(dx*dx+dy*dy < 30*30){
+      co.got = true; S.coins++; SFX.coin();
+      burst(co.x, co.y, '#ffd23f', 7, 120);
+      popup(co.x, co.y-16, '+1', '#ffd23f');
+      updateHUD();
+    }
+  }
+
+}
+
+function jump(){
+  if(S.paused || S.over) return;
+  if(P.onGround || S.coyote>0){
+    P.vy = JUMP_V; P.onGround = false; S.coyote = 0;
+    P.squash = 1.18;
+    SFX.jump();
+    burst(P.x, P.y, '#ffffff', 5, 70);
+  }
+}
+
+/* ---------------- main loop ---------------- */
+var lastT = 0;
+function loop(ts){
+  var dt = Math.min(0.033, (ts-lastT)/1000 || 0.016);
+  lastT = ts;
+  S.t += dt;
+
+  if(!S.paused && S.screen==='play') physics(dt);
+
+  var bias = S.paused ? (S.camBias||0.4) : 0.62;
+  camTarget = P.y - H*bias;
+  camY = lerp(camY, camTarget, Math.min(1, dt*(S.paused?7:6)));
+
+  for(var i=particles.length-1;i>=0;i--){
+    var p=particles[i]; p.t+=dt;
+    p.vy += 900*dt; p.x += p.vx*dt; p.y += p.vy*dt;
+    if(p.t>=p.life) particles.splice(i,1);
+  }
+  for(var j=popups.length-1;j>=0;j--){
+    var q=popups[j]; q.t+=dt; q.y -= 34*dt;
+    if(q.t>=q.life) popups.splice(j,1);
+  }
+  for(var k=confetti.length-1;k>=0;k--){
+    var f=confetti[k]; f.t+=dt; f.vy += 620*dt; f.x += f.vx*dt; f.y += f.vy*dt; f.rot += f.vr*dt;
+    if(f.t>=f.life) confetti.splice(k,1);
+  }
+
+  render();
+  requestAnimationFrame(loop);
+}
+
+/* ---------------- storage ---------------- */
+
+/* ---------------- access code gate ---------------- */
+/* The code lives in Firestore (settings/access) and admin.html changes it.
+   If Firestore is unreachable the built-in ACCESS_CODE above is used, so a
+   student is never locked out. Unlocking once is remembered on the device
+   and shared by every game on the site. */
+var ACCESS_MEM = false;
+var ACCESS_REMOTE = '';
+var CODE_STATE = 'pending';   /* pending · remote · fallback */
+var LOCK_IDX = 0;
+var KEY_OK = 'marwa_access_ok';
+var KEY_NAME = 'marwa_student_name';
+function siteCode(){
+  try{
+    var url = 'https://firestore.googleapis.com/v1/projects/teacher-app-16f49/databases/(default)/documents/settings/access'
+            + '?key=AIzaSyDFEMZ2peI-n2kTIacOpRtiMXUgxsse3nM';
+    fetch(url, {cache:'no-store'}).then(function(r){ return r.ok ? r.json() : null; }).then(function(j){
+      var f = j && j.fields;
+      var v = '';
+      if(f && f.code){ v = f.code.stringValue !== undefined ? f.code.stringValue : f.code.integerValue; }
+      v = String(v === null || v === undefined ? '' : v).replace(/\s+/g,'').toUpperCase();
+      if(v){ ACCESS_REMOTE = v; CODE_STATE = 'remote'; }
+      else { CODE_STATE = 'fallback'; }
+    })['catch'](function(){ CODE_STATE = 'fallback'; });
+  }catch(e){ CODE_STATE = 'fallback'; }
+}
+function studentName(){ try{ return store(KEY_NAME) || ''; }catch(e){ return ''; } }
+function saveStudentName(v){ try{ store(KEY_NAME, v); }catch(e){} }
+function accessOK(){
+  if(ACCESS_MEM) return true;
+  try{ if(store(KEY_OK)==='1'){ ACCESS_MEM=true; return true; } }catch(e){}
+  return false;
+}
+function showLock(idx){
+  LOCK_IDX = idx;
+  S.paused = true;
+  try{ $('lkWorld').textContent = THEMES[idx%THEMES.length].en + ' · ' + THEMES[idx%THEMES.length].ar; }catch(e){}
+  $('lkErr').classList.remove('on');
+  $('lkIn').value = '';
+  try{ $('lkName').value = studentName() || (S && S.name) || ''; }catch(e){}
+  $('lockScr').classList.add('on');
+  setTimeout(function(){
+    try{ var n = $('lkName'); if(n && !n.value) n.focus(); else $('lkIn').focus(); }catch(e){}
+  }, 80);
+}
+function hideLock(){ $('lockScr').classList.remove('on'); }
+function tryUnlock(){
+  var nm = ($('lkName').value||'').trim().slice(0,24);
+  if(nm) saveStudentName(nm);
+  var v = ($('lkIn').value||'').replace(/\s+/g,'').toUpperCase();
+  /* لو الكود اتقرا من فايربيز، هو بس اللي ينفع. الكود المدمج بديل
+     بس لو القراءة فشلت أو لسه ما خلصتش. */
+  var good = (CODE_STATE === 'remote' && ACCESS_REMOTE) ? ACCESS_REMOTE : ACCESS_CODE;
+  if(v === good){
+    ACCESS_MEM = true;
+    try{ store(KEY_OK,'1'); }catch(e){}
+    hideLock();
+    buildLevel(LOCK_IDX, false);
+    return;
+  }
+  $('lkErr').classList.add('on');
+  $('lkIn').value = '';
+  try{ $('lkIn').focus(); }catch(e){}
+}
+function lockWA(){
+  var nm = (S && S.name) ? (' · ' + S.name) : '';
+  var msg = 'Hello Eng Marwa Ali, I need the access code for ' + GAME_NAME + nm
+          + ' · عايز كود الدخول للعبة';
+  window.open('https://wa.me/201006740560?text=' + encodeURIComponent(msg), '_blank');
+}
+function lockBack(){
+  hideLock();
+  S.screen = 'start'; S.paused = true;
+  try{ cardEl.classList.remove('on'); }catch(e){}
+  try{ $('lvlIntro').classList.remove('on'); }catch(e){}
+  $('start').classList.add('on');
+}
+siteCode();
+(function prefillStudentName(){
+  try{
+    var n = studentName();
+    var el = document.getElementById('nameIn');
+    if(n && el && !el.value) el.value = n;
+  }catch(e){}
+})();
+
+function store(k,v){ try{ if(v===undefined) return localStorage.getItem(k); localStorage.setItem(k,v); }catch(e){ return null; } }
+function seenList(){ try{ return JSON.parse(store('ct_seen')||'[]'); }catch(e){ return []; } }
+function markSeen(ns){ try{ var a=seenList(); ns.forEach(function(n){ if(a.indexOf(n)<0) a.push(n); }); store('ct_seen', JSON.stringify(a.slice(-400))); }catch(e){} }
+
+/* ---------------- question run ---------------- */
+function pickRun(){
+  var seen = seenList();
+  var all = POOL.slice();
+  var unseen = all.filter(function(q){ return seen.indexOf(q.n)<0; });
+  var rest = all.filter(function(q){ return unseen.indexOf(q)<0; });
+  shuffle(unseen); shuffle(rest);
+  return unseen.concat(rest);        /* every question once, unseen first */
+}
+
+/* split the bank into levels of LEVEL_SIZE; never leave a tiny last level */
+function splitLevels(total){
+  var n = Math.ceil(total/LEVEL_SIZE), sizes=[], rem=total;
+  for(var i=0;i<n;i++){ var sz=Math.min(LEVEL_SIZE, rem); sizes.push(sz); rem -= sz; }
+  if(sizes.length>1 && sizes[sizes.length-1] < Math.ceil(LEVEL_SIZE/2)){
+    var a = sizes[sizes.length-2] + sizes[sizes.length-1];
+    sizes[sizes.length-2] = Math.ceil(a/2);
+    sizes[sizes.length-1] = Math.floor(a/2);
+  }
+  return sizes;
+}
+
+/* ---------------- HUD ---------------- */
+function heartSVG(on){
+  return '<svg class="heart'+(on?'':' off')+'" viewBox="0 0 24 24" aria-hidden="true">'+
+    '<path d="M12 21s-7.5-4.7-9.4-9A5.3 5.3 0 0 1 12 6.2 5.3 5.3 0 0 1 21.4 12c-1.9 4.3-9.4 9-9.4 9z" '+
+    'fill="'+(on?'#ff4d6d':'#3a4a6b')+'" stroke="'+(on?'#c9184a':'#2b3a5e')+'" stroke-width="1.2"/></svg>';
+}
+function updateHUD(){
+  var h='';
+  for(var i=0;i<3;i++) h += heartSVG(i<S.hearts);
+  $('hearts').innerHTML = h;
+  $('coinNum').textContent = S.coins;
+  $('progBar').style.width = Math.round(Math.min(1,S.step/NQ)*100)+'%';
+  $('progTxt').textContent = S.step+'/'+NQ;
+  $('lvChip').textContent = 'Lv '+(S.level+1)+'/'+S.levels.length;
+}
+
+/* ---------------- question card ---------------- */
+var cardEl, optsEl;
+function openQuestion(k){
+  S.qi = k; S.locked = false; S.paused = true;
+  $('pad').classList.add('locked');
+  var q = S.run[k];
+  if(!q){ closeQuestion(); return; }
+  $('qtag').textContent = 'Question '+(k+1)+' of '+NQ;
+  $('qles').textContent = q.les ? ('Lesson '+q.les) : '';
+  $('qtext').textContent = q.q;
+  $('qar').textContent = q.ar || '';
+  optsEl.className = (q.t==='tf') ? 'tf' : '';
+  optsEl.innerHTML = '';
+  var keys = ['A','B','C','D'];
+  for(var i=0;i<q.o.length;i++){
+    var b = document.createElement('button');
+    b.className='opt';
+    b.type='button';
+    if(q.t==='tf'){
+      b.innerHTML = '<span class="k">'+(i===0?'✓':'✗')+'</span><span>'+q.o[i]+'</span>';
+    }else{
+      b.innerHTML = '<span class="k">'+keys[i]+'</span><span>'+q.o[i]+'</span>';
+    }
+    b.setAttribute('data-i', i);
+    b.addEventListener('click', function(ev){
+      ev.preventDefault();
+      answer(parseInt(this.getAttribute('data-i'),10));
+    });
+    optsEl.appendChild(b);
+  }
+  $('qwhy').className=''; $('qwhy').textContent='';
+  $('qnext').className='';
+  cardEl.classList.remove('shake');
+  cardEl.classList.add('on');
+  setCamBias();
+  SFX.tap();
+}
+
+function answer(i){
+  if(S.locked || !S.run[S.qi]) return;
+  S.locked = true;
+  var q = S.run[S.qi];
+  var btns = optsEl.querySelectorAll('.opt');
+  for(var k=0;k<btns.length;k++){ btns[k].disabled = true; }
+  var right = (i === q.a);
+  btns[q.a].classList.add('ok');
+  if(!right) btns[i].classList.add('bad');
+
+  var why = $('qwhy');
+  var myK = S.qi;
+  if(right){
+    S.correct++;
+    S.coins += 5;
+    updateHUD();
+    SFX.right();
+    burst(P.x, P.y-30, '#ffd23f', 16, 220);
+    popup(P.x, P.y-60, '+5', '#ffd23f');
+    why.className='on good';
+    why.innerHTML = '<b>Correct! · صح</b><br>'+(q.why||'');
+    clearTimeout(closeTimer);
+    closeTimer = setTimeout(function(){ if(S.locked && S.qi===myK) closeQuestion(true); }, 1500);
+  }else{
+    S.wrong++;
+    loseHeart();
+    SFX.wrong();
+    cardEl.classList.add('shake');
+    why.className='on bad';
+    why.innerHTML = '<b>Wrong · غلط</b> — the right answer is: <b>'+q.o[q.a]+'</b><br>'+(q.why||'');
+    $('qnext').className='on';
+    setTimeout(function(){ try{ cardEl.scrollTop = cardEl.scrollHeight; }catch(e){} }, 60);
+  }
+}
+
+function loseHeart(){
+  S.hearts = Math.max(0, S.hearts-1);
+  updateHUD();
+  if(S.hearts>0) SFX.heart();
+}
+
+var closeTimer = null;
+function setCamBias(){
+  try{
+    if(cardEl && cardEl.classList.contains('on')){
+      var st = cv.parentNode.getBoundingClientRect();
+      var cr = cardEl.getBoundingClientRect();
+      var avail = (cr.top - st.top) / st.height;
+      S.camBias = clamp(avail - 0.17, 0.16, 0.62);
+    } else {
+      S.camBias = 0.62;
+    }
+  }catch(e){ S.camBias = 0.4; }
+}
+function closeQuestion(ok){
+  clearTimeout(closeTimer); closeTimer = null;
+  cardEl.classList.remove('on');
+  setCamBias();
+  S.paused = false;
+  $('pad').classList.remove('locked');
+  S.locked = false;
+  if(S.hearts<=0){ gameOver(); return; }
+  if(S.step>NQ){ winGame(); }
+}
+
+/* ---------------- flow ---------------- */
+function onLand(i){
+  if(i > S.step){
+    S.step = i;
+    updateHUD();
+    if(i <= NQ){ openQuestion(i-1); }
+    else if(i >= NQ+1){ levelComplete(); }
+  }
+}
+
+/* ---- level transitions ---- */
+function showLevelIntro(idx, cb){
+  var th = THEMES[idx % THEMES.length];
+  var el = $('lvlIntro');
+  el.innerHTML = '<div class="liPanel">'
+    + '<div class="liTag">Level '+(idx+1)+' <span class="liOf">of '+S.levels.length+'</span></div>'
+    + '<div class="liName">'+th.en+'</div>'
+    + '<div class="liAr">'+th.ar+'</div>'
+    + '<div class="liQ">'+S.levels[idx]+' questions</div></div>';
+  el.style.background = 'transparent';
+  el.classList.add('on');
+  setTimeout(function(){ el.classList.remove('on'); if(cb) cb(); }, 1750);
+}
+
+function buildLevel(idx, first){
+  if(idx>=LOCK_FROM && !accessOK()){ showLock(idx); return; }
+  S.level = idx;
+  S.levelSize = S.levels[idx];
+  NQ = S.levelSize;
+  S.levelStart = 0;
+  for(var i=0;i<idx;i++) S.levelStart += S.levels[i];
+  S.run = S.queue.slice(S.levelStart, S.levelStart+NQ);
+  S.step = 0; S.qi = 0; S.locked = false; S.chestOpen = 0; S.over = false;
+  skyKey = '';
+  resize();
+  var s0 = STEPS[0];
+  P.x = s0.x+s0.w/2; P.y = s0.y; P.vx = 0; P.vy = 0; P.onGround = true; P.face = 1; P.walk = 0; P.squash = 1;
+  camY = P.y - H*0.62; camTarget = camY;
+  updateHUD();
+  showLevelIntro(idx, function(){ S.paused = false; });
+}
+
+function levelComplete(){
+  if(S.level >= S.levels.length-1){ winGame(); return; }
+  S.paused = true;
+  var bonus = S.hearts < 3;
+  if(bonus){ S.hearts = Math.min(3, S.hearts+1); updateHUD(); }
+  var el = $('lvlIntro');
+  el.innerHTML = '<div class="liPanel">'
+    + '<div class="liTag">Level '+(S.level+1)+' clear</div>'
+    + '<div class="liName">'+(bonus ? '+1 heart' : 'Keep climbing!')+'</div>'
+    + '<div class="liAr">'+(bonus ? '+١ قلب' : 'كمّل')+'</div>'
+    + '<div class="liQ">Next: '+THEMES[(S.level+1)%THEMES.length].en+'</div></div>';
+  el.style.background = 'transparent';
+  el.classList.add('on');
+  SFX.win();
+  setTimeout(function(){ el.classList.remove('on'); buildLevel(S.level+1, false); }, 1600);
+}
+
+function winGame(){
+  if(S.won) return;
+  S.won = true; S.paused = true; S.chestOpen = 1;
+  SFX.win();
+  var cx = STEPS[NQ+1].x + STEPS[NQ+1].w/2, cy = STEPS[NQ+1].y - 40;
+  for(var i=0;i<70;i++){
+    confetti.push({ x:cx+rnd(-60,60), y:cy+rnd(-30,10), vx:rnd(-150,150), vy:rnd(-320,-90),
+      rot:rnd(0,TAU), vr:rnd(-8,8), c:['#ffd23f','#ff6b6b','#4ade80','#60a5fa','#f472b6'][i%5],
+      t:0, life:rnd(1.4,2.4) });
+  }
+  burst(cx, cy, '#ffe680', 30, 260);
+  setTimeout(showResult, 1600);
+}
+
+function gameOver(){
+  S.over = true; S.paused = true;
+  S.screen = 'over';
+  $('rTitle2').textContent = 'Out of hearts · خلصت القلوب';
+  $('rStars2').innerHTML = starHTML(stars());
+  $('rName2').textContent = S.name || 'Student';
+  $('rCorrect2').textContent = S.correct;
+  $('rWrong2').textContent = S.wrong;
+  $('rCoins2').textContent = S.coins;
+  $('over').classList.add('on');
+  markSeen(S.run.map(function(q){ return q.n; }));
+}
+
+function stars(){
+  if(S.wrong===0 && S.correct>=NQ) return 3;
+  if(S.correct >= Math.ceil(NQ*0.7)) return 2;
+  return 1;
+}
+function starHTML(n){
+  var h='';
+  for(var i=0;i<3;i++) h += '<span class="'+(i<n?'lit':'')+'">★</span>';
+  return h;
+}
+function showResult(){
+  S.screen = 'result'; S.paused = true;
+  $('rTitle').textContent = S.wrong===0 ? 'Perfect climb!' : 'You reached the treasure!';
+  $('rStars').innerHTML = starHTML(stars());
+  $('rName').textContent = S.name || 'Student';
+  $('rCorrect').textContent = S.correct;
+  $('rWrong').textContent = S.wrong;
+  $('rCoins').textContent = S.coins;
+  $('rLevels').textContent = 'Levels completed: '+S.levels.length+' / '+S.levels.length+' · '+THEMES.slice(0,S.levels.length).map(function(t){return t.en;}).join(' · ');
+  $('result').classList.add('on');
+  markSeen(S.run.map(function(q){ return q.n; }));
+}
+
+/* ---------------- whatsapp ---------------- */
+function rep(ch,n){ var s=''; for(var i=0;i<n;i++) s+=ch; return s; }
+function waLink(){
+  var st = stars();
+  var msg = 'الاسم: ' + (S.name || '—') + '\n'
+    + 'الصف: الرابع الابتدائي\n'
+    + 'لعبة برج الكنوز (Coin Tower) — ICT ترم أول\n'
+    + 'الإجابات الصح: ' + S.correct + ' من ' + NQ + '\n'
+    + 'الإجابات الغلط: ' + S.wrong + '\n'
+    + 'الكوينز: ' + S.coins + '\n'
+    + 'النجوم: ' + rep('★', st) + rep('☆', 3-st);
+  return 'https://wa.me/201006740560?text=' + encodeURIComponent(msg);
+}
+function sendWA(){
+  var url = waLink();
+  try{ var w = window.open(url,'_blank'); if(!w) location.href = url; }
+  catch(e){ location.href = url; }
+}
+
+/* ---------------- start / restart ---------------- */
+function startGame(){
+  S.name = ($('nameIn').value||'').trim().slice(0,24);
+  S.queue = pickRun();
+  S.levels = splitLevels(S.queue.length);
+  S.level = 0; S.levelStart = 0;
+  S.hearts = 3; S.coins = 0; S.correct = 0; S.wrong = 0;
+  S.over = false; S.won = false; S.chestOpen = 0; S.qi = 0; S.locked = false;
+  clearTimeout(closeTimer); closeTimer = null;
+  particles = []; popups = []; confetti = [];
+  S.screen = 'play';
+  $('start').classList.remove('on');
+  $('result').classList.remove('on');
+  $('over').classList.remove('on');
+  cardEl.classList.remove('on');
+  $('pad').classList.remove('locked');
+  S.paused = true;
+  audio();
+  buildLevel(0, true);
+}
+
+/* ---------------- wiring ---------------- */
+function bindHold(el, on, off){
+  function down(e){ e.preventDefault(); el.classList.add('down'); on(); }
+  function up(e){ if(e) e.preventDefault(); el.classList.remove('down'); if(off) off(); }
+  el.addEventListener('pointerdown', down, {passive:false});
+  el.addEventListener('pointerup', up, {passive:false});
+  el.addEventListener('pointercancel', up, {passive:false});
+  el.addEventListener('pointerleave', up, {passive:false});
+  el.addEventListener('contextmenu', function(e){ e.preventDefault(); });
+}
+
+document.addEventListener('DOMContentLoaded', function(){
+  cv = $('cv'); ctx = cv.getContext('2d');
+  cardEl = $('qcard'); optsEl = $('qopts');
+
+  /* character previews */
+  var cards = document.querySelectorAll('.char');
+  for(var i=0;i<cards.length;i++){
+    var cvs = cards[i].querySelector('canvas');
+    var g2 = cvs.getContext('2d');
+    g2.clearRect(0,0,cvs.width,cvs.height);
+    g2.save(); g2.scale(2,2);
+    drawHero(g2, 42, 94, 1.5, 1, 0.4, cards[i].getAttribute('data-c')==='girl', 0);
+    g2.restore();
+    cards[i].addEventListener('click', function(){
+      for(var k=0;k<cards.length;k++) cards[k].classList.remove('sel');
+      this.classList.add('sel');
+      S.char = this.getAttribute('data-c');
+      SFX.tap();
+    });
+  }
+
+  $('btnStart').addEventListener('click', function(){
+    var nm = ($('nameIn').value||'').trim();
+    if(!nm){
+      $('nameIn').focus();
+      $('nameIn').placeholder = 'Write your name first · اكتب اسمك الأول';
+      $('nameIn').style.borderColor = '#ff6b6b';
+      return;
+    }
+    $('nameIn').style.borderColor = '#2b3a5e';
+    startGame();
+  });
+  $('nameIn').addEventListener('keydown', function(e){ if(e.key==='Enter'){ e.preventDefault(); this.blur(); $('btnStart').click(); } });
+
+  bindHold($('btnL'), function(){ S.keys.left = true; }, function(){ S.keys.left = false; });
+  bindHold($('btnR'), function(){ S.keys.right = true; }, function(){ S.keys.right = false; });
+  bindHold($('btnJ'), function(){ jump(); }, null);
+
+  $('qnext').addEventListener('click', function(){ closeQuestion(false); });
+  $('btnWA').addEventListener('click', sendWA);
+  $('btnWA2').addEventListener('click', sendWA);
+  $('lkGo').addEventListener('click', tryUnlock);
+  $('lkIn').addEventListener('keydown', function(e){ if(e.key==='Enter'||e.keyCode===13){ e.preventDefault(); tryUnlock(); } });
+  $('lkWa').addEventListener('click', lockWA);
+  $('lkBack').addEventListener('click', lockBack);
+  $('btnAgain').addEventListener('click', function(){ $('result').classList.remove('on'); startGame(); });
+  $('btnAgain2').addEventListener('click', function(){ $('over').classList.remove('on'); startGame(); });
+
+  $('muteBtn').addEventListener('click', function(){
+    muted = !muted;
+    this.textContent = muted ? '🔇' : '🔊';
+    if(!muted) SFX.tap();
+  });
+
+  document.addEventListener('keydown', function(e){
+    if(e.key==='ArrowLeft'||e.key==='a'){ S.keys.left = true; }
+    if(e.key==='ArrowRight'||e.key==='d'){ S.keys.right = true; }
+    if(e.key===' '||e.key==='ArrowUp'||e.key==='w'){ e.preventDefault(); jump(); }
+  });
+  document.addEventListener('keyup', function(e){
+    if(e.key==='ArrowLeft'||e.key==='a'){ S.keys.left = false; }
+    if(e.key==='ArrowRight'||e.key==='d'){ S.keys.right = false; }
+  });
+
+  window.addEventListener('resize', function(){
+    if(!cv) return;
+    resize();
+    setCamBias();
+    if(S.screen==='play' && !S.paused){
+      var cur = STEPS[Math.min(S.step, STEPS.length-1)];
+      if(P.x < cur.x || P.x > cur.x+cur.w){ P.x = cur.x+cur.w/2; P.y = cur.y; P.vy = 0; }
+      camY = P.y - H*0.62;
+    }
+  });
+  window.addEventListener('orientationchange', function(){ setTimeout(function(){ resize(); }, 250); });
+
+  resize();
+  updateHUD();
+  requestAnimationFrame(loop);
+});
+
+/* ---------------- debug hook (used by the automated play test) ---------------- */
+window.__g = {
+  st: function(){
+    return { screen:S.screen, paused:S.paused, locked:!!S.locked, step:S.step, hearts:S.hearts,
+      coins:S.coins, correct:S.correct, wrong:S.wrong, qi:S.qi, won:S.won,
+      run:S.run.map(function(q){ return {n:q.n, a:q.a, q:q.q}; }),
+      player:{x:P.x,y:P.y,vy:P.vy,onGround:P.onGround},
+      steps:STEPS.map(function(s){ return {x:s.x,y:s.y,w:s.w}; }),
+      camY:camY, W:W, H:H,
+      card:cardEl?cardEl.classList.contains('on'):false,
+      opts:Array.prototype.map.call(document.querySelectorAll('#qopts .opt'), function(b){ return b.textContent; })
+    };
+  },
+  key: function(k,v){ S.keys[k] = v; },
+  jump: jump,
+  answer: answer,
+  wa: function(){ return waLink(); },
+  tp: function(){ var n=STEPS[Math.min(S.step+1, STEPS.length-1)]; P.x=n.x+n.w/2; P.y=n.y; P.vy=0; P.onGround=true; onLand(n.i); },
+  info: function(){ return {level:S.level, levels:S.levels, theme:THEMES[S.level%THEMES.length].id, paused:S.paused, step:S.step, NQ:NQ, run:S.run.map(function(q){return q.n;}), card:cardEl.classList.contains('on'), intro:document.getElementById('lvlIntro').classList.contains('on'), introText:(document.getElementById('lvlIntro').textContent||'')}; },
+  testQ: function(k){ S.run=[POOL[k]]; S.qi=0; S.locked=false; S.paused=true; openQuestion(0); return POOL[k].n; },
+  closeQ: function(){ closeQuestion(); }
+};
+</script>
+</body>
+</html>

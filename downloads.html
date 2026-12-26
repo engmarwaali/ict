@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0f172a">
 <title>ملفات التقييمات · PDF · Eng Marwa Ali</title>
-<meta name="description" content="ملفات التقييمات PDF لكل صف من الرابع الابتدائي للثاني الثانوي، على قناة تليجرام ومجتمع واتساب Edu Tech Club.">
+<meta name="description" content="ملفات التقييمات PDF لكل صف من الرابع الابتدائي للأول الثانوي، أسئلة وأسئلة بالإجابات، تحميل مباشر من الموقع.">
 <style>
   *,*::before,*::after{box-sizing:border-box}
   :root{
@@ -134,6 +134,23 @@
   }
   .dl-card .btn .tg-ico{width:16px;height:16px}
 
+  .dl-acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:auto}
+  .dl-card .btn.dl-btn{
+    width:100%;min-height:54px;border-radius:12px;margin-top:0;padding:5px 6px;
+    flex-direction:column;gap:1px;line-height:1.15;font-size:13px;
+  }
+  .dl-btn .lbl{display:block;font-size:12.5px;font-weight:900;white-space:nowrap}
+  .dl-btn .sub{display:block;font-size:9.5px;font-weight:700;opacity:.85;margin-top:0}
+  .dl-btn .dl-ico{width:17px;height:17px;margin-bottom:1px}
+  .dl-btn.out{background:#fff;color:var(--b);border:1.5px solid var(--b);box-shadow:none}
+  .dl-btn.out:hover{background:#f7fafc}
+  .dl-btn.sol{background:linear-gradient(150deg,var(--a),var(--b));color:#fff;box-shadow:0 8px 18px -14px var(--b)}
+  .dl-none{
+    margin:auto 0 0;font-size:11.5px;color:var(--muted);font-weight:700;text-align:center;
+    background:#f7f9fc;border:1px dashed var(--line);border-radius:12px;padding:11px 8px;line-height:1.4;
+  }
+  .dl-none span{display:block;font-size:10px;opacity:.8;direction:ltr;margin-top:2px}
+
   .note{
     margin:16px 0 0;background:#fff;border:1px solid var(--line);border-radius:16px;
     padding:12px 14px;font-size:12.5px;color:var(--muted);line-height:1.7;
@@ -157,8 +174,8 @@
     </div>
     <h1><span class="bi"><span class="en">Assessment files · PDF</span><span class="ar">ملفات التقييمات</span></span></h1>
     <p>
-      <span class="en">The ministry book questions and the weekly assessments for term 1, for every grade from 4 to 11. The files live in the Telegram channel and the WhatsApp community.</span>
-      <span class="ar">أسئلة كتاب الوزارة والتقييمات الأسبوعية للترم الأول، لكل صف من الرابع للثاني الثانوي. الملفات موجودة في قناة التليجرام ومجتمع الواتساب.</span>
+      <span class="en">The ministry book questions and the weekly assessments for term 1, for every grade from 4 to 11. Pick your grade and download the questions, or the questions with the answers, straight from this page.</span>
+      <span class="ar">أسئلة كتاب الوزارة والتقييمات الأسبوعية للترم الأول، لكل صف من الرابع للثاني الثانوي. اختار صفك ونزّل ملف الأسئلة، أو الأسئلة بالإجابات، من الصفحة دي على طول.</span>
     </p>
     <div class="hero-acts" style="margin-top:12px">
       <a class="btn back" href="index.html"><span class="bi inl"><span class="en">Home</span><span class="ar">الرئيسية</span></span></a>
@@ -168,28 +185,28 @@
 
 <main class="wrap">
 
-  <!-- ================= the two channels ================= -->
-  <section class="channels" aria-label="الملفات على القناة والمجتمع · files on the channel and the community">
-    <a class="btn wa" href="https://chat.whatsapp.com/EcHyW8y4ICx4zw4RQ0cCQ3" target="_blank" rel="noopener">
-      <span class="lbl">حمّل من واتساب</span>
-      <span class="sub">مجتمع Edu Tech Club</span>
-    </a>
-    <a class="btn tg" href="https://t.me/edutechclub" target="_blank" rel="noopener">
-      <span class="lbl">حمّل من تليجرام</span>
-      <span class="sub">قناة Edu Tech Club</span>
-    </a>
-  </section>
-
   <div class="stage-head">
     <h2><span class="bi"><span class="en">Grades 4 – 11</span><span class="ar">من رابع لثاني ثانوي</span></span></h2>
-    <span dir="ltr">16 PDF files · Term 1</span>
+    <span dir="ltr">14 PDF files · Term 1</span>
   </div>
 
   <div class="dl-grid" id="dlGrid"></div>
 
+  <!-- ================= the two channels ================= -->
+  <section class="channels" style="margin-top:18px" aria-label="قناة تليجرام ومجتمع واتساب · Telegram channel and WhatsApp community">
+    <a class="btn wa" href="https://chat.whatsapp.com/EcHyW8y4ICx4zw4RQ0cCQ3" target="_blank" rel="noopener">
+      <span class="lbl">انضم لمجتمع واتساب</span>
+      <span class="sub">Edu Tech Club</span>
+    </a>
+    <a class="btn tg" href="https://t.me/edutechclub" target="_blank" rel="noopener">
+      <span class="lbl">قناة تليجرام</span>
+      <span class="sub">Edu Tech Club</span>
+    </a>
+  </section>
+
   <p class="note">
-    <b>الملفات مجانية.</b> كل ملفات الأسئلة والإجابات بتنزل على القناة والمجتمع، وكل جديد بيوصل هناك الأول.
-    <span style="display:block;margin-top:4px">The files are free. Everything is posted to the channel and the community, and new files land there first.</span>
+    <b>الملفات مجانية.</b> كل صف ليه ملف أسئلة وملف أسئلة وإجابات، والتحميل من الصفحة دي على طول من غير أي خطوة زيادة.
+    <span style="display:block;margin-top:4px">The files are free. Every grade has a questions file and a questions-with-answers file, and both download straight from this page with no extra step.</span>
   </p>
 </main>
 
@@ -205,17 +222,14 @@
 (function(){
   "use strict";
 
-  /* كل ملفات المرحلة على قناة التليجرام · the grade's files are in the channel */
-  var CHANNEL = "https://t.me/edutechclub";
-
   var GRADES = [
-    {n:4,  en:"Grade 4",  ar:"الصف الرابع الابتدائي",  a:"#f59e0b", b:"#ea580c", q:260, pq:28, pa:38},
-    {n:5,  en:"Grade 5",  ar:"الصف الخامس الابتدائي",  a:"#f97316", b:"#dc2626", q:218, pq:25, pa:32},
-    {n:6,  en:"Grade 6",  ar:"الصف السادس الابتدائي",  a:"#10b981", b:"#047857", q:263, pq:27, pa:37},
-    {n:7,  en:"Grade 7",  ar:"الصف الأول الإعدادي",    a:"#06b6d4", b:"#0369a1", q:347, pq:40, pa:56},
-    {n:8,  en:"Grade 8",  ar:"الصف الثاني الإعدادي",   a:"#3b82f6", b:"#1e40af", q:385, pq:42, pa:63},
-    {n:9,  en:"Grade 9",  ar:"الصف الثالث الإعدادي",   a:"#6366f1", b:"#4338ca", q:429, pq:48, pa:68},
-    {n:10, en:"Grade 10", ar:"الصف الأول الثانوي",     a:"#8b5cf6", b:"#6d28d9", q:735, pq:80, pa:119},
+    {n:4,  en:"Grade 4",  ar:"الصف الرابع الابتدائي",  a:"#f59e0b", b:"#ea580c", q:260, pq:28, pa:38, fq:"files/G4-Assessments-Questions.pdf", fa:"files/G4-Assessments-Answers.pdf"},
+    {n:5,  en:"Grade 5",  ar:"الصف الخامس الابتدائي",  a:"#f97316", b:"#dc2626", q:218, pq:25, pa:32, fq:"files/G5-Assessments-Questions.pdf", fa:"files/G5-Assessments-Answers.pdf"},
+    {n:6,  en:"Grade 6",  ar:"الصف السادس الابتدائي",  a:"#10b981", b:"#047857", q:263, pq:27, pa:37, fq:"files/G6-Assessments-Questions.pdf", fa:"files/G6-Assessments-Answers.pdf"},
+    {n:7,  en:"Grade 7",  ar:"الصف الأول الإعدادي",    a:"#06b6d4", b:"#0369a1", q:347, pq:40, pa:56, fq:"files/G7-Assessments-Questions.pdf", fa:"files/G7-Assessments-Answers.pdf"},
+    {n:8,  en:"Grade 8",  ar:"الصف الثاني الإعدادي",   a:"#3b82f6", b:"#1e40af", q:385, pq:42, pa:63, fq:"files/G8-Assessments-Questions.pdf", fa:"files/G8-Assessments-Answers.pdf"},
+    {n:9,  en:"Grade 9",  ar:"الصف الثالث الإعدادي",   a:"#6366f1", b:"#4338ca", q:429, pq:48, pa:68, fq:"files/G9-Assessments-Questions.pdf", fa:"files/G9-Assessments-Answers.pdf"},
+    {n:10, en:"Grade 10", ar:"الصف الأول الثانوي",     a:"#8b5cf6", b:"#6d28d9", q:735, pq:80, pa:119, fq:"files/G10-Assessments-Questions.pdf", fa:"files/G10-Assessments-Answers.pdf"},
     {n:11, en:"Grade 11", ar:"الصف الثاني الثانوي",    a:"#14b8a6", b:"#0f766e", q:980, pq:117, pa:182}
   ];
 
@@ -226,12 +240,20 @@
         '<span class="dl-name"><strong>'+g.en+'</strong><span>'+g.ar+'</span></span>' +
       '</div>' +
       '<div class="dl-body">' +
-        '<p class="dl-cnt"><span><b>'+g.q+'</b> سؤال</span><span class="dot">·</span><span dir="ltr">'+g.q+' questions</span></p>' +
-        '<p class="dl-pages">'+g.pq+' صفحة أسئلة · '+g.pa+' صفحة إجابات</p>' +
-        '<a class="btn" href="'+CHANNEL+'" target="_blank" rel="noopener">' +
-          '<svg class="tg-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.8 4.2c.3-1.2-.4-1.7-1.4-1.3L2.9 9.6c-1.2.5-1.2 1.2-.2 1.5l4.5 1.4 1.7 5.3c.2.6.1.8.6.8.4 0 .6-.2.9-.5l2.1-2.1 4.4 3.2c.8.5 1.4.2 1.6-.8l3.3-14.2zM9.2 13.6l9.4-5.9c.5-.3.9-.1.5.2l-8 7.2-.3 3.2-1.6-4.7z"/></svg>' +
-          '<span>افتح الملفات</span>' +
-        '</a>' +
+        (g.fq ? '<p class="dl-cnt"><span><b>'+g.q+'</b> سؤال</span><span class="dot">·</span><span dir="ltr">'+g.q+' questions</span></p>' +
+        '<p class="dl-pages">'+g.pq+' صفحة أسئلة · '+g.pa+' صفحة إجابات</p>' : '') +
+        (g.fq
+          ? '<div class="dl-acts">' +
+              '<a class="btn dl-btn out" href="'+g.fq+'" download target="_blank" rel="noopener">' +
+                '<svg class="dl-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 11l5 5 5-5"/><path d="M4 20h16"/></svg>' +
+                '<span class="lbl">أسئلة</span><span class="sub">Questions</span>' +
+              '</a>' +
+              '<a class="btn dl-btn sol" href="'+g.fa+'" download target="_blank" rel="noopener">' +
+                '<svg class="dl-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 11l5 5 5-5"/><path d="M4 20h16"/></svg>' +
+                '<span class="lbl">أسئلة وإجابات</span><span class="sub">Questions + answers</span>' +
+              '</a>' +
+            '</div>'
+          : '<p class="dl-none">مفيش تقييمات أسبوعية للصف ده<span>no weekly assessments for this grade</span></p>') +
       '</div>' +
     '</article>';
   }).join('');
@@ -239,3 +261,4 @@
 </script>
 </body>
 </html>
+

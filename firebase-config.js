@@ -454,6 +454,27 @@
       return api;
     },
 
+
+    /* ---------- the games access code ----------
+       settings/access is one document: { code: "MARWA2027" }.
+       Read is open to everyone (the games need it before anyone signs in),
+       write is her account only (see the rules file). If anything fails the
+       caller gets null and the games use their built-in fallback code. */
+    getAccessCode: function () {
+      var url = "https://firestore.googleapis.com/v1/projects/" + CONFIG.projectId +
+                "/databases/(default)/documents/settings/access?key=" + CONFIG.apiKey;
+      return fetch(url, { cache: "no-store" }).then(function (r) {
+        if (!r.ok) return null;
+        return r.json();
+      }).then(function (j) {
+        var f = j && j.fields;
+        if (!f || !f.code) return null;
+        var v = f.code.stringValue;
+        if (v === undefined && f.code.integerValue !== undefined) v = f.code.integerValue;
+        v = String(v === undefined || v === null ? "" : v).replace(/\s+/g, "");
+        return v ? v.toUpperCase() : null;
+      }, function () { return null; });
+    },
     /* fn(list) every time the approved reviews change */
     onReviews: function (fn) {
       if (typeof fn === "function") reviewFns.push(fn);
@@ -519,6 +540,29 @@
 
   api.admin = {
     allowedEmail: ALLOWED_EMAIL,
+
+    /* save the games access code from admin.html */
+    setAccessCode: function (code) {
+      var v = String(code === undefined || code === null ? "" : code).replace(/\s+/g, "");
+      if (v.length < 4) return Promise.resolve({ ok: false, reason: "invalid" });
+      return adminWrite(function (lib, db) {
+        return lib.setDoc(lib.doc(db, "settings", "access"), {
+          code: v.toUpperCase(),
+          updatedAt: lib.serverTimestamp()
+        }, { merge: true });
+      });
+    },
+
+    /* what is stored right now (admin page fills the field with it) */
+    getAccessCodeAdmin: function () {
+      return adminReady().then(function (r) {
+        if (!r.ok) return { ok: false, reason: r.reason };
+        return st.lib.getDoc(st.lib.doc(st.db, "settings", "access")).then(function (snap) {
+          var d = (snap && snap.exists && snap.exists()) ? snap.data() : null;
+          return { ok: true, code: d && d.code ? String(d.code) : "" };
+        }, function () { return { ok: false, reason: "read" }; });
+      });
+    },
 
     /* fn({signedIn, email, name, allowed, reason}) now and on every change */
     onAuth: function (fn) {

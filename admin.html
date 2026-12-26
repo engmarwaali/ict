@@ -182,6 +182,22 @@
 
   <div class="msg" id="netMsg" hidden></div>
 
+  <!-- 0 · games access code -->
+  <section class="sec">
+    <div class="sec-h">
+      <span class="bar" aria-hidden="true"></span>
+      <h2>Games access code<span class="ar">كود الألعاب</span></h2>
+    </div>
+    <div class="card">
+      <div class="msg" id="codeMsg" hidden></div>
+      <p class="cap cardcap">الكود اللي بيفتح الليفل الثالث في الألعاب (رابعة وخامسة وسادسة). أول ليفلين مفتوحين لأي حد. الطالب بيكتبه مرة واحدة على الجهاز وبعدها كل الألعاب بتفتح. لو النت أو فايربيز واقف، الألعاب بتستخدم الكود الاحتياطي MARWA2027.</p>
+      <input class="inp" id="codeIn" type="text" placeholder="MARWA2027" autocomplete="off" spellcheck="false" autocapitalize="characters" style="text-align:center;letter-spacing:3px;text-transform:uppercase;font-weight:900;font-size:17px">
+      <div style="height:10px"></div>
+      <button class="save" id="codeSave" type="button">Save code<span class="ar">حفظ الكود</span></button>
+      <p class="cap cardcap" style="margin-top:10px">بعد الحفظ، الكود الجديد بيشتغل للطلبة على طول لو قواعد فايربيز محدّثة (settings/access). لو مش محدّثة، استخدمي ملف firestore-rules-snippet.txt اللي جاي مع الملفات.</p>
+    </div>
+  </section>
+
   <!-- 1 · reviews waiting -->
   <section class="sec">
     <div class="sec-h">
@@ -659,6 +675,51 @@
       });
     });
 
+
+  /* ---------- games access code ---------- */
+  var codeIn = $("codeIn"), codeMsg = $("codeMsg"), codeSave = $("codeSave");
+
+  function loadCode() {
+    if (!F || !F.admin || !F.admin.getAccessCodeAdmin) return;
+    F.admin.getAccessCodeAdmin().then(function (r) {
+      if (r && r.ok) {
+        if (r.code) codeIn.value = r.code;
+        say(codeMsg, "", "");
+      } else if (r && r.reason && r.reason !== "unavailable") {
+        say(codeMsg, "مش قادر أقرا الكود الحالي. جرّبي تحديث الصفحة.", "warn", "Could not read the current code.");
+      }
+    });
+  }
+
+  function saveCode() {
+    var v = String(codeIn.value || "").replace(/\s+/g, "").toUpperCase();
+    if (v.length < 4) {
+      say(codeMsg, "الكود لازم ٤ حروف أو أرقام على الأقل.", "err", "The code needs at least 4 characters.");
+      return;
+    }
+    codeSave.disabled = true;
+    say(codeMsg, "بيتحفظ...", "", "Saving...");
+    F.admin.setAccessCode(v).then(function (r) {
+      codeSave.disabled = false;
+      if (r && r.ok) {
+        codeIn.value = v;
+        say(codeMsg, "اتحفظ. الكود الجديد: " + v + " — الطلبة هيكتبوه في شاشة القفل.", "ok", "Saved.");
+        return;
+      }
+      var why = (r && r.reason) || "write";
+      if (why === "permission-denied" || why === "unauthorized") {
+        say(codeMsg, "فايربيز رفض الحفظ: محتاجة تضيفي قواعد settings/access (في ملف firestore-rules-snippet.txt) وتنشريها من Firebase Console.", "err", "Firestore refused the write: publish the settings rules first.");
+      } else {
+        say(codeMsg, "الحفظ ما تمّش (" + why + "). جرّبي تاني.", "err", "Save failed: " + why);
+      }
+    }, function () {
+      codeSave.disabled = false;
+      say(codeMsg, "الحفظ ما تمّش. جرّبي تاني.", "err", "Save failed.");
+    });
+  }
+
+  if (codeSave) codeSave.addEventListener("click", saveCode);
+
     function signOutNow() {
       F.admin.signOut().then(function () { location.reload(); });
     }
@@ -674,6 +735,7 @@
         return;
       }
       showPage(me);
+      loadCode();
       F.admin.pendingReviews(drawPending);
       F.admin.liveShields(drawShields);
     });

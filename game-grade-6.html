@@ -1,0 +1,1319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#0b1026">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Escape the Hacker · ICT Grade 5 · Eng Marwa Ali</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:#0b1026;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans Arabic","Noto Naskh Arabic",Arial,sans-serif;
+  color:#0f172a;user-select:none;-webkit-user-select:none;overscroll-behavior:none;touch-action:none}
+button{font-family:inherit;cursor:pointer;border:0}
+#app{position:fixed;inset:0;display:flex;flex-direction:column;
+  padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}
+
+/* ---------- HUD ---------- */
+#hud{flex:0 0 auto;display:flex;align-items:center;gap:8px;padding:6px 10px;
+  background:linear-gradient(#101a33,#1b2748);color:#fff;font-size:13px;font-weight:800}
+#lvChip{font-size:10px;font-weight:900;letter-spacing:.3px;color:#2a1a00;background:#ffd23f;
+  border-radius:8px;padding:3px 7px;white-space:nowrap}
+#distChip{font-size:10px;font-weight:800;color:#cfe0ff;background:#1b2748;border:1px solid #2b3a5e;
+  border-radius:8px;padding:3px 7px;white-space:nowrap}
+#hearts{display:flex;gap:2px}
+.heart{width:17px;height:17px;display:block;transition:transform .2s}
+.heart.off{opacity:.22;transform:scale(.82)}
+#coinBox{display:flex;align-items:center;gap:4px;background:#3a2a06;border:1px solid #8a6a12;
+  border-radius:20px;padding:2px 9px 2px 5px;color:#ffd23f}
+#coinBox .dot{width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff2b0,#ffd23f 45%,#c98f00);display:block}
+#progWrap{flex:1;display:flex;align-items:center;gap:6px;min-width:60px}
+#progTrack{flex:1;height:9px;border-radius:9px;background:#0a1024;overflow:hidden;border:1px solid #2b3a5e}
+#progBar{height:100%;width:0%;border-radius:9px;background:linear-gradient(90deg,#22c55e,#a3e635);transition:width .35s}
+#progTxt{font-size:11px;color:#b9c7e6;min-width:34px;text-align:right}
+#muteBtn{width:30px;height:30px;border-radius:9px;background:#243154;color:#cfe0ff;font-size:14px;line-height:1}
+
+/* ---------- stage ---------- */
+#stage{position:relative;flex:1 1 auto;min-height:0;overflow:hidden;background:#bfe9ff}
+#cv{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+
+/* ---------- controls ---------- */
+#pad{flex:0 0 auto;display:flex;gap:7px;padding:8px 8px 6px;background:#0b1026}
+.padBtn{flex:1;height:62px;border-radius:16px;background:#1f2a44;color:#eaf2ff;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
+  font-size:22px;font-weight:900;line-height:1;transition:transform .06s,background .1s;
+  box-shadow:inset 0 -3px 0 rgba(0,0,0,.35)}
+.padBtn .ar{font-size:10px;font-weight:700;opacity:.8;font-family:"Noto Sans Arabic",Arial,sans-serif}
+.padBtn:active,.padBtn.down{transform:scale(.95);background:#2c3d66}
+.padBtn.jump{flex:1.15;background:linear-gradient(#ffc02e,#f78d00);color:#2a1a00;
+  box-shadow:inset 0 -3px 0 rgba(120,60,0,.35)}
+.padBtn.slide{flex:1.15;background:linear-gradient(#59a3ff,#2563eb);color:#fff;
+  box-shadow:inset 0 -3px 0 rgba(0,20,80,.35)}
+.padBtn.jump:active,.padBtn.jump.down{background:linear-gradient(#ffcf5c,#ff9d1a)}
+#pad.locked .padBtn{opacity:.4}
+#foot{flex:0 0 auto;text-align:center;font-size:10px;letter-spacing:.4px;color:#93a5c9;
+  background:#0b1026;padding:1px 0 5px;font-weight:600}
+
+/* ---------- gate / shield banners ---------- */
+#flash{position:absolute;left:0;right:0;top:14%;z-index:8;text-align:center;pointer-events:none;
+  font-size:22px;font-weight:900;color:#fff;opacity:0;transition:opacity .18s;
+  text-shadow:0 3px 14px rgba(0,0,0,.7)}
+#flash.on{opacity:1}
+
+/* ---------- level intro ---------- */
+#lvlIntro{position:fixed;inset:0;z-index:40;display:none;align-items:center;justify-content:center;
+  text-align:center;color:#fff;padding:20px;background:transparent;pointer-events:none}
+#lvlIntro.on{display:flex}
+.liPanel{max-width:88%;padding:20px 26px 18px;border-radius:24px;
+  background:rgba(8,12,26,.74);border:1px solid rgba(255,255,255,.16);
+  box-shadow:0 18px 50px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.10);
+  backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);
+  animation:lvlIn .32s ease-out}
+@keyframes lvlIn{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
+.liTag{font-size:12px;font-weight:900;letter-spacing:3px;color:#ffe27a;text-transform:uppercase;
+  text-shadow:0 2px 8px rgba(0,0,0,.85)}
+.liOf{opacity:.75;letter-spacing:1px}
+.liName{font-size:34px;font-weight:900;margin-top:7px;line-height:1.1;
+  text-shadow:0 2px 0 rgba(0,0,0,.45),0 10px 26px rgba(0,0,0,.85)}
+.liAr{font-size:16px;margin-top:5px;font-family:"Noto Sans Arabic",Arial,sans-serif;
+  text-shadow:0 2px 10px rgba(0,0,0,.85)}
+.liQ{margin-top:13px;font-size:12px;font-weight:800;background:rgba(255,255,255,.12);
+  padding:6px 14px;border-radius:20px;display:inline-block}
+
+/* ---------- question card ---------- */
+#qcard{position:fixed;left:8px;right:8px;bottom:calc(30px + env(safe-area-inset-bottom));z-index:30;display:none;
+  max-height:82vh;overflow-y:auto;-webkit-overflow-scrolling:touch;
+  background:rgba(255,255,255,.985);border-radius:18px;padding:11px 12px 12px;
+  box-shadow:0 12px 34px rgba(4,12,32,.42);border:1px solid #dbe4f0}
+#qcard.on{display:block;animation:qin .2s ease-out}
+@keyframes qin{from{transform:translateY(18px);opacity:0}to{transform:none;opacity:1}}
+#qcard.shake{animation:shk .42s}
+@keyframes shk{0%,100%{transform:translateX(0)}15%{transform:translateX(-9px)}30%{transform:translateX(8px)}
+  45%{transform:translateX(-6px)}60%{transform:translateX(4px)}80%{transform:translateX(-2px)}}
+.qtop{display:flex;justify-content:space-between;align-items:center;font-size:11px;font-weight:800;
+  color:#0d9488;text-transform:uppercase;letter-spacing:.5px}
+#qles{color:#7c8aa5;font-weight:700;text-transform:none;letter-spacing:0}
+#qtext{font-size:16px;font-weight:800;line-height:1.32;margin:5px 0 3px;color:#101a33}
+#qar{font-size:11.5px;color:#66748e;direction:rtl;text-align:right;line-height:1.45;
+  font-family:"Noto Sans Arabic",Arial,sans-serif}
+#qopts{display:flex;flex-direction:column;gap:6px;margin-top:9px}
+#qopts.tf{flex-direction:row}
+#qopts.tf .opt{flex:1;justify-content:center}
+.opt{display:flex;align-items:center;gap:8px;text-align:left;min-height:44px;padding:9px 10px;
+  border:2px solid #d6dfea;background:#fff;border-radius:12px;font-size:14px;font-weight:700;
+  color:#132039;transition:transform .08s,background .12s,border-color .12s;line-height:1.25}
+.opt .k{flex:0 0 auto;width:22px;height:22px;border-radius:50%;background:#eef3f9;color:#4a5a75;
+  display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:900}
+.opt:active{transform:scale(.985)}
+.opt.ok{border-color:#16a34a;background:#e8f8ee}
+.opt.ok .k{background:#16a34a;color:#fff}
+.opt.bad{border-color:#dc2626;background:#fdeaea}
+.opt.bad .k{background:#dc2626;color:#fff}
+.opt:disabled{cursor:default}
+#qwhy{display:none;margin-top:9px;padding:8px 10px;border-radius:11px;font-size:12.5px;
+  font-weight:600;line-height:1.4;background:#eef7ff;color:#12456f;border-left:4px solid #0ea5e9}
+#qwhy.on{display:block}
+#qwhy.good{background:#e8f8ee;color:#14532d;border-left-color:#16a34a}
+#qwhy.bad{background:#fff4e5;color:#7c2d12;border-left-color:#f59e0b}
+#qnext{display:none;width:100%;margin-top:9px;height:44px;border-radius:12px;
+  background:linear-gradient(#3b82f6,#2563eb);color:#fff;font-size:15px;font-weight:900;
+  position:sticky;bottom:0;box-shadow:0 -10px 14px rgba(255,255,255,.96)}
+#qnext.on{display:block}
+
+@media (max-height:700px){
+  #qtext{font-size:15px}
+  .opt{min-height:40px;font-size:13.5px;padding:7px 9px}
+  #qar{font-size:10.5px}
+  #qopts{gap:5px;margin-top:7px}
+  h1{font-size:29px}
+  .char canvas{width:74px;height:88px}
+  .howto{font-size:11px}
+  .pickTitle{margin:12px 0 6px}
+  #nameIn{margin-top:10px;height:44px}
+  .bigBtn{height:50px;margin-top:9px}
+}
+
+/* ---------- screens ---------- */
+.screen{position:fixed;inset:0;z-index:20;display:none;overflow-y:auto;
+  background:radial-gradient(circle at 50% 8%,#254b8f 0%,#101a33 55%,#080d1c 100%);color:#fff;
+  padding:calc(14px + env(safe-area-inset-top)) 16px calc(14px + env(safe-area-inset-bottom))}
+.screen.on{display:flex}
+.sInner{width:100%;max-width:430px;margin:auto;text-align:center}
+.brandTag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:1.6px;color:#8fd8c9;
+  border:1px solid #2f6f63;background:#0f2b27;border-radius:20px;padding:3px 11px;margin-bottom:9px}
+h1{margin:0;font-size:34px;line-height:1.05;font-weight:900;
+  background:linear-gradient(#ffd76b,#ff9d1a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{margin-top:3px;font-size:13px;font-weight:800;color:#cfe0ff;letter-spacing:.4px}
+.subAr{margin-top:1px;font-size:12px;color:#8fa6cf;direction:rtl;font-family:"Noto Sans Arabic",Arial,sans-serif}
+.pickTitle{margin:16px 0 7px;font-size:13px;font-weight:800;color:#e8f1ff}
+.pickTitle .ar{color:#8fa6cf;font-size:11px;font-weight:600}
+.chars{display:flex;gap:10px}
+.char{flex:1;background:#16213e;border:3px solid #2b3a5e;border-radius:18px;padding:6px 4px 8px;
+  color:#fff;display:flex;flex-direction:column;align-items:center;gap:2px;transition:.15s}
+.char canvas{width:84px;height:100px;display:block}
+.char b{font-size:14px;font-weight:900}
+.char .ar{font-size:10px;color:#9fb3d8;font-family:"Noto Sans Arabic",Arial,sans-serif}
+.char.sel{border-color:#ffc02e;background:#1e2b4d;box-shadow:0 0 0 3px rgba(255,192,46,.22)}
+#nameIn{width:100%;height:46px;margin-top:13px;border-radius:13px;border:2px solid #2b3a5e;
+  background:#0e1730;color:#fff;padding:0 12px;font-size:15px;font-weight:700;text-align:center;outline:none}
+#nameIn:focus{border-color:#ffc02e}
+#nameIn::placeholder{color:#6b7ea6;font-weight:600}
+.bigBtn{width:100%;height:54px;margin-top:11px;border-radius:15px;font-size:17px;font-weight:900;
+  background:linear-gradient(#2fe07a,#16a34a);color:#04240f;box-shadow:inset 0 -4px 0 rgba(0,0,0,.22)}
+.bigBtn:active{transform:scale(.985)}
+.bigBtn.alt{background:linear-gradient(#59a3ff,#2563eb);color:#fff}
+.bigBtn.wa{background:linear-gradient(#4ade80,#25d366);color:#04301a}
+.bigBtn.ghost{background:#1b2748;color:#cfe0ff;box-shadow:inset 0 -3px 0 rgba(0,0,0,.3)}
+.howto{margin-top:13px;font-size:11.5px;line-height:1.5;color:#9fb3d8;font-weight:600}
+.howto .ar{display:block;direction:rtl;margin-top:2px;font-family:"Noto Sans Arabic",Arial,sans-serif;color:#7f95bd}
+.miniFoot{margin-top:14px;font-size:10px;letter-spacing:.5px;color:#7186ac;font-weight:700}
+
+/* result */
+.trophy{display:flex;justify-content:center;filter:drop-shadow(0 8px 18px rgba(255,190,60,.4))}
+#rTitle{margin:6px 0 2px;font-size:25px;font-weight:900;color:#fff}
+.stars{font-size:34px;letter-spacing:6px;color:#3a4a6b;margin:2px 0 4px}
+.stars .lit{color:#ffc02e;text-shadow:0 0 14px rgba(255,192,46,.6)}
+.rName{font-size:21px;font-weight:900;color:#8fd8c9;margin-top:2px}
+#rLevels{font-size:12px;font-weight:800;color:#9fb3d8;margin-top:6px}
+.rGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0 4px}
+.rGrid>div{background:#152140;border:1px solid #27365c;border-radius:14px;padding:9px 4px}
+.rGrid b{display:block;font-size:21px;font-weight:900;color:#fff}
+.rGrid span{display:block;font-size:9.5px;color:#93a5c9;font-weight:700;margin-top:1px}
+.rGrid .ar{font-family:"Noto Sans Arabic",Arial,sans-serif;font-size:9px;color:#7f95bd}
+#waHint{font-size:11px;color:#93a5c9;margin-top:8px;font-weight:600;line-height:1.45}
+#waHint .ar{display:block;direction:rtl;font-family:"Noto Sans Arabic",Arial,sans-serif;color:#7f95bd}
+#stage{position:relative;touch-action:none}
+.tapRipple{position:absolute;width:96px;height:96px;margin:-48px 0 0 -48px;border-radius:50%;
+  border:4px solid rgba(255,255,255,.85);background:radial-gradient(circle,rgba(255,255,255,.35),rgba(255,255,255,0) 70%);
+  pointer-events:none;animation:tapRip .5s ease-out forwards;z-index:5}
+@keyframes tapRip{from{transform:scale(.35);opacity:.95}to{transform:scale(1.25);opacity:0}}
+.diffRow{display:flex;gap:8px;margin-top:11px}
+.diffBtn{flex:1;background:#16213e;border:3px solid #2b3a5e;border-radius:14px;color:#e8f1ff;
+  padding:9px 4px;font-weight:900;font-size:13px;line-height:1.25;transition:transform .12s,border-color .12s,background .12s}
+.diffBtn span{display:block;font-size:10px;font-weight:700;color:#9fb3d8;font-family:"Noto Sans Arabic",Arial,sans-serif;margin-top:2px}
+.diffBtn.sel{border-color:#3ddc84;background:#12301f;box-shadow:0 0 0 3px rgba(61,220,132,.18)}
+.diffBtn:active{transform:scale(.97)}
+#hearts.five .heart{width:14px;height:14px}
+
+/* ---------- access code lock ---------- */
+#lockScr{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;
+  padding:18px;background:rgba(4,8,20,.88);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+#lockScr.on{display:flex}
+.lkPanel{width:100%;max-width:360px;border-radius:22px;padding:20px 18px 16px;text-align:center;color:#fff;
+  background:linear-gradient(#101a33,#1b2748);border:1px solid rgba(255,255,255,.16);
+  box-shadow:0 22px 60px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.10)}
+.lkIcon{font-size:38px;line-height:1}
+.lkTag{margin-top:4px;font-size:11px;font-weight:900;letter-spacing:3px;color:#ffe27a;text-transform:uppercase}
+.lkName{font-size:22px;font-weight:900;margin-top:6px;line-height:1.15}
+.lkAr{font-size:13.5px;line-height:1.5;margin-top:8px;font-family:"Noto Sans Arabic",Arial,sans-serif;opacity:.95}
+.lkLab{margin-top:12px;font-size:11.5px;font-weight:800;color:#b9c7e6;letter-spacing:.3px}
+.lkIn{width:100%;margin-top:5px;padding:11px 10px;border-radius:12px;border:1px solid #3a4a6b;background:#0b1026;
+  color:#fff;font-size:18px;font-weight:900;text-align:center;letter-spacing:2px;text-transform:uppercase;line-height:1.35;height:auto}
+.lkInName{text-transform:none;letter-spacing:0;font-size:16px;font-weight:800;height:50px;padding:0 10px;line-height:normal}
+.lkIn:focus{outline:2px solid #ffd23f}
+.lkBtn{width:100%;margin-top:10px;padding:13px;border-radius:12px;font-size:15px;font-weight:900;
+  background:#ffd23f;color:#2a1a00}
+.lkBtn.wa{background:#25d366;color:#062b14}
+.lkBtn.back{background:transparent;border:1px solid #3a4a6b;color:#cfe0ff}
+.lkErr{margin-top:8px;font-size:12.5px;font-weight:800;color:#ff8a8a;display:none}
+.lkErr.on{display:block}
+.lkFoot{margin-top:12px;font-size:11px;opacity:.7}
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="hud">
+    <span id="lvChip">Lv 1/7</span>
+    <div id="hearts"></div>
+    <div id="coinBox"><span class="dot"></span><span id="coinNum">0</span></div>
+    <div id="progWrap">
+      <div id="progTrack"><div id="progBar"></div></div>
+      <span id="progTxt">0/15</span>
+    </div>
+    <button id="muteBtn" aria-label="sound">🔊</button>
+  </div>
+
+  <div id="stage">
+    <canvas id="cv"></canvas>
+    <div id="flash"></div>
+    <div id="lvlIntro"></div>
+    <div id="qcard" role="dialog" aria-live="polite">
+      <div class="qtop"><span id="qtag">Question 1 of 15</span><span id="qles"></span></div>
+      <div id="qtext"></div>
+      <div id="qar"></div>
+      <div id="qopts"></div>
+      <div id="qwhy"></div>
+      <button id="qnext">Continue · كمّل</button>
+    </div>
+  </div>
+
+  <div id="pad">
+    <button class="padBtn" id="btnL" aria-label="left lane">◀<span class="ar">شمال</span></button>
+    <button class="padBtn jump" id="btnJ" aria-label="jump">JUMP<span class="ar">انط</span></button>
+    <button class="padBtn slide" id="btnS" aria-label="slide">SLIDE<span class="ar">اتزحلق</span></button>
+    <button class="padBtn" id="btnR" aria-label="right lane">▶<span class="ar">يمين</span></button>
+  </div>
+  <div id="foot">Eng Marwa Ali · +20 100 674 0560</div>
+</div>
+
+<!-- ================= START ================= -->
+<div class="screen on" id="start">
+  <div class="sInner">
+    <div class="brandTag">ENG MARWA ALI</div>
+    <h1>ESCAPE THE HACKER</h1>
+    <div class="sub">ICT · Grade 6 · Term 1</div>
+    <div class="subAr">اهرب من الهاكر · تكنولوجيا المعلومات · الصف السادس الابتدائي</div>
+
+    <div class="pickTitle">Choose your hero <span class="ar">اختار شخصيتك</span></div>
+    <div class="chars">
+      <button class="char sel" data-c="boy"><canvas width="168" height="200"></canvas><b>Adam</b><span class="ar">ولد</span></button>
+      <button class="char" data-c="girl"><canvas width="168" height="200"></canvas><b>Mona</b><span class="ar">بنت</span></button>
+    </div>
+
+    <input id="nameIn" placeholder="Write your name · اكتب اسمك" maxlength="24" autocomplete="off">
+
+    <div class="diffRow" role="group" aria-label="difficulty">
+      <button class="diffBtn sel" data-d="easy">Easy <span>سهل · 5 قلوب</span></button>
+      <button class="diffBtn" data-d="normal">Normal <span>عادي · 3 قلوب</span></button>
+    </div>
+
+    <button class="bigBtn" id="btnStart">START · ابدأ</button>
+    <div class="howto">
+      Tap anywhere to jump, swipe left / right to change lane, swipe down to slide.
+      Dodge the viruses, collect coins, and answer the question at every gate.
+      <span class="ar">المس الشاشة في أي مكان عشان تنط، اسحب شمال أو يمين لتغيير المسار، ولتحت عشان تتزحلق. اتجنب الفيروسات، اجمع الكوينز، وجاوب السؤال عند كل بوابة.</span>
+    </div>
+    <div class="miniFoot">Eng Marwa Ali · +20 100 674 0560</div>
+  </div>
+</div>
+
+<!-- ================= RESULT ================= -->
+<div class="screen" id="result">
+  <div class="sInner">
+    <div class="trophy"><svg viewBox="0 0 64 64" width="88" height="88" aria-hidden="true">
+      <path d="M20 12h24v9a12 12 0 0 1-24 0z" fill="#ffd23f" stroke="#c98f00" stroke-width="2.4"/>
+      <path d="M20 14h-8a8 8 0 0 0 8 12" fill="none" stroke="#ffd23f" stroke-width="4.4" stroke-linecap="round"/>
+      <path d="M44 14h8a8 8 0 0 1-8 12" fill="none" stroke="#ffd23f" stroke-width="4.4" stroke-linecap="round"/>
+      <rect x="28" y="33" width="8" height="9" fill="#e0a400"/>
+      <rect x="19" y="42" width="26" height="8" rx="3" fill="#ffd23f" stroke="#c98f00" stroke-width="2.2"/>
+      <rect x="14" y="50" width="36" height="7" rx="3.5" fill="#e0a400"/>
+    </svg></div>
+    <div id="rTitle">You escaped!</div>
+    <div class="stars" id="rStars">★★★</div>
+    <div class="rName" id="rName">—</div>
+    <div id="rLevels">Worlds reached: 0 / 7</div>
+    <div class="rGrid">
+      <div><b id="rCorrect">0</b><span>Right</span><span class="ar">صح</span></div>
+      <div><b id="rWrong">0</b><span>Wrong</span><span class="ar">غلط</span></div>
+      <div><b id="rCoins">0</b><span>Coins</span><span class="ar">كوينز</span></div>
+    </div>
+    <button class="bigBtn wa" id="btnWA">Send my result · ابعت نتيجتي</button>
+    <button class="bigBtn ghost" id="btnAgain">Play again · العب تاني</button>
+    <div id="waHint">The button opens WhatsApp with your name, score and coins.
+      <span class="ar">الزرار يفتح واتساب ومكتوب فيه اسمك ودرجتك والكوينز.</span></div>
+    <div class="miniFoot">Eng Marwa Ali · +20 100 674 0560</div>
+  </div>
+</div>
+
+<!-- ================= GAME OVER ================= -->
+<div class="screen" id="over">
+  <div class="sInner">
+    <div class="trophy"><svg viewBox="0 0 64 64" width="88" height="88" aria-hidden="true">
+      <path d="M32 56S8 41 8 24A13 13 0 0 1 32 15a13 13 0 0 1 24 9c0 17-24 32-24 32z" fill="#3a4a6b" stroke="#5a6c92" stroke-width="2.4"/>
+      <path d="M32 12l-6 16 9 6-7 20" fill="none" stroke="#0f172a" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg></div>
+    <div id="rTitle2">Caught by the hacker</div>
+    <div class="stars" id="rStars2">★★★</div>
+    <div class="rName" id="rName2">—</div>
+    <div class="rGrid">
+      <div><b id="rCorrect2">0</b><span>Right</span><span class="ar">صح</span></div>
+      <div><b id="rWrong2">0</b><span>Wrong</span><span class="ar">غلط</span></div>
+      <div><b id="rCoins2">0</b><span>Coins</span><span class="ar">كوينز</span></div>
+    </div>
+    <button class="bigBtn" id="btnAgain2">Try again · جرّب تاني</button>
+    <button class="bigBtn ghost" id="btnWA2">Send my result · ابعت نتيجتي</button>
+    <div class="miniFoot">Eng Marwa Ali · +20 100 674 0560</div>
+  </div>
+</div>
+
+<!-- ================= ACCESS CODE LOCK ================= -->
+<div id="lockScr">
+  <div class="lkPanel">
+    <div class="lkIcon">🔒</div>
+    <div class="lkTag">Locked level · مستوى مقفول</div>
+    <div class="lkName" id="lkWorld">—</div>
+    <div class="lkAr">أول ليفلين مفتوحين لأي حد. الليفل الجاي بكود الدخول — اكتب الكود، أو اطلبه من Eng Marwa Ali على واتساب.</div>
+    <div class="lkLab">Your name · اسمك</div>
+    <input id="lkName" class="lkIn lkInName" type="text" autocomplete="off" spellcheck="false" dir="auto" placeholder="Your name">
+    <div class="lkLab">Access code · كود الدخول</div>
+    <input id="lkIn" class="lkIn" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ACCESS CODE">
+    <div class="lkErr" id="lkErr">Wrong code · الكود غلط، جرّب تاني</div>
+    <button class="lkBtn" id="lkGo">Unlock · افتح</button>
+    <button class="lkBtn wa" id="lkWa">Ask for the code · اطلب الكود</button>
+    <button class="lkBtn back" id="lkBack">Back · رجوع</button>
+    <div class="lkFoot">Eng Marwa Ali · +20 100 674 0560</div>
+  </div>
+</div>
+
+<script>
+var POOL=[{"w": null, "les": "1-1", "t": "mcq", "q": "......................... is the ability of the computer to think, learn and deduce.", "o": ["Virtual reality", "Augmented reality", "Game", "Artificial Intelligence"], "a": 3, "why": "Thinking, learning and deducing is artificial intelligence.", "src": "pony", "n": 1}, {"w": null, "les": "1-1", "t": "mcq", "q": "A ......................... is a group of computer devices connected together to communicate and exchange data.", "o": ["Computer network", "Software", "Word processor", "Digital fingerprint"], "a": 0, "why": "That is the definition of a computer network.", "src": "pony", "n": 2}, {"w": null, "les": "1-1", "t": "mcq", "q": "A school computer lab connected with cables is an example of a ......................... .", "o": ["service provider", "global network", "LAN (Wired network)", "Wi-Fi"], "a": 2, "why": "Cables make it a wired local area network.", "src": "pony", "n": 3}, {"w": null, "les": "1-1", "t": "mcq", "q": "The ......................... is a device that connects a local area network (LAN) to the Internet.", "o": ["HDMI", "modem", "laptop", "mobile"], "a": 1, "why": "The modem is the link between the LAN and the internet.", "src": "pony", "n": 4}, {"w": 1, "les": "1-1", "t": "mcq", "q": "........... performs complex tasks that mimic the human element in thinking and performance.", "o": ["Wired networks", "Digital footprint", "Switches", "Artificial intelligence"], "a": 3, "why": "Artificial intelligence is what copies human thinking and performance.", "src": "week", "n": 5}, {"w": 1, "les": "1-1", "t": "mcq", "q": "Types of wireless networks are connected by ................", "o": ["Ports", "Switches", "Modems", "Wi-Fi"], "a": 3, "why": "Wireless networks connect through Wi-Fi, with no cables.", "src": "week", "n": 6}, {"w": 1, "les": "1-1", "t": "mcq", "q": "............... is used to convert the signal received from the ISP into a digital signal.", "o": ["Ports", "Modem", "Wi-Fi", "Switches"], "a": 1, "why": "The modem turns the ISP signal into a digital signal the computer understands.", "src": "week", "n": 7}, {"w": 1, "les": "1-1", "t": "mcq", "q": "Internet Service Provider (ISP) is known by the abbreviation ........", "o": ["GPS", "USB", "ISP", "GPR"], "a": 2, "why": "ISP stands for Internet Service Provider.", "src": "week", "n": 8}, {"w": 1, "les": "1-1", "t": "mcq", "q": "The technology of .................. helps to imitate sounds by providing them with the tone of the natural human voice.", "o": ["Assistive technology", "Artificial intelligence", "Bluetooth", "Speakers"], "a": 1, "why": "AI imitates the natural human voice.", "src": "week", "n": 9}, {"w": 1, "les": "1-1", "t": "mcq", "q": "A local area network (LAN) connected by a cable between computers is considered a type of ......... networks.", "o": ["Wireless", "Wired", "Wi-Fi", "Wide range"], "a": 1, "why": "A network joined by cables is a wired network.", "src": "week", "n": 10}, {"w": 1, "les": "1-1", "t": "mcq", "q": "Cables and wires in wired networks are connected to ports called .........", "o": ["Ports", "Wi-Fi", "Switches", "Modem"], "a": 2, "why": "The switch is the device the cables plug into to link the computers.", "src": "week", "n": 11}, {"w": 1, "les": "1-1", "t": "mcq", "q": "......... helps to send data to a specific device over the network easily and smoothly.", "o": ["Ports", "Wi-Fi", "Mouse", "Switches"], "a": 3, "why": "The switch sends each piece of data to the right device.", "src": "week", "n": 12}, {"w": 6, "les": "1-1", "t": "tf", "q": "Artificial intelligence performs complex tasks that mimic the human element in thinking and performance.", "o": ["True", "False"], "a": 0, "why": "That is what artificial intelligence does.", "src": "week", "n": 13}, {"w": null, "les": "1-2", "t": "mcq", "q": "To experience virtual reality, users often wear ......................... .", "o": ["AR glasses", "3D glasses", "smart gloves", "VR headsets"], "a": 3, "why": "The VR headset is what puts you inside the virtual world.", "src": "pony", "n": 14}, {"w": 2, "les": "1-2", "t": "mcq", "q": ".................. uses a three-dimensional environment that allows you to treat what you see and hear as if it were real.", "o": ["Digital footprint", "Switches", "Virtual reality", "Assistive technology"], "a": 2, "why": "Virtual reality is the 3D world you see and hear as if it were real.", "src": "week", "n": 15}, {"w": 2, "les": "1-2", "t": "mcq", "q": "................... technology is used to unlock the phone using the facial recognition system.", "o": ["Artificial intelligence", "Virtual reality", "Switches", "Assistive technology"], "a": 0, "why": "Facial recognition is artificial intelligence.", "src": "week", "n": 16}, {"w": 2, "les": "1-2", "t": "mcq", "q": "You can go to an ancient archaeological site and go back thousands of years, using ......... technology.", "o": ["Modem", "Virtual reality", "Bluetooth", "Router"], "a": 1, "why": "Virtual reality takes you to another place and time.", "src": "week", "n": 17}, {"w": 2, "les": "1-2", "t": "mcq", "q": "Technology of ......... combines the real world and virtual reality.", "o": ["augmented reality", "Router", "Digital footprint", "Bluetooth"], "a": 0, "why": "Augmented reality adds virtual things on top of the real world.", "src": "week", "n": 18}, {"w": 2, "les": "1-2", "t": "mcq", "q": ".................... technology helps in teaching in an interactive way and consolidating information.", "o": ["augmented reality", "Switches", "Digital footprint", "Modem"], "a": 0, "why": "Augmented reality makes a lesson interactive.", "src": "week", "n": 19}, {"w": 2, "les": "1-2", "t": "mcq", "q": "Headphones are worn to handle the technology of .....................", "o": ["the pirate", "Digital footprint", "Scanner", "Virtual reality"], "a": 3, "why": "The headset is the way into a virtual reality world.", "src": "week", "n": 20}, {"w": 2, "les": "1-2", "t": "mcq", "q": "You can see atoms and insects larger than you using ......... technology.", "o": ["Router", "Virtual reality", "Switches", "Modem"], "a": 1, "why": "Virtual reality lets you zoom into a world you cannot normally see.", "src": "week", "n": 21}, {"w": 2, "les": "1-2", "t": "mcq", "q": "............................. improves the lives of people with disabilities.", "o": ["Complex technology", "Old technology", "Assistive technology", "Traditional technology"], "a": 2, "why": "Assistive technology is made to help people with disabilities.", "src": "week", "n": 22}, {"w": 6, "les": "1-2", "t": "tf", "q": "It is possible to travel to an ancient archaeological site and go back thousands of years, using Bluetooth technology.", "o": ["True", "False"], "a": 0, "why": "That is virtual reality, not Bluetooth.", "src": "week", "n": 23}, {"w": 11, "les": "1-2", "t": "mcq", "q": "It is considered a virtual world that can be used to visit distant museums .............", "o": ["Adapters", "Modem", "Virtual reality", "Router"], "a": 2, "why": "Virtual reality lets you visit a far place without leaving your seat.", "src": "week", "n": 24}, {"w": 3, "les": "1-3", "t": "mcq", "q": ".................. technology is the latest and most advanced version of services and products.", "o": ["Old", "Traditional", "Advanced", "Past"], "a": 2, "why": "Advanced technology is the newest and most developed version.", "src": "week", "n": 25}, {"w": 3, "les": "1-3", "t": "mcq", "q": "The .......... machine helps the visually impaired to read.", "o": ["Scanning and reading", "Photography", "Artificial leg", "Printing"], "a": 0, "why": "The scanning and reading machine reads printed text aloud.", "src": "week", "n": 26}, {"w": 3, "les": "1-3", "t": "mcq", "q": "......... technology has helped people with disabilities to enlarge the screen and audio, and convert speech to text and vice versa.", "o": ["the pirate", "Assistive", "past", "Traditional"], "a": 1, "why": "Assistive technology is the one built to remove the difficulty.", "src": "week", "n": 27}, {"w": 3, "les": "1-3", "t": "mcq", "q": "............. helped in the immediate interpretation of signs for deaf people.", "o": ["Smart gloves", "Bell ball", "Artificial leg", "Screen enlargement programs"], "a": 0, "why": "Smart gloves turn sign language into words as it happens.", "src": "week", "n": 28}, {"w": 3, "les": "1-3", "t": "mcq", "q": "From elements of good product evaluation .........", "o": ["High cost", "Manufacturing country", "Poor manufacturing", "Ability to find a solution"], "a": 3, "why": "A good product solves the problem it was made for.", "src": "week", "n": 29}, {"w": 3, "les": "1-3", "t": "mcq", "q": "One of the most important goals of assistive technology is ..................", "o": ["Improving someone's independence", "Difficulty in use", "Difficulty reaching", "Not useful to others"], "a": 0, "why": "The goal is to make the person more independent.", "src": "week", "n": 30}, {"w": 3, "les": "1-3", "t": "mcq", "q": "Points to consider when buying a good product ......................", "o": ["Manufacturing country", "Not needed", "Usability", "Difficulty in use"], "a": 2, "why": "Usability is the first thing to check in a product.", "src": "week", "n": 31}, {"w": 3, "les": "1-3", "t": "mcq", "q": "One of the goals of ......... technology is to meet the needs of people with disabilities.", "o": ["the pirate", "traditional", "Assistive", "Digital footprint"], "a": 2, "why": "Assistive technology exists to meet those needs.", "src": "week", "n": 32}, {"w": 6, "les": "1-3", "t": "tf", "q": "Assistive technology helps in imitating sounds.", "o": ["True", "False"], "a": 0, "why": "Imitating the human voice is artificial intelligence; assistive technology helps people with disabilities.", "src": "week", "n": 33}, {"w": 6, "les": "1-3", "t": "mcq", "q": "One of the goals of ......... technology is to meet the needs of people with special needs.", "o": ["Traditional", "Hacking", "Assistive", "Digital footprint"], "a": 2, "why": "Assistive technology is made for those needs.", "src": "week", "n": 34}, {"w": 4, "les": "1-4", "t": "tf", "q": "Cut, copy, and paste are among the most commonly used commands in word processing programs.", "o": ["True", "False"], "a": 0, "why": "They are the commands used most in a word processor.", "src": "week", "n": 35}, {"w": 4, "les": "1-4", "t": "tf", "q": "You can use keywords to search within the database.", "o": ["True", "False"], "a": 0, "why": "Keywords are how a database search works.", "src": "week", "n": 36}, {"w": 4, "les": "1-4", "t": "tf", "q": "Using the font formatting commands, you can choose to copy or cut text in a word processing file.", "o": ["True", "False"], "a": 1, "why": "Copy and cut are editing commands, not font formatting.", "src": "week", "n": 37}, {"w": 4, "les": "1-4", "t": "tf", "q": "The Egyptian Knowledge Bank (EKB) is an example of a public database.", "o": ["True", "False"], "a": 0, "why": "The EKB is open to the public and full of sources.", "src": "week", "n": 38}, {"w": 4, "les": "1-4", "t": "tf", "q": "Specialized search engines help in searching for the required information.", "o": ["True", "False"], "a": 0, "why": "A specialized engine searches one field, so it finds the answer faster.", "src": "week", "n": 39}, {"w": 4, "les": "1-4", "t": "tf", "q": "You can use the Alexandria Library catalog through the library's website.", "o": ["True", "False"], "a": 0, "why": "The catalogue is online on the library site.", "src": "week", "n": 40}, {"w": 4, "les": "1-4", "t": "mcq", "q": "......... is a collection of information, usually stored in a computer system.", "o": ["Digital research tools", "Paper books", "Databases", "search engines"], "a": 2, "why": "A database is a collection of information kept in a computer system.", "src": "week", "n": 41}, {"w": 4, "les": "1-4", "t": "mcq", "q": "............................. is a database that includes all the sources and items contained in the library.", "o": ["search engine", "Internet", "Library catalogue", "Paint program"], "a": 2, "why": "The catalogue lists everything the library holds.", "src": "week", "n": 42}, {"w": 6, "les": "1-4", "t": "tf", "q": "To repeat a phrase or sentence in a word processing file, select Copy and Paste Text.", "o": ["True", "False"], "a": 0, "why": "Copy takes the text and Paste puts it where you want it.", "src": "week", "n": 43}, {"w": 6, "les": "1-4", "t": "mcq", "q": ".................................. is a collection of information, typically stored in a computer system.", "o": ["Search engines", "Databases", "Digital research tools", "Printed books"], "a": 1, "why": "A database is a collection of information stored in a computer system.", "src": "week", "n": 44}, {"w": 5, "les": "1-5", "t": "tf", "q": "Apple computers run only on Microsoft Windows.", "o": ["True", "False"], "a": 0, "why": "Apple computers run on macOS, not Windows.", "src": "week", "n": 45}, {"w": 5, "les": "1-5", "t": "tf", "q": "Apple iOS is considered an open source operating system.", "o": ["True", "False"], "a": 0, "why": "Apple iOS is closed source.", "src": "week", "n": 46}, {"w": 5, "les": "1-5", "t": "tf", "q": "An operating system is a program that controls the functions of a computer.", "o": ["True", "False"], "a": 0, "why": "That is the definition of an operating system.", "src": "week", "n": 47}, {"w": 5, "les": "1-5", "t": "tf", "q": "The robot's operating system is closed source software.", "o": ["True", "False"], "a": 0, "why": "The Robot Operating System (ROS) is open source.", "src": "week", "n": 48}, {"w": 5, "les": "1-5", "t": "tf", "q": "The operating system manages computer software and hardware.", "o": ["True", "False"], "a": 0, "why": "It manages both the programs and the parts of the computer.", "src": "week", "n": 49}, {"w": 5, "les": "1-5", "t": "tf", "q": "The most popular mobile operating system is Microsoft Windows.", "o": ["True", "False"], "a": 0, "why": "Android is the most popular mobile operating system; Windows is for computers.", "src": "week", "n": 50}, {"w": 5, "les": "1-5", "t": "mcq", "q": "The .................................... operating system is an open source software used to build robotic applications.", "o": ["Apple iOS", "Microsoft Windows", "Android", "Robot Operating System - ROS"], "a": 3, "why": "ROS is the open source system for robots.", "src": "week", "n": 51}, {"w": 5, "les": "1-5", "t": "mcq", "q": "Programmers use Hypertext Markup Language ......... to create web pages.", "o": ["macOS", "HTML", "Automative", "Apple iOS"], "a": 1, "why": "HTML is the language of web pages.", "src": "week", "n": 52}, {"w": 6, "les": "1-5", "t": "tf", "q": "Apple operating system, \"Apple iOS\", is considered an \"open-source\" system.", "o": ["True", "False"], "a": 1, "why": "Apple iOS is closed source.", "src": "week", "n": 53}, {"w": 6, "les": "1-5", "t": "tf", "q": "Operating system is a program that controls computer functions.", "o": ["True", "False"], "a": 0, "why": "That is the definition of an operating system.", "src": "week", "n": 54}, {"w": null, "les": "1-6", "t": "mcq", "q": "......................... makes the text easy to scan and read in a web page.", "o": ["Video", "Music", "Image", "Subheading"], "a": 3, "why": "A subheading breaks the text so the eye can scan it.", "src": "pony", "n": 55}, {"w": 7, "les": "1-6", "t": "tf", "q": "HTML is the standard programming language used to create web pages.", "o": ["True", "False"], "a": 0, "why": "HTML is the language of web pages.", "src": "week", "n": 56}, {"w": 7, "les": "1-6", "t": "tf", "q": "To write the largest title on a web page, we use the <h6></h6> tag.", "o": ["True", "False"], "a": 1, "why": "The largest title uses <h1>; <h6> is the smallest.", "src": "week", "n": 57}, {"w": 7, "les": "1-6", "t": "tf", "q": "Microsoft Windows is the standard programming language used to create web pages.", "o": ["True", "False"], "a": 0, "why": "Windows is an operating system, not a web language.", "src": "week", "n": 58}, {"w": 7, "les": "1-6", "t": "tf", "q": "To make the text bold on a web page, we use the <strong></strong> tag.", "o": ["True", "False"], "a": 0, "why": "The strong tag makes the text bold.", "src": "week", "n": 59}, {"w": 7, "les": "1-6", "t": "tf", "q": "The HTML file must be saved with a (.txt) extension.", "o": ["True", "False"], "a": 1, "why": "An HTML file is saved with the .html extension.", "src": "week", "n": 60}, {"w": 7, "les": "1-6", "t": "tf", "q": "In a web page, to create a paragraph we use the <font size=\"1\"> tag.", "o": ["True", "False"], "a": 0, "why": "A paragraph uses the <p></p> tag.", "src": "week", "n": 61}, {"w": 7, "les": "1-6", "t": "mcq", "q": "................... is the standard programming language used to create web pages.", "o": ["HTML", "Word", "Microsoft Windows", "Android"], "a": 0, "why": "HTML is the language used to build web pages.", "src": "week", "n": 62}, {"w": null, "les": "2-1", "t": "mcq", "q": "Video games are mainly based on ......................... .", "o": ["toys", "real playgrounds", "books", "virtual worlds"], "a": 3, "why": "Electronic games are built on virtual worlds.", "src": "pony", "n": 63}, {"w": null, "les": "2-1", "t": "mcq", "q": "One of the dangers of electronic games is ......................... because you may not be exercising.", "o": ["gaining weight", "security", "bullying", "hacking"], "a": 0, "why": "Sitting and not moving leads to weight gain.", "src": "pony", "n": 64}, {"w": 8, "les": "2-1", "t": "tf", "q": "Anxiety and depression are considered physical risks associated with electronic games.", "o": ["True", "False"], "a": 0, "why": "Anxiety and depression are psychological risks, not physical ones.", "src": "week", "n": 65}, {"w": 8, "les": "2-1", "t": "tf", "q": "Using personal information reduces the risks associated with electronic games.", "o": ["True", "False"], "a": 0, "why": "Sharing personal information increases the risks.", "src": "week", "n": 66}, {"w": 8, "les": "2-1", "t": "tf", "q": "Playing for long hours in front of a screen does not affect eye health.", "o": ["True", "False"], "a": 0, "why": "Long hours in front of a screen strain the eyes.", "src": "week", "n": 67}, {"w": 8, "les": "2-1", "t": "tf", "q": "You should turn to your parents if you encounter risks while gaming online.", "o": ["True", "False"], "a": 0, "why": "A parent is the first person to tell.", "src": "week", "n": 68}, {"w": 8, "les": "2-1", "t": "tf", "q": "Eye strain and back problems are considered safety risks associated with electronic games.", "o": ["True", "False"], "a": 0, "why": "They are physical risks; safety risks are about contact with strangers and unsafe content.", "src": "week", "n": 69}, {"w": 8, "les": "2-1", "t": "tf", "q": "Online gaming communities may include players who bully others.", "o": ["True", "False"], "a": 0, "why": "Bullying happens inside online game communities.", "src": "week", "n": 70}, {"w": 8, "les": "2-1", "t": "mcq", "q": "Among the physical risks of electronic games are .....................", "o": ["Theft of information", "Back pain", "Lack of sleep", "Bullying"], "a": 1, "why": "Back pain comes from sitting badly for a long time.", "src": "week", "n": 71}, {"w": 8, "les": "2-1", "t": "mcq", "q": "Electronic games can cause certain psychological risks, such as .........", "o": ["Neck pain", "Feelings of stress and isolation", "Weight gain", "Strengthening memory"], "a": 1, "why": "Stress and isolation are the psychological risks.", "src": "week", "n": 72}, {"w": null, "les": "2-2", "t": "mcq", "q": "Data ......................... converts it into a code to prevent unauthorized access.", "o": ["breach", "encryption", "saving", "copying"], "a": 1, "why": "Encryption turns the data into a code only the right person can read.", "src": "pony", "n": 73}, {"w": 9, "les": "2-2", "t": "tf", "q": "Passwords consisting of at least eight characters, including a mix of letters, numbers, and random symbols, are the most secure.", "o": ["True", "False"], "a": 0, "why": "Long and mixed passwords are the hardest to guess.", "src": "week", "n": 74}, {"w": 9, "les": "2-2", "t": "tf", "q": "It is my personal responsibility to ensure that my device is protected by a password.", "o": ["True", "False"], "a": 0, "why": "Protecting your own device is your own responsibility.", "src": "week", "n": 75}, {"w": 9, "les": "2-2", "t": "tf", "q": "Multi-factor authentication requires only one method to verify your identity.", "o": ["True", "False"], "a": 1, "why": "Multi-factor means two or more methods.", "src": "week", "n": 76}, {"w": 9, "les": "2-2", "t": "tf", "q": "End-to-end encryption protects your information, ensuring that only you can access it.", "o": ["True", "False"], "a": 0, "why": "Encryption keeps the message readable only by the sender and receiver.", "src": "week", "n": 77}, {"w": 9, "les": "2-2", "t": "tf", "q": "Fingerprint authentication involves scanning your face using your camera.", "o": ["True", "False"], "a": 0, "why": "A fingerprint is the finger; face scanning is face recognition.", "src": "week", "n": 78}, {"w": 9, "les": "2-2", "t": "tf", "q": "If your data is compromised, you must tell one of your parents or a trusted adult.", "o": ["True", "False"], "a": 0, "why": "Telling a trusted adult is the first step after a breach.", "src": "week", "n": 79}, {"w": 9, "les": "2-2", "t": "mcq", "q": "What should you do if you receive a link from someone you don't know?", "o": ["You click on it immediately", "You ignore it and do not click on it", "You send it to your friends", "You click on it to see what happens"], "a": 1, "why": "An unknown link is ignored, never clicked.", "src": "week", "n": 80}, {"w": 9, "les": "2-2", "t": "mcq", "q": "What is one security feature that makes a password stronger?", "o": ["It should be your date of birth", "It should be composed of letters, numbers, and symbols", "It should consist only of your name", "It should be short"], "a": 1, "why": "Mixing letters, numbers and symbols makes it strong.", "src": "week", "n": 81}, {"w": 10, "les": "2-3", "t": "tf", "q": "One of the safety precautions online is using antivirus software.", "o": ["True", "False"], "a": 0, "why": "Antivirus is one of the precautions the lesson lists.", "src": "week", "n": 82}, {"w": 10, "les": "2-3", "t": "tf", "q": "Malware is considered one of the most dangerous cyber threats.", "o": ["True", "False"], "a": 0, "why": "Malware is harmful software and a top cyber threat.", "src": "week", "n": 83}, {"w": 10, "les": "2-3", "t": "tf", "q": "One of the safety precautions online concerns interacting with people you do not know.", "o": ["True", "False"], "a": 0, "why": "You must be careful with strangers online.", "src": "week", "n": 84}, {"w": 10, "les": "2-3", "t": "tf", "q": "Scareware is defined as a type of software that appears friendly.", "o": ["True", "False"], "a": 0, "why": "Scareware pretends to be friendly or helpful so you trust it.", "src": "week", "n": 85}, {"w": 10, "les": "2-3", "t": "tf", "q": "One of the online safety precautions concerns sharing your personal information on the internet.", "o": ["True", "False"], "a": 0, "why": "Be careful what personal information you share.", "src": "week", "n": 86}, {"w": 10, "les": "2-3", "t": "tf", "q": "Cybersecurity is the protection of our devices and information from online threats.", "o": ["True", "False"], "a": 0, "why": "That is the definition of cybersecurity.", "src": "week", "n": 87}, {"w": 10, "les": "2-3", "t": "mcq", "q": "Which of the following information should not be posted online?", "o": ["Your hobbies", "Your positive thoughts", "Your drawings", "Your phone numbers and home address"], "a": 3, "why": "Phone numbers and addresses are private.", "src": "week", "n": 88}, {"w": 10, "les": "2-3", "t": "mcq", "q": "Which of the following is an online safety precaution?", "o": ["Using antivirus software", "Talking to strangers", "Posting your personal information online", "Not using a password"], "a": 0, "why": "Antivirus software is one of the precautions.", "src": "week", "n": 89}, {"w": 12, "les": "2-4", "t": "tf", "q": "Intellectual property rights protect creative works such as stories and drawings.", "o": ["True", "False"], "a": 0, "why": "Creative works like stories and drawings are protected.", "src": "week", "n": 90}, {"w": 12, "les": "2-4", "t": "tf", "q": "The exchange is defined as a knowledge bank where members share their ideas.", "o": ["True", "False"], "a": 0, "why": "An exchange is a market where shares are bought and sold.", "src": "week", "n": 91}, {"w": 12, "les": "2-4", "t": "tf", "q": "\"Creative Commons\" refers to works that no one is permitted to use or share.", "o": ["True", "False"], "a": 1, "why": "Creative Commons gives permission to use and share the work.", "src": "week", "n": 92}, {"w": 12, "les": "2-4", "t": "tf", "q": "Electronic financial trading offers investors autonomy and user-friendly alternatives.", "o": ["True", "False"], "a": 0, "why": "Trading online lets the investor decide from anywhere.", "src": "week", "n": 93}, {"w": 12, "les": "2-4", "t": "tf", "q": "Works are considered to be in the public domain if the author has been deceased for at least 50 years.", "o": ["True", "False"], "a": 0, "why": "After 50 years the work becomes public domain.", "src": "week", "n": 94}, {"w": 12, "les": "2-4", "t": "tf", "q": "The Egyptian Exchange offers citizens the opportunity to invest in various sectors.", "o": ["True", "False"], "a": 0, "why": "The Egyptian Exchange is open to citizens to invest.", "src": "week", "n": 95}, {"w": 12, "les": "2-4", "t": "mcq", "q": ".............................. are a component of intellectual property rights and pertain to artistic and literary works", "o": ["Malicious software (malware)", "Programming languages", "Copyright", "Electronic financial trading"], "a": 2, "why": "Copyright covers artistic and literary works.", "src": "week", "n": 96}, {"w": 12, "les": "2-4", "t": "mcq", "q": "What does a \"share\" (stock) mean in the stock market?", "o": ["A small portion of ownership in a company", "A down payment for a car", "A type of electronic game", "A sum of money received as a gift"], "a": 0, "why": "A share is a small part of owning the company.", "src": "week", "n": 97}, {"w": 13, "les": "2-5", "t": "tf", "q": "Storing files in the \"cloud\" makes them more susceptible to being lost if the device malfunctions.", "o": ["True", "False"], "a": 1, "why": "The cloud keeps a copy away from your device, so a broken device does not lose them.", "src": "week", "n": 98}, {"w": 13, "les": "2-5", "t": "tf", "q": "Artificial intelligence is a type of cloud computing service provider.", "o": ["True", "False"], "a": 1, "why": "A cloud provider offers storage and services, not artificial intelligence.", "src": "week", "n": 99}, {"w": 13, "les": "2-5", "t": "tf", "q": "Remote servers enable users to access their files via the internet.", "o": ["True", "False"], "a": 0, "why": "The files sit on remote servers you reach through the internet.", "src": "week", "n": 100}, {"w": 13, "les": "2-5", "t": "tf", "q": "One of the disadvantages of using cloud computing is the provision of backups for your files.", "o": ["True", "False"], "a": 1, "why": "Providing backups is an advantage, not a disadvantage.", "src": "week", "n": 101}, {"w": 13, "les": "2-5", "t": "tf", "q": "Cloud computing helps you save a large amount of storage space on your device.", "o": ["True", "False"], "a": 0, "why": "The files are kept in the cloud instead of on your device.", "src": "week", "n": 102}, {"w": 13, "les": "2-5", "t": "tf", "q": "Google is considered a provider of cloud computing services.", "o": ["True", "False"], "a": 0, "why": "Google is one of the cloud service providers.", "src": "week", "n": 103}, {"w": 13, "les": "2-5", "t": "mcq", "q": "When you use cloud computing, your files are stored .....................", "o": ["Only on your computer", "On an external hard drive", "Only on your phone", "On servers over the internet"], "a": 3, "why": "The files live on servers you reach over the internet.", "src": "week", "n": 104}, {"w": 13, "les": "2-5", "t": "mcq", "q": "One of the drawbacks of using cloud computing is .........................", "o": ["Ease of sharing files", "Saving space on your device", "The need for an internet connection", "Complete security for files"], "a": 2, "why": "No internet means no access to your cloud files.", "src": "week", "n": 105}];
+</script>
+<script>
+/* =========================================================================
+   ESCAPE THE HACKER — ICT Grade 5, term 1 — Eng Marwa Ali
+   Endless runner. Questions: ministry book + weekly assessments + Pony.
+   ========================================================================= */
+"use strict";
+
+/* ================== ACCESS CODE · كود الدخول ==================
+   السطر اللي تحت هو الكود وبس: غيّري الكلمة بين العلامتين لو عايزة كود جديد.
+   أول ليفلين (أول عالمين) مفتوحين لأي حد، والقفل بيبدأ من الليفل الثالث. */
+var GAME_NAME = 'Escape the Hacker · Grade 6';
+var ACCESS_CODE = 'MARWA2027';         // ← كود فتح الليفل الثالث
+var ACCESS_KEY  = 'marwa_access_ok';   // مكان حفظ الكود في المتصفح بعد أول مرة
+var LOCK_FROM   = 2;                   // 0 و 1 مفتوحين · القفل من الليفل الثالث (رقم 2)
+/* ============================================================== */
+
+var POOL = window.POOL || [];
+var LEVEL_SIZE = 15;
+
+var $=function(id){return document.getElementById(id);};
+function clamp(v,a,b){return v<a?a:(v>b?b:v);}
+function lerp(a,b,t){return a+(b-a)*t;}
+function rnd(a,b){return a+Math.random()*(b-a);}
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+var TAU=Math.PI*2;
+
+/* ---------------- worlds ---------------- */
+var THEMES=[
+ {id:'data',  en:'Data Center',   ar:'مركز البيانات', sky:['#0d2b45','#12496b'], road:['#1b3a52','#0b2033'], line:'#3fd0ff', obs:'#ff5a5f', coin:'#ffd23f', accent:'#3fd0ff'},
+ {id:'fire',  en:'Firewall',      ar:'جدار الحماية',  sky:['#3a0d0d','#7a1f0f'], road:['#4a1a12','#20090a'], line:'#ffb03a', obs:'#ff3b30', coin:'#ffd23f', accent:'#ff7a18'},
+ {id:'virus', en:'Virus Lab',     ar:'معمل الفيروسات',sky:['#08240f','#0f4a20'], road:['#12301b','#07160d'], line:'#7bff8a', obs:'#9cff57', coin:'#ffe066', accent:'#7bff8a'},
+ {id:'cloud', en:'Cloud',         ar:'السحابة',       sky:['#7ec8ff','#d9f0ff'], road:['#8fb6d6','#5f8fb3'], line:'#ffffff', obs:'#ff6b6b', coin:'#ffd23f', accent:'#ffffff'},
+ {id:'dark',  en:'Dark Web',      ar:'الويب المظلم',  sky:['#12002b','#3a0b5c'], road:['#1d0b33','#0b0418'], line:'#ff4fd8', obs:'#ff2e88', coin:'#ffd23f', accent:'#ff4fd8'},
+ {id:'ice',   en:'Cold Storage',  ar:'التخزين البارد',sky:['#0a2b3a','#166a86'], road:['#174a5e','#0a2634'], line:'#a8f0ff', obs:'#66d9ff', coin:'#ffffff', accent:'#a8f0ff'},
+ {id:'vault', en:'Final Vault',   ar:'الخزنة الأخيرة',sky:['#1a1400','#4a3600'], road:['#2a2205','#120e00'], line:'#ffd23f', obs:'#ff8a00', coin:'#ffe680', accent:'#ffd23f'},
+ {id:'lava',  en:'Lava Core',     ar:'قلب الحمم',     sky:['#2a0a00','#8a2b00'], road:['#3a1405','#1a0700'], line:'#ff8a3d', obs:'#ffd23f', coin:'#ffe680', accent:'#ff8a3d'},
+ {id:'matrix',en:'Matrix',        ar:'المصفوفة',      sky:['#00140a','#003d1f'], road:['#04220f','#01120a'], line:'#39ff88', obs:'#00ff9c', coin:'#c6ff5e', accent:'#39ff88'}
+];
+function theme(){ return THEMES[S.level % THEMES.length]; }
+
+/* ---------------- sound ---------------- */
+var AC=null, muted=false;
+function audio(){ if(!AC){ try{AC=new (window.AudioContext||window.webkitAudioContext)();}catch(e){AC=null;} } if(AC&&AC.state==='suspended'){try{AC.resume();}catch(e){}} return AC; }
+function tone(f1,f2,dur,type,vol,when){
+  var a=audio(); if(!a||muted) return;
+  var t0=a.currentTime+(when||0), o=a.createOscillator(), g=a.createGain();
+  o.type=type||'sine'; o.frequency.setValueAtTime(f1,t0);
+  if(f2&&f2!==f1) o.frequency.exponentialRampToValueAtTime(Math.max(30,f2),t0+dur);
+  g.gain.setValueAtTime(0.0001,t0); g.gain.exponentialRampToValueAtTime(vol||0.05,t0+0.012);
+  g.gain.exponentialRampToValueAtTime(0.0001,t0+dur);
+  o.connect(g); g.connect(a.destination); o.start(t0); o.stop(t0+dur+0.02);
+}
+var SFX={
+  jump:function(){tone(320,540,0.12,'square',0.04);},
+  slide:function(){tone(240,120,0.16,'sawtooth',0.035);},
+  coin:function(){tone(1050,1050,0.06,'sine',0.045);tone(1560,1560,0.08,'sine',0.04,0.05);},
+  right:function(){tone(523,523,0.1,'triangle',0.055);tone(659,659,0.1,'triangle',0.055,0.09);tone(784,784,0.15,'triangle',0.055,0.18);},
+  wrong:function(){tone(220,110,0.26,'sawtooth',0.05);},
+  hit:function(){tone(180,70,0.22,'square',0.05);},
+  gate:function(){tone(880,880,0.08,'square',0.04);tone(660,660,0.1,'square',0.04,0.08);},
+  win:function(){[523,659,784,1047,1319].forEach(function(f,i){tone(f,f,0.16,'triangle',0.055,i*0.1);});},
+  tap:function(){tone(660,660,0.05,'square',0.03);}
+};
+
+/* ---------------- difficulty ---------------- */
+var DIFF={
+  easy:  {id:'easy',  hearts:5, heartsMax:5, base:19, max:40, ramp:0.9, distRamp:0.004,
+          rowGap:27, rowGapMin:18, doubleChance:0.10, gateGap:155, firstGate:140},
+  normal:{id:'normal',hearts:3, heartsMax:3, base:26, max:62, ramp:2.2, distRamp:0.012,
+          rowGap:20, rowGapMin:11, doubleChance:0.30, gateGap:105, firstGate:110}
+};
+var D=DIFF.easy;
+
+/* ---------------- state ---------------- */
+var S={
+  screen:'start', char:'boy', name:'',
+  queue:[], levels:[], level:0, levelStart:0, run:[], qi:0,
+  correct:0, wrong:0, hearts:5, coins:0, dist:0, speed:19,
+  paused:true, over:false, won:false, t:0, lane:1, x:0, jumpY:0, vy:0, sliding:0,
+  inv:0, shake:0, gate:null, nextGate:140, objects:[], spawnZ:30,
+  shield:0, camBias:0.62
+};
+var W=0,H=0,DPR=1,cv,ctx,skyGrad=null,skyKey='';
+var particles=[], popups=[], confetti=[];
+var HORIZON=0, GY=0;
+
+function resize(){
+  var r=cv.parentNode.getBoundingClientRect();
+  W=Math.max(240,Math.round(r.width)); H=Math.max(200,Math.round(r.height));
+  DPR=Math.min(window.devicePixelRatio||1,2);
+  cv.width=Math.round(W*DPR); cv.height=Math.round(H*DPR);
+  ctx.setTransform(DPR,0,0,DPR,0,0);
+  HORIZON=H*0.36; GY=H*0.90;
+  skyKey='';
+}
+
+function proj(z,lane,h){
+  var k=1/(1+Math.max(0,z)*0.05);
+  var y=HORIZON + (GY-HORIZON)*k - (h||0)*k;
+  var kk=(h>0)? (y-HORIZON)/(GY-HORIZON) : k;
+  return { x: W/2 + lane*(W*0.33)*kk, y:y, k:k, ky:kk };
+}
+
+/* ---------------- spawning ---------------- */
+function resetWorld(){
+  S.objects=[]; S.spawnZ=30; S.gate=null; S.nextGate=D.firstGate; S.dist=0;
+  S.speed=D.base; S.lane=1; S.x=0; S.jumpY=0; S.vy=0; S.sliding=0; S.inv=1.4; S.shake=0;
+  particles=[]; popups=[];
+}
+function spawnRow(z){
+  var lanes=[0,1,2]; shuffle(lanes);
+  var n=(Math.random()<D.doubleChance)?2:1;
+  for(var i=0;i<n;i++){
+    var kinds=['full','low','high'];
+    S.objects.push({kind:'obs', type:kinds[Math.floor(Math.random()*kinds.length)], lane:lanes[i], z:z, hit:false});
+  }
+  var free=lanes.slice(n);
+  if(free.length){
+    var cl=free[0];
+    for(var c=0;c<3;c++) S.objects.push({kind:'coin', lane:cl, z:z+c*4, got:false});
+  }
+}
+
+/* ---------------- update ---------------- */
+function update(dt){
+  S.t+=dt;
+  if(S.paused) return;
+  S.speed=Math.min(D.max, D.base + S.level*D.ramp + S.dist*D.distRamp);
+  S.dist+=S.speed*dt;
+  if(S.inv>0) S.inv-=dt;
+  if(S.shake>0) S.shake=Math.max(0,S.shake-dt*2.2);
+
+  if(S.jumpY>0 || S.vy!==0){
+    S.vy-=1900*dt; S.jumpY+=S.vy*dt;
+    if(S.jumpY<=0){ S.jumpY=0; S.vy=0; }
+  }
+  if(S.sliding>0) S.sliding-=dt;
+
+  while(S.spawnZ<100){
+    spawnRow(S.spawnZ);
+    S.spawnZ += Math.max(D.rowGapMin, D.rowGap - S.level*0.5) + rnd(0,4);
+  }
+  S.spawnZ-=S.speed*dt;
+
+  if(!S.gate && S.qi<S.run.length && S.nextGate<=S.dist){
+    S.objects.push({kind:'gate', lane:1, z:95, used:false});
+    S.nextGate=S.dist+1e9;
+  }
+
+  var dz=S.speed*dt;
+  for(var i=S.objects.length-1;i>=0;i--){
+    var o=S.objects[i];
+    o.z-=dz;
+    if(o.kind==='coin'){
+      if(!o.got && o.z<=1.2 && o.z>-2 && o.lane===S.lane && S.jumpY<40){
+        o.got=true; S.coins++; SFX.coin();
+        var p=proj(0,o.lane,30); burst(p.x,p.y,'#ffd23f',5,120);
+        updateHUD();
+      }
+      if(o.z<-4) S.objects.splice(i,1);
+    } else if(o.kind==='obs'){
+      if(!o.hit && o.z<=1.2 && o.z>-2 && o.lane===S.lane){
+        var pass=(o.type==='low'&&S.jumpY>34)||(o.type==='high'&&S.sliding>0);
+        if(!pass){ o.hit=true; hitObstacle(); }
+      }
+      if(o.z<-4) S.objects.splice(i,1);
+    } else if(o.kind==='gate'){
+      if(o.z<=1.0){ o.z=1.0; S.gate=o; openGate(o); break; }
+      if(o.z<-4) S.objects.splice(i,1);
+    }
+  }
+
+  for(var j=particles.length-1;j>=0;j--){ var pa=particles[j]; pa.t+=dt; pa.vy+=900*dt; pa.x+=pa.vx*dt; pa.y+=pa.vy*dt; if(pa.t>=pa.life) particles.splice(j,1); }
+  for(var q=popups.length-1;q>=0;q--){ var po=popups[q]; po.t+=dt; po.y-=40*dt; if(po.t>=po.life) popups.splice(q,1); }
+  for(var f=confetti.length-1;f>=0;f--){ var cf=confetti[f]; cf.t+=dt; cf.vy+=620*dt; cf.x+=cf.vx*dt; cf.y+=cf.vy*dt; cf.rot+=cf.vr*dt; if(cf.t>=cf.life) confetti.splice(f,1); }
+
+  S.x=lerp(S.x,(S.lane-1)*(W*0.33),Math.min(1,dt*12));
+}
+
+function hitObstacle(){
+  if(S.inv>0) return;
+  S.inv=1.3; S.shake=1;
+  if(S.shield>0){ S.shield=0; popup(W/2,H*0.6,'Shield saved you!','#3fd0ff'); SFX.hit(); return; }
+  S.hearts=Math.max(0,S.hearts-1);
+  SFX.hit(); updateHUD();
+  popup(W/2,H*0.55,'-1 heart','#ff5a5f');
+  if(S.hearts<=0) gameOver();
+}
+function burst(x,y,color,n,spd){
+  for(var i=0;i<n;i++){ var a=Math.random()*TAU,v=rnd(spd*0.35,spd);
+    particles.push({x:x,y:y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-40,life:rnd(.4,.9),t:0,c:color,s:rnd(2,4)}); }
+}
+function popup(x,y,text,color){ popups.push({x:x,y:y,text:text,c:color||'#fff',t:0,life:1.0}); }
+
+/* ---------------- render ---------------- */
+function skyFor(th){
+  if(skyKey!==th.id){
+    skyGrad=ctx.createLinearGradient(0,0,0,HORIZON+40);
+    skyGrad.addColorStop(0,th.sky[0]); skyGrad.addColorStop(1,th.sky[1]);
+    skyKey=th.id;
+  }
+  return skyGrad;
+}
+
+function render(){
+  var g=ctx, th=theme();
+  var sh=S.shake>0 ? S.shake*7 : 0;
+  g.save();
+  if(sh) g.translate(rnd(-sh,sh), rnd(-sh,sh));
+
+  g.fillStyle=skyFor(th); g.fillRect(0,0,W,H);
+  drawSky(g,th);
+  drawRoad(g,th);
+  drawObjects(g,th);
+  drawPlayer(g,th);
+  drawFx(g);
+  g.restore();
+}
+
+function drawSky(g,th){
+  var t=S.t;
+  if(th.id==='cloud'){
+    g.fillStyle='rgba(255,255,255,.75)';
+    for(var i=0;i<6;i++){
+      var x=((i*0.21*W)+t*8)%(W+120)-60, y=HORIZON*0.35+ (i%3)*26;
+      g.beginPath(); g.arc(x,y,22+(i%3)*8,0,TAU); g.arc(x+18,y+4,16,0,TAU); g.arc(x-18,y+5,14,0,TAU); g.fill();
+    }
+  } else if(th.id==='dark'||th.id==='data'||th.id==='ice'){
+    for(var s=0;s<26;s++){
+      var sx=((s*97)%W), sy=((s*53)%Math.max(60,HORIZON-30));
+      g.globalAlpha=.35+.5*Math.abs(Math.sin(t*1.4+s));
+      g.fillStyle='#ffffff'; g.fillRect(sx,sy,1.8,1.8);
+    }
+    g.globalAlpha=1;
+  } else if(th.id==='fire'){
+    g.globalAlpha=.35;
+    var fg=g.createRadialGradient(W/2,HORIZON,10,W/2,HORIZON,HORIZON);
+    fg.addColorStop(0,'rgba(255,180,60,.9)'); fg.addColorStop(1,'rgba(255,60,0,0)');
+    g.fillStyle=fg; g.fillRect(0,0,W,HORIZON); g.globalAlpha=1;
+  } else if(th.id==='vault'){
+    g.strokeStyle='rgba(255,210,63,.35)'; g.lineWidth=2;
+    for(var r=0;r<4;r++){ g.beginPath(); g.arc(W/2,HORIZON,HORIZON*(0.35+r*0.18),Math.PI,TAU); g.stroke(); }
+  } else if(th.id==='virus'){
+    g.globalAlpha=.30; g.fillStyle='#9cff57';
+    for(var v=0;v<5;v++){
+      var vx=(v*0.23*W+t*10)%(W+80)-40, vy2=HORIZON*0.5+Math.sin(t+v)*12;
+      g.beginPath(); g.arc(vx,vy2,14,0,TAU); g.fill();
+    }
+    g.globalAlpha=1;
+  }
+}
+
+function drawRoad(g,th){
+  var farL=proj(120,-1.5,0), farR=proj(120,1.5,0);
+  var gg0=g.createLinearGradient(0,HORIZON,0,H);
+  gg0.addColorStop(0,'rgba(0,0,0,.35)'); gg0.addColorStop(1,'rgba(0,0,0,.72)');
+  g.fillStyle=gg0; g.fillRect(0,HORIZON,W,H-HORIZON);
+  var g2=g.createLinearGradient(0,HORIZON,0,H);
+  g2.addColorStop(0,th.road[0]); g2.addColorStop(1,th.road[1]);
+  g.fillStyle=g2;
+  g.beginPath();
+  g.moveTo(farL.x,farL.y); g.lineTo(farR.x,farR.y);
+  g.lineTo(proj(0,1.5,0).x,GY); g.lineTo(proj(0,-1.5,0).x,GY);
+  g.closePath(); g.fill();
+  g.save();
+  g.strokeStyle=th.line; g.globalAlpha=.55; g.lineWidth=4;
+  g.beginPath();
+  g.moveTo(farL.x,farL.y); g.lineTo(proj(0,-1.5,0).x,GY);
+  g.moveTo(farR.x,farR.y); g.lineTo(proj(0,1.5,0).x,GY);
+  g.stroke();
+  g.restore();
+
+
+
+  /* lane lines */
+  g.strokeStyle=th.line; g.globalAlpha=.55; g.lineWidth=2;
+  [-0.5,0.5].forEach(function(l){
+    var a=proj(120,l,0), b=proj(0,l,0);
+    g.beginPath(); g.moveTo(a.x,a.y); g.lineTo(b.x,b.y); g.stroke();
+  });
+  g.globalAlpha=1;
+
+  /* scrolling dashes */
+  var off=S.dist%8;
+  g.strokeStyle=th.line; g.lineWidth=3; g.globalAlpha=.8;
+  for(var i=0;i<14;i++){
+    var z=i*8-off; if(z<0) continue;
+    var a2=proj(z+3,0,0), b2=proj(z,0,0);
+    g.globalAlpha=0.25+0.6*(1-Math.min(1,z/110));
+    g.beginPath(); g.moveTo(a2.x,a2.y); g.lineTo(b2.x,b2.y); g.stroke();
+  }
+  g.globalAlpha=1;
+
+  /* horizon glow */
+  var hg=g.createLinearGradient(0,HORIZON-40,0,HORIZON+30);
+  hg.addColorStop(0,'rgba(0,0,0,0)'); hg.addColorStop(0.5,'rgba(0,0,0,.35)'); hg.addColorStop(1,'rgba(0,0,0,0)');
+  g.fillStyle=hg; g.fillRect(0,HORIZON-40,W,70);
+}
+
+function drawObjects(g,th){
+  var list=S.objects.slice().sort(function(a,b){ return b.z-a.z; });
+  for(var i=0;i<list.length;i++){
+    var o=list[i];
+    if(o.z<-3||o.z>120) continue;
+    var p=proj(o.z,o.lane-1,0);
+    var k=p.k, sz=74*k;
+    if(o.kind==='coin'){
+      if(o.got) continue;
+      var cp=proj(o.z,o.lane-1,34);
+      var rr=11*k+1;
+      g.save(); g.translate(cp.x,cp.y); g.scale(Math.max(.25,Math.abs(Math.cos(S.t*3+o.z))),1);
+      var cg=g.createRadialGradient(-2,-2,1,0,0,rr);
+      cg.addColorStop(0,'#fff8cf'); cg.addColorStop(.6,th.coin); cg.addColorStop(1,'#b8860b');
+      g.fillStyle=cg; g.beginPath(); g.arc(0,0,rr,0,TAU); g.fill();
+      g.restore();
+    } else if(o.kind==='obs'){
+      var base=proj(o.z,o.lane-1,0);
+      if(o.type==='low'){
+        g.fillStyle=th.obs;
+        g.beginPath(); g.roundRect(base.x-sz*0.45, base.y-sz*0.42, sz*0.9, sz*0.42, 6*k); g.fill();
+        g.fillStyle='rgba(0,0,0,.25)';
+        g.fillRect(base.x-sz*0.45, base.y-sz*0.16, sz*0.9, sz*0.06);
+      } else if(o.type==='high'){
+        g.fillStyle=th.obs;
+        g.beginPath(); g.roundRect(base.x-sz*0.5, base.y-sz*1.55, sz, sz*0.34, 5*k); g.fill();
+        g.fillStyle='rgba(0,0,0,.35)';
+        g.fillRect(base.x-sz*0.08, base.y-sz*1.9, sz*0.16, sz*0.4);
+      } else {
+        var r2=sz*0.42;
+        g.fillStyle=th.obs;
+        g.beginPath(); g.arc(base.x, base.y-r2, r2, 0, TAU); g.fill();
+        g.strokeStyle='rgba(255,255,255,.55)'; g.lineWidth=2*k;
+        for(var s=0;s<8;s++){
+          var a=s/8*TAU+S.t;
+          g.beginPath(); g.moveTo(base.x+Math.cos(a)*r2, base.y-r2+Math.sin(a)*r2);
+          g.lineTo(base.x+Math.cos(a)*r2*1.32, base.y-r2+Math.sin(a)*r2*1.32); g.stroke();
+        }
+        g.fillStyle='rgba(0,0,0,.45)';
+        g.beginPath(); g.arc(base.x-r2*0.3, base.y-r2-r2*0.15, r2*0.16, 0, TAU); g.fill();
+        g.beginPath(); g.arc(base.x+r2*0.3, base.y-r2-r2*0.15, r2*0.16, 0, TAU); g.fill();
+      }
+    } else if(o.kind==='gate'){
+      var gp=proj(o.z,0,0), kk=gp.k;
+      var halfW=(W*0.33*1.75)*kk, hgt=(H*0.52)*kk;
+      g.fillStyle='rgba(10,16,32,.72)';
+      g.fillRect(gp.x-halfW, gp.y-hgt, halfW*2, hgt*0.10);
+      g.fillRect(gp.x-halfW, gp.y-hgt, halfW*0.12, hgt);
+      g.fillRect(gp.x+halfW-halfW*0.12, gp.y-hgt, halfW*0.12, hgt);
+      g.strokeStyle=th.accent; g.lineWidth=3*kk;
+      g.strokeRect(gp.x-halfW, gp.y-hgt, halfW*2, hgt);
+      g.fillStyle=th.accent; g.font='900 '+(34*kk+8)+'px Arial'; g.textAlign='center';
+      g.fillText('?', gp.x, gp.y-hgt*0.45);
+    }
+  }
+}
+
+function drawPlayer(g,th){
+  var baseY=GY-8;
+  var s=1.45, cx=W/2+S.x;
+  var jump=S.jumpY;
+  var sliding=S.sliding>0;
+  var phase=S.dist*0.9;
+  g.save();
+  if(S.inv>0 && Math.floor(S.t*12)%2===0) g.globalAlpha=.55;
+  /* shadow */
+  g.save(); g.globalAlpha=.28; g.fillStyle='#000';
+  g.beginPath(); g.ellipse(cx, baseY+2, 20*s*(1-Math.min(.5,jump/300)), 6*s, 0, 0, TAU); g.fill(); g.restore();
+
+  g.translate(cx, baseY-jump);
+  g.scale(s,s);
+  if(S.shield>0){
+    g.strokeStyle='rgba(63,208,255,.8)'; g.lineWidth=2.4;
+    g.beginPath(); g.arc(0,-28,30+Math.sin(S.t*6)*2,0,TAU); g.stroke();
+  }
+  var girl=S.char==='girl';
+  var SKIN='#f8cda6', shirt=girl?'#e8447f':'#2f6df6', pants=girl?'#c9316a':'#22304f';
+
+  if(sliding){
+    g.fillStyle=shirt;
+    g.beginPath(); g.roundRect(-16,-20,32,15,7); g.fill();
+    g.fillStyle=SKIN;
+    g.beginPath(); g.arc(15,-16,8,0,TAU); g.fill();
+    g.fillStyle='#3a2418'; g.beginPath(); g.arc(15,-19,8,Math.PI*0.9,TAU*0.98); g.fill();
+    g.fillStyle=pants; g.beginPath(); g.roundRect(-20,-12,14,7,3); g.fill();
+  } else {
+    var sw=Math.sin(phase)*0.8;
+    g.fillStyle=pants;
+    g.save(); g.translate(-6,-16); g.rotate(sw*0.5);
+    g.beginPath(); g.roundRect(-4,0,8,16,4); g.fill(); g.restore();
+    g.save(); g.translate(6,-16); g.rotate(-sw*0.5);
+    g.beginPath(); g.roundRect(-4,0,8,16,4); g.fill(); g.restore();
+    g.fillStyle='#f5f5f5';
+    g.beginPath(); g.roundRect(-10,-1,9,5,2); g.fill();
+    g.beginPath(); g.roundRect(2,-1,9,5,2); g.fill();
+
+    g.fillStyle=shirt;
+    g.beginPath(); g.roundRect(-12,-40,24,26,8); g.fill();
+
+    g.fillStyle=SKIN;
+    var aw=Math.sin(phase+Math.PI)*0.9;
+    g.save(); g.translate(-12,-36); g.rotate(-aw*0.6);
+    g.beginPath(); g.roundRect(-4,0,8,15,4); g.fill(); g.restore();
+    g.save(); g.translate(12,-36); g.rotate(aw*0.6);
+    g.beginPath(); g.roundRect(-4,0,8,15,4); g.fill(); g.restore();
+
+    g.fillStyle=SKIN;
+    g.beginPath(); g.arc(0,-49,10,0,TAU); g.fill();
+    if(girl){
+      g.fillStyle='#3a2418';
+      g.beginPath(); g.arc(0,-50,10.4,Math.PI*0.95,TAU*1.02); g.fill();
+      g.beginPath(); g.ellipse(-9,-44,4,8,0.3,0,TAU); g.fill();
+      g.fillStyle='#ffd23f'; g.beginPath(); g.arc(-8,-52,3,0,TAU); g.fill();
+    } else {
+      g.fillStyle='#1b2a4a';
+      g.beginPath(); g.arc(0,-52,10.2,Math.PI,TAU); g.fill();
+      g.fillStyle='#ffd23f'; g.beginPath(); g.arc(0,-57,2.4,0,TAU); g.fill();
+    }
+  }
+  g.restore();
+}
+
+function drawFx(g){
+  for(var i=0;i<particles.length;i++){
+    var p=particles[i], a=1-p.t/p.life;
+    g.globalAlpha=Math.max(0,a); g.fillStyle=p.c;
+    g.beginPath(); g.arc(p.x,p.y,p.s*a+0.6,0,TAU); g.fill();
+  }
+  g.globalAlpha=1;
+  for(var q=0;q<popups.length;q++){
+    var po=popups[q], al=1-po.t/po.life;
+    g.save(); g.globalAlpha=Math.max(0,al);
+    g.font='900 18px -apple-system,Segoe UI,Roboto,Arial'; g.textAlign='center';
+    g.lineWidth=3; g.strokeStyle='rgba(0,0,0,.55)';
+    g.strokeText(po.text, po.x, po.y); g.fillStyle=po.c; g.fillText(po.text, po.x, po.y);
+    g.restore();
+  }
+  for(var f=0;f<confetti.length;f++){
+    var cf=confetti[f];
+    g.save(); g.globalAlpha=Math.max(0,1-cf.t/cf.life);
+    g.translate(cf.x,cf.y); g.rotate(cf.rot); g.fillStyle=cf.c; g.fillRect(-3,-5,6,10); g.restore();
+  }
+  g.globalAlpha=1;
+}
+
+/* ---------------- loop ---------------- */
+var lastT=0;
+function loop(ts){
+  var dt=Math.min(0.033,(ts-lastT)/1000||0.016);
+  lastT=ts;
+  update(dt);
+  render();
+  requestAnimationFrame(loop);
+}
+
+/* ---------------- storage ---------------- */
+
+/* ---------------- access code gate ---------------- */
+/* The code lives in Firestore (settings/access) and admin.html changes it.
+   If Firestore is unreachable the built-in ACCESS_CODE above is used, so a
+   student is never locked out. Unlocking once is remembered on the device
+   and shared by every game on the site. */
+var ACCESS_MEM = false;
+var ACCESS_REMOTE = '';
+var CODE_STATE = 'pending';   /* pending · remote · fallback */
+var LOCK_IDX = 0;
+var KEY_OK = 'marwa_access_ok';
+var KEY_NAME = 'marwa_student_name';
+function siteCode(){
+  try{
+    var url = 'https://firestore.googleapis.com/v1/projects/teacher-app-16f49/databases/(default)/documents/settings/access'
+            + '?key=AIzaSyDFEMZ2peI-n2kTIacOpRtiMXUgxsse3nM';
+    fetch(url, {cache:'no-store'}).then(function(r){ return r.ok ? r.json() : null; }).then(function(j){
+      var f = j && j.fields;
+      var v = '';
+      if(f && f.code){ v = f.code.stringValue !== undefined ? f.code.stringValue : f.code.integerValue; }
+      v = String(v === null || v === undefined ? '' : v).replace(/\s+/g,'').toUpperCase();
+      if(v){ ACCESS_REMOTE = v; CODE_STATE = 'remote'; }
+      else { CODE_STATE = 'fallback'; }
+    })['catch'](function(){ CODE_STATE = 'fallback'; });
+  }catch(e){ CODE_STATE = 'fallback'; }
+}
+function studentName(){ try{ return store(KEY_NAME) || ''; }catch(e){ return ''; } }
+function saveStudentName(v){ try{ store(KEY_NAME, v); }catch(e){} }
+function accessOK(){
+  if(ACCESS_MEM) return true;
+  try{ if(store(KEY_OK)==='1'){ ACCESS_MEM=true; return true; } }catch(e){}
+  return false;
+}
+function showLock(idx){
+  LOCK_IDX = idx;
+  S.paused = true;
+  try{ $('lkWorld').textContent = THEMES[idx%THEMES.length].en + ' · ' + THEMES[idx%THEMES.length].ar; }catch(e){}
+  $('lkErr').classList.remove('on');
+  $('lkIn').value = '';
+  try{ $('lkName').value = studentName() || (S && S.name) || ''; }catch(e){}
+  $('lockScr').classList.add('on');
+  setTimeout(function(){
+    try{ var n = $('lkName'); if(n && !n.value) n.focus(); else $('lkIn').focus(); }catch(e){}
+  }, 80);
+}
+function hideLock(){ $('lockScr').classList.remove('on'); }
+function tryUnlock(){
+  var nm = ($('lkName').value||'').trim().slice(0,24);
+  if(nm) saveStudentName(nm);
+  var v = ($('lkIn').value||'').replace(/\s+/g,'').toUpperCase();
+  /* لو الكود اتقرا من فايربيز، هو بس اللي ينفع. الكود المدمج بديل
+     بس لو القراءة فشلت أو لسه ما خلصتش. */
+  var good = (CODE_STATE === 'remote' && ACCESS_REMOTE) ? ACCESS_REMOTE : ACCESS_CODE;
+  if(v === good){
+    ACCESS_MEM = true;
+    try{ store(KEY_OK,'1'); }catch(e){}
+    hideLock();
+    buildLevel(LOCK_IDX);
+    return;
+  }
+  $('lkErr').classList.add('on');
+  $('lkIn').value = '';
+  try{ $('lkIn').focus(); }catch(e){}
+}
+function lockWA(){
+  var nm = (S && S.name) ? (' · ' + S.name) : '';
+  var msg = 'Hello Eng Marwa Ali, I need the access code for ' + GAME_NAME + nm
+          + ' · عايز كود الدخول للعبة';
+  window.open('https://wa.me/201006740560?text=' + encodeURIComponent(msg), '_blank');
+}
+function lockBack(){
+  hideLock();
+  S.screen = 'start'; S.paused = true;
+  try{ cardEl.classList.remove('on'); }catch(e){}
+  try{ $('lvlIntro').classList.remove('on'); }catch(e){}
+  $('start').classList.add('on');
+}
+siteCode();
+(function prefillStudentName(){
+  try{
+    var n = studentName();
+    var el = document.getElementById('nameIn');
+    if(n && el && !el.value) el.value = n;
+  }catch(e){}
+})();
+
+function store(k,v){ try{ if(v===undefined) return localStorage.getItem(k); localStorage.setItem(k,v); }catch(e){ return null; } }
+function seenList(){ try{ return JSON.parse(store('eh_seen')||'[]'); }catch(e){ return []; } }
+function markSeen(ns){ try{ var a=seenList(); ns.forEach(function(n){ if(a.indexOf(n)<0) a.push(n); }); store('eh_seen',JSON.stringify(a.slice(-500))); }catch(e){} }
+
+/* ---------------- question run ---------------- */
+function pickRun(){
+  var seen=seenList(), all=POOL.slice();
+  var unseen=all.filter(function(q){return seen.indexOf(q.n)<0;});
+  var rest=all.filter(function(q){return unseen.indexOf(q)<0;});
+  shuffle(unseen); shuffle(rest);
+  return unseen.concat(rest);
+}
+function splitLevels(total){
+  var n=Math.ceil(total/LEVEL_SIZE), sizes=[], rem=total;
+  for(var i=0;i<n;i++){ var s=Math.min(LEVEL_SIZE,rem); sizes.push(s); rem-=s; }
+  if(sizes.length>1 && sizes[sizes.length-1] < Math.ceil(LEVEL_SIZE/2)){
+    var a=sizes[sizes.length-2]+sizes[sizes.length-1];
+    sizes[sizes.length-2]=Math.ceil(a/2); sizes[sizes.length-1]=Math.floor(a/2);
+  }
+  return sizes;
+}
+
+/* ---------------- HUD ---------------- */
+function heartSVG(on){
+  return '<svg class="heart'+(on?'':' off')+'" viewBox="0 0 24 24" aria-hidden="true">'+
+    '<path d="M12 21s-7.5-4.7-9.4-9A5.3 5.3 0 0 1 12 6.2 5.3 5.3 0 0 1 21.4 12c-1.9 4.3-9.4 9-9.4 9z" '+
+    'fill="'+(on?'#ff4d6d':'#3a4a6b')+'" stroke="'+(on?'#c9184a':'#2b3a5e')+'" stroke-width="1.2"/></svg>';
+}
+function updateHUD(){
+  var h=''; for(var i=0;i<D.heartsMax;i++) h+=heartSVG(i<S.hearts);
+  $('hearts').innerHTML=h;
+  $('hearts').className=(D.heartsMax>3?'five':'');
+  $('coinNum').textContent=S.coins;
+  $('progBar').style.width=Math.round(Math.min(1,S.qi/Math.max(1,S.run.length))*100)+'%';
+  $('progTxt').textContent=S.qi+'/'+(S.run.length||LEVEL_SIZE);
+  $('lvChip').textContent='Lv '+(S.level+1)+'/'+(S.levels.length||7);
+}
+
+/* ---------------- gate + question ---------------- */
+var cardEl, optsEl, closeTimer=null, locked=false;
+
+function openGate(o){
+  if(S.paused) return;
+  S.paused=true;
+  SFX.gate();
+  $('flash').textContent='GATE '+(S.qi+1);
+  $('flash').classList.add('on');
+  setTimeout(function(){ $('flash').classList.remove('on'); },700);
+  openQuestion(S.qi);
+}
+
+function openQuestion(k){
+  locked=false;
+  var q=S.run[k];
+  if(!q){ closeQuestion(); return; }
+  $('qtag').textContent='Question '+(k+1)+' of '+S.run.length;
+  $('qles').textContent=q.les?('Lesson '+q.les):'';
+  $('qtext').textContent=q.q;
+  $('qar').textContent=(q.t==='tf')?'صح ولا غلط؟':'اختار الإجابة الصح';
+  optsEl.className=(q.t==='tf')?'tf':'';
+  optsEl.innerHTML='';
+  var keys=['A','B','C','D'];
+  for(var i=0;i<q.o.length;i++){
+    var b=document.createElement('button');
+    b.className='opt'; b.type='button';
+    b.innerHTML=(q.t==='tf')
+      ? '<span class="k">'+(i===0?'✓':'✗')+'</span><span>'+q.o[i]+'</span>'
+      : '<span class="k">'+keys[i]+'</span><span>'+q.o[i]+'</span>';
+    b.setAttribute('data-i',i);
+    b.addEventListener('click',function(ev){ ev.preventDefault(); answer(parseInt(this.getAttribute('data-i'),10)); });
+    optsEl.appendChild(b);
+  }
+  $('qwhy').className=''; $('qwhy').textContent='';
+  $('qnext').className='';
+  cardEl.classList.remove('shake');
+  cardEl.classList.add('on');
+  SFX.tap();
+}
+
+function answer(i){
+  if(locked || !S.run[S.qi]) return;
+  locked=true;
+  var q=S.run[S.qi];
+  var btns=optsEl.querySelectorAll('.opt');
+  for(var k=0;k<btns.length;k++) btns[k].disabled=true;
+  var right=(i===q.a);
+  btns[q.a].classList.add('ok');
+  if(!right) btns[i].classList.add('bad');
+  var why=$('qwhy');
+  if(right){
+    S.correct++; S.coins+=5; S.shield=1; updateHUD();
+    SFX.right();
+    var p=proj(0,1,0); burst(p.x,p.y-40,'#ffd23f',18,240);
+    popup(W/2,H*0.45,'+5 · Shield on','#7bff8a');
+    why.className='on good';
+    why.innerHTML='<b>Correct! · صح</b><br>'+(q.why||'');
+    clearTimeout(closeTimer);
+    closeTimer=setTimeout(function(){ if(locked) closeQuestion(); },1500);
+  } else {
+    S.wrong++;
+    S.hearts=Math.max(0,S.hearts-1);
+    updateHUD(); SFX.wrong();
+    cardEl.classList.add('shake');
+    why.className='on bad';
+    why.innerHTML='<b>Wrong · غلط</b> — the right answer is: <b>'+q.o[q.a]+'</b><br>'+(q.why||'');
+    $('qnext').className='on';
+    setTimeout(function(){ try{ cardEl.scrollTop=cardEl.scrollHeight; }catch(e){} },60);
+  }
+}
+
+function closeQuestion(){
+  clearTimeout(closeTimer); closeTimer=null;
+  cardEl.classList.remove('on');
+  locked=false;
+  S.gate=null;
+  for(var i=S.objects.length-1;i>=0;i--){ if(S.objects[i].kind==='gate') S.objects.splice(i,1); }
+  S.qi++;
+  updateHUD();
+  S.nextGate=S.dist+D.gateGap;
+  S.paused=false;
+  if(S.hearts<=0){ gameOver(); return; }
+  if(S.qi>=S.run.length){ levelComplete(); }
+}
+
+/* ---------------- levels ---------------- */
+function showLevelIntro(idx,cb){
+  var th=THEMES[idx%THEMES.length], el=$('lvlIntro');
+  el.innerHTML='<div class="liPanel">'
+    +'<div class="liTag">World '+(idx+1)+' <span class="liOf">of '+S.levels.length+'</span></div>'
+    +'<div class="liName">'+th.en+'</div>'
+    +'<div class="liAr">'+th.ar+'</div>'
+    +'<div class="liQ">'+S.levels[idx]+' questions</div></div>';
+  el.classList.add('on');
+  setTimeout(function(){ el.classList.remove('on'); if(cb) cb(); },1750);
+}
+
+function buildLevel(idx){
+  if(idx>=LOCK_FROM && !accessOK()){ showLock(idx); return; }
+  S.level=idx;
+  S.levelStart=0;
+  for(var i=0;i<idx;i++) S.levelStart+=S.levels[i];
+  S.run=S.queue.slice(S.levelStart,S.levelStart+S.levels[idx]);
+  S.qi=0;
+  resetWorld();
+  updateHUD();
+  showLevelIntro(idx,function(){ S.paused=false; });
+}
+
+function levelComplete(){
+  if(S.level>=S.levels.length-1){ winGame(); return; }
+  S.paused=true;
+  var bonus=S.hearts<D.heartsMax;
+  if(bonus){ S.hearts=Math.min(D.heartsMax,S.hearts+1); updateHUD(); }
+  var el=$('lvlIntro');
+  el.innerHTML='<div class="liPanel">'
+    +'<div class="liTag">World '+(S.level+1)+' clear</div>'
+    +'<div class="liName">'+(bonus?'+1 heart':'Keep running!')+'</div>'
+    +'<div class="liAr">'+(bonus?'+١ قلب':'كمّل')+'</div>'
+    +'<div class="liQ">Next: '+THEMES[(S.level+1)%THEMES.length].en+'</div></div>';
+  el.classList.add('on');
+  SFX.win();
+  setTimeout(function(){ el.classList.remove('on'); buildLevel(S.level+1); },1600);
+}
+
+/* ---------------- end screens ---------------- */
+function stars(){
+  if(S.wrong===0 && S.correct>=S.queue.length) return 3;
+  if(S.correct>=Math.ceil(S.queue.length*0.7)) return 2;
+  return 1;
+}
+function starHTML(n){ var h=''; for(var i=0;i<3;i++) h+='<span class="'+(i<n?'lit':'')+'">★</span>'; return h; }
+
+function winGame(){
+  if(S.won) return;
+  S.won=true; S.paused=true;
+  SFX.win();
+  for(var i=0;i<70;i++){
+    confetti.push({x:rnd(0,W),y:rnd(-40,H*0.3),vx:rnd(-140,140),vy:rnd(-260,-60),rot:rnd(0,TAU),vr:rnd(-8,8),
+      c:['#ffd23f','#ff6b6b','#4ade80','#60a5fa','#f472b6'][i%5],t:0,life:rnd(1.4,2.4)});
+  }
+  setTimeout(showResult,1500);
+}
+function showResult(){
+  S.screen='result'; S.paused=true;
+  $('rTitle').textContent = S.wrong===0 ? 'Perfect escape!' : 'You escaped the hacker!';
+  $('rStars').innerHTML=starHTML(stars());
+  $('rName').textContent=S.name||'Student';
+  $('rLevels').textContent='Worlds reached: '+S.levels.length+' / '+S.levels.length+' · '+THEMES.slice(0,S.levels.length).map(function(t){return t.en;}).join(' · ');
+  $('rCorrect').textContent=S.correct;
+  $('rWrong').textContent=S.wrong;
+  $('rCoins').textContent=S.coins;
+  $('result').classList.add('on');
+  markSeen(S.run.map(function(q){return q.n;}));
+}
+function gameOver(){
+  S.over=true; S.paused=true; S.screen='over';
+  $('rStars2').innerHTML=starHTML(stars());
+  $('rName2').textContent=S.name||'Student';
+  $('rCorrect2').textContent=S.correct;
+  $('rWrong2').textContent=S.wrong;
+  $('rCoins2').textContent=S.coins;
+  $('over').classList.add('on');
+  markSeen(S.run.map(function(q){return q.n;}));
+}
+
+/* ---------------- whatsapp ---------------- */
+function rep(ch,n){ var s=''; for(var i=0;i<n;i++) s+=ch; return s; }
+function waLink(){
+  var st=stars();
+  var msg='الاسم: '+(S.name||'—')+'\n'
+    +'الصف: الخامس الابتدائي\n'
+    +'لعبة اهرب من الهاكر — ICT ترم أول\n'
+    +'الإجابات الصح: '+S.correct+' من '+S.queue.length+'\n'
+    +'الإجابات الغلط: '+S.wrong+'\n'
+    +'الكوينز: '+S.coins+'\n'
+    +'النجوم: '+rep('★',st)+rep('☆',3-st);
+  return 'https://wa.me/201006740560?text='+encodeURIComponent(msg);
+}
+function sendWA(){
+  var url=waLink();
+  try{ var w=window.open(url,'_blank'); if(!w) location.href=url; }catch(e){ location.href=url; }
+}
+
+/* ---------------- start ---------------- */
+function startGame(){
+  S.name=($('nameIn').value||'').trim().slice(0,24);
+  S.queue=pickRun();
+  S.levels=splitLevels(S.queue.length);
+  S.level=0; S.levelStart=0;
+  S.hearts=D.hearts; S.coins=0; S.correct=0; S.wrong=0;
+  S.over=false; S.won=false; S.screen='play';
+  particles=[]; popups=[]; confetti=[];
+  $('start').classList.remove('on');
+  $('result').classList.remove('on');
+  $('over').classList.remove('on');
+  cardEl.classList.remove('on');
+  S.paused=true;
+  audio();
+  resize();
+  buildLevel(0);
+}
+
+/* ---------------- input ---------------- */
+function moveLane(d){
+  if(S.paused) return;
+  var n=clamp(S.lane+d,0,2);
+  if(n!==S.lane){ S.lane=n; SFX.tap(); }
+}
+function doJump(){
+  if(S.paused) return;
+  if(S.jumpY<=0){ S.vy=780; S.jumpY=0.1; S.sliding=0; SFX.jump(); }
+}
+function doSlide(){
+  if(S.paused) return;
+  if(S.jumpY>0){ S.vy=-1200; }
+  S.sliding=0.6; SFX.slide();
+}
+
+function bindTap(el,fn){
+  el.addEventListener('pointerdown',function(e){ e.preventDefault(); el.classList.add('down'); fn(); },{passive:false});
+  el.addEventListener('pointerup',function(e){ e.preventDefault(); el.classList.remove('down'); },{passive:false});
+  el.addEventListener('pointercancel',function(){ el.classList.remove('down'); });
+  el.addEventListener('pointerleave',function(){ el.classList.remove('down'); });
+  el.addEventListener('contextmenu',function(e){ e.preventDefault(); });
+}
+
+document.addEventListener('DOMContentLoaded',function(){
+  cv=$('cv'); ctx=cv.getContext('2d');
+  cardEl=$('qcard'); optsEl=$('qopts');
+
+  var cards=document.querySelectorAll('.char');
+  for(var i=0;i<cards.length;i++){
+    (function(card){
+      var cvs=card.querySelector('canvas'), g2=cvs.getContext('2d');
+      g2.clearRect(0,0,cvs.width,cvs.height);
+      g2.save(); g2.scale(2,2);
+      var girl=card.getAttribute('data-c')==='girl';
+      g2.translate(42,92); g2.scale(1.5,1.5);
+      var SKIN='#f8cda6', shirt=girl?'#e8447f':'#2f6df6', pants=girl?'#c9316a':'#22304f';
+      g2.fillStyle=pants;
+      g2.beginPath(); g2.roundRect(-6,-16,8,16,4); g2.fill();
+      g2.beginPath(); g2.roundRect(6,-16,8,16,4); g2.fill();
+      g2.fillStyle='#f5f5f5';
+      g2.beginPath(); g2.roundRect(-10,-1,9,5,2); g2.fill();
+      g2.beginPath(); g2.roundRect(2,-1,9,5,2); g2.fill();
+      g2.fillStyle=shirt; g2.beginPath(); g2.roundRect(-12,-40,24,26,8); g2.fill();
+      g2.fillStyle=SKIN;
+      g2.beginPath(); g2.roundRect(-16,-36,8,15,4); g2.fill();
+      g2.beginPath(); g2.roundRect(8,-36,8,15,4); g2.fill();
+      g2.beginPath(); g2.arc(0,-49,10,0,TAU); g2.fill();
+      if(girl){
+        g2.fillStyle='#3a2418'; g2.beginPath(); g2.arc(0,-50,10.4,Math.PI*0.95,TAU*1.02); g2.fill();
+        g2.beginPath(); g2.ellipse(-9,-44,4,8,0.3,0,TAU); g2.fill();
+        g2.fillStyle='#ffd23f'; g2.beginPath(); g2.arc(-8,-52,3,0,TAU); g2.fill();
+      } else {
+        g2.fillStyle='#1b2a4a'; g2.beginPath(); g2.arc(0,-52,10.2,Math.PI,TAU); g2.fill();
+        g2.fillStyle='#ffd23f'; g2.beginPath(); g2.arc(0,-57,2.4,0,TAU); g2.fill();
+      }
+      g2.restore();
+      card.addEventListener('click',function(){
+        for(var k=0;k<cards.length;k++) cards[k].classList.remove('sel');
+        card.classList.add('sel'); S.char=card.getAttribute('data-c'); SFX.tap();
+      });
+    })(cards[i]);
+  }
+
+  $('btnStart').addEventListener('click',function(){
+    var nm=($('nameIn').value||'').trim();
+    if(!nm){ $('nameIn').focus(); $('nameIn').placeholder='Write your name first · اكتب اسمك الأول'; $('nameIn').style.borderColor='#ff6b6b'; return; }
+    $('nameIn').style.borderColor='#2b3a5e';
+    startGame();
+  });
+  $('nameIn').addEventListener('keydown',function(e){ if(e.key==='Enter'){ e.preventDefault(); this.blur(); $('btnStart').click(); } });
+
+  bindTap($('btnL'),function(){ moveLane(-1); });
+  bindTap($('btnR'),function(){ moveLane(1); });
+  bindTap($('btnJ'),doJump);
+  bindTap($('btnS'),doSlide);
+
+  $('qnext').addEventListener('click',closeQuestion);
+  $('btnWA').addEventListener('click',sendWA);
+  $('btnWA2').addEventListener('click',sendWA);
+  $('lkGo').addEventListener('click', tryUnlock);
+  $('lkIn').addEventListener('keydown', function(e){ if(e.key==='Enter'||e.keyCode===13){ e.preventDefault(); tryUnlock(); } });
+  $('lkWa').addEventListener('click', lockWA);
+  $('lkBack').addEventListener('click', lockBack);
+  $('btnAgain').addEventListener('click',function(){ $('result').classList.remove('on'); startGame(); });
+  $('btnAgain2').addEventListener('click',function(){ $('over').classList.remove('on'); startGame(); });
+  $('muteBtn').addEventListener('click',function(){ muted=!muted; this.textContent=muted?'🔇':'🔊'; if(!muted) SFX.tap(); });
+
+  var tx=0,ty=0,tt=0, stage=$('stage');
+
+  /* a tap anywhere on the play area jumps; buttons, HUD and the question card never do */
+  function onChrome(el){
+    while(el && el!==document.body){
+      if(el.id==='qcard'||el.id==='lvlIntro'||el.id==='hud'||el.id==='pad'||
+         el.tagName==='BUTTON'||el.tagName==='INPUT'||el.classList.contains('screen')) return true;
+      el=el.parentNode;
+    }
+    return false;
+  }
+  function ripple(x,y){
+    var r=document.createElement('div');
+    r.className='tapRipple';
+    r.style.left=x+'px'; r.style.top=y+'px';
+    stage.appendChild(r);
+    setTimeout(function(){ if(r.parentNode) r.parentNode.removeChild(r); },520);
+  }
+  function tapJump(x,y){
+    if(S.paused || S.screen!=='play') return;
+    if(S.jumpY>0) return;              /* already in the air: a double tap never jumps twice */
+    doJump(); ripple(x,y);
+  }
+
+  stage.addEventListener('touchstart',function(e){ var t=e.changedTouches[0]; tx=t.clientX; ty=t.clientY; tt=Date.now(); },{passive:true});
+  stage.addEventListener('touchend',function(e){
+    var t=e.changedTouches[0], dx=t.clientX-tx, dy=t.clientY-ty;
+    if(onChrome(e.target)) return;
+    if(Date.now()-tt>600) return;
+    if(Math.abs(dx)<24 && Math.abs(dy)<24){ tapJump(t.clientX,t.clientY); return; }
+    if(Math.abs(dx)>Math.abs(dy)) moveLane(dx>0?1:-1);
+    else if(dy<0) doJump(); else doSlide();
+  },{passive:true});
+
+  stage.addEventListener('click',function(e){
+    if(onChrome(e.target)) return;
+    tapJump(e.clientX,e.clientY);
+  });
+
+  function setDiff(id){
+    if(!DIFF[id]) return;
+    D=DIFF[id];
+    var bs=document.querySelectorAll('.diffBtn');
+    for(var i=0;i<bs.length;i++) bs[i].classList.toggle('sel', bs[i].getAttribute('data-d')===id);
+    updateHUD();
+  }
+  (function(){
+    var bs=document.querySelectorAll('.diffBtn');
+    for(var i=0;i<bs.length;i++) bs[i].addEventListener('click',function(){ setDiff(this.getAttribute('data-d')); });
+  })();
+
+  document.addEventListener('keydown',function(e){
+    if(e.key==='ArrowLeft'||e.key==='a') moveLane(-1);
+    if(e.key==='ArrowRight'||e.key==='d') moveLane(1);
+    if(e.key==='ArrowUp'||e.key==='w'||e.key===' '){ e.preventDefault(); doJump(); }
+    if(e.key==='ArrowDown'||e.key==='s'){ e.preventDefault(); doSlide(); }
+  });
+
+  window.addEventListener('resize',function(){ if(cv) resize(); });
+  window.addEventListener('orientationchange',function(){ setTimeout(function(){ if(cv) resize(); },250); });
+
+  resize();
+  updateHUD();
+  requestAnimationFrame(loop);
+});
+
+/* ---------------- debug ---------------- */
+window.__g={
+  st:function(){ return {screen:S.screen,paused:S.paused,level:S.level,qi:S.qi,runLen:S.run.length,
+    hearts:S.hearts,diff:D.id,coins:S.coins,correct:S.correct,wrong:S.wrong,dist:Math.round(S.dist),speed:+S.speed.toFixed(1),
+    lane:S.lane,jumpY:Math.round(S.jumpY),sliding:+S.sliding.toFixed(2),card:cardEl?cardEl.classList.contains('on'):false,
+    objs:S.objects.length,run:S.run.map(function(q){return q.n;}),W:W,H:H}; },
+  info:function(){ return {level:S.level,levels:S.levels,theme:THEMES[S.level%THEMES.length].id,paused:S.paused,
+    intro:document.getElementById('lvlIntro').classList.contains('on'),
+    introText:(document.getElementById('lvlIntro').textContent||''),card:cardEl.classList.contains('on')}; },
+  lane:moveLane, jump:doJump, slide:doSlide,
+  answer:function(i){ answer(i); }, closeQ:function(){ closeQuestion(); },
+  gateNow:function(){ if(S.objects.filter(function(o){return o.kind==='gate';}).length) return false;
+    S.objects.push({kind:'gate',lane:1,z:6,used:false}); return true; },
+  clearObstacles:function(){ S.objects=S.objects.filter(function(o){return o.kind==='gate';}); },
+  tp:function(){ if(S.gate||S.paused) return; S.nextGate=0; },
+  diff:function(id){ setDiff(id); return D.id; },
+  wa:function(){ return waLink(); }
+};
+</script>
+</body>
+</html>
