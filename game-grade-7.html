@@ -1,0 +1,1017 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#081026">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Drone Race · ICT Grade 7 · Eng Marwa Ali</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:#081026;
+  -webkit-text-size-adjust:100%;text-size-adjust:100%;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans Arabic","Noto Naskh Arabic",Arial,sans-serif;
+  color:#eaf2ff;user-select:none;-webkit-user-select:none;overscroll-behavior:none;touch-action:none}
+button{font-family:inherit;cursor:pointer;border:0;color:inherit}
+
+#app{position:fixed;inset:0;display:flex;flex-direction:column;
+  padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}
+
+/* ---------------- HUD ---------------- */
+#hud{flex:0 0 auto;display:flex;align-items:center;gap:8px;padding:7px 10px 6px;
+  background:linear-gradient(#0d1730,#152242);color:#fff;font-weight:800;font-size:13px;
+  border-bottom:1px solid #1d2c50}
+#stageChip{font-size:10px;font-weight:900;letter-spacing:.4px;color:#04212b;background:#5ee0d0;
+  border-radius:8px;padding:3px 7px;white-space:nowrap}
+#energy{display:flex;gap:3px;align-items:center}
+.cell{width:9px;height:17px;border-radius:2.5px;background:#1b2a4a;border:1px solid #2f4468;
+  transition:background .18s,box-shadow .18s,opacity .18s}
+.cell.on{background:linear-gradient(#7ef7a6,#22c55e);border-color:#22c55e;box-shadow:0 0 8px rgba(34,197,94,.55)}
+.cell.low.on{background:linear-gradient(#ffd166,#f59e0b);border-color:#f59e0b;box-shadow:0 0 8px rgba(245,158,11,.5)}
+.cell.gone{opacity:.28}
+#coinBox{display:flex;align-items:center;gap:5px;background:#2b2408;border:1px solid #7a6314;
+  border-radius:20px;padding:2px 9px 2px 6px;color:#ffd23f;font-size:12px}
+#coinBox .dot{width:13px;height:13px;border-radius:50%;display:block;
+  background:radial-gradient(circle at 35% 30%,#fff2b0,#ffd23f 45%,#c98f00)}
+#progWrap{flex:1;display:flex;align-items:center;gap:6px;min-width:54px}
+#progTrack{flex:1;height:8px;border-radius:8px;background:#0a1226;overflow:hidden;border:1px solid #24365c}
+#progBar{height:100%;width:0%;border-radius:8px;background:linear-gradient(90deg,#22d3ee,#5ee0d0);transition:width .3s}
+#progTxt{font-size:10px;color:#a8bcdd;min-width:38px;text-align:right;font-variant-numeric:tabular-nums}
+#muteBtn{width:30px;height:30px;border-radius:9px;background:#22325a;color:#cfe0ff;font-size:13px;line-height:1;flex:0 0 auto}
+
+/* ---------------- stage ---------------- */
+#stage{position:relative;flex:1 1 auto;min-height:0;overflow:hidden;background:#0b1836;touch-action:none}
+#cv{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+#dragHint{position:absolute;left:50%;top:20%;transform:translate(-50%,-50%);z-index:5;
+  text-align:center;pointer-events:none;color:#dff6ff;
+  background:rgba(6,14,30,.72);border:1px solid rgba(94,224,208,.35);border-radius:14px;
+  padding:9px 14px;font-size:12.5px;font-weight:800;opacity:0;transition:opacity .35s;
+  max-width:78%;box-shadow:0 8px 22px rgba(0,0,0,.4)}
+#dragHint.on{opacity:.95}
+#dragHint .big{font-size:20px;display:block;margin-bottom:1px;line-height:1}
+#dragHint .a{display:block;font-size:12px;font-weight:700;opacity:.9;margin-top:5px;line-height:1.4}
+#foot{flex:0 0 auto;text-align:center;font-size:10px;letter-spacing:.3px;color:#8ba0c6;
+  background:#081026;padding:2px 0 5px;font-weight:600}
+
+/* ---------------- question card ---------------- */
+#qwrap{position:absolute;inset:0;z-index:20;display:none;align-items:center;justify-content:center;
+  padding:10px;background:rgba(4,8,20,.62);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+#qwrap.on{display:flex}
+#qPanel{width:100%;max-width:520px;max-height:100%;overflow-y:auto;-webkit-overflow-scrolling:touch;
+  background:linear-gradient(#122043,#0d1730);border:1px solid #2b4270;border-radius:20px;
+  padding:14px 14px 12px;box-shadow:0 18px 44px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.07);
+  animation:pop .18s ease-out}
+@keyframes pop{from{transform:scale(.94);opacity:0}to{transform:scale(1);opacity:1}}
+#qTop{display:flex;align-items:center;justify-content:space-between;gap:8px;
+  font-size:10px;font-weight:900;letter-spacing:.4px;color:#8fa8d6;text-transform:uppercase}
+#qTop .st{color:#5ee0d0}
+#qEn{font-size:clamp(15px,4.3vw,18px);line-height:1.34;font-weight:800;color:#fff;margin:9px 0 4px}
+#qAr{font-size:12px;line-height:1.5;color:#9fb4d8;font-weight:700;margin-bottom:11px}
+#opts{display:flex;flex-direction:column;gap:7px}
+.opt{display:flex;align-items:center;gap:9px;width:100%;text-align:left;
+  background:#18294c;border:1.5px solid #2b4270;border-radius:13px;padding:10px 11px;
+  font-size:14px;font-weight:700;line-height:1.28;color:#e8f1ff;transition:background .12s,border-color .12s,transform .06s}
+.opt:active{transform:scale(.985)}
+.opt .ltr{flex:0 0 auto;width:22px;height:22px;border-radius:7px;background:#0d1730;border:1px solid #2b4270;
+  display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:900;color:#8fa8d6}
+.opt .tx{flex:1 1 auto}
+.opt.correct{background:#0f3d2a;border-color:#22c55e;color:#dcffe9}
+.opt.correct .ltr{background:#22c55e;border-color:#22c55e;color:#04240f}
+.opt.wrong{background:#43171f;border-color:#ef4444;color:#ffdfe3}
+.opt.wrong .ltr{background:#ef4444;border-color:#ef4444;color:#2b0407}
+.opt.dim{opacity:.5}
+#why{margin-top:10px;font-size:12.5px;line-height:1.45;color:#c8d8f2;font-weight:600;
+  border-left:3px solid #5ee0d0;padding:3px 0 3px 9px;display:none}
+.whyL1{display:flex;align-items:baseline;gap:8px;font-size:13px}
+.whyL1 b{font-weight:900}
+.whyL1 .ar{font-weight:800}
+.whyL1 .pen{margin-left:auto;font-weight:800;font-size:11.5px;opacity:.92}
+.whyL2{margin-top:4px;font-size:12.5px;line-height:1.45;font-weight:600}
+#why.on{display:block}
+#why b{color:#5ee0d0}
+#cont{display:none;width:100%;margin-top:11px;height:54px;border-radius:13px;
+  align-items:center;justify-content:center;flex-direction:column;line-height:1.1;
+  background:linear-gradient(#38e0c8,#12b6a4);color:#032420;font-size:15px;font-weight:900;
+  box-shadow:inset 0 -3px 0 rgba(0,0,0,.25)}
+#cont.on{display:flex}
+#cont .a{font-size:11px;font-weight:700;opacity:.75;display:block;margin-top:-1px}
+
+/* ---------------- full screens ---------------- */
+.screen{position:absolute;inset:0;z-index:40;display:none;align-items:center;justify-content:center;
+  padding:14px;overflow-y:auto;-webkit-overflow-scrolling:touch;
+  background:radial-gradient(120% 80% at 50% 0%,#16305c 0%,#0a1226 55%,#070d1c 100%)}
+.screen.on{display:flex}
+.sInner{width:100%;max-width:440px;text-align:center}
+.logoRow{display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:6px}
+.logoBadge{width:30px;height:30px;border-radius:9px;background:linear-gradient(#38e0c8,#12b6a4);
+  display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:900;color:#032420}
+.brand{font-size:13px;font-weight:900;letter-spacing:.6px;color:#9fe9df}
+#gameTitle{font-size:clamp(26px,8vw,34px);font-weight:900;letter-spacing:-.5px;margin:2px 0 0;
+  background:linear-gradient(#ffffff,#9fd8ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+#gameTitleAr{font-size:15px;font-weight:800;color:#8fa8d6;margin:1px 0 10px}
+#gradeLine{display:inline-block;font-size:11px;font-weight:900;letter-spacing:.5px;color:#04212b;
+  background:#5ee0d0;border-radius:20px;padding:4px 11px;margin-bottom:12px}
+.howTo{background:rgba(20,34,66,.7);border:1px solid #24365c;border-radius:15px;
+  padding:11px 13px;text-align:left;font-size:12.5px;line-height:1.45;color:#c9d9f3;font-weight:600}
+.howTo .a{display:block;margin-top:6px;font-size:12px;line-height:1.6;color:#9fb4d8}
+.howTo b{color:#5ee0d0}
+.howTo .k{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;
+  padding:0 5px;border-radius:6px;background:#0d1730;border:1px solid #2b4270;font-size:11px;font-weight:900;color:#8fa8d6}
+#nameWrap{margin:12px 0 0;text-align:left}
+#nameLab{font-size:11px;font-weight:900;letter-spacing:.4px;color:#8fa8d6;margin-bottom:5px}
+#nameLab .a{color:#6f86ad;font-weight:700}
+#nameIn{width:100%;height:46px;border-radius:13px;border:2px solid #2b4270;background:#0d1730;
+  color:#fff;font-size:16px;font-weight:800;padding:0 13px;outline:none}
+#nameIn:focus{border-color:#5ee0d0}
+#nameIn::placeholder{color:#5d719a;font-weight:700}
+.bigBtn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
+  width:100%;margin-top:11px;height:58px;border-radius:14px;line-height:1.1;
+  font-size:16px;font-weight:900;box-shadow:inset 0 -3px 0 rgba(0,0,0,.28)}
+.bigBtn .a{font-size:11px;font-weight:700;opacity:.82;display:block;line-height:1.1}
+#btnStart{background:linear-gradient(#ffc93c,#f59e0b);color:#3a2200}
+#btnWA,.waBtn{background:linear-gradient(#37d67a,#1faa5c);color:#04240f}
+.ghost{background:#18294c;color:#cfe0ff;border:1.5px solid #2b4270}
+.miniFoot{margin-top:12px;font-size:10.5px;font-weight:700;letter-spacing:.3px;color:#6f86ad}
+#startErr{display:none;margin-top:7px;font-size:12px;font-weight:800;color:#ff9aa6}
+#startErr.on{display:block}
+
+/* result */
+.trophy{margin-bottom:2px}
+#rTitle,#rTitle2{font-size:23px;font-weight:900;color:#fff;margin:2px 0 2px}
+#rTitleAr,#rTitleAr2{font-size:13px;font-weight:700;color:#8fa8d6;margin-bottom:6px}
+.stars{font-size:34px;letter-spacing:7px;color:#2b4270;margin:4px 0 6px;line-height:1}
+.stars .lit{color:#ffc93c;text-shadow:0 0 16px rgba(255,201,60,.6)}
+.rName{font-size:16px;font-weight:900;color:#9fe9df;margin-bottom:3px}
+#rNote,#rNote2{font-size:12px;font-weight:700;color:#8fa8d6;margin-bottom:10px}
+.rGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:0 0 4px}
+.rGrid div{background:rgba(20,34,66,.85);border:1px solid #24365c;border-radius:13px;padding:8px 4px}
+.rGrid b{display:block;font-size:20px;font-weight:900;color:#fff;line-height:1.15}
+.rGrid span{display:block;font-size:10px;font-weight:800;letter-spacing:.3px;color:#8fa6cc}
+.rGrid .ar{font-family:"Noto Sans Arabic","Noto Naskh Arabic",Arial,sans-serif;direction:rtl;unicode-bidi:isolate}
+#waHint,#waHint2{margin-top:9px;font-size:10.5px;line-height:1.45;color:#6f86ad;font-weight:600}
+#waHint .a,#waHint2 .a{display:block;margin-top:3px}
+</style>
+</head>
+<body>
+<div id="app">
+
+  <!-- HUD -->
+  <div id="hud">
+    <span id="stageChip">STAGE 1/4</span>
+    <div id="energy"></div>
+    <div id="coinBox"><span class="dot"></span><span id="coinTxt">0</span></div>
+    <div id="progWrap">
+      <div id="progTrack"><div id="progBar"></div></div>
+      <span id="progTxt">0/40</span>
+    </div>
+    <button id="muteBtn" aria-label="sound">&#128266;</button>
+  </div>
+
+  <!-- STAGE -->
+  <div id="stage">
+    <canvas id="cv"></canvas>
+    <div id="dragHint">
+      <span class="big">&#8597;</span>
+      <span>Drag up and down to fly</span>
+      <span class="a ar">اسحب لفوق وتحت والدرون بيطير مع صباعك</span>
+    </div>
+  </div>
+
+  <div id="foot">Eng Marwa Ali · +20 100 674 0560</div>
+
+  <!-- QUESTION CARD -->
+  <div id="qwrap">
+    <div id="qPanel">
+      <div id="qTop">
+        <span class="st" id="qStage">STAGE 1</span>
+        <span id="qCount">RING 1 / 40</span>
+      </div>
+      <div id="qEn"></div>
+      <div id="qAr" class="ar"></div>
+      <div id="opts"></div>
+      <div id="why"></div>
+      <button id="cont">Continue · كمّل<span class="a">Next ring · الحلقة اللي بعدها</span></button>
+    </div>
+  </div>
+
+  <!-- START -->
+  <div class="screen on" id="start">
+    <div class="sInner">
+      <div class="logoRow"><div class="logoBadge">ET</div><div class="brand">ENG MARWA ALI</div></div>
+      <h1 id="gameTitle">DRONE RACE</h1>
+      <div id="gameTitleAr" class="ar">سباق الدرون</div>
+      <div id="gradeLine">GRADE 7 · 1ST PREP · ICT · TERM 1</div>
+
+      <div class="howTo">
+        Fly the drone through the air corridor and pass every ring.
+        Each ring carries one question from the book.
+        <b>Right answer = speed boost + coins. Wrong answer = you lose one energy cell.</b>
+        Hit the wall and you slow down. Reach the finish line with energy left.
+        <span class="a ar">طيّر الدرون في الممر الجوي وعدّي كل الحلقات. كل حلقة فيها سؤال من الكتاب.
+        الإجابة الصح = سرعة وكوينز. الغلط = بتخسر خلية طاقة. خبطة الحيطة بتأخّرك.
+        وصّل لخط النهاية ولسه عندك طاقة.</span>
+      </div>
+
+      <div id="nameWrap">
+        <div id="nameLab">YOUR NAME <span class="a ar">· اسمك</span></div>
+        <input id="nameIn" placeholder="Write your name" maxlength="24" autocomplete="off" spellcheck="false">
+      </div>
+      <div id="startErr">Write your name first · اكتب اسمك الأول</div>
+
+      <button class="bigBtn" id="btnStart">START FLYING<span class="a">· ابدأ الطيران</span></button>
+      <div class="miniFoot">Eng Marwa Ali · +20 100 674 0560</div>
+    </div>
+  </div>
+
+  <!-- RESULT -->
+  <div class="screen" id="result">
+    <div class="sInner">
+      <div class="trophy">
+        <svg viewBox="0 0 64 64" width="82" height="82" aria-hidden="true">
+          <path d="M20 12h24v9a12 12 0 0 1-24 0z" fill="#ffc93c" stroke="#c98f00" stroke-width="2.4"/>
+          <path d="M20 14h-8a8 8 0 0 0 8 12" fill="none" stroke="#ffc93c" stroke-width="4.4" stroke-linecap="round"/>
+          <path d="M44 14h8a8 8 0 0 1-8 12" fill="none" stroke="#ffc93c" stroke-width="4.4" stroke-linecap="round"/>
+          <rect x="28" y="33" width="8" height="9" fill="#e0a400"/>
+          <rect x="19" y="42" width="26" height="8" rx="3" fill="#ffc93c" stroke="#c98f00" stroke-width="2.2"/>
+          <rect x="14" y="50" width="36" height="7" rx="3.5" fill="#e0a400"/>
+        </svg>
+      </div>
+      <div id="rTitle">You reached the finish!</div>
+      <div id="rTitleAr" class="ar">وصلت لخط النهاية</div>
+      <div class="stars" id="rStars">&#9733;&#9733;&#9733;</div>
+      <div class="rName" id="rName">&mdash;</div>
+      <div id="rNote"></div>
+      <div class="rGrid">
+        <div><b id="rCorrect">0</b><span>RIGHT</span><span class="ar">صح</span></div>
+        <div><b id="rWrong">0</b><span>WRONG</span><span class="ar">غلط</span></div>
+        <div><b id="rCoins">0</b><span>COINS</span><span class="ar">كوينز</span></div>
+      </div>
+      <button class="bigBtn waBtn" id="btnWA">Send my result<span class="a">· ابعت نتيجتي</span></button>
+      <button class="bigBtn ghost" id="btnAgain">Fly again<span class="a">· طير تاني</span></button>
+      <div id="waHint">The button opens WhatsApp with your name and score.
+        <span class="a ar">الزرار يفتح واتساب ومكتوب فيه اسمك ودرجتك.</span></div>
+      <div class="miniFoot">Eng Marwa Ali · +20 100 674 0560</div>
+    </div>
+  </div>
+
+  <!-- OUT OF ENERGY -->
+  <div class="screen" id="over">
+    <div class="sInner">
+      <div class="trophy">
+        <svg viewBox="0 0 64 64" width="82" height="82" aria-hidden="true">
+          <rect x="14" y="20" width="30" height="24" rx="5" fill="#3a4a6b" stroke="#5a6c92" stroke-width="2.4"/>
+          <rect x="46" y="26" width="6" height="12" rx="2" fill="#5a6c92"/>
+          <path d="M22 26l6 12" stroke="#0f172a" stroke-width="3.4" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div id="rTitle2">Out of energy</div>
+      <div id="rTitleAr2" class="ar">خلصت الطاقة</div>
+      <div class="stars" id="rStars2">&#9733;&#9733;&#9733;</div>
+      <div class="rName" id="rName2">&mdash;</div>
+      <div id="rNote2"></div>
+      <div class="rGrid">
+        <div><b id="rCorrect2">0</b><span>RIGHT</span><span class="ar">صح</span></div>
+        <div><b id="rWrong2">0</b><span>WRONG</span><span class="ar">غلط</span></div>
+        <div><b id="rCoins2">0</b><span>COINS</span><span class="ar">كوينز</span></div>
+      </div>
+      <button class="bigBtn waBtn" id="btnWA2">Send my result<span class="a">· ابعت نتيجتي</span></button>
+      <button class="bigBtn ghost" id="btnAgain2">Try again<span class="a">· حاول تاني</span></button>
+      <div id="waHint2">The button opens WhatsApp with your name and score.
+        <span class="a ar">الزرار يفتح واتساب ومكتوب فيه اسمك ودرجتك.</span></div>
+      <div class="miniFoot">Eng Marwa Ali · +20 100 674 0560</div>
+    </div>
+  </div>
+
+</div>
+<script>
+(function(){
+'use strict';
+
+/* ======================= DATA ======================= */
+var QS = [{"q":"Which of these is a renewable source of energy?","o":["Petrol","Coal","Natural gas","Solar energy"],"a":3,"why":"Solar panels turn sunlight into electricity; coal, petrol and gas are not renewable.","les":"1","lesAr":"التكنولوجيا الخضراء","t":"mcq"},{"q":"Which is a benefit of green technology?","o":["Raising pollution","Conserving resources and reducing carbon emissions","Wasting water","Increasing fuel consumption"],"a":1,"why":"Green technology conserves resources and reduces carbon emissions.","les":"1","lesAr":"التكنولوجيا الخضراء","t":"mcq"},{"q":"Green technology is sometimes called sustainable technology or clean technology.","o":["True","False"],"a":0,"why":"The book gives both names at the start of the lesson.","les":"1","lesAr":"التكنولوجيا الخضراء","t":"tf"},{"q":"Electric cars increase the harmful emissions in the air.","o":["True","False"],"a":1,"why":"Smart transportation uses electric vehicles, which run on batteries and cut harmful emissions.","les":"1","lesAr":"التكنولوجيا الخضراء","t":"tf"},{"q":"Which application can you use for electronic payment?","o":["E-mail","WhatsApp","InstaPay","Google Meet"],"a":2,"why":"InstaPay is an electronic payment app; the others are communication tools.","les":"2","lesAr":"التحول الرقمي وأهميته في حياتنا اليومية","t":"mcq"},{"q":"Green technology and digital transformation both support .........","o":["manual processes","sustainability","resource waste","increased emissions"],"a":1,"why":"Both green technology and digital transformation support sustainability and reduce damage to the environment.","les":"2","lesAr":"التحول الرقمي وأهميته في حياتنا اليومية","t":"mcq"},{"q":"Using the Digital Egypt portal is one of the irresponsible uses of internet sites.","o":["True","False"],"a":1,"why":"It is one of the tools of digital transformation: a government portal for services.","les":"2","lesAr":"التحول الرقمي وأهميته في حياتنا اليومية","t":"tf"},{"q":"INSTAPAY is used for video conferencing.","o":["True","False"],"a":1,"why":"InstaPay is an electronic payment app for sending and receiving money; it is not a video conferencing tool.","les":"2","lesAr":"التحول الرقمي وأهميته في حياتنا اليومية","t":"tf"},{"q":"Which software is responsible for managing the hardware components and running all the other software?","o":["Operating systems","Antivirus","Paint","Word processing"],"a":0,"why":"That is the definition of the operating system.","les":"3","lesAr":"أنظمة التشغيل","t":"mcq"},{"q":"The operating system desktop screen includes .........","o":["videos and games","icons and bars","website links","only text"],"a":1,"why":"The operating system desktop screen shows icons and bars.","les":"3","lesAr":"أنظمة التشغيل","t":"mcq"},{"q":"The hardware components of a computer are managed by the word-processing program.","o":["True","False"],"a":1,"why":"The operating system manages the hardware and runs all the other software.","les":"3","lesAr":"أنظمة التشغيل","t":"tf"},{"q":"Antivirus software is responsible for managing the hardware components.","o":["True","False"],"a":1,"why":"The operating system manages the hardware and runs the other software; antivirus protects your files.","les":"3","lesAr":"أنظمة التشغيل","t":"tf"},{"q":"Removing a program means you:","o":["Copy all the program's files to the computer","Save all the program's files from the computer","Delete all the program's files from the computer","Paste all the program's files on the computer"],"a":2,"why":"Uninstalling deletes the files of that program from the device.","les":"4","lesAr":"تثبيت وإزالة البرامج والأجهزة الرقمية الملحقة","t":"mcq"},{"q":"In the printer installation process, you select the correct .........","o":["port","brightness","colour","paper size"],"a":0,"why":"A printer without Plug and Play is installed from the Control Panel: you choose the correct port, such as LPT1.","les":"4","lesAr":"تثبيت وإزالة البرامج والأجهزة الرقمية الملحقة","t":"mcq"},{"q":"When you download a program from the internet it comes as a file that is used to install the program.","o":["True","False"],"a":0,"why":"The downloaded program is a file, and that file starts the installation.","les":"4","lesAr":"تثبيت وإزالة البرامج والأجهزة الرقمية الملحقة","t":"tf"},{"q":"Older printers that use a parallel port usually connect to LPT1.","o":["True","False"],"a":0,"why":"Older printers use the parallel port, LPT1.","les":"4","lesAr":"تثبيت وإزالة البرامج والأجهزة الرقمية الملحقة","t":"tf"},{"q":"E-mail is:","o":["A virus system","A digital communication system","A manual communication system","A direct communication system"],"a":1,"why":"It is a digital system for sending and receiving messages over the internet.","les":"5","lesAr":"البريد الإلكتروني","t":"mcq"},{"q":"Email is used to register on digital services, which is called .........","o":["backup","cloud storage","digital registration","search"],"a":2,"why":"One advantage of email is using your address to register on digital services: digital registration.","les":"5","lesAr":"البريد الإلكتروني","t":"mcq"},{"q":"E-mail is a digital communication system.","o":["True","False"],"a":0,"why":"That is the definition given in the lesson.","les":"5","lesAr":"البريد الإلكتروني","t":"tf"},{"q":"Email is a direct communication tool.","o":["True","False"],"a":1,"why":"Email is not a direct communication tool: the message waits in the mailbox until the receiver opens it.","les":"5","lesAr":"البريد الإلكتروني","t":"tf"},{"q":"Which service stores files, shares them and lets you reach them at any time and from anywhere?","o":["E-mail","Software and applications","Cloud storage","Google Sheets"],"a":2,"why":"That is the definition of cloud storage in the lesson.","les":"6","lesAr":"الحوسبة السحابية","t":"mcq"},{"q":"In the cloud data centre, data is managed by .........","o":["scanners","database management systems","printers","routers"],"a":1,"why":"Data is stored on high-capacity units, managed by database management systems, and reached by users and…","les":"6","lesAr":"الحوسبة السحابية","t":"mcq"},{"q":"Cloud computing is a model for delivering digital services over the internet.","o":["True","False"],"a":0,"why":"That is the definition given in the lesson.","les":"6","lesAr":"الحوسبة السحابية","t":"tf"},{"q":"You can reach your files in the cloud only from the device you uploaded them from.","o":["True","False"],"a":1,"why":"Cloud storage keeps your files online, so you can reach them from any device, anywhere.","les":"6","lesAr":"الحوسبة السحابية","t":"tf"},{"q":"To create a meeting for next week in Google Meet you choose:","o":["Stop sharing","Start an instant meeting","Create a meeting for later","Share screens"],"a":2,"why":"A meeting for later keeps the link until the time you want.","les":"7","lesAr":"جوجل ميت وإدارة مشروعك","t":"mcq"},{"q":"When you are allowed to speak, the ......... icon opens.","o":["microphone","screen","camera","hand"],"a":0,"why":"You raise your hand to ask to speak, and the microphone opens when you are allowed.","les":"7","lesAr":"جوجل ميت وإدارة مشروعك","t":"mcq"},{"q":"Google Meet is a video conferencing service.","o":["True","False"],"a":0,"why":"It is the definition given in the lesson.","les":"7","lesAr":"جوجل ميت وإدارة مشروعك","t":"tf"},{"q":"While one participant is speaking, the others should listen and mute their microphones.","o":["True","False"],"a":0,"why":"Mute your microphone while someone else is speaking, and raise your hand to ask for a turn.","les":"7","lesAr":"جوجل ميت وإدارة مشروعك","t":"tf"},{"q":"We must use which program if we have a large amount of complex data?","o":["Access","Word","Paint","Excel"],"a":0,"why":"Excel struggles with large complex data; Access builds a real database.","les":"8","lesAr":"تصميم قواعد البيانات","t":"mcq"},{"q":"The primary key is a field that .........","o":["repeats in every row","is always the last column","holds only numbers","identifies each record uniquely"],"a":3,"why":"A field used to identify each record uniquely, and its value is never repeated in the same table.","les":"8","lesAr":"تصميم قواعد البيانات","t":"mcq"},{"q":"Databases are a group of data and information that are not related to each other.","o":["True","False"],"a":1,"why":"A database is a group of data and information that are related to each other.","les":"8","lesAr":"تصميم قواعد البيانات","t":"tf"},{"q":"You write the field names in Datasheet View.","o":["True","False"],"a":1,"why":"You write the field names in the Table Design View, and you enter and display the data in Datasheet View.","les":"8","lesAr":"تصميم قواعد البيانات","t":"tf"},{"q":"To design a graphical interface for interacting with the data stored in the database we use:","o":["Reports","Tables","Queries","Forms"],"a":3,"why":"The form is the interface made for interacting with the data.","les":"9","lesAr":"النماذج والاستعلامات","t":"mcq"},{"q":"The form that Access creates displays .........","o":["only the primary key","only the field names","all the records in one line","each student's record individually"],"a":3,"why":"The form Access creates shows each student's record individually.","les":"9","lesAr":"النماذج والاستعلامات","t":"mcq"},{"q":"The form is a graphical interface designed to interact with the data stored in the database.","o":["True","False"],"a":0,"why":"That is the definition given in the lesson.","les":"9","lesAr":"النماذج والاستعلامات","t":"tf"},{"q":"A form displays the whole database at once and cannot be used to modify data.","o":["True","False"],"a":1,"why":"A form shows specific information and lets the user enter, modify or delete data.","les":"9","lesAr":"النماذج والاستعلامات","t":"tf"},{"q":"The Egyptian Knowledge Bank is used in the project as:","o":["An e-mail provider","A trustworthy source of information","A printer driver","A games site"],"a":1,"why":"The lesson names it among the trustworthy sources to rely on.","les":"10","lesAr":"مشروعك الرقمي","t":"mcq"},{"q":"Recording the lessons you learned from a project is useful because .........","o":["it ends the project","it deletes the project","it hides the results","future projects benefit from them"],"a":3,"why":"Lessons learned from a project help the projects you do after it.","les":"10","lesAr":"مشروعك الرقمي","t":"mcq"},{"q":"Citing the sources you used protects intellectual property and avoids plagiarism.","o":["True","False"],"a":0,"why":"The lesson names exactly these as reasons for citing sources.","les":"10","lesAr":"مشروعك الرقمي","t":"tf"},{"q":"Google Docs, Sheets and Slides work without a Google account.","o":["True","False"],"a":1,"why":"Google Docs, Sheets and Slides are cloud apps you use with a Google account.","les":"10","lesAr":"مشروعك الرقمي","t":"tf"}];
+var NQ = QS.length, PER_STAGE = 10, NSTAGE = Math.ceil(NQ / PER_STAGE);
+var WA_NUMBER = '201006740560';
+var GRADE_AR = 'الأول الإعدادي';
+
+/* ======================= DOM ======================= */
+function $(id){ return document.getElementById(id); }
+var cv = $('cv'), ctx = cv.getContext('2d');
+var stageEl = $('stage'), qwrap = $('qwrap'), optsEl = $('opts'), contBtn = $('cont');
+var W = 0, H = 0, DPR = 1;
+
+/* ======================= STATE ======================= */
+var S = {
+  screen: 'start',   /* start | play | result | over */
+  state: 'fly',      /* fly | q */
+  name: '',
+  qi: 0,             /* next ring index = question index */
+  correct: 0, wrong: 0, coins: 0, streak: 0,
+  energy: 6, maxEnergy: 6,
+  scroll: 0, speed: 0, boostT: 0,
+  y: 0, vy: 0,
+  inv: 0, shake: 0, flash: 0, flashCol: '', slowT: 0,
+  rings: [], finishX: 0, done: false,
+  answeredThis: false, cleanPass: false, qIndex: 0,
+  toast: null, parts: [], t: 0
+};
+var R = 17;                     /* drone collision radius */
+var SPACING = 660;              /* world px between rings */
+var DX = 0.26;                  /* drone screen x ratio */
+
+function baseSpeed(){
+  var st = Math.floor(Math.min(S.qi, NQ - 1) / PER_STAGE);
+  return 168 + st * 16;
+}
+function droneWorldX(){ return S.scroll + W * DX; }
+function centerAt(x){
+  return H * 0.5 + H * 0.155 * Math.sin(x / 640) + H * 0.055 * Math.sin(x / 247 + 1.7);
+}
+function gapAt(x){
+  return H * (0.48 + 0.045 * Math.sin(x / 430 + 0.6));
+}
+function ceilAt(x){ return Math.max(6, centerAt(x) - gapAt(x) / 2); }
+function floorAt(x){ return Math.min(H - 6, centerAt(x) + gapAt(x) / 2); }
+function ringR(x){ return gapAt(x) * 0.40; }
+
+/* ======================= AUDIO ======================= */
+var AC = null, muted = false;
+function tone(freq, dur, type, vol){
+  if (muted) return;
+  try {
+    if (!AC) AC = new (window.AudioContext || window.webkitAudioContext)();
+    var o = AC.createOscillator(), g = AC.createGain();
+    o.type = type || 'sine'; o.frequency.value = freq;
+    g.gain.setValueAtTime(vol || 0.06, AC.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.0001, AC.currentTime + dur);
+    o.connect(g); g.connect(AC.destination);
+    o.start(); o.stop(AC.currentTime + dur);
+  } catch (e) {}
+}
+function sndRing(){ tone(880, 0.09, 'triangle', 0.05); }
+function sndGood(){ tone(660, 0.10, 'sine', 0.07); setTimeout(function(){ tone(990, 0.16, 'sine', 0.07); }, 95); }
+function sndBad(){ tone(200, 0.22, 'sawtooth', 0.05); }
+function sndHit(){ tone(120, 0.14, 'square', 0.04); }
+
+/* ======================= CANVAS ======================= */
+function resize(){
+  var r = stageEl.getBoundingClientRect();
+  W = Math.max(240, Math.round(r.width));
+  H = Math.max(240, Math.round(r.height));
+  DPR = Math.min(2.5, window.devicePixelRatio || 1);
+  cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR);
+  cv.style.width = W + 'px'; cv.style.height = H + 'px';
+  ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  if (S.screen !== 'play') { S.y = H / 2; }
+}
+window.addEventListener('resize', function(){ resize(); });
+window.addEventListener('orientationchange', function(){ setTimeout(resize, 250); });
+
+/* ======================= RUN SETUP ======================= */
+function newRun(){
+  S.qi = 0; S.correct = 0; S.wrong = 0; S.coins = 0; S.streak = 0;
+  S.energy = S.maxEnergy; S.scroll = 0; S.speed = baseSpeed(); S.boostT = 0;
+  S.inv = 0; S.shake = 0; S.flash = 0; S.slowT = 0; S.done = false; S.state = 'fly';
+  S.parts = []; S.toast = null; S.vy = 0;
+  S.rings = [];
+  for (var i = 0; i < NQ; i++){
+    var wx = SPACING * 0.95 + i * SPACING;
+    S.rings.push({ wx: wx, used: false, y: centerAt(wx), r: ringR(wx) });
+  }
+  S.finishX = S.rings[NQ - 1].wx + 620;
+  S.y = centerAt(W * DX);
+  updateHUD();
+}
+
+/* ======================= LOOP ======================= */
+var lastT = 0;
+function loop(t){
+  requestAnimationFrame(loop);
+  if (!lastT) lastT = t;
+  var dt = Math.min(0.05, (t - lastT) / 1000);
+  lastT = t;
+  S.t += dt;
+  if (S.screen === 'play' && S.state === 'fly') update(dt);
+  else { S.inv = Math.max(0, S.inv - dt); }
+  render(dt);
+}
+
+function update(dt){
+  /* speed */
+  S.boostT = Math.max(0, S.boostT - dt);
+  S.slowT = Math.max(0, S.slowT - dt);
+  var target = baseSpeed() * (S.boostT > 0 ? 2.05 : 1) * (S.slowT > 0 ? 0.45 : 1);
+  S.speed += (target - S.speed) * Math.min(1, dt * 3.4);
+  S.scroll += S.speed * dt;
+
+  /* keyboard */
+  var dir = 0;
+  if (keys.up) dir -= 1;
+  if (keys.down) dir += 1;
+  if (dir) { S.y += dir * 330 * dt; S.vy = dir * 330; }
+  else { S.vy *= 0.86; }
+
+  /* wall collision */
+  var wx = droneWorldX();
+  var top = ceilAt(wx) + R, bot = floorAt(wx) - R;
+  if (S.y < top || S.y > bot){
+    S.y = Math.max(top, Math.min(bot, S.y));
+    if (S.inv <= 0) hitWall();
+  }
+  S.inv = Math.max(0, S.inv - dt);
+  S.shake = Math.max(0, S.shake - dt * 3.2);
+  S.flash = Math.max(0, S.flash - dt * 2.6);
+
+  /* particles */
+  for (var i = S.parts.length - 1; i >= 0; i--){
+    var p = S.parts[i];
+    p.x += p.vx * dt; p.y += p.vy * dt; p.life -= dt;
+    if (p.life <= 0) S.parts.splice(i, 1);
+  }
+
+  /* ring trigger */
+  if (S.qi < NQ && !S.done){
+    var ring = S.rings[S.qi];
+    if (wx >= ring.wx){
+      S.cleanPass = Math.abs(S.y - ring.y) <= ring.r * 0.86;
+      ring.used = true;
+      sndRing();
+      openQuestion(S.qi);
+      return;
+    }
+  } else if (S.qi >= NQ && !S.done){
+    if (wx >= S.finishX){ finish(); return; }
+  }
+}
+
+function hitWall(){
+  S.inv = 1.6; S.shake = 1; S.flash = 1; S.flashCol = 'rgba(255,120,90,.30)';
+  S.slowT = 0.9; S.speed *= 0.55;
+  sndHit();
+  for (var i = 0; i < 8; i++) spark(W * DX, S.y, '#ffb08a');
+}
+
+function spark(x, y, col){
+  S.parts.push({
+    x: x, y: y,
+    vx: (Math.random() - 0.5) * 220, vy: (Math.random() - 0.5) * 220,
+    life: 0.4 + Math.random() * 0.4, col: col || '#5ee0d0', r: 1.5 + Math.random() * 2
+  });
+}
+
+/* ======================= RENDER ======================= */
+function render(dt){
+  var shakeX = 0, shakeY = 0;
+  if (S.shake > 0){
+    shakeX = (Math.random() - 0.5) * 10 * S.shake;
+    shakeY = (Math.random() - 0.5) * 10 * S.shake;
+  }
+  ctx.save();
+  ctx.translate(shakeX, shakeY);
+
+  /* sky */
+  var sky = ctx.createLinearGradient(0, 0, 0, H);
+  sky.addColorStop(0, '#0a1a3c');
+  sky.addColorStop(0.45, '#123a63');
+  sky.addColorStop(1, '#0a2242');
+  ctx.fillStyle = sky; ctx.fillRect(-20, -20, W + 40, H + 40);
+
+  /* parallax clouds */
+  drawClouds();
+
+  /* corridor */
+  drawCorridor();
+
+  /* rings */
+  for (var i = 0; i < S.rings.length; i++){
+    var rg = S.rings[i];
+    var sx = rg.wx - S.scroll;
+    if (sx < -160 || sx > W + 160) continue;
+    drawRing(sx, rg.y, rg.r, rg.used);
+  }
+
+  /* finish */
+  var fx = S.finishX - S.scroll;
+  if (S.qi >= NQ && fx < W + 240) drawFinish(fx);
+
+  /* particles */
+  for (var k = 0; k < S.parts.length; k++){
+    var p = S.parts[k];
+    ctx.globalAlpha = Math.max(0, Math.min(1, p.life * 2));
+    ctx.fillStyle = p.col;
+    ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.284); ctx.fill();
+  }
+  ctx.globalAlpha = 1;
+
+  /* drone */
+  if (S.screen === 'play' || S.screen === 'result' || S.screen === 'over') drawDrone();
+
+  /* flash */
+  if (S.flash > 0){
+    ctx.fillStyle = S.flashCol;
+    ctx.globalAlpha = S.flash * 0.6;
+    ctx.fillRect(-20, -20, W + 40, H + 40);
+    ctx.globalAlpha = 1;
+  }
+
+  /* boost streaks */
+  if (S.boostT > 0){
+    ctx.strokeStyle = 'rgba(120,240,255,.35)';
+    ctx.lineWidth = 2;
+    for (var s = 0; s < 7; s++){
+      var yy = (s / 7) * H + ((S.t * 900) % (H / 7));
+      ctx.beginPath(); ctx.moveTo(W * 0.05, yy); ctx.lineTo(W * 0.05 + 40, yy); ctx.stroke();
+    }
+  }
+
+  /* toast */
+  if (S.toast && S.toast.t > 0){
+    S.toast.t -= dt;
+    var a = Math.min(1, S.toast.t);
+    ctx.globalAlpha = a;
+    ctx.textAlign = 'center';
+    ctx.fillStyle = 'rgba(6,14,30,.72)';
+    var tw = Math.min(W - 40, 300);
+    ctx.fillRect(W / 2 - tw / 2, H * 0.30, tw, 62);
+    ctx.strokeStyle = 'rgba(94,224,208,.7)'; ctx.lineWidth = 1.5;
+    ctx.strokeRect(W / 2 - tw / 2, H * 0.30, tw, 62);
+    ctx.fillStyle = '#5ee0d0';
+    ctx.font = '900 20px -apple-system,Segoe UI,Roboto,Arial';
+    ctx.fillText(S.toast.en, W / 2, H * 0.30 + 27);
+    ctx.fillStyle = '#cfe0ff';
+    ctx.font = '700 13px "Noto Sans Arabic",Arial';
+    ctx.fillText(S.toast.ar, W / 2, H * 0.30 + 48);
+    ctx.globalAlpha = 1;
+  }
+  ctx.restore();
+}
+
+function corridorPath(){
+  var step = 10, x;
+  ctx.beginPath();
+  ctx.moveTo(-20, ceilAt(S.scroll - 20));
+  for (x = -20; x <= W + 20; x += step) ctx.lineTo(x, ceilAt(S.scroll + x));
+  for (x = W + 20; x >= -20; x -= step) ctx.lineTo(x, floorAt(S.scroll + x));
+  ctx.closePath();
+}
+
+function drawClouds(){
+  var cols = ['rgba(200,232,255,.07)', 'rgba(160,205,255,.055)', 'rgba(130,175,235,.045)'];
+  for (var layer = 0; layer < 3; layer++){
+    var par = 0.16 + layer * 0.14;
+    var off = (S.scroll * par) % (W + 300);
+    ctx.fillStyle = cols[layer];
+    for (var i = -1; i < 4; i++){
+      var x = i * (W / 2.0) - off + layer * 70;
+      var y = H * (0.30 + 0.16 * layer) + Math.sin((S.scroll * 0.0012 + i + layer) * 1.7) * 14;
+      ctx.beginPath(); ctx.ellipse(x, y, 70 + layer * 20, 20 + layer * 7, 0, 0, 6.284); ctx.fill();
+      ctx.beginPath(); ctx.ellipse(x + 46, y + 5, 46 + layer * 14, 15 + layer * 5, 0, 0, 6.284); ctx.fill();
+    }
+  }
+}
+
+function drawCorridor(){
+  /* --- interior of the corridor: bright air band --- */
+  ctx.save();
+  corridorPath();
+  var gi = ctx.createLinearGradient(0, H * 0.2, 0, H * 0.8);
+  gi.addColorStop(0, '#14456f');
+  gi.addColorStop(0.5, '#1d6294');
+  gi.addColorStop(1, '#14456f');
+  ctx.fillStyle = gi; ctx.fill();
+  ctx.clip();
+  drawClouds();
+  /* speed chevrons inside the band */
+  ctx.strokeStyle = 'rgba(210,240,255,.10)';
+  ctx.lineWidth = 2;
+  var chOff = (S.scroll * 0.9) % 150;
+  for (var c = -1; c < W / 150 + 2; c++){
+    var cx = c * 150 - chOff;
+    var cy = centerAt(S.scroll + cx);
+    ctx.beginPath();
+    ctx.moveTo(cx - 12, cy - 9); ctx.lineTo(cx, cy); ctx.lineTo(cx - 12, cy + 9);
+    ctx.stroke();
+  }
+  ctx.restore();
+
+  /* --- walls above and below --- */
+  var step = 10, x;
+  ctx.beginPath();
+  ctx.moveTo(-20, -20);
+  for (x = -20; x <= W + 20; x += step) ctx.lineTo(x, ceilAt(S.scroll + x));
+  ctx.lineTo(W + 20, -20);
+  ctx.closePath();
+  var gTop = ctx.createLinearGradient(0, 0, 0, H * 0.5);
+  gTop.addColorStop(0, '#050a15'); gTop.addColorStop(1, '#0b1a30');
+  ctx.fillStyle = gTop; ctx.fill();
+
+  ctx.beginPath();
+  ctx.moveTo(-20, H + 20);
+  for (x = -20; x <= W + 20; x += step) ctx.lineTo(x, floorAt(S.scroll + x));
+  ctx.lineTo(W + 20, H + 20);
+  ctx.closePath();
+  var gBot = ctx.createLinearGradient(0, H, 0, H * 0.5);
+  gBot.addColorStop(0, '#04080f'); gBot.addColorStop(1, '#0a1729');
+  ctx.fillStyle = gBot; ctx.fill();
+
+  /* wall ribs */
+  ctx.strokeStyle = 'rgba(120,190,255,.06)';
+  ctx.lineWidth = 8;
+  var ribOff = (S.scroll * 0.85) % 96;
+  for (var r = -1; r < W / 96 + 2; r++){
+    var rx = r * 96 - ribOff;
+    ctx.beginPath();
+    ctx.moveTo(rx, 0); ctx.lineTo(rx, ceilAt(S.scroll + rx));
+    ctx.moveTo(rx + 48, H); ctx.lineTo(rx + 48, floorAt(S.scroll + rx + 48));
+    ctx.stroke();
+  }
+
+  /* neon edges of the flight path */
+  ctx.strokeStyle = 'rgba(94,224,208,.9)';
+  ctx.lineWidth = 2.6;
+  ctx.shadowColor = 'rgba(94,224,208,.75)'; ctx.shadowBlur = 14;
+  ctx.beginPath();
+  for (x = -20; x <= W + 20; x += step){
+    var yy = ceilAt(S.scroll + x);
+    if (x === -20) ctx.moveTo(x, yy); else ctx.lineTo(x, yy);
+  }
+  ctx.stroke();
+  ctx.beginPath();
+  for (x = -20; x <= W + 20; x += step){
+    var y4 = floorAt(S.scroll + x);
+    if (x === -20) ctx.moveTo(x, y4); else ctx.lineTo(x, y4);
+  }
+  ctx.stroke();
+  ctx.shadowBlur = 0;
+}
+
+function drawRing(x, y, r, used){
+  var near = Math.abs(x - W * DX) < r + 90;
+  ctx.save();
+  var grad = ctx.createLinearGradient(x - r, y - r, x + r, y + r);
+  if (used){
+    grad.addColorStop(0, 'rgba(120,140,180,.35)');
+    grad.addColorStop(1, 'rgba(90,110,150,.35)');
+  } else {
+    grad.addColorStop(0, '#ffd23f');
+    grad.addColorStop(0.5, '#ff9d1a');
+    grad.addColorStop(1, '#ffd23f');
+  }
+  ctx.strokeStyle = grad;
+  ctx.lineWidth = near ? 13 : 9;
+  if (!used){ ctx.shadowColor = 'rgba(255,190,60,.7)'; ctx.shadowBlur = near ? 22 : 10; }
+  ctx.beginPath(); ctx.ellipse(x, y, r * 0.42, r, 0, 0, 6.284); ctx.stroke();
+  ctx.shadowBlur = 0;
+  /* inner glow */
+  ctx.strokeStyle = used ? 'rgba(150,170,210,.15)' : 'rgba(255,240,180,.55)';
+  ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.ellipse(x, y, r * 0.42 - 8, r - 8, 0, 0, 6.284); ctx.stroke();
+  ctx.restore();
+}
+
+function drawFinish(x){
+  ctx.save();
+  var top = ceilAt(S.scroll + x), bot = floorAt(S.scroll + x);
+  /* pylons */
+  ctx.fillStyle = '#e9f4ff';
+  ctx.fillRect(x - 5, top, 10, bot - top);
+  ctx.fillStyle = '#0b1836';
+  for (var i = 0; i < 12; i++){
+    if (i % 2 === 0) ctx.fillRect(x - 5, top + i * (bot - top) / 12, 10, (bot - top) / 12);
+  }
+  /* banner */
+  var bh = 26;
+  ctx.fillStyle = 'rgba(255,201,60,.95)';
+  ctx.fillRect(x - 34, top + (bot - top) / 2 - bh / 2, 68, bh);
+  ctx.fillStyle = '#3a2200';
+  ctx.font = '900 13px -apple-system,Segoe UI,Roboto,Arial';
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillText('FINISH', x, top + (bot - top) / 2);
+  ctx.restore();
+}
+
+function drawDrone(){
+  var x = W * DX, y = S.y;
+  var tilt = Math.max(-0.35, Math.min(0.35, S.vy / 900));
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.rotate(tilt * 0.5);
+  ctx.scale(1.22, 1.22);
+
+  /* glow */
+  var gl = ctx.createRadialGradient(0, 0, 2, 0, 0, 42);
+  gl.addColorStop(0, 'rgba(94,224,208,.34)');
+  gl.addColorStop(1, 'rgba(94,224,208,0)');
+  ctx.fillStyle = gl;
+  ctx.beginPath(); ctx.arc(0, 0, 42, 0, 6.284); ctx.fill();
+
+  /* arms */
+  ctx.strokeStyle = '#8fa8d6'; ctx.lineWidth = 3.2; ctx.lineCap = 'round';
+  ctx.beginPath();
+  ctx.moveTo(-17, -9); ctx.lineTo(-7, 0); ctx.lineTo(7, 0); ctx.lineTo(17, -9);
+  ctx.moveTo(-17, 9); ctx.lineTo(-7, 0); ctx.moveTo(17, 9); ctx.lineTo(7, 0);
+  ctx.stroke();
+
+  /* rotors */
+  var rot = (S.t * 38) % (Math.PI * 2);
+  for (var i = 0; i < 4; i++){
+    var rx = (i === 0 || i === 2) ? -17 : 17;
+    var ry = (i < 2) ? -9 : 9;
+    ctx.strokeStyle = 'rgba(190,225,255,.75)'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.ellipse(rx, ry, 11, 4, 0, 0, 6.284); ctx.stroke();
+    ctx.strokeStyle = 'rgba(120,200,255,.9)'; ctx.lineWidth = 1.6;
+    ctx.beginPath();
+    ctx.moveTo(rx - 9 * Math.cos(rot), ry - 3 * Math.sin(rot));
+    ctx.lineTo(rx + 9 * Math.cos(rot), ry + 3 * Math.sin(rot));
+    ctx.stroke();
+    ctx.fillStyle = '#5ee0d0';
+    ctx.beginPath(); ctx.arc(rx, ry, 1.8, 0, 6.284); ctx.fill();
+  }
+
+  /* body */
+  var bg = ctx.createLinearGradient(-12, -8, 12, 10);
+  bg.addColorStop(0, '#f2f7ff'); bg.addColorStop(1, '#9fb4d8');
+  ctx.fillStyle = bg;
+  ctx.beginPath(); ctx.ellipse(0, 0, 13, 9, 0, 0, 6.284); ctx.fill();
+  ctx.strokeStyle = '#2b4270'; ctx.lineWidth = 1.4; ctx.stroke();
+
+  /* camera */
+  ctx.fillStyle = '#12203d';
+  ctx.beginPath(); ctx.arc(2, 4, 4.4, 0, 6.284); ctx.fill();
+  ctx.fillStyle = S.inv > 0 ? '#ff9aa6' : '#5ee0d0';
+  ctx.beginPath(); ctx.arc(2, 4, 2, 0, 6.284); ctx.fill();
+
+  /* led */
+  ctx.fillStyle = S.boostT > 0 ? '#ffd23f' : '#ff5d5d';
+  ctx.beginPath(); ctx.arc(-10, 0, 1.9, 0, 6.284); ctx.fill();
+  ctx.restore();
+}
+
+/* ======================= HUD ======================= */
+function updateHUD(){
+  var stageNo = Math.min(NSTAGE, Math.floor(Math.min(S.qi, NQ - 1) / PER_STAGE) + 1);
+  $('stageChip').textContent = 'STAGE ' + stageNo + '/' + NSTAGE;
+  var cells = '';
+  for (var i = 0; i < S.maxEnergy; i++){
+    var cls = 'cell';
+    if (i < S.energy) cls += ' on';
+    if (i < S.energy && S.energy <= 2) cls += ' low';
+    if (i >= S.energy) cls += ' gone';
+    cells += '<span class="' + cls + '"></span>';
+  }
+  $('energy').innerHTML = cells;
+  $('coinTxt').textContent = S.coins;
+  var ans = S.correct + S.wrong;
+  $('progBar').style.width = Math.round(ans / NQ * 100) + '%';
+  $('progTxt').textContent = ans + '/' + NQ;
+}
+
+/* ======================= QUESTIONS ======================= */
+var LTR = ['A', 'B', 'C', 'D', 'E'];
+function openQuestion(i){
+  S.state = 'q'; S.answeredThis = false;
+  var q = QS[i];
+  S.qIndex = i;
+  var stageNo = Math.min(NSTAGE, Math.floor(i / PER_STAGE) + 1);
+  $('qStage').textContent = 'STAGE ' + stageNo;
+  $('qCount').textContent = 'RING ' + (i + 1) + ' / ' + NQ;
+  $('qEn').textContent = q.q;
+  $('qAr').textContent = q.lesAr ? ('الدرس ' + q.les + ' · ' + q.lesAr) : '';
+
+  var html = '';
+  for (var j = 0; j < q.o.length; j++){
+    html += '<button class="opt" data-j="' + j + '"><span class="ltr">' + LTR[j] + '</span><span class="tx">' + esc(q.o[j]) + '</span></button>';
+  }
+  optsEl.innerHTML = html;
+  $('why').className = ''; $('why').innerHTML = '';
+  contBtn.className = '';
+  qwrap.classList.add('on');
+
+  var btns = optsEl.querySelectorAll('.opt');
+  for (var k = 0; k < btns.length; k++){
+    btns[k].addEventListener('click', function(){
+      answer(parseInt(this.getAttribute('data-j'), 10));
+    });
+  }
+  if (S.cleanPass) spark(W * DX, S.y, '#ffd23f');
+}
+
+function esc(s){
+  return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+
+function answer(j){
+  if (S.answeredThis) return;
+  S.answeredThis = true;
+  var q = QS[S.qIndex], ok = (j === q.a);
+  var btns = optsEl.querySelectorAll('.opt');
+  for (var k = 0; k < btns.length; k++){
+    var bj = parseInt(btns[k].getAttribute('data-j'), 10);
+    if (bj === q.a) btns[k].classList.add('correct');
+    else if (bj === j) btns[k].classList.add('wrong');
+    else btns[k].classList.add('dim');
+  }
+  var why = $('why');
+  if (ok){
+    S.correct++; S.streak++;
+    var gain = 10 + (S.cleanPass ? 5 : 0) + Math.min(S.streak * 2, 10);
+    S.coins += gain;
+    S.boostT = 1.5;
+    sndGood();
+    why.innerHTML = '<div class="whyL1"><b style="color:#5ee0d0">Correct</b><span class="ar" style="color:#5ee0d0">صح</span><span class="pen" style="color:#7ef7a6">' + gain + ' coins</span></div>'
+      + (q.why ? '<div class="whyL2">' + esc(q.why) + '</div>' : '');
+  } else {
+    S.wrong++; S.streak = 0;
+    S.energy--; S.shake = 0.8; S.flash = 1; S.flashCol = 'rgba(255,90,90,.3)';
+    sndBad();
+    why.innerHTML = '<div class="whyL1"><b style="color:#ff9aa6">Wrong</b><span class="ar" style="color:#ff9aa6">غلط</span><span class="pen" style="color:#ffb0b8">1 energy lost</span></div>'
+      + (q.why ? '<div class="whyL2">' + esc(q.why) + '</div>' : '');
+  }
+  why.className = 'on';
+  contBtn.className = 'on';
+  updateHUD();
+}
+
+function nextQuestion(){
+  qwrap.classList.remove('on');
+  S.qi++;
+  if (S.energy <= 0){ gameOver(); return; }
+  if (S.qi < NQ && S.qi % PER_STAGE === 0){
+    S.toast = { en: 'STAGE ' + (Math.floor(S.qi / PER_STAGE) + 1) + ' / ' + NSTAGE, ar: 'المرحلة ' + (Math.floor(S.qi / PER_STAGE) + 1), t: 2.4 };
+  }
+  if (S.qi >= NQ){
+    S.toast = { en: 'FINISH LINE AHEAD', ar: 'خط النهاية قدامك', t: 2.2 };
+  }
+  S.state = 'fly';
+  updateHUD();
+}
+
+/* ======================= END ======================= */
+function stars(){
+  var ans = S.correct + S.wrong;
+  if (!ans) return 0;
+  var p = S.correct / ans;
+  if (p >= 0.85) return 3;
+  if (p >= 0.6) return 2;
+  return 1;
+}
+function starHTML(n){
+  var h = '';
+  for (var i = 0; i < 3; i++) h += '<span class="' + (i < n ? 'lit' : '') + '">&#9733;</span>';
+  return h;
+}
+function finish(){
+  S.done = true; S.screen = 'result';
+  var st = stars(), ans = S.correct + S.wrong;
+  $('rTitle').textContent = (S.wrong === 0) ? 'Perfect flight!' : (st === 3 ? 'Great flight!' : 'You reached the finish!');
+  $('rStars').innerHTML = starHTML(st);
+  $('rName').textContent = S.name || 'Student';
+  $('rNote').textContent = 'Answered ' + ans + ' of ' + NQ + ' questions';
+  $('rCorrect').textContent = S.correct;
+  $('rWrong').textContent = S.wrong;
+  $('rCoins').textContent = S.coins;
+  $('start').classList.remove('on');
+  $('over').classList.remove('on');
+  $('result').classList.add('on');
+  updateHUD();
+}
+function gameOver(){
+  S.done = true; S.screen = 'over';
+  var st = stars(), ans = S.correct + S.wrong;
+  $('rStars2').innerHTML = starHTML(st);
+  $('rName2').textContent = S.name || 'Student';
+  $('rNote2').textContent = 'Answered ' + ans + ' of ' + NQ + ' questions';
+  $('rCorrect2').textContent = S.correct;
+  $('rWrong2').textContent = S.wrong;
+  $('rCoins2').textContent = S.coins;
+  qwrap.classList.remove('on');
+  $('result').classList.remove('on');
+  $('over').classList.add('on');
+  updateHUD();
+}
+
+/* ======================= WHATSAPP ======================= */
+function rep(ch, n){ var s = ''; for (var i = 0; i < n; i++) s += ch; return s; }
+function waLink(){
+  var st = stars(), ans = S.correct + S.wrong;
+  var msg = 'الاسم: ' + (S.name || '—') + '\n'
+    + 'الصف: ' + GRADE_AR + '\n'
+    + 'لعبة سباق الدرون (Drone Race) — ICT ترم أول\n'
+    + 'الإجابات الصح: ' + S.correct + ' من ' + ans + '\n'
+    + 'الإجابات الغلط: ' + S.wrong + '\n'
+    + 'الكوينز: ' + S.coins + '\n'
+    + 'النجوم: ' + rep('★', st) + rep('☆', 3 - st);
+  return 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(msg);
+}
+function sendWA(){
+  var url = waLink();
+  try { var w = window.open(url, '_blank'); if (!w) location.href = url; }
+  catch (e) { location.href = url; }
+}
+
+/* ======================= INPUT ======================= */
+var keys = { up: false, down: false };
+function typingInField(e){
+  var t = e.target;
+  return !!(t && t.tagName && /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName));
+}
+window.addEventListener('keydown', function(e){
+  if (typingInField(e)) return;
+  if (e.key === 'ArrowUp' || e.key === 'w' || e.key === 'W') { keys.up = true; e.preventDefault(); }
+  if (e.key === 'ArrowDown' || e.key === 's' || e.key === 'S') { keys.down = true; e.preventDefault(); }
+});
+window.addEventListener('keyup', function(e){
+  if (typingInField(e)) return;
+  if (e.key === 'ArrowUp' || e.key === 'w' || e.key === 'W') keys.up = false;
+  if (e.key === 'ArrowDown' || e.key === 's' || e.key === 'S') keys.down = false;
+});
+
+var drag = null, hintShown = false;
+stageEl.addEventListener('pointerdown', function(e){
+  if (S.screen !== 'play' || S.state !== 'fly') return;
+  drag = { y: e.clientY, x: e.clientX };
+  try { stageEl.setPointerCapture(e.pointerId); } catch (err) {}
+  e.preventDefault();
+});
+stageEl.addEventListener('pointermove', function(e){
+  if (!drag) return;
+  var dy = e.clientY - drag.y;
+  drag.y = e.clientY;
+  S.y += dy * 1.35;
+  S.vy = dy * 26;
+  e.preventDefault();
+});
+stageEl.addEventListener('pointerup', function(e){ drag = null; });
+stageEl.addEventListener('pointercancel', function(){ drag = null; });
+stageEl.addEventListener('pointerleave', function(){ if (drag) drag = null; });
+
+/* ======================= WIRING ======================= */
+function begin(){
+  var nm = ($('nameIn').value || '').trim().slice(0, 24);
+  if (!nm){
+    $('startErr').classList.add('on');
+    $('nameIn').style.borderColor = '#ff6b6b';
+    try { $('nameIn').focus(); } catch (e) {}
+    return;
+  }
+  $('startErr').classList.remove('on');
+  $('nameIn').style.borderColor = '#2b4270';
+  S.name = nm;
+  try { localStorage.setItem('marwa_drone_name', nm); } catch (e) {}
+  $('start').classList.remove('on');
+  $('result').classList.remove('on');
+  $('over').classList.remove('on');
+  resize();
+  newRun();
+  S.screen = 'play';
+  lastT = 0;
+  var h = $('dragHint');
+  h.classList.add('on');
+  setTimeout(function(){ h.classList.remove('on'); }, 2600);
+}
+
+function restart(){
+  $('result').classList.remove('on');
+  $('over').classList.remove('on');
+  qwrap.classList.remove('on');
+  resize();
+  newRun();
+  S.screen = 'play';
+  lastT = 0;
+}
+
+$('btnStart').addEventListener('click', begin);
+$('btnAgain').addEventListener('click', restart);
+$('btnAgain2').addEventListener('click', restart);
+$('btnWA').addEventListener('click', sendWA);
+$('btnWA2').addEventListener('click', sendWA);
+contBtn.addEventListener('click', nextQuestion);
+$('muteBtn').addEventListener('click', function(){
+  muted = !muted;
+  this.innerHTML = muted ? '&#128263;' : '&#128266;';
+});
+$('nameIn').addEventListener('keydown', function(e){
+  if (e.key === 'Enter'){ e.preventDefault(); this.blur(); begin(); }
+});
+$('nameIn').addEventListener('input', function(){
+  if (this.value.trim()){
+    $('startErr').classList.remove('on');
+    this.style.borderColor = '#2b4270';
+  }
+});
+
+try {
+  var saved = localStorage.getItem('marwa_drone_name');
+  if (saved) $('nameIn').value = saved;
+} catch (e) {}
+
+resize();
+newRun();
+S.screen = 'start';
+requestAnimationFrame(loop);
+
+/* expose for the pre-flight check */
+window.__drone = { S: S, QS: QS, waLink: waLink, stars: stars, begin: begin, answer: answer, nextQuestion: nextQuestion };
+})();
+</script>
+</body>
+</html>

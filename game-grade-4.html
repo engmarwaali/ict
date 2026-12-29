@@ -1387,7 +1387,7 @@ function gameOver(){
   $('rTitle2').textContent = 'Out of hearts · خلصت القلوب';
   $('rStars2').innerHTML = starHTML(stars());
   $('rName2').textContent = S.name || 'Student';
-  $('rCorrect2').textContent = S.correct;
+  $('rCorrect2').textContent = S.correct + ' / ' + (S.correct+S.wrong);
   $('rWrong2').textContent = S.wrong;
   $('rCoins2').textContent = S.coins;
   $('over').classList.add('on');
@@ -1395,8 +1395,9 @@ function gameOver(){
 }
 
 function stars(){
-  if(S.wrong===0 && S.correct>=NQ) return 3;
-  if(S.correct >= Math.ceil(NQ*0.7)) return 2;
+  var tot = S.correct + S.wrong;
+  if(tot>0 && S.wrong===0) return 3;
+  if(tot>0 && S.correct >= Math.ceil(tot*0.7)) return 2;
   return 1;
 }
 function starHTML(n){
@@ -1409,7 +1410,7 @@ function showResult(){
   $('rTitle').textContent = S.wrong===0 ? 'Perfect climb!' : 'You reached the treasure!';
   $('rStars').innerHTML = starHTML(stars());
   $('rName').textContent = S.name || 'Student';
-  $('rCorrect').textContent = S.correct;
+  $('rCorrect').textContent = S.correct + ' / ' + (S.correct+S.wrong);
   $('rWrong').textContent = S.wrong;
   $('rCoins').textContent = S.coins;
   $('rLevels').textContent = 'Levels completed: '+S.levels.length+' / '+S.levels.length+' · '+THEMES.slice(0,S.levels.length).map(function(t){return t.en;}).join(' · ');
@@ -1424,7 +1425,7 @@ function waLink(){
   var msg = 'الاسم: ' + (S.name || '—') + '\n'
     + 'الصف: الرابع الابتدائي\n'
     + 'لعبة برج الكنوز (Coin Tower) — ICT ترم أول\n'
-    + 'الإجابات الصح: ' + S.correct + ' من ' + NQ + '\n'
+    + 'الإجابات الصح: ' + S.correct + ' من ' + (S.correct+S.wrong) + '\n'
     + 'الإجابات الغلط: ' + S.wrong + '\n'
     + 'الكوينز: ' + S.coins + '\n'
     + 'النجوم: ' + rep('★', st) + rep('☆', 3-st);

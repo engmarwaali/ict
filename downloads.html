@@ -127,6 +127,7 @@
   .dl-cnt b{font-size:16px;color:var(--c,#0f172a);font-weight:900;letter-spacing:-.2px}
   .dl-cnt .dot{opacity:.45}
   .dl-pages{margin:0 0 4px;font-size:11.5px;color:var(--muted);font-weight:700}
+  .dl-card .btn.wa-req{background:#25d366;border-color:#1da851;color:#fff}
   .dl-card .btn{
     width:100%;min-height:46px;font-size:13.5px;border-radius:12px;margin-top:auto;
     background:linear-gradient(150deg,var(--a),var(--b));color:#fff;
@@ -187,7 +188,7 @@
 
   <div class="stage-head">
     <h2><span class="bi"><span class="en">Grades 4 – 11</span><span class="ar">من رابع لثاني ثانوي</span></span></h2>
-    <span dir="ltr">16 PDF files · Term 1</span>
+    <span dir="ltr">14 PDF files · Term 1</span>
   </div>
 
   <div class="dl-grid" id="dlGrid"></div>
@@ -232,7 +233,7 @@
     {n:8,  en:"Grade 8",  ar:"الصف الثاني الإعدادي",   a:"#3b82f6", b:"#1e40af", q:385, pq:42, pa:63, fq:"https://drive.google.com/uc?export=download&id=1qP_Iv7LbPNrSlGn-HOVce-KokvSkwE0E", fa:"https://drive.google.com/uc?export=download&id=1oceZn0EP6iHGMdkMfdjesQ7S3XQeGy6u"},
     {n:9,  en:"Grade 9",  ar:"الصف الثالث الإعدادي",   a:"#6366f1", b:"#4338ca", q:429, pq:48, pa:68, fq:"https://drive.google.com/uc?export=download&id=17EwCzFXhQ04vX4FQ-tM3u5WL7XyD6upz", fa:"https://drive.google.com/uc?export=download&id=1cIMH1O7aXjOTGGGBoCZooxXQ2R3xEhVJ"},
     {n:10, en:"Grade 10", ar:"الصف الأول الثانوي",     a:"#8b5cf6", b:"#6d28d9", q:735, pq:80, pa:119, fq:"https://drive.google.com/uc?export=download&id=1iY3HdQIwkRpA-iXttNXkKM7EKuFvbDS3", fa:"https://drive.google.com/uc?export=download&id=1sqNp3CTm9yXy1WpPc09-Qr9CFqqvWqOf"},
-    {n:11, en:"Grade 11", ar:"الصف الثاني الثانوي · بكالوريا", a:"#14b8a6", b:"#0f766e", q:980, pq:117, pa:182, fq:"https://drive.google.com/uc?export=download&id=1FEqMrzm25Zkcuml8eSX9UQCu6-bA_D7q", fa:"https://drive.google.com/uc?export=download&id=1qpwI1KayM-KvFSf4o4hsd79KWF5BZGmC"}
+    {n:11, en:"Grade 11", ar:"الصف الثاني الثانوي · بكالوريا", a:"#14b8a6", b:"#0f766e", q:980, pq:117, pa:182, wa:"https://wa.me/201006740560?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D9%83%D8%AA%D8%A7%D8%A8%20%D8%A7%D9%84%D8%AA%D9%82%D9%8A%D9%8A%D9%85%D8%A7%D8%AA%20%E2%80%94%20%D8%AA%D8%A7%D9%86%D9%8A%D8%A9%20%D8%A8%D9%83%D8%A7%D9%84%D9%88%D8%B1%D9%8A%D8%A7"}
   ];
 
   document.getElementById('dlGrid').innerHTML = GRADES.map(function(g){
@@ -255,7 +256,14 @@
                 '<span class="lbl">أسئلة وإجابات</span><span class="sub">Questions + answers</span>' +
               '</a>' +
             '</div>'
-          : '<p class="dl-none">مفيش تقييمات أسبوعية للصف ده<span>no weekly assessments for this grade</span></p>') +
+          : (g.wa
+              ? '<div class="dl-acts">' +
+                  '<a class="btn dl-btn wa-req" href="'+g.wa+'" target="_blank" rel="noopener">' +
+                    '<svg class="dl-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.5 2 12.04 2zm5.8 14.08c-.24.68-1.4 1.3-1.93 1.35-.53.05-1.02.24-3.43-.72-2.9-1.15-4.73-4.16-4.87-4.35-.14-.19-1.15-1.53-1.15-2.92 0-1.39.73-2.07 1-2.35.27-.28.58-.35.78-.35.19 0 .39 0 .56.01.18.01.42-.07.65.5.24.58.81 1.98.88 2.12.07.14.12.31.02.5-.09.19-.14.31-.28.48-.14.16-.29.36-.42.48-.14.14-.28.29-.12.57.16.28.71 1.17 1.52 1.9 1.04.93 1.92 1.22 2.19 1.36.27.14.43.12.59-.07.16-.19.68-.79.86-1.06.18-.27.36-.22.6-.13.24.09 1.53.72 1.79.85.26.13.43.19.5.3.06.11.06.63-.18 1.31z"/></svg>' +
+                    '<span class="lbl">اطلب الملف على واتساب</span><span class="sub">Request on WhatsApp</span>' +
+                  '</a>' +
+                '</div>'
+              : '<p class="dl-none">مفيش تقييمات أسبوعية للصف ده<span>no weekly assessments for this grade</span></p>')) +
       '</div>' +
     '</article>';
   }).join('');
