@@ -17,6 +17,7 @@
   var WA = "201006740560";
   var KEY = "marwa_ict_shield_v1_";
   var SENT = "marwa_ict_shield_sent_v1_";
+  var PEND = "marwa_ict_shield_pending_v1_";
   var CSS_ID = "sh-style";
   var CFG = window.MARWA_SHIELD_CFG || null;
   var uid = 0;
@@ -114,7 +115,15 @@
     '.sh-regnote{font-size:11.5px;line-height:1.7;font-weight:700;margin:8px 0 0;color:#64748b}',
     '.sh-regnote[hidden]{display:none}',
     '.sh-regnote.ok{color:#0f766e}',
-    '.sh-regnote.warn{color:#92400e}'
+    '.sh-regnote.warn{color:#92400e;background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:8px 10px;font-size:12.5px}',
+    '.sh-ask{display:none;gap:8px;margin:8px 0 0}',
+    '.sh-ask[data-open]{display:flex}',
+    '.sh-ask input{flex:1 1 auto;min-width:0;min-height:46px;border:1.5px solid #0d9488;border-radius:12px;',
+    '  padding:0 12px;font-family:inherit;font-size:14px;font-weight:700;color:#0f172a;background:#fff}',
+    '.sh-ask input:focus{outline:2px solid #99f6e4;outline-offset:1px}',
+    '.sh-ask button{flex:0 0 auto;min-height:46px;padding:0 14px;border:0;border-radius:12px;background:#0d9488;',
+    '  color:#fff;font-family:inherit;font-weight:800;font-size:14px;cursor:pointer}',
+    '.sh-ask button:active{transform:scale(.99)}'
   ].join("\n");
 
   function inject() {
@@ -203,41 +212,144 @@
     el.textContent = msg || "";
   }
 
-  function register(btn) {
+  /* a write that never comes back must not leave the button spinning */
+  function withTimeout(p, ms) {
+    return new Promise(function (resolve) {
+      var done = false;
+      var t = setTimeout(function () {
+        if (done) return;
+        done = true;
+        resolve({ ok: false, reason: "timeout" });
+      }, ms);
+      Promise.resolve(p).then(function (r) {
+        if (done) return;
+        done = true;
+        clearTimeout(t);
+        resolve(r || { ok: false, reason: "empty" });
+      }, function () {
+        if (done) return;
+        done = true;
+        clearTimeout(t);
+        resolve({ ok: false, reason: "error" });
+      });
+    });
+  }
+
+  /* the shield stays on the phone until Firebase confirms it, so a tap that
+     fails (no network, weak signal, app closed) can be finished later */
+  function setPending(g, payload) {
+    try { window.localStorage.setItem(PEND + g, JSON.stringify(payload)); } catch (e) { }
+  }
+  function pendingRec(g) {
+    try {
+      var raw = window.localStorage.getItem(PEND + g);
+      if (!raw) return null;
+      var r = JSON.parse(raw);
+      return (r && r.name) ? r : null;
+    } catch (e) { return null; }
+  }
+  function clearPending(g) {
+    try { window.localStorage.removeItem(PEND + g); } catch (e) { }
+  }
+
+  function payloadFor(rec) {
+    return {
+      name: String(rec.name || "").replace(/\s+/g, " ").trim().slice(0, 40),
+      grade: (CFG && CFG.en && CFG.ar) ? (CFG.en + " · " + CFG.ar) : ((CFG && (CFG.ar || CFG.en)) || ""),
+      score: rec.score,
+      total: rec.total,
+      date: rec.date
+    };
+  }
+
+  function sendShield(payload) {
+    var F = window.MarwaFire;
+    if (!F || typeof F.submitShield !== "function") {
+      return Promise.resolve({ ok: false, reason: "unavailable" });
+    }
+    return withTimeout(F.submitShield(payload), 15000);
+  }
+
+  /* the name is what the board shows; without it nothing can be sent */
+  function askName(btn) {
+    var card = btn && btn.closest ? btn.closest(".sh-card") : null;
+    var box = card ? card.querySelector("[data-sh-ask]") : null;
+    var input = box ? box.querySelector("input") : null;
+    if (!box || !input) return;
+    box.setAttribute("data-open", "1");
+    regNote(btn, "اكتب اسمك اللي تحب يظهر على لوحة الأوائل، وبعدها دوس «سجّل الاسم».", "warn");
+    try { input.focus(); } catch (e) { }
+  }
+
+  function register(btn, typedName) {
     if (!CFG || !btn) return;
     var rec = read(CFG.grade);
     if (!rec) return;
     if (sameAsSent(rec)) { btn.disabled = true; btn.className = "sh-reg sent"; btn.textContent = "اتسجل ✓ اسمك في لوحة الأوائل"; return; }
-    var F = window.MarwaFire;
-    if (!F || typeof F.submitShield !== "function") {
-      regNote(btn, "الإرسال المباشر مش شغال دلوقتي. ابعت الدرع على واتساب من الزرار اللي فوق.", "warn");
-      return;
+
+    /* a student who never wrote a name still gets a shield card; without a
+       name there is nothing to put on the board, so ask for it here */
+    var name = String(typedName || rec.name || "").replace(/\s+/g, " ").trim();
+    if (name.length < 2) { askName(btn); return; }
+    if (name !== rec.name) {
+      rec.name = name.slice(0, 40);
+      write(CFG.grade, rec);
+      /* the card must show the name the board will show */
+      var cardEl = btn.closest ? btn.closest(".sh-card") : null;
+      var nameEl = cardEl ? cardEl.querySelector(".sh-name") : null;
+      if (nameEl) nameEl.textContent = rec.name;
+      var waEl = cardEl ? cardEl.querySelector(".sh-btn") : null;
+      if (waEl) waEl.href = waHref(rec);
     }
-    var label = btn.textContent;
+
+    var label = "سجّل درعك في لوحة الأوائل";
     btn.disabled = true;
     btn.textContent = "بيتبعت...";
     regNote(btn, "", "");
-    F.submitShield({
-      name: rec.name,
-      grade: (CFG.en && CFG.ar) ? (CFG.en + " · " + CFG.ar) : (CFG.ar || CFG.en || ""),
-      score: rec.score,
-      total: rec.total,
-      date: rec.date
-    }).then(function (res) {
+
+    var payload = payloadFor(rec);
+    sendShield(payload).then(function (res) {
       if (res && res.ok) {
         markSent(CFG.grade, rec);
+        clearPending(CFG.grade);
         btn.className = "sh-reg sent";
         btn.textContent = "اتسجل ✓ اسمك في لوحة الأوائل";
+        var card = btn.closest ? btn.closest(".sh-card") : null;
+        var box = card ? card.querySelector("[data-sh-ask]") : null;
+        if (box) box.removeAttribute("data-open");
         regNote(btn, "تم ✓ درعك اتسجل، واسمك ظهر في لوحة الأوائل في الصفحة الرئيسية.", "ok");
-      } else {
-        btn.disabled = false;
-        btn.textContent = label;
-        regNote(btn, "الإرسال المباشر مش شغال دلوقتي. ابعت الدرع على واتساب من الزرار اللي فوق.", "warn");
+        return;
       }
-    }, function () {
       btn.disabled = false;
       btn.textContent = label;
-      regNote(btn, "الإرسال المباشر مش شغال دلوقتي. ابعت الدرع على واتساب من الزرار اللي فوق.", "warn");
+      if (res && res.reason === "invalid") { askName(btn); return; }
+      setPending(CFG.grade, payload);
+      if (!navigator.onLine) {
+        regNote(btn, "مفيش نت دلوقتي، فاسمك لسه ما وصلش. الدرع محفوظ على الموبايل، وأول ما تفتح الصفحة والنت شغال هيتبعت لوحده. وتقدر كمان تبعته على واتساب من الزرار اللي فوق.", "warn");
+      } else {
+        regNote(btn, "الإرسال ما كمّلش. الدرع محفوظ على الموبايل، دوس الزرار تاني أو افتح الصفحة والنت شغال وهيتسجل لوحده. ولو فضل مش شغال ابعته على واتساب من الزرار اللي فوق.", "warn");
+      }
+    });
+  }
+
+  /* quietly finish a shield that was kept on the phone */
+  function retryPending() {
+    if (!CFG) return;
+    var p = pendingRec(CFG.grade);
+    if (!p) return;
+    if (!navigator.onLine) return;
+    sendShield(p).then(function (res) {
+      if (!res || !res.ok) return;
+      clearPending(CFG.grade);
+      var rec = read(CFG.grade);
+      if (rec && rec.name === p.name) { markSent(CFG.grade, rec); }
+      var btn = document.querySelector(".sh-mount [data-sh-reg]");
+      if (btn) {
+        btn.className = "sh-reg sent";
+        btn.disabled = true;
+        btn.textContent = "اتسجل ✓ اسمك في لوحة الأوائل";
+        regNote(btn, "تم ✓ درعك اتسجل، واسمك ظهر في لوحة الأوائل في الصفحة الرئيسية.", "ok");
+      }
     });
   }
 
@@ -260,6 +372,10 @@
       '<a class="sh-btn" href="' + href + '" target="_blank" rel="noopener">' + WA_ICON +
       '<span>ابعت الدرع لمهندسة مروة علي</span></a>' +
       regButton(rec) +
+      '<div class="sh-ask" data-sh-ask>' +
+      '<input type="text" maxlength="40" placeholder="اكتب اسمك · Your name" value="' + esc(rec.name || "") + '" data-sh-name>' +
+      '<button type="button" data-sh-namego="1">سجّل الاسم</button>' +
+      '</div>' +
       '<p class="sh-regnote" data-sh-note hidden></p>' +
       '<p class="sh-note">الدرع محفوظ على الموبايل ده، وتقدر تبعته تاني من الشاشة الرئيسية في أي وقت. الدرجة هي اللي التطبيق بيصححها لوحده.</p>' +
       '</div>';
@@ -350,17 +466,44 @@
         } else {
           wrap.insertBefore(box, wrap.firstChild);
         }
+        setTimeout(function () { try { retryPending(); } catch (e) { } }, 900);
       } catch (e) { }
     }
   };
 
   /* one listener for every shield card on the page */
   document.addEventListener("click", function (ev) {
-    var t = ev.target && ev.target.closest ? ev.target.closest("[data-sh-reg]") : null;
+    var el = ev.target;
+    if (!el || !el.closest) return;
+    var go = el.closest("[data-sh-namego]");
+    if (go) {
+      ev.preventDefault();
+      var box = go.closest("[data-sh-ask]");
+      var input = box ? box.querySelector("input") : null;
+      var card = go.closest(".sh-card");
+      var rbtn = card ? card.querySelector("[data-sh-reg]") : null;
+      if (rbtn) register(rbtn, input ? input.value : "");
+      return;
+    }
+    var t = el.closest("[data-sh-reg]");
     if (!t) return;
     ev.preventDefault();
     register(t);
   });
+
+  /* Enter in the name box saves the name and sends */
+  document.addEventListener("keydown", function (ev) {
+    if (ev.key !== "Enter") return;
+    var el = ev.target;
+    if (!el || !el.closest || !el.closest("[data-sh-ask]")) return;
+    ev.preventDefault();
+    var card = el.closest(".sh-card");
+    var rbtn = card ? card.querySelector("[data-sh-reg]") : null;
+    if (rbtn) register(rbtn, el.value);
+  });
+
+  /* back online: finish a shield that was kept on the phone */
+  window.addEventListener("online", function () { try { retryPending(); } catch (e) { } });
 
   if (CFG) inject();
   window.MarwaShield = api;
